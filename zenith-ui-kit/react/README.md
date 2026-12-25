@@ -113,4 +113,20 @@ const ZenButton = ZenReactAdapter.createWrapper('zen-button', React);
 cd ../zenith-ui-kit && npm ci          # یک‌بار؛ workspace ریشه
 npm run typecheck:react                 # tsc -p react/tsconfig.json
 npm run test:react                      # vitest run (jsdom)
+npm run dev:react                       # پورتال React + دموها (Vite، پورت 5173)
+npm run build:portal:react              # build استاتیک پورتال (vite build)
 ```
+
+## پورتال و دموهای React
+
+اپ Vite جدا زیر `src/portal/` و `src/demos/` (داخل همین کیت، بدون تغییر در `angular/`):
+
+| مسیر | چیست |
+| :--- | :--- |
+| `src/portal/PortalApp.tsx` | پورتال: خانه (آمار + همهٔ تگ‌ها) و کاتالوگ زنده با جستجو/دسته‌بندی (نمونه‌های `CATALOG` از `src/portal/catalog.ts`) |
+| `src/portal/main.tsx` | entry — `<ZenithProvider>` + `<PortalApp>` |
+| `src/demos/clinic-desk/ClinicDeskDemo.tsx` | پورت React دمؤ `angular/demos/clinic-desk` (همان mock backend و قوانین کسب‌وکار؛ signals/DOM دستی → state) |
+| `src/demos/clinic-desk/mock-api.ts` | mock REST درون‌مرورگری `@zenith/mock` (دکترها، نوبت‌ها، اعتبارسنجی، stats) |
+| `src/demos/shared/dom.ts` | helperهای مشترک دموها (`api`، `esc`، `isoDate`، `faNumber`) — معادل `angular/demos/shared/dom.js` |
+
+اجرا: `npm run dev:react` از ریشهٔ workspace و باز کردن `http://127.0.0.1:5173/` — تب «دمو: سامانهٔ کلینیک» دمو را نشان می‌دهد. aliasهای `vite.config.ts` دقیقاً مثل `vitest.config.ts` هستند (`../shared/src` + `../../zenith-core/packages/*/dist`).

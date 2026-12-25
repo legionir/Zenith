@@ -17,6 +17,8 @@
     "demos:build": "npm run demos:build --workspace=@zenith/ui-angular",
     "demos:serve": "npm run demos:serve --workspace=@zenith/ui-angular",
     "test:react": "npm run test --workspace=@zenith/ui-react",
-    "typecheck:react": "npm run typecheck --workspace=@zenith/ui-react"
+    "typecheck:react": "npm run typecheck --workspace=@zenith/ui-react",
+    "dev:react": "npm run dev --workspace=@zenith/ui-react",
+    "build:portal:react": "npm run build:portal --workspace=@zenith/ui-react"
   }
 }

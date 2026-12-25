@@ -13,10 +13,13 @@
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "dev": "vite",
+    "start": "vite",
+    "build:portal": "vite build",
+    "preview": "vite preview"
   },
   "peerDependencies": {
-    "@zenith/ui-elements": "0.1.0",
     "@zenith/errors": "^2.0.0-rc.1",
     "@zenith/jalali": "^2.0.0-rc.1",
     "@zenith/logger": "^2.0.0-rc.1",
@@ -26,6 +29,7 @@
     "@zenith/security": "^2.0.0-rc.1",
     "@zenith/shared": "^2.0.0-rc.1",
     "@zenith/state": "^2.0.0-rc.1",
+    "@zenith/ui-elements": "0.1.0",
     "react": ">=18.0.0"
   },
   "peerDependenciesMeta": {
@@ -64,6 +68,7 @@
     }
   },
   "devDependencies": {
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "jsdom": "^27.0.0",
@@ -71,5 +76,14 @@
     "react-dom": "^19.0.0",
     "typescript": "~5.9.2",
     "vitest": "^4.0.0"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@vitejs/plugin-react": "^4.7.0",
+    "jsbarcode": "^3.12.3",
+    "postcss": "^8.5.35",
+    "qrcode": "^1.5.4",
+    "tailwindcss": "^4.3.5",
+    "vite": "^6.4.6"
   }
 }
