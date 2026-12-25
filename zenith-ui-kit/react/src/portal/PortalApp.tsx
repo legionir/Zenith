@@ -1,145 +1,147 @@
-import { useMemo, useState } from 'react';
-import { ZenButton, ZenCard, ZenStatCard } from '../components';
-import { ZEN_TAGS } from '../tags';
-import { CATALOG, type CatalogEntry } from './catalog';
+import { useEffect, useState } from 'react';
+import { ZenApp } from '../components';
+import { useZenTheme } from '../hooks';
 import { ClinicDeskDemo } from '../demos/clinic-desk/ClinicDeskDemo';
+import { PortalSidebar } from './PortalSidebar';
+import { PortalHome } from './PortalHome';
+import { PortalCatalog } from './PortalCatalog';
+import { PortalDocPage } from './PortalDocPage';
 
-type View = 'home' | 'catalog' | 'clinic';
+const UI_KIT_VERSION = '0.1.0';
 
-function CatalogCard({ entry }: { entry: CatalogEntry }) {
-  const Component = entry.Component;
-  return (
-    <ZenCard title={entry.tag} className="flex flex-col gap-3">
-      <div className="flex min-h-16 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950/60 p-3">
-        {Component ? (
-          <Component {...entry.props}>{entry.children}</Component>
-        ) : (
-          <span className="demo-muted text-xs">بدون مثال زنده</span>
-        )}
-      </div>
-      <pre className="portal-code">{entry.code}</pre>
-      <span className="text-[11px] text-zinc-500">{entry.category}</span>
-    </ZenCard>
-  );
+function readSavedTheme(): 'light' | 'dark' {
+  try {
+    const raw = localStorage.getItem('zen-theme');
+    if (raw === 'light' || raw === 'dark') return raw;
+  } catch {
+    // Storage unavailable in sandboxed iframe
+  }
+  return 'dark';
 }
 
+function routeFromHash(): string {
+  if (typeof window === 'undefined') return '';
+  const h = window.location.hash.replace(/^#\/?/, '');
+  return h;
+}
+
+/**
+ * Portal shell mirroring angular/src/app/app.html exactly:
+ * <zen-app> + flex row, right sidebar (320px, collapsible, mobile backdrop),
+ * top header with menu/theme toggle, max-w-4xl scrollable content column.
+ */
 export function PortalApp() {
-  const [view, setView] = useState<View>('home');
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('all');
-
-  const categories = useMemo(
-    () => ['all', ...new Set(CATALOG.map((e) => e.category))],
-    [],
+  const [currentPath, setCurrentPath] = useState<string>(() => routeFromHash());
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(
+    () => typeof window !== 'undefined' && window.innerWidth >= 1024,
   );
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return CATALOG.filter((e) => {
-      if (category !== 'all' && e.category !== category) return false;
-      if (!q) return true;
-      return e.tag.includes(q) || e.category.toLowerCase().includes(q);
-    });
-  }, [query, category]);
+  const { theme, toggleTheme } = useZenTheme();
 
-  const navBtn = (target: View, label: string) => (
-    <button
-      type="button"
-      className="portal-nav-btn"
-      aria-current={view === target ? 'page' : undefined}
-      onClick={() => setView(target)}
-    >
-      {label}
-    </button>
-  );
+  useEffect(() => {
+    const onHash = () => setCurrentPath(routeFromHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  useEffect(() => {
+    // Restore saved theme like the Angular app (Zen.setTheme via hook setTheme).
+    const saved = readSavedTheme();
+    if (saved !== theme) toggleTheme();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const navigate = (path: string) => {
+    setCurrentPath(path);
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) setIsSidebarOpen(false);
+    if (typeof window !== 'undefined') {
+      const next = path ? `#${path}` : '#';
+      if (window.location.hash !== next) {
+        // replaceState avoids a hashchange back into setCurrentPath with stale value
+        window.history.replaceState(null, '', next);
+      }
+    }
+    document
+      .querySelector('.portal-content-scroll')
+      ?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const isDark = theme !== 'light';
 
   return (
-    <div>
-      <header className="demo-shell" style={{ paddingBottom: 0 }}>
-        <div className="demo-header">
-          <div>
-            <h1 className="demo-title">Zenith UI Kit — پورتال React</h1>
-            <p className="demo-subtitle">
-              همان هستهٔ مشترک{' '}
-              <span dir="ltr">@zenith/ui-elements</span> با wrapperهای تایپ‌دار React (
-              {ZEN_TAGS.length} تگ <span dir="ltr">zen-*</span>). پورتال Angular در{' '}
-              <span dir="ltr">angular/src/app</span> جدا نگه داشته شده است.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {navBtn('home', 'خانه')}
-            {navBtn('catalog', 'کاتالوگ کامپوننت‌ها')}
-            {navBtn('clinic', 'دمو: سامانهٔ کلینیک')}
-          </div>
-        </div>
-      </header>
+    <ZenApp theme={isDark ? 'dark' : 'light'} rtl="true">
+      <div className="flex h-screen overflow-hidden text-slate-500 dark:text-slate-400 relative" dir="rtl">
+        {isSidebarOpen ? (
+          <button
+            type="button"
+            aria-label="بستن منوی کناری"
+            className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 z-40 backdrop-blur-sm lg:hidden transition-opacity"
+            onClick={() => setIsSidebarOpen(false)}
+          />
+        ) : null}
 
-      {view === 'clinic' ? (
-        <ClinicDeskDemo />
-      ) : view === 'catalog' ? (
-        <main className="demo-shell">
-          <div className="demo-card demo-toolbar">
-            <input
-              className="demo-field demo-field--inline"
-              placeholder="جستجو: zen-button …"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              aria-label="جستجوی کامپوننت"
-            />
-            <div className="demo-chip-group" role="group" aria-label="دسته‌بندی">
-              {categories.map((c) => (
+        <aside
+          className={`bg-slate-50 dark:bg-[#121214] flex flex-col shrink-0 absolute lg:relative inset-y-0 right-0 z-50 transition-all duration-300 ease-in-out overflow-hidden shadow-2xl lg:shadow-none ${
+            isSidebarOpen
+              ? 'w-[320px] border-l border-slate-200 dark:border-[#27272A] opacity-100'
+              : 'w-0 border-l-0 opacity-0'
+          }`}
+          aria-hidden={!isSidebarOpen}
+          inert={!isSidebarOpen ? (true as unknown as boolean) : undefined}
+        >
+          <PortalSidebar
+            currentPath={currentPath}
+            version={UI_KIT_VERSION}
+            onNavigate={navigate}
+          />
+        </aside>
+
+        <main className="flex-1 min-w-0 max-w-full overflow-x-hidden flex flex-col relative bg-white dark:bg-[#09090B] transition-colors duration-300">
+          <header className="h-16 md:h-24 border-b border-slate-200 dark:border-[#27272A] px-4 md:px-8 flex flex-col justify-center shrink-0 transition-colors">
+            <div className="flex items-center justify-between w-full h-full">
+              <div className="flex items-center gap-4">
                 <button
-                  key={c}
                   type="button"
-                  className="demo-chip-btn"
-                  aria-pressed={category === c}
-                  onClick={() => setCategory(c)}
+                  aria-label="باز و بسته کردن منوی کناری"
+                  onClick={() => setIsSidebarOpen((v) => !v)}
+                  className="p-2 rounded flex items-center justify-center hover:bg-slate-100 dark:hover:bg-[#1A1A1D] text-slate-600 dark:text-slate-400 transition-colors focus:outline-none focus:ring-1 focus:ring-indigo-500/50"
                 >
-                  {c === 'all' ? 'همه' : c}
+                  <span className="material-icons text-xl leading-none">☰</span>
                 </button>
-              ))}
+                <h2 className="text-slate-800 dark:text-slate-100 font-medium text-lg hidden sm:block">
+                  پیش‌نمایش اجزای سیستم — React
+                </h2>
+              </div>
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  aria-label={isDark ? 'تغییر به تم روشن' : 'تغییر به تم تیره'}
+                  onClick={toggleTheme}
+                  className="p-2 mr-2 rounded flex items-center justify-center hover:bg-slate-100 dark:hover:bg-[#1A1A1D] text-slate-600 dark:text-slate-400 transition-colors focus:outline-none"
+                >
+                  <span className="material-icons text-[22px] leading-none">{isDark ? '☀' : '☾'}</span>
+                </button>
+                <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  آزمایشی
+                </span>
+              </div>
+            </div>
+          </header>
+
+          <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-8 relative z-0 portal-content-scroll portal-scroll">
+            <div className="max-w-4xl mx-auto w-full">
+              {currentPath === 'catalog' ? (
+                <PortalCatalog />
+              ) : currentPath === 'clinic' ? (
+                <ClinicDeskDemo />
+              ) : currentPath === '' ? (
+                <PortalHome onNavigate={navigate} />
+              ) : (
+                <PortalDocPage path={currentPath} onNavigate={navigate} />
+              )}
             </div>
           </div>
-          <p className="demo-muted mb-3 text-xs">
-            {filtered.length.toLocaleString('fa-IR')} نمونهٔ زنده از {CATALOG.length} نمونه — هر ۱۰۲
-            تگ زیر با wrapper React در دسترس است.
-          </p>
-          <div className="portal-grid">
-            {filtered.map((entry, i) => (
-              <CatalogCard key={`${entry.tag}-${i}`} entry={entry} />
-            ))}
-          </div>
-          {filtered.length === 0 ? <p className="demo-empty">موردی پیدا نشد.</p> : null}
         </main>
-      ) : (
-        <main className="demo-shell">
-          <div className="demo-stats" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))' }}>
-            <ZenStatCard label="تگ‌های zen-*" value={String(ZEN_TAGS.length)} trendLabel="wrapper تایپ‌دار React برای همه" />
-            <ZenStatCard label="نمونهٔ زنده در کاتالوگ" value={String(CATALOG.length)} trendLabel="props + children واقعی" />
-            <ZenStatCard label="دموی پورت‌شده" value="۱" trendLabel="clinic-desk با @zenith/mock" />
-          </div>
-          <div className="portal-grid">
-            <ZenCard title="شروع سریع">
-              <p className="mb-3 text-sm leading-7 text-zinc-300">
-                دور اپ‌تان <span dir="ltr">{'<ZenithProvider>'}</span> بگذارید؛{' '}
-                <span dir="ltr">{'<ZenButton>'}</span> و بقیهٔ wrapperها آماده‌اند. events با{' '}
-                <span dir="ltr">onZenChange</span> و propsهای پیچیده (مثل{' '}
-                <span dir="ltr">columns</span>) به‌صورت property ست می‌شوند.
-              </p>
-              <ZenButton variant="primary" onClick={() => setView('catalog')}>
-                دیدن کاتالوگ
-              </ZenButton>{' '}
-              <ZenButton variant="ghost" onClick={() => setView('clinic')}>
-                اجرای دمو
-              </ZenButton>
-            </ZenCard>
-            <ZenCard title="همهٔ تگ‌ها">
-              <p className="demo-mono" style={{ whiteSpace: 'normal', lineHeight: 1.9 }}>
-                {ZEN_TAGS.join(' · ')}
-              </p>
-            </ZenCard>
-          </div>
-        </main>
-      )}
-    </div>
+      </div>
+    </ZenApp>
   );
 }
