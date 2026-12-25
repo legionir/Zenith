@@ -3,6 +3,8 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "strict": true,
     "noImplicitOverride": true,
     "skipLibCheck": true,
@@ -13,6 +15,30 @@
       "@zenith-core/*": [
         "../../zenith-core/packages/*/dist/index"
       ],
+      "@zenith/state": [
+        "../../zenith-core/packages/state/dist/index"
+      ],
+      "@zenith/scheduler": [
+        "../../zenith-core/packages/scheduler/dist/index"
+      ],
+      "@zenith/errors": [
+        "../../zenith-core/packages/errors/dist/index"
+      ],
+      "@zenith/logger": [
+        "../../zenith-core/packages/logger/dist/index"
+      ],
+      "@zenith/shared": [
+        "../../zenith-core/packages/shared/dist/index"
+      ],
+      "@zenith/security": [
+        "../../zenith-core/packages/security/dist/index"
+      ],
+      "@zenith/schema": [
+        "../../zenith-core/packages/schema/dist/index"
+      ],
+      "@zenith/mock": [
+        "../../zenith-core/packages/mock/dist/index"
+      ],
       "@zenith/ui-elements": [
         "../shared/src/index.ts"
       ],
@@ -22,6 +48,12 @@
     }
   },
   "include": [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "src/**/*.tsx"
+  ],
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/__tests__/**"
   ]
 }

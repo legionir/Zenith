@@ -14,7 +14,7 @@ zenith-ui-kit/
   angular/                @zenith/ui-angular 0.1.0   ← پرتال مستندات + آداپتر Angular
     src/angular/          ZenAngularAdapter، ZenTDirective، provideZenith، سرویس‌ها
     demos/                دموهای مستقل Angular (clinic-desk، inventory-board، tickets-desk)
-  react/                  @zenith/ui-react 0.1.0     ← ZenReactAdapter + useZenSignal
+  react/                  @zenith/ui-react 0.1.0     ← ZenReactAdapter + wrapperهای React (۱۰۲ تگ) + ZenithProvider/hookها
   vue/                    @zenith/ui-vue 0.1.0       ← ZenVueAdapter + useZenSignal
   tools/
     cli/                  @zenith/ui-cli            ← ZenCLI
@@ -44,7 +44,7 @@ zenith-ui-kit/
 | کلاس | محل | نقش |
 | :--- | :--- | :--- |
 | `ZenAngularAdapter` | `angular/src/angular/adapter.ts` | ثبت کامپوننت‌ها و `CUSTOM_ELEMENTS_SCHEMA` |
-| `ZenReactAdapter` | `react/src/adapter.ts` | نگاشت props و ساخت wrapper برای React |
+| `ZenReactAdapter` | `react/src/adapter.ts` | نگاشت props/events/properties، ثبت المنت‌ها و ساخت wrapper برای React (+ `ZenithProvider` و hookها در `react/src/provider.tsx`/`hooks.ts`) |
 | `ZenVueAdapter` | `vue/src/adapter.ts` | `install`، تشخیص تگ `zen-*` و `v-model` bridge |
 | `ZenCLI` | `tools/cli/src/index.ts` | اسکفولد و کد تولیدی |
 | `ZenFigmaPlugin` | `tools/figma-plugin/src/index.ts` | پل توکن‌های Figma |
@@ -70,13 +70,15 @@ npm run lint
 npm run audit        # گزارش در docs/reports/ui-kit/
 npm run test:audit
 npm run demos:build && npm run demos:serve
+npm run typecheck:react  # tsc کیت React
+npm run test:react       # تست‌های Vitest کیت React (jsdom)
 
 # یا مستقیم داخل پوشهٔ کیت Angular:
 # cd angular && npm start
 
-# ابزارها و کیت‌های React/Vue از طریق aliasهای tsconfig مصرف می‌شوند
+# ابزارها و کیت Vue از طریق aliasهای tsconfig مصرف می‌شوند؛ کیت React workspace لینک‌شده است
 ```
 
-> `zenith-ui-kit` یک npm workspace است: تنها یک `package-lock.json` در ریشه وجود دارد و `angular/` به‌عنوان workspace لینک می‌شود. نصب را همیشه در ریشه (`zenith-ui-kit/`) انجام دهید تا `shared/` و کیت‌های دیگر هم به `node_modules` دسترسی داشته باشند.
+> `zenith-ui-kit` یک npm workspace است: تنها یک `package-lock.json` در ریشه وجود دارد و `angular/` و `react/` به‌عنوان workspace لینک می‌شوند. نصب را همیشه در ریشه (`zenith-ui-kit/`) انجام دهید تا `shared/` و کیت‌های دیگر هم به `node_modules` دسترسی داشته باشند.
 
 مستندات تفصیلی هر بخش: [shared](shared/README.md) · [angular](angular/README.md) · [react](react/README.md) · [vue](vue/README.md) · [tools](tools/cli/README.md)

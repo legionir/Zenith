@@ -4,7 +4,8 @@
   "private": true,
   "description": "Zenith UI Kit workspace — shared framework-agnostic core and per-framework kits (Angular, React, Vue) plus tools.",
   "workspaces": [
-    "angular"
+    "angular",
+    "react"
   ],
   "scripts": {
     "start": "npm run start --workspace=@zenith/ui-angular",
@@ -14,6 +15,8 @@
     "test:audit": "npm run test:audit --workspace=@zenith/ui-angular",
     "audit": "npm run audit --workspace=@zenith/ui-angular",
     "demos:build": "npm run demos:build --workspace=@zenith/ui-angular",
-    "demos:serve": "npm run demos:serve --workspace=@zenith/ui-angular"
+    "demos:serve": "npm run demos:serve --workspace=@zenith/ui-angular",
+    "test:react": "npm run test --workspace=@zenith/ui-react",
+    "typecheck:react": "npm run typecheck --workspace=@zenith/ui-react"
   }
 }
