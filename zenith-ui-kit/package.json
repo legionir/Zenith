@@ -4,6 +4,7 @@
   "private": true,
   "description": "Zenith UI Kit workspace — shared framework-agnostic core and per-framework kits (Angular, React, Vue) plus tools.",
   "workspaces": [
+    "shared",
     "angular",
     "react"
   ],
@@ -20,5 +21,14 @@
     "typecheck:react": "npm run typecheck --workspace=@zenith/ui-react",
     "dev:react": "npm run dev --workspace=@zenith/ui-react",
     "build:portal:react": "npm run build:portal --workspace=@zenith/ui-react"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tailwindcss": "^4.1.12",
+    "@tailwindcss/postcss": "^4.1.12",
+    "postcss": "^8.5.3",
+    "jsbarcode": "^3.12.3",
+    "qrcode": "^1.5.4"
   }
 }
