@@ -1,0 +1,73 @@
+{
+  "name": "@zenith/runtime-core",
+  "version": "2.0.0-rc.1",
+  "description": "Zenith framework — L3 DOM runtime core (SPEC §2.8): createApp instance model, priority-ordered directive engine, core directives (zen-text/html/bind/model/show/if/for/cloak/ref/memo/action/state/static), lifecycle hooks (onMount/onUnmount/onUpdate), tree-scoped provide/inject, and SSR hydration.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/index.js"
+  ],
+  "engines": {
+    "node": ">=18.19"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs runtime-core",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "zenith",
+    "runtime-core",
+    "createApp",
+    "directives",
+    "hydration",
+    "l3"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/legionir/zenith-core.git",
+    "directory": "packages/runtime-core"
+  },
+  "homepage": "https://github.com/legionir/zenith-core/tree/audit/consolidated-report#readme",
+  "bugs": {
+    "url": "https://github.com/legionir/zenith-core/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@zenith/errors": "2.0.0-rc.1",
+    "@zenith/expressions": "2.0.0-rc.1",
+    "@zenith/logger": "2.0.0-rc.1",
+    "@zenith/schema": "2.0.0-rc.1",
+    "@zenith/security": "2.0.0-rc.1",
+    "@zenith/shared": "2.0.0-rc.1"
+  },
+  "peerDependencies": {
+    "@zenith/scheduler": "^2.0.0-rc.1",
+    "@zenith/state": "^2.0.0-rc.1"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^28.0.3",
+    "jsdom": "^29.1.0"
+  },
+  "zenith": {
+    "target": "universal"
+  }
+}

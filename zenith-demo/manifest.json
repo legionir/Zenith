@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "home": "index.html",
+  "demos": [
+    {
+      "slug": "clinic",
+      "path": "demos/clinic/index.html",
+      "title": "کلینیک نوبت‌دهی Zenith"
+    },
+    {
+      "slug": "warehouse",
+      "path": "demos/warehouse/index.html",
+      "title": "پنل انبار و لجستیک Zenith"
+    },
+    {
+      "slug": "helpdesk",
+      "path": "demos/helpdesk/index.html",
+      "title": "میز پشتیبانی Zenith"
+    },
+    {
+      "slug": "dashboard",
+      "path": "dashboard/index.html",
+      "title": "داشبورد مدیریتی Zenith"
+    },
+    {
+      "slug": "ecommerce-demo",
+      "path": "ecommerce-demo/index.html",
+      "title": "فروشگاه Zenith"
+    }
+  ]
+}

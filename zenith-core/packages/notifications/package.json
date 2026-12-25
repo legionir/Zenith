@@ -1,0 +1,72 @@
+{
+  "name": "@zenith/notifications",
+  "version": "2.0.0-rc.1",
+  "description": "Zenith framework — Toast notifications, alerts, and confirm dialogs.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./internal": {
+      "types": "./dist/internal.d.ts",
+      "import": "./dist/internal.js",
+      "default": "./dist/internal.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "zenith",
+    "notifications",
+    "toast",
+    "alert",
+    "dialog"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/legionir/zenith-core.git",
+    "directory": "packages/notifications"
+  },
+  "homepage": "https://github.com/legionir/zenith-core/tree/audit/consolidated-report#readme",
+  "bugs": {
+    "url": "https://github.com/legionir/zenith-core/issues"
+  },
+  "engines": {
+    "node": ">=18.19"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "peerDependencies": {
+    "@zenith/state": "^2.0.0-rc.1"
+  },
+  "zenith": {
+    "target": "browser"
+  },
+  "dependencies": {
+    "@zenith/errors": "2.0.0-rc.1",
+    "@zenith/shared": "2.0.0-rc.1",
+    "@zenith/a11y": "2.0.0-rc.1"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "@zenith/adapter-node",
+  "version": "2.0.0-rc.1",
+  "description": "Node HTTP server, secure static assets and graceful request-owned SSR.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.19"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs adapter-node",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/legionir/zenith-core.git",
+    "directory": "packages/adapter-node"
+  },
+  "homepage": "https://github.com/legionir/zenith-core/tree/main/packages/adapter-node",
+  "bugs": {
+    "url": "https://github.com/legionir/zenith-core/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@zenith/ssr": "2.0.0-rc.1",
+    "@zenith/errors": "2.0.0-rc.1",
+    "@zenith/shared": "2.0.0-rc.1",
+    "@zenith/logger": "2.0.0-rc.1",
+    "@zenith/runtime-core": "2.0.0-rc.1",
+    "@zenith/schema": "2.0.0-rc.1"
+  },
+  "peerDependencies": {
+    "jsdom": "^24.0.0 || ^29.1.0"
+  },
+  "zenith": {
+    "target": "node"
+  }
+}

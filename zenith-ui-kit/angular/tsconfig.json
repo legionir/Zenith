@@ -1,0 +1,64 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@zenith-core/*": ["../../zenith-core/packages/*/dist/index"],
+      "@zenith/state/internal": ["../../zenith-core/packages/state/dist/internal"],
+      "@zenith/scheduler": ["../../zenith-core/packages/scheduler/dist/index"],
+      "@zenith/scheduler/internal": ["../../zenith-core/packages/scheduler/dist/internal"],
+      "@zenith/errors": ["../../zenith-core/packages/errors/dist/index"],
+      "@zenith/errors/internal": ["../../zenith-core/packages/errors/dist/internal"],
+      "@zenith/security": ["../../zenith-core/packages/security/dist/index"],
+      "@zenith/shared": ["../../zenith-core/packages/shared/dist/index"],
+      "@zenith/shared/internal": ["../../zenith-core/packages/shared/dist/internal"],
+      "@zenith/logger": ["../../zenith-core/packages/logger/dist/index"],
+      "@zenith/schema": ["../../zenith-core/packages/schema/dist/index"],
+      "@zenith/ui-elements": ["../shared/src/index.ts"],
+      "@zenith/ui-elements/*": ["../shared/src/*"],
+      "@zenith/angular": ["./src/angular/index.ts"],
+      "@zenith/angular/*": ["./src/angular/*"],
+      "@zenith/ecosystem": ["./src/ecosystem/index.ts"],
+      "@zenith/vue": ["../vue/src/index.ts"],
+      "@zenith/vue/*": ["../vue/src/*"],
+      "@zenith/react": ["../react/src/index.ts"],
+      "@zenith/react/*": ["../react/src/*"],
+      "@zenith/cli": ["../tools/cli/src/index.ts"],
+      "@zenith/figma-plugin": ["../tools/figma-plugin/src/index.ts"],
+      "@zenith/storybook-preset": ["../tools/storybook-preset/src/index.ts"],
+      "@zenith/ui-optimizer": ["../tools/optimizer/src/index.ts"],
+      "@zenith/*": ["../shared/src/*"]
+    },
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2022",
+    "module": "preserve"
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ]
+}

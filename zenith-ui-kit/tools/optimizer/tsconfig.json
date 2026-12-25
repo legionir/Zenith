@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noImplicitOverride": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@zenith-core/*": [
+        "../../../zenith-core/packages/*/dist/index"
+      ],
+      "@zenith/ui-elements": [
+        "../../shared/src/index.ts"
+      ],
+      "@zenith/ui-elements/*": [
+        "../../shared/src/*"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*.ts"
+  ]
+}

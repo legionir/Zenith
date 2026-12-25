@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "paths": {
+      "@zenith/expressions": ["./src/index.ts"],
+      "@zenith/expressions/internal": ["./src/internal.ts"]
+    }
+  },
+  "include": ["src/**/*"]
+}

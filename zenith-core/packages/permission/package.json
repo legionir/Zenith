@@ -1,0 +1,69 @@
+{
+  "name": "@zenith/permission",
+  "version": "2.0.0-rc.1",
+  "description": "Zenith framework — Authorization runtime (Phase 4). RBAC + permission-based access control with zen-permission and zen-role directives.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "zenith",
+    "permission",
+    "authorization",
+    "rbac",
+    "roles",
+    "guard"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/legionir/zenith-core.git",
+    "directory": "packages/permission"
+  },
+  "homepage": "https://github.com/legionir/zenith-core/tree/audit/consolidated-report#readme",
+  "bugs": {
+    "url": "https://github.com/legionir/zenith-core/issues"
+  },
+  "engines": {
+    "node": ">=18.19"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@zenith/errors": "2.0.0-rc.1",
+    "@zenith/logger": "2.0.0-rc.1",
+    "@zenith/security": "2.0.0-rc.1",
+    "@zenith/shared": "2.0.0-rc.1"
+  },
+  "peerDependencies": {
+    "@zenith/state": "^2.0.0-rc.1"
+  },
+  "zenith": {
+    "target": "universal"
+  }
+}

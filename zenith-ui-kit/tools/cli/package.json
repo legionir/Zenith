@@ -1,0 +1,57 @@
+{
+  "name": "@zenith/ui-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zenith UI Kit CLI helpers that scaffold components, directives and demo pages.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*"
+  },
+  "peerDependencies": {
+    "@zenith/ui-elements": "0.1.0",
+    "@zenith/errors": "^2.0.0-rc.1",
+    "@zenith/jalali": "^2.0.0-rc.1",
+    "@zenith/logger": "^2.0.0-rc.1",
+    "@zenith/mock": "^2.0.0-rc.1",
+    "@zenith/scheduler": "^2.0.0-rc.1",
+    "@zenith/schema": "^2.0.0-rc.1",
+    "@zenith/security": "^2.0.0-rc.1",
+    "@zenith/shared": "^2.0.0-rc.1",
+    "@zenith/state": "^2.0.0-rc.1"
+  },
+  "peerDependenciesMeta": {
+    "@zenith/ui-elements": {
+      "optional": true
+    },
+    "@zenith/errors": {
+      "optional": true
+    },
+    "@zenith/jalali": {
+      "optional": true
+    },
+    "@zenith/logger": {
+      "optional": true
+    },
+    "@zenith/mock": {
+      "optional": true
+    },
+    "@zenith/scheduler": {
+      "optional": true
+    },
+    "@zenith/schema": {
+      "optional": true
+    },
+    "@zenith/security": {
+      "optional": true
+    },
+    "@zenith/shared": {
+      "optional": true
+    },
+    "@zenith/state": {
+      "optional": true
+    }
+  }
+}

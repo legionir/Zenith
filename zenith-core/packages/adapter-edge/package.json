@@ -1,0 +1,68 @@
+{
+  "name": "@zenith/adapter-edge",
+  "version": "2.0.0-rc.1",
+  "description": "Explicit-context Fetch SSR for Cloudflare Workers and Deno.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.19"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs adapter-edge",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/legionir/zenith-core.git",
+    "directory": "packages/adapter-edge"
+  },
+  "homepage": "https://github.com/legionir/zenith-core/tree/main/packages/adapter-edge",
+  "bugs": {
+    "url": "https://github.com/legionir/zenith-core/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@zenith/ssr": "2.0.0-rc.1",
+    "@zenith/runtime-core": "2.0.0-rc.1",
+    "@zenith/errors": "2.0.0-rc.1",
+    "@zenith/logger": "2.0.0-rc.1",
+    "@zenith/shared": "2.0.0-rc.1",
+    "@zenith/head": "2.0.0-rc.1"
+  },
+  "peerDependencies": {
+    "@zenith/state": "^2.0.0-rc.1",
+    "linkedom": "^0.18.12"
+  },
+  "zenith": {
+    "target": "worker"
+  },
+  "peerDependenciesMeta": {
+    "linkedom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "linkedom": "0.18.15",
+    "miniflare": "4.20260730.0"
+  }
+}

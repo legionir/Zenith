@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "paths": {
+      "@zenith/devtools-core/internal": ["./src/internal.ts"]
+    }
+  },
+  "include": ["src/**/*"]
+}

@@ -1,0 +1,58 @@
+name: Zenith UI Kit CI
+
+on:
+  push:
+    branches: ['main']
+    paths:
+      - 'zenith-ui-kit/**'
+      - 'zenith-core/packages/**'
+      - '.github/workflows/zenith-ui-kit.yml'
+  pull_request:
+    paths:
+      - 'zenith-ui-kit/**'
+      - 'zenith-core/packages/**'
+      - '.github/workflows/zenith-ui-kit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ui-kit:
+    runs-on: ubuntu-latest
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            zenith-core/package-lock.json
+            zenith-ui-kit/package-lock.json
+      - name: Build zenith-core packages
+        working-directory: zenith-core
+        run: |
+          npm ci
+          npm run build
+      - name: Install UI Kit workspace dependencies
+        working-directory: zenith-ui-kit
+        run: npm ci
+      - name: Static audit (shared + portal)
+        working-directory: zenith-ui-kit
+        run: |
+          npm run test:audit
+          npm run audit
+      - name: Lint
+        working-directory: zenith-ui-kit
+        run: npm run lint
+      - name: Unit tests
+        working-directory: zenith-ui-kit
+        run: npm test
+      - name: Build portal
+        working-directory: zenith-ui-kit
+        run: npm run build
+      - name: Build Angular demos
+        working-directory: zenith-ui-kit
+        run: npm run demos:build

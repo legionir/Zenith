@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zenith Demo — دموهای کاربردی</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 2.5rem 1.25rem; background: #09090b; color: #f4f4f5; font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif; }
+    main { max-width: 880px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin: 0 0 0.5rem; }
+    p { color: #a1a1aa; font-size: 0.9rem; line-height: 1.9; margin: 0 0 1.5rem; }
+    .grid { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    a.card { display: block; background: #121214; border: 1px solid #27272a; border-radius: 0.85rem; padding: 1.1rem 1.2rem; color: #e4e4e7; text-decoration: none; transition: border-color 0.15s; }
+    a.card:hover { border-color: #6366f1; }
+    a.card h2 { font-size: 1rem; margin: 0 0 0.35rem; }
+    a.card span { color: #71717a; font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Zenith Demo — دموهای کاربردی</h1>
+    <p>پنج اپلیکیشن کامل ساخته‌شده روی پکیج‌های Zenith Core. پیش از اجرا، ابتدا در پوشهٔ <code dir="ltr">zenith-core</code> دستور <code dir="ltr">npm run build</code> را اجرا کنید، سپس <code dir="ltr">npm run serve</code> را در این پوشه اجرا کنید.</p>
+    <div class="grid">
+      <a class="card" href="demos/clinic/index.html"><h2>کلینیک نوبت‌دهی Zenith</h2><span dir="ltr">demos/clinic/index.html</span></a>
+      <a class="card" href="demos/warehouse/index.html"><h2>پنل انبار و لجستیک Zenith</h2><span dir="ltr">demos/warehouse/index.html</span></a>
+      <a class="card" href="demos/helpdesk/index.html"><h2>میز پشتیبانی Zenith</h2><span dir="ltr">demos/helpdesk/index.html</span></a>
+      <a class="card" href="dashboard/index.html"><h2>داشبورد مدیریتی Zenith</h2><span dir="ltr">dashboard/index.html</span></a>
+      <a class="card" href="ecommerce-demo/index.html"><h2>فروشگاه Zenith</h2><span dir="ltr">ecommerce-demo/index.html</span></a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "name": "@zenith/mock",
+  "version": "2.0.0-rc.1",
+  "description": "Owned REST and WebSocket mocking for fetch tests and Service Workers.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./worker": {
+      "types": "./dist/worker.d.ts",
+      "import": "./dist/worker.js",
+      "default": "./dist/worker.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/worker.js"
+  ],
+  "engines": {
+    "node": ">=18.19"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs mock",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/legionir/zenith-core.git",
+    "directory": "packages/mock"
+  },
+  "homepage": "https://github.com/legionir/zenith-core/tree/main/packages/mock",
+  "bugs": {
+    "url": "https://github.com/legionir/zenith-core/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@zenith/shared": "2.0.0-rc.1",
+    "@zenith/errors": "2.0.0-rc.1",
+    "@zenith/logger": "2.0.0-rc.1",
+    "@zenith/schema": "2.0.0-rc.1"
+  },
+  "peerDependencies": {},
+  "zenith": {
+    "target": "universal",
+    "entryTargets": {
+      "./worker": "worker"
+    }
+  },
+  "devDependencies": {
+    "@zenith/resource": "2.0.0-rc.1"
+  }
+}
