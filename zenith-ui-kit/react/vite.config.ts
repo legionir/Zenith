@@ -23,5 +23,11 @@ export default defineConfig({
   server: {
     port: 5173,
     host: '127.0.0.1',
+    // Aliases reach outside the Vite root (../shared and ../../zenith-core),
+    // so dev must be allowed to serve those paths — otherwise Vite returns an
+    // empty body with no JS MIME type and the browser blocks the module.
+    fs: {
+      allow: [root, resolve(root, '../shared'), resolve(root, '../../zenith-core')],
+    },
   },
 });
