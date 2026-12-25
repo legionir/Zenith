@@ -235,7 +235,7 @@ export class ZenReactAdapter {
 
       if (REACT_SPECIAL_PROPS.has(key)) {
         if (key === 'style' && typeof rawValue === 'string') {
-          attributes.style = rawValue;
+          attributes['style'] = rawValue;
         } else {
           reactProps[key] = rawValue;
         }
