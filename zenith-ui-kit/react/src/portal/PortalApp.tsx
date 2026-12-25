@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ZenApp } from '../components';
 import { useZenTheme } from '../hooks';
-import { ClinicDeskDemo } from '../demos/clinic-desk/ClinicDeskDemo';
 import { PortalSidebar } from './PortalSidebar';
-import { PortalHome } from './PortalHome';
-import { PortalCatalog } from './PortalCatalog';
 import { PortalDocPage } from './PortalDocPage';
 
 const UI_KIT_VERSION = '0.1.0';
@@ -20,9 +17,10 @@ function readSavedTheme(): 'light' | 'dark' {
 }
 
 function routeFromHash(): string {
-  if (typeof window === 'undefined') return '';
+  if (typeof window === 'undefined') return 'demos/basic';
   const h = window.location.hash.replace(/^#\/?/, '');
-  return h;
+  // Mirror the Angular route `{ path: '', redirectTo: 'demos/basic' }`.
+  return h || 'demos/basic';
 }
 
 /**
@@ -105,10 +103,10 @@ export function PortalApp() {
                   onClick={() => setIsSidebarOpen((v) => !v)}
                   className="p-2 rounded flex items-center justify-center hover:bg-slate-100 dark:hover:bg-[#1A1A1D] text-slate-600 dark:text-slate-400 transition-colors focus:outline-none focus:ring-1 focus:ring-indigo-500/50"
                 >
-                  <span className="material-icons text-xl leading-none">☰</span>
+                  <span className="material-icons text-xl leading-none">menu</span>
                 </button>
                 <h2 className="text-slate-800 dark:text-slate-100 font-medium text-lg hidden sm:block">
-                  پیش‌نمایش اجزای سیستم — React
+                  پیش‌نمایش اجزای سیستم
                 </h2>
               </div>
               <div className="flex items-center gap-4">
@@ -118,7 +116,9 @@ export function PortalApp() {
                   onClick={toggleTheme}
                   className="p-2 mr-2 rounded flex items-center justify-center hover:bg-slate-100 dark:hover:bg-[#1A1A1D] text-slate-600 dark:text-slate-400 transition-colors focus:outline-none"
                 >
-                  <span className="material-icons text-[22px] leading-none">{isDark ? '☀' : '☾'}</span>
+                  <span className="material-icons text-[22px] leading-none">
+                    {isDark ? 'light_mode' : 'dark_mode'}
+                  </span>
                 </button>
                 <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                   آزمایشی
@@ -129,15 +129,7 @@ export function PortalApp() {
 
           <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-8 relative z-0 portal-content-scroll portal-scroll">
             <div className="max-w-4xl mx-auto w-full">
-              {currentPath === 'catalog' ? (
-                <PortalCatalog />
-              ) : currentPath === 'clinic' ? (
-                <ClinicDeskDemo />
-              ) : currentPath === '' ? (
-                <PortalHome onNavigate={navigate} />
-              ) : (
-                <PortalDocPage path={currentPath} onNavigate={navigate} />
-              )}
+              <PortalDocPage key={currentPath} path={currentPath} onNavigate={navigate} />
             </div>
           </div>
         </main>

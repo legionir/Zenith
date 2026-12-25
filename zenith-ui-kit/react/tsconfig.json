@@ -12,6 +12,9 @@
     "noEmit": true,
     "baseUrl": ".",
     "paths": {
+      "@portal-docs/*": [
+        "src/portal/docs/*"
+      ],
       "@zenith-core/*": [
         "../../zenith-core/packages/*/dist/index"
       ],

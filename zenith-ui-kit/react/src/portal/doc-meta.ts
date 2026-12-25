@@ -238,103 +238,103 @@ export const DOC_META: Readonly<Record<string, DocMeta>> = {
     "description": "ناحیه اسکرول کنترل‌شده با امکان مخفی‌سازی نوار اسکرول"
   },
   "navigation/zen-navbar": {
-    "title": "",
+    "title": "<zen-navbar>",
     "description": "نوار ناوبری بالای صفحه یا هدر برنامه با پشتیبانی از عنوان، آیکون، شفافیت دکمه‌ها و قرارگیری چسبنده"
   },
   "navigation/zen-bottom-nav": {
-    "title": "",
+    "title": "<zen-bottom-nav>",
     "description": "نوار ناوبری پایین صفحه (Tab Bar موبایل) طراحی‌شده به‌صورت RTL همراه با آیکون‌های متحرک و نشان مطلع‌کننده (Muted or Red Badge)"
   },
   "navigation/zen-tabs": {
-    "title": "",
+    "title": "<zen-tabs>",
     "description": "سیستم تب‌بندی پویا جهت سوئیچینگ بین نماها یا پنل‌های اطلاعاتی با پشتیبانی از آیکون‌ها، نشان‌های عددی، راست چین و انواع دیزاین‌ها"
   },
   "navigation/zen-sidebar": {
-    "title": "",
+    "title": "<zen-sidebar>",
     "description": "سایدبار کشویی ناوبری یا پنل اطلاعات جانبی با چیدمان راست/چپ، پس‌زمینه نیمه‌شفاف و افکت محو شدن خودکار"
   },
   "navigation/zen-breadcrumbs": {
-    "title": "",
+    "title": "<zen-breadcrumbs>",
     "description": "راهنمای مسیر یا نشانی صفحات (Breadcrumbs) جهت نمایش سلسله مراتب مکان فعلی کاربر در وب‌سایت با ساختار RTL بومی"
   },
   "navigation/zen-stepper-nav": {
-    "title": "",
+    "title": "<zen-stepper-nav>",
     "description": "نمایشگر و مربی گام به گام مراحل (Stepper) جهت فرآیندهای ثبت‌نام، خرید اینترنتی چندمرحله‌ای با قابلیت کنترل پویا"
   },
   "navigation/zen-command-palette": {
-    "title": "",
+    "title": "<zen-command-palette>",
     "description": "یک جعبه جستجو و مدیریت دستورات تعاملی (Command Palette) قدرتمند با پشتیبانی از کلیدهای میانبر، دسته‌بندی و رویدادهای انتخاب پویا"
   },
   "navigation/zen-fab": {
-    "title": "",
+    "title": "<zen-fab>",
     "description": "دکمه شناور اکشن همه‌کاره (Floating Action Button) با انیمیشن‌های بازشو کخ‌آرا، پشتیبانی از گزینه‌های چندگانه و جابجایی خودکار آیکون فعال"
   },
   "form/zen-form": {
-    "title": "",
+    "title": "<zen-form>",
     "description": "کانتینر هوشمند مدیریت فرم‌ها جهت اعتبارسنجی خودکار، تجمیع‌سازی داده‌های خروجی (JSON serialization) و هدایت رویداد ارسال ارگانیک"
   },
   "form/zen-input": {
-    "title": "",
+    "title": "<zen-input>",
     "description": "فیلد ورودی همه‌منظوره (Input Context) مجهز به برچسب هوشمند، موتور اعتبارسنجی خودکار محلی، نمایش خطاها و ارسال بی‌وقفه رویدادها"
   },
   "form/zen-otp-input": {
-    "title": "",
+    "title": "<zen-otp-input>",
     "description": "فیلد تخصصی ورود کدهای یکبارمصرف دسترسی (OTP) با تفکیک کاملا خودکار نویسه‌ها، انتقال پیوسته فوکوس مربی و فرمان‌پذیری هوشمند رویداد تکمیل (Complete)"
   },
   "form/zen-pin-input": {
-    "title": "",
+    "title": "<zen-pin-input>",
     "description": "ورودی کد امنیتی و رمز عبور بانکی عددی (PIN) دارای قابلیت پنهان‌سازی مقتدرانه ورودی‌ها (Masking) و کنترل خودکار کیبورد و جابه جایی فوکوس"
   },
   "form/zen-currency-input": {
-    "title": "",
+    "title": "<zen-currency-input>",
     "description": "فیلد تخصصی مبالغ عددی و ارزی همراه با جداساز سه‌رقمی پویا (toLocaleString) به صورت آنی، حفظ مقدار خالص عددی و هماهنگ با زبان شیرین فارسی"
   },
   "form/zen-phone-input": {
-    "title": "",
+    "title": "<zen-phone-input>",
     "description": "فیلد تخصصی دریافت شماره تلفن‌های همراه (Mobile Input Context) مجهز به برچسب کدملی کشورها، پاکسازی خودکار فواصل غیرعددی و به همراه اعتبارسنجی خودکار اپراتورهای مخابراتی ایران"
   },
   "form/zen-iban-input": {
-    "title": "",
+    "title": "<zen-iban-input>",
     "description": "فیلد تخصصی دریافت شماره شبا معتبر بانکی ایران (Sheba/IBAN) مجهز به برچسب پیش‌فرض IR، فاصله‌گذاری گروهی ۴ رقمی، رویداد بایندر خام عددی ۲۴ رقمی و اعتبارسنجی خودکار طول شماره شبا"
   },
   "form/zen-smart-select": {
-    "title": "",
+    "title": "<zen-smart-select>",
     "description": "فیلد انتخاب هوشمند و سفارشی (Smart Custom Selection Dropdown) مجهز به فیلتر جستجوی آنی، پشتیبانی از آیکون‌های متریال و توصیحات زیرعنوان برای هر گزینه، انیمیشن‌های روان و هدایت بهینه"
   },
   "form/zen-combobox": {
-    "title": "",
+    "title": "<zen-combobox>",
     "description": "کامبوباکس پیشرفته (Autocomplete Combobox) مجهز به قابلیت فیلتر پویا و خودکار، ورودی متنی آزاد و هماهنگ، بهینه‌سازی شده برای تعامل با کیبورد و لمس"
   },
   "form/zen-tag-input": {
-    "title": "",
+    "title": "<zen-tag-input>",
     "description": "فیلد ورودی برچسب (Custom Tag/Token Input) با ایجاد نشان‌ها به صورت پویا با فشردن کلید Enter یا ویرگول فارسی و انگلیسی، پشتیبانی از پس‌زمینه فکوس، حذف با کیبورد و محدودسازی تعداد برچسب‌ها"
   },
   "form/zen-date-picker": {
-    "title": "",
+    "title": "<zen-date-picker>",
     "description": "فیلد انتخاب تاریخ پیشرفته (Interactive Popover Calendar Picker) با طراحی روان، ناوبری ماه‌ها و تاریخ شمسی/میلادی همراه با خروجی استاندارد، پشتیبانی از حالت غیرفعال و اعتبارسنجی خودکار"
   },
   "form/zen-signature-pad": {
-    "title": "",
+    "title": "<zen-signature-pad>",
     "description": "فیلد امضای دیجیتال لمسی تعاملی (HTML5 Interactive Canvas Signature Pad) سازگار با صفحات لمسی و دسکتاپ، خروجی آنلاین فرمت تصویر پایه Base64، مدیریت پهنا و رنگ قلم امضا، به همرا کالیبراسیون رزولوشن بر مبنای ResizeObserver جهت چلوگیری از کشیدگی تصاویر"
   },
   "form/zen-image-crop": {
-    "title": "",
+    "title": "<zen-image-crop>",
     "description": "ابزار بارگذاری و برش پیشرفته تصاویر (Interactive Image Cropper Component) مجهز به مکانیسم ریسایز و درگ لمسی-حرکتی روی کلاف تصویر و خروجی با کیفیت Base64، محدودسازی نسبت ابعاد (Aspect Ratio) و اعتبارسنجی فرمت‌ها"
   },
   "form/zen-voice-input": {
-    "title": "",
+    "title": "<zen-voice-input>",
     "description": "فیلد کاملاً آماده دریافت دستورات یا اطلاعات به صورت صوتی (Web Speech Speech-to-Text Component) با همگام‌سازی آنی ترنسکریپت، نمایشگر پویای موج‌های صوتی تعاملی (Audio Waveform Active Indicators) و پشتیبانی از گویش شیرین پارسی و انگلیسی"
   },
   "form/zen-code-editor": {
-    "title": "",
+    "title": "<zen-code-editor>",
     "description": "یک ادیتور کد فوق پیشرفته و واکنش‌گرا (Interactive Code Editor Component) با مکانیزم شمارش اتوماتیک خطوط، کنترل کلید تب (Indent Capture) و استایل جذاب بومی بر پایه پوسته تیره مونو (Dark Mono Code Theme)"
   },
   "form/zen-rich-text-editor": {
-    "title": "",
+    "title": "<zen-rich-text-editor>",
     "description": "یک ادیتور متن پیشرفته و جذاب با امکان درج فرمت‌های غنی (WYSIWYG Rich Text Component) مجهز به ابزار نوار قالب‌بندی سریع (Bold, Italic, Underline, Dynamic Lists, Alignments) و پیاده‌سازی مبتنی بر بوم محلی"
   },
   "form/zen-captcha": {
-    "title": "",
+    "title": "<zen-captcha>",
     "description": "فیلد اعتبارسنجی کد امنیتی کلاینت-ساید (Client-side Security Verification Captcha) برای دفع ربات‌ها و اسپم‌ها همراه با رندر سریع بوم با نویز‌های پیکسلی، خمیدگی کلمات و دکمه بازتولید بر پایه قالب بومی"
   },
   "display/zen-card": {
@@ -618,11 +618,11 @@ export const DOC_META: Readonly<Record<string, DocMeta>> = {
     "description": "تشخیص دقیق باز/بسته شدن کیبورد مجازی با Visual Viewport API و همگام‌سازی متغیرهای زنده CSS."
   },
   "dx/zen-page-state": {
-    "title": "— مدیریت وضعیت صفحه",
+    "title": "<zen-page-state> — مدیریت وضعیت صفحه",
     "description": "نمایش یکپارچه حالت‌های loading، loaded، empty و error همراه با رویداد تلاش مجدد."
   },
   "dx/overview": {
-    "title": "— مدیریت وضعیت صفحه",
+    "title": "<zen-page-state> — مدیریت وضعیت صفحه",
     "description": "نمایش یکپارچه حالت‌های loading، loaded، empty و error همراه با رویداد تلاش مجدد."
   },
   "angular/services-directives": {
@@ -630,59 +630,59 @@ export const DOC_META: Readonly<Record<string, DocMeta>> = {
     "description": "سرویس‌های تزریق‌پذیر مبتنی بر Signal و دایرکتیوهای مستقل از جمله ControlValueAccessor برای فرم‌های واکنشی."
   },
   "form/zen-mention": {
-    "title": "— اشاره به کاربر و برچسب",
+    "title": "<zen-mention> — اشاره به کاربر و برچسب",
     "description": "با تایپ @ یا # لیست پیشنهادها باز می‌شود و با کلیدهای جهت‌دار و Enter قابل انتخاب است."
   },
   "form/zen-number-input": {
-    "title": "— اشاره به کاربر و برچسب",
+    "title": "<zen-mention> — اشاره به کاربر و برچسب",
     "description": "با تایپ @ یا # لیست پیشنهادها باز می‌شود و با کلیدهای جهت‌دار و Enter قابل انتخاب است."
   },
   "form/zen-markdown-editor": {
-    "title": "— اشاره به کاربر و برچسب",
+    "title": "<zen-mention> — اشاره به کاربر و برچسب",
     "description": "با تایپ @ یا # لیست پیشنهادها باز می‌شود و با کلیدهای جهت‌دار و Enter قابل انتخاب است."
   },
   "form/zen-formula-input": {
-    "title": "— اشاره به کاربر و برچسب",
+    "title": "<zen-mention> — اشاره به کاربر و برچسب",
     "description": "با تایپ @ یا # لیست پیشنهادها باز می‌شود و با کلیدهای جهت‌دار و Enter قابل انتخاب است."
   },
   "display/zen-gantt": {
-    "title": "— نمودار گانت و زمان‌بندی",
+    "title": "<zen-gantt> — نمودار گانت و زمان‌بندی",
     "description": "نمایش نوارهای فعالیت، درصد پیشرفت، نقاط عطف و کنترل بزرگ‌نمایی."
   },
   "display/zen-calendar": {
-    "title": "— نمودار گانت و زمان‌بندی",
+    "title": "<zen-gantt> — نمودار گانت و زمان‌بندی",
     "description": "نمایش نوارهای فعالیت، درصد پیشرفت، نقاط عطف و کنترل بزرگ‌نمایی."
   },
   "display/zen-pivot-table": {
-    "title": "— نمودار گانت و زمان‌بندی",
+    "title": "<zen-gantt> — نمودار گانت و زمان‌بندی",
     "description": "نمایش نوارهای فعالیت، درصد پیشرفت، نقاط عطف و کنترل بزرگ‌نمایی."
   },
   "navigation/zen-mini-map": {
-    "title": "— نقشه کوچک صفحه",
+    "title": "<zen-mini-map> — نقشه کوچک صفحه",
     "description": "نمای فشرده و قابل درگ برای جابه‌جایی سریع در بخش‌های محتوای طولانی."
   },
   "navigation/zen-dock": {
-    "title": "— نقشه کوچک صفحه",
+    "title": "<zen-mini-map> — نقشه کوچک صفحه",
     "description": "نمای فشرده و قابل درگ برای جابه‌جایی سریع در بخش‌های محتوای طولانی."
   },
   "navigation/zen-spotlight": {
-    "title": "— نقشه کوچک صفحه",
+    "title": "<zen-mini-map> — نقشه کوچک صفحه",
     "description": "نمای فشرده و قابل درگ برای جابه‌جایی سریع در بخش‌های محتوای طولانی."
   },
   "navigation/zen-speed-dial": {
-    "title": "— نقشه کوچک صفحه",
+    "title": "<zen-mini-map> — نقشه کوچک صفحه",
     "description": "نمای فشرده و قابل درگ برای جابه‌جایی سریع در بخش‌های محتوای طولانی."
   },
   "navigation/zen-mega-menu": {
-    "title": "— نقشه کوچک صفحه",
+    "title": "<zen-mini-map> — نقشه کوچک صفحه",
     "description": "نمای فشرده و قابل درگ برای جابه‌جایی سریع در بخش‌های محتوای طولانی."
   },
   "media/zen-avatar-group": {
-    "title": "— گروه آواتار",
+    "title": "<zen-avatar-group> — گروه آواتار",
     "description": "نمایش هم‌پوشان اعضای تیم با شمارنده مازاد +N و نام هر کاربر."
   },
   "media/zen-panorama": {
-    "title": "— گروه آواتار",
+    "title": "<zen-avatar-group> — گروه آواتار",
     "description": "نمایش هم‌پوشان اعضای تیم با شمارنده مازاد +N و نام هر کاربر."
   },
   "ecosystem/zen-ecosystem": {

@@ -328,55 +328,55 @@ export const PORTAL_NAV: readonly PortalNavSection[] = [
     "links": [
       {
         "path": "navigation/zen-navbar",
-        "label": ""
+        "label": "<zen-navbar>"
       },
       {
         "path": "navigation/zen-bottom-nav",
-        "label": ""
+        "label": "<zen-bottom-nav>"
       },
       {
         "path": "navigation/zen-tabs",
-        "label": ""
+        "label": "<zen-tabs>"
       },
       {
         "path": "navigation/zen-sidebar",
-        "label": ""
+        "label": "<zen-sidebar>"
       },
       {
         "path": "navigation/zen-breadcrumbs",
-        "label": ""
+        "label": "<zen-breadcrumbs>"
       },
       {
         "path": "navigation/zen-stepper-nav",
-        "label": ""
+        "label": "<zen-stepper-nav>"
       },
       {
         "path": "navigation/zen-command-palette",
-        "label": ""
+        "label": "<zen-command-palette>"
       },
       {
         "path": "navigation/zen-fab",
-        "label": ""
+        "label": "<zen-fab>"
       },
       {
         "path": "navigation/zen-mini-map",
-        "label": ""
+        "label": "<zen-mini-map>"
       },
       {
         "path": "navigation/zen-dock",
-        "label": ""
+        "label": "<zen-dock>"
       },
       {
         "path": "navigation/zen-spotlight",
-        "label": ""
+        "label": "<zen-spotlight>"
       },
       {
         "path": "navigation/zen-speed-dial",
-        "label": ""
+        "label": "<zen-speed-dial>"
       },
       {
         "path": "navigation/zen-mega-menu",
-        "label": ""
+        "label": "<zen-mega-menu>"
       }
     ],
     "highlight": false
@@ -386,87 +386,87 @@ export const PORTAL_NAV: readonly PortalNavSection[] = [
     "links": [
       {
         "path": "form/zen-form",
-        "label": ""
+        "label": "<zen-form>"
       },
       {
         "path": "form/zen-input",
-        "label": ""
+        "label": "<zen-input>"
       },
       {
         "path": "form/zen-otp-input",
-        "label": ""
+        "label": "<zen-otp-input>"
       },
       {
         "path": "form/zen-pin-input",
-        "label": ""
+        "label": "<zen-pin-input>"
       },
       {
         "path": "form/zen-currency-input",
-        "label": ""
+        "label": "<zen-currency-input>"
       },
       {
         "path": "form/zen-phone-input",
-        "label": ""
+        "label": "<zen-phone-input>"
       },
       {
         "path": "form/zen-iban-input",
-        "label": ""
+        "label": "<zen-iban-input>"
       },
       {
         "path": "form/zen-smart-select",
-        "label": ""
+        "label": "<zen-smart-select>"
       },
       {
         "path": "form/zen-combobox",
-        "label": ""
+        "label": "<zen-combobox>"
       },
       {
         "path": "form/zen-tag-input",
-        "label": ""
+        "label": "<zen-tag-input>"
       },
       {
         "path": "form/zen-date-picker",
-        "label": ""
+        "label": "<zen-date-picker>"
       },
       {
         "path": "form/zen-signature-pad",
-        "label": ""
+        "label": "<zen-signature-pad>"
       },
       {
         "path": "form/zen-image-crop",
-        "label": ""
+        "label": "<zen-image-crop>"
       },
       {
         "path": "form/zen-voice-input",
-        "label": ""
+        "label": "<zen-voice-input>"
       },
       {
         "path": "form/zen-code-editor",
-        "label": ""
+        "label": "<zen-code-editor>"
       },
       {
         "path": "form/zen-rich-text-editor",
-        "label": ""
+        "label": "<zen-rich-text-editor>"
       },
       {
         "path": "form/zen-captcha",
-        "label": ""
+        "label": "<zen-captcha>"
       },
       {
         "path": "form/zen-mention",
-        "label": ""
+        "label": "<zen-mention>"
       },
       {
         "path": "form/zen-number-input",
-        "label": ""
+        "label": "<zen-number-input>"
       },
       {
         "path": "form/zen-markdown-editor",
-        "label": ""
+        "label": "<zen-markdown-editor>"
       },
       {
         "path": "form/zen-formula-input",
-        "label": ""
+        "label": "<zen-formula-input>"
       }
     ],
     "highlight": false
@@ -476,59 +476,59 @@ export const PORTAL_NAV: readonly PortalNavSection[] = [
     "links": [
       {
         "path": "display/zen-card",
-        "label": ""
+        "label": "<zen-card>"
       },
       {
         "path": "display/zen-stat-card",
-        "label": ""
+        "label": "<zen-stat-card>"
       },
       {
         "path": "display/zen-avatar",
-        "label": ""
+        "label": "<zen-avatar>"
       },
       {
         "path": "display/zen-badge",
-        "label": ""
+        "label": "<zen-badge>"
       },
       {
         "path": "display/zen-chip",
-        "label": ""
+        "label": "<zen-chip>"
       },
       {
         "path": "display/zen-timeline",
-        "label": ""
+        "label": "<zen-timeline>"
       },
       {
         "path": "display/zen-accordion",
-        "label": ""
+        "label": "<zen-accordion>"
       },
       {
         "path": "display/zen-json-viewer",
-        "label": ""
+        "label": "<zen-json-viewer>"
       },
       {
         "path": "display/zen-diff-viewer",
-        "label": ""
+        "label": "<zen-diff-viewer>"
       },
       {
         "path": "display/zen-qr-code",
-        "label": ""
+        "label": "<zen-qr-code>"
       },
       {
         "path": "display/zen-barcode",
-        "label": ""
+        "label": "<zen-barcode>"
       },
       {
         "path": "display/zen-gantt",
-        "label": ""
+        "label": "<zen-gantt>"
       },
       {
         "path": "display/zen-calendar",
-        "label": ""
+        "label": "<zen-calendar>"
       },
       {
         "path": "display/zen-pivot-table",
-        "label": ""
+        "label": "<zen-pivot-table>"
       }
     ],
     "highlight": false
@@ -538,31 +538,31 @@ export const PORTAL_NAV: readonly PortalNavSection[] = [
     "links": [
       {
         "path": "list/zen-list",
-        "label": ","
+        "label": "<zen-list>, <zen-list-item>"
       },
       {
         "path": "list/zen-swipeout",
-        "label": ""
+        "label": "<zen-swipeout>"
       },
       {
         "path": "list/zen-virtual-list",
-        "label": ""
+        "label": "<zen-virtual-list>"
       },
       {
         "path": "list/zen-infinite-scroll",
-        "label": ""
+        "label": "<zen-infinite-scroll>"
       },
       {
         "path": "list/zen-data-table",
-        "label": ""
+        "label": "<zen-data-table>"
       },
       {
         "path": "list/zen-treeview",
-        "label": ""
+        "label": "<zen-treeview>"
       },
       {
         "path": "list/zen-kanban",
-        "label": ""
+        "label": "<zen-kanban>"
       }
     ],
     "highlight": false
@@ -572,31 +572,31 @@ export const PORTAL_NAV: readonly PortalNavSection[] = [
     "links": [
       {
         "path": "overlay/zen-dialog",
-        "label": ""
+        "label": "<zen-dialog>"
       },
       {
         "path": "overlay/zen-sheet",
-        "label": ""
+        "label": "<zen-sheet>"
       },
       {
         "path": "overlay/zen-popup",
-        "label": ""
+        "label": "<zen-popup>"
       },
       {
         "path": "overlay/zen-toast",
-        "label": ""
+        "label": "<zen-toast>"
       },
       {
         "path": "overlay/zen-tooltip",
-        "label": ""
+        "label": "<zen-tooltip>"
       },
       {
         "path": "overlay/zen-popover",
-        "label": ""
+        "label": "<zen-popover>"
       },
       {
         "path": "overlay/zen-notification",
-        "label": ""
+        "label": "<zen-notification>"
       }
     ],
     "highlight": false
@@ -606,43 +606,43 @@ export const PORTAL_NAV: readonly PortalNavSection[] = [
     "links": [
       {
         "path": "media/zen-lazy-img",
-        "label": ""
+        "label": "<zen-lazy-img>"
       },
       {
         "path": "media/zen-swiper",
-        "label": ""
+        "label": "<zen-swiper>"
       },
       {
         "path": "media/zen-image-gallery",
-        "label": ""
+        "label": "<zen-image-gallery>"
       },
       {
         "path": "media/zen-video-player",
-        "label": ""
+        "label": "<zen-video-player>"
       },
       {
         "path": "media/zen-audio-player",
-        "label": ""
+        "label": "<zen-audio-player>"
       },
       {
         "path": "media/zen-pdf-viewer",
-        "label": ""
+        "label": "<zen-pdf-viewer>"
       },
       {
         "path": "media/zen-map-view",
-        "label": ""
+        "label": "<zen-map-view>"
       },
       {
         "path": "media/zen-barcode-scanner",
-        "label": ""
+        "label": "<zen-barcode-scanner>"
       },
       {
         "path": "media/zen-avatar-group",
-        "label": ""
+        "label": "<zen-avatar-group>"
       },
       {
         "path": "media/zen-panorama",
-        "label": ""
+        "label": "<zen-panorama>"
       }
     ],
     "highlight": false
@@ -652,19 +652,19 @@ export const PORTAL_NAV: readonly PortalNavSection[] = [
     "links": [
       {
         "path": "chart/zen-chart",
-        "label": ""
+        "label": "<zen-chart>"
       },
       {
         "path": "chart/zen-sparkline",
-        "label": ""
+        "label": "<zen-sparkline>"
       },
       {
         "path": "chart/zen-gauge",
-        "label": ""
+        "label": "<zen-gauge>"
       },
       {
         "path": "chart/zen-heatmap",
-        "label": ""
+        "label": "<zen-heatmap>"
       }
     ],
     "highlight": false
@@ -806,7 +806,7 @@ export const PORTAL_NAV: readonly PortalNavSection[] = [
     "links": [
       {
         "path": "dx/zen-page-state",
-        "label": ""
+        "label": "<zen-page-state>"
       },
       {
         "path": "dx/overview",

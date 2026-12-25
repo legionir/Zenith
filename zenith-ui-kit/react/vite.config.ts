@@ -11,6 +11,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: [
+      { find: /^@portal-docs\/(.+)$/, replacement: `${resolve(root, 'src/portal/docs')}/$1` },
       { find: /^@zenith\/ui-elements$/, replacement: resolve(root, '../shared/src/index.ts') },
       { find: /^@zenith\/ui-elements\/(.+)$/, replacement: `${resolve(root, '../shared/src')}/$1` },
       { find: /^@zenith-core\/(.+)\/internal$/, replacement: `${resolve(root, '../../zenith-core/packages')}/$1/dist/internal.js` },
@@ -27,7 +28,7 @@ export default defineConfig({
     // so dev must be allowed to serve those paths — otherwise Vite returns an
     // empty body with no JS MIME type and the browser blocks the module.
     fs: {
-      allow: [root, resolve(root, '../shared'), resolve(root, '../../zenith-core')],
+      allow: [root, resolve(root, '..'), resolve(root, '../shared'), resolve(root, '../../zenith-core')],
     },
   },
 });

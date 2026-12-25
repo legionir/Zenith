@@ -83,6 +83,7 @@
     "vite": "^6.4.6",
     "tailwindcss": "^4.1.12",
     "postcss": "^8.5.3",
+    "prismjs": "^1.30.0",
     "jsbarcode": "^3.12.3",
     "qrcode": "^1.5.4",
     "@types/qrcode": "^1.5.6",

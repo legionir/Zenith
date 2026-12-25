@@ -1,5 +1,9 @@
+@import url('https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/misc/UI-Farsi-Digits/Vazirmatn-UI-FD-font-face.css');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
 @import "tailwindcss" source(none);
 @import "../../../shared/ui-tokens.css";
+@import "prismjs/themes/prism-tomorrow.css";
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
@@ -8,50 +12,149 @@
 @source "./";
 
 @theme {
-  --font-sans: "Vazirmatn UI FD", "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  --font-sans: "Vazirmatn UI FD", tahoma, sans-serif;
+  --font-mono: "Google Sans Code", monospace;
 }
 
 html {
   color-scheme: dark;
 }
-
-/* Light theme (toggled from the portal header, like Angular): the provider
-   flips `zen-theme` on <html> via Zen.setTheme; mirror it here for the shell. */
 html[data-theme="light"] {
   color-scheme: light;
-}
-html[data-theme="light"] body {
-  background-color: #ffffff;
-  color: #334155;
 }
 
 html,
 body {
   max-width: 100%;
   overflow-x: hidden;
-  background-color: #09090b;
-  color: #f4f4f5;
+  background-color: var(--zen-surface);
+  color: var(--zen-text);
 }
 
-body {
-  font-family: "Vazirmatn UI FD", "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Vazirmatn UI FD", tahoma, sans-serif;
 }
 
-.material-icons,
-.material-symbols-outlined {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* Strict LTR isolation for all code samples, identifiers, and monospace content */
+pre,
+code,
+kbd,
+samp,
+.font-mono {
+  font-family: "Google Sans Code", monospace !important;
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+}
+
+code *,
+pre * {
   font-family: inherit !important;
-  font-size: 0 !important;
-  line-height: 1;
+  direction: ltr !important;
 }
 
-.toast-close-btn .material-icons::before,
-.close-btn .material-symbols-outlined::before {
-  content: "✕";
-  font-size: 14px;
-  line-height: 1;
+@layer components {
+  .active-link {
+    @apply !text-indigo-600 dark:!text-indigo-400 !font-medium bg-indigo-50 dark:bg-[#27272A]/80 relative;
+  }
+
+  .zen-surface-card {
+    background-color: var(--zen-surface-2);
+    border-color: var(--zen-border);
+    color: var(--zen-text);
+  }
+}
+
+/* Prism Overrides — both Dark and Light mode legible tokens */
+pre[class*="language-"],
+code[class*="language-"] {
+  font-family: "Google Sans Code", monospace !important;
+  background: transparent !important;
+  text-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+}
+
+/* Mobile-native keyboard, safe-area & overscroll behavior (tokens sourced from shared/ui-tokens.css) */
+zen-app {
+  overscroll-behavior: none;
+  display: block;
+  min-height: var(--zen-viewport-height);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+zen-page {
+  height: var(--zen-viewport-height);
+  padding-top: var(--zen-safe-top);
+  padding-bottom: var(--zen-safe-bottom);
+  box-sizing: border-box;
+}
+
+zen-navbar {
+  padding-top: var(--zen-safe-top);
+}
+
+zen-bottom-nav {
+  padding-bottom: var(--zen-safe-bottom);
+  transform: translateY(0);
+  transition: transform var(--zen-duration-normal) var(--zen-ease-out);
+}
+
+[keyboard-open] zen-bottom-nav {
+  transform: translateY(calc(100% + var(--zen-safe-bottom)));
+}
+
+zen-fab {
+  bottom: calc(
+    var(--zen-space-4) +
+    var(--zen-safe-bottom) +
+    var(--zen-keyboard-height)
+  );
+  transition: bottom var(--zen-duration-normal) var(--zen-ease-out);
+}
+
+zen-sheet {
+  padding-bottom: max(
+    var(--zen-safe-bottom),
+    var(--zen-keyboard-height)
+  );
+  transition: padding-bottom var(--zen-duration-normal) var(--zen-ease-out);
+}
+
+zen-scroll-area,
+zen-page[scroll],
+zen-sheet [data-scroll] {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+zen-pull-to-refresh {
+  overscroll-behavior-y: contain;
+}
+
+/* Route transition helpers */
+@keyframes zen-route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zen-route-enter {
+  animation: zen-route-enter var(--zen-duration-fast) var(--zen-ease-out);
 }
 
 .demo-shell {
@@ -333,19 +436,43 @@ body {
 }
 
 /* ===== Angular-parity portal shell (app.html) ===== */
-/* Material Icons font is not loaded in the React portal; render the few
-   glyphs used (menu, sun/moon, play) as plain text symbols. */
-.portal-icon-green { color: #34d399; font-size: 14px !important; line-height: 1; }
 
-.active-link {
-  color: #4f46e5 !important;
-  font-weight: 500;
-  background-color: #eef2ff;
-  position: relative;
+/* Ported doc host + helper custom elements (mirror Angular :host styles). */
+.zen-doc-host {
+  display: block;
+  min-width: 0;
 }
-.dark .active-link {
-  color: #818cf8 !important;
-  background-color: rgb(39 39 42 / 0.8);
+zen-code-block {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  direction: ltr;
+}
+zen-doc-api-table,
+zen-doc-notes,
+zen-doc-notes *,
+zen-doc-api-table * {
+  box-sizing: border-box;
+}
+zen-doc-notes,
+zen-doc-api-table {
+  display: block;
+}
+
+.zen-doc-status {
+  border-radius: 0.75rem;
+  border: 1px solid var(--zen-border);
+  background-color: var(--zen-surface-2);
+  color: var(--zen-text-muted);
+  padding: 1.25rem 1.5rem;
+  font-size: 0.85rem;
+  line-height: 1.9;
+  text-align: right;
+}
+.zen-doc-status--error {
+  border-color: rgb(244 63 94 / 0.35);
+  color: #fda4af;
 }
 
 .portal-scroll {

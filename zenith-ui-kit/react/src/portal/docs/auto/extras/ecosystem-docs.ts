@@ -1,0 +1,60 @@
+// @ts-nocheck
+// AUTO-GENERATED from angular/src/app/components/extras/ecosystem-docs.ts by react/scripts/generate-docs.mjs — do not edit.
+import { signal } from "@portal-docs/runtime";
+import { ZenPeriodicSync } from "@portal-docs/zen-shim";
+import { ZenCLI, ZenCriticalCSS, ZenFigmaPlugin, ZenFontSubset, ZenStorybookPlugin, ZenTreeShaker, } from "@portal-docs/ecosystem-shim";
+export class ZenEcosystemDoc {
+    constructor() {
+        this.periodicSyncSupported = ZenPeriodicSync.isSupported();
+        this.treeShakePreview = ZenTreeShaker.scanUsedTags([
+            '<zen-page><zen-calendar></zen-calendar><zen-pivot-table></zen-pivot-table></zen-page>',
+        ]).importStatement;
+        this.liveOutput = signal('برای مشاهده خروجی ابزارهای اکوسیستم روی دکمه بالا کلیک کنید.');
+        this.apiRows = [
+            { name: 'ZenAngularAdapter / ZenVueAdapter / ZenReactAdapter', kind: 'API', type: 'Adapter', defaultValue: '—', description: 'یکپارچه‌سازی ثبت تگ‌ها، props و event listenerها برای فریم‌ورک‌های مدرن' },
+            { name: 'ZenCLI.scaffoldComponent(tag, cat)', kind: 'Method', type: 'ZenScaffoldOutput', defaultValue: '—', description: 'تولید ساختار اولیه فایل‌های وب‌کامپوننت، مستندات و تست' },
+            { name: 'ZenFigmaPlugin.parseFigmaTokens(json)', kind: 'Method', type: 'FigmaVariableToken[]', defaultValue: '—', description: 'تبدیل توکن‌های Figma به متغیرهای CSS زنیث' },
+            { name: 'ZenStorybookPlugin.generateStory(input)', kind: 'Method', type: 'string', defaultValue: '—', description: 'تولید فایل CSF3 استاندارد Storybook برای تگ <zen-*>' },
+            { name: 'ZenTreeShaker / ZenCodeSplitter', kind: 'API', type: 'Optimizer', defaultValue: '—', description: 'اسکن تگ‌های استفاده‌شده در HTML و برنامه‌ریزی chunkهای مسیرها' },
+            { name: 'ZenImageOptimizer / ZenFontSubset / ZenCriticalCSS', kind: 'API', type: 'Optimizer', defaultValue: '—', description: 'ساخت srcset ریسپانسیو، بازه یونیکد فونت و استخراج CSS بحرانی' },
+            { name: 'ZenPeriodicSync.isSupported() / register()', kind: 'Method', type: 'boolean / Promise<boolean>', defaultValue: 'false', description: 'بررسی صادقانه و ثبت Background Periodic Sync روی ServiceWorker' },
+        ];
+        this.snippet = `import {
+  ZenVueAdapter, ZenReactAdapter, ZenAngularAdapter,
+  ZenCLI, ZenFigmaPlugin, ZenStorybookPlugin,
+  ZenTreeShaker, ZenCodeSplitter, ZenImageOptimizer, ZenFontSubset, ZenCriticalCSS
+} from '@zenith/ecosystem';
+import { ZenPeriodicSync } from '@zenith/pwa';
+
+const tokens = ZenFigmaPlugin.parseFigmaTokens({ brand: { primary: { $value: '#4f46e5', $type: 'color' } } });
+const unicodeRange = ZenFontSubset.toUnicodeRange('سلام زنیث');
+const story = ZenStorybookPlugin.generateStory({ tagName: 'zen-number-input', title: 'Form/NumberInput' });
+if (ZenPeriodicSync.isSupported()) {
+  await ZenPeriodicSync.register('content-sync', 12 * 60 * 60 * 1000);
+}`;
+    }
+    runDemo() {
+        const scaffold = ZenCLI.scaffoldComponent('zen-status-pill', 'display');
+        const tokens = ZenFigmaPlugin.parseFigmaTokens({
+            brand: { primary: { $value: '#4f46e5', $type: 'color' } },
+        });
+        const cssVars = ZenFigmaPlugin.toCssVariables(tokens);
+        const unicode = ZenFontSubset.toUnicodeRange('سلام زنیث');
+        const critical = ZenCriticalCSS.extractCriticalCss(':root{--a:1} .hero{color:red} .unused{display:none}', '<div class="hero">Hi</div>');
+        const story = ZenStorybookPlugin.generateStory({
+            tagName: 'zen-dock',
+            title: 'Navigation/ZenDock',
+            args: { position: 'bottom' },
+        });
+        this.liveOutput.set([
+            `CLI scaffold: ${scaffold.files.map((f) => f.path).join(', ')}`,
+            `Figma vars: ${JSON.stringify(cssVars)}`,
+            `Font subset unicode-range: ${unicode}`,
+            `Critical CSS: ${critical.replace(/\n/g, ' ')}`,
+            `Storybook preview:\n${story}`,
+        ].join('\n\n'));
+    }
+}
+
+ZenEcosystemDoc.__zenTemplate = [["e","div",{"class":"space-y-6 text-right","dir":"rtl"},[],[],[],[["e","div",{"class":"border-b border-slate-200 dark:border-[#27272A] pb-4"},[],[],[],[["e","h1",{"class":"text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2"},[],[],[],[["t","اکوسیستم، پلاگین‌ها و بهینه‌سازی (Ecosystem & Optimizers)"]]],["e","p",{"class":"text-slate-600 dark:text-slate-400"},[],[],[],[["t","آداپتورهای Vue/React/Angular، ابزار CLI، پلاگین‌های Figma و Storybook، بهینه‌سازهای باندل/فونت/CSS و همگام‌سازی دوره‌ای PWA."]]]]],["e","div",{"class":"grid grid-cols-1 md:grid-cols-2 gap-4"},[],[],[],[["e","div",{"class":"p-4 rounded-xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214] space-y-2"},[],[],[],[["e","div",{"class":"text-sm font-semibold text-slate-900 dark:text-slate-100"},[],[],[],[["t","ZenPeriodicSync (Background Sync)"]]],["e","p",{"class":"text-xs text-slate-600 dark:text-slate-400"},[],[],[],[["t"," پشتیبانی مرورگر: "],["e","span",{"class":"font-mono","dir":"ltr"},[],[],[],[["b",["","(periodicSyncSupported ? \"true\" : \"false\")",""]]]]]]]],["e","div",{"class":"p-4 rounded-xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214] space-y-2"},[],[],[],[["e","div",{"class":"text-sm font-semibold text-slate-900 dark:text-slate-100"},[],[],[],[["t","ZenTreeShaker"]]],["e","p",{"class":"text-xs text-slate-600 dark:text-slate-400 font-mono","dir":"ltr"},[],[],[],[["b",["","treeShakePreview",""]]]]]]]],["e","div",{"class":"p-4 rounded-xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214] space-y-3"},[],[],[],[["e","div",{"class":"flex flex-wrap items-center justify-between gap-2"},[],[],[],[["e","span",{"class":"text-sm font-semibold text-slate-900 dark:text-slate-100"},[],[],[],[["t","تست زنده CLI / Figma / Storybook / FontSubset / CriticalCSS"]]],["e","button",{"type":"button","class":"px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-medium hover:bg-indigo-700 transition-colors cursor-pointer"},[],[["click","runDemo()"]],[],[["t"," اجرای آزمایش زنده "]]]]],["e","pre",{"dir":"ltr","class":"p-3 rounded-lg bg-slate-900 text-slate-100 text-xs overflow-x-auto leading-relaxed"},[],[],[],[["b",["","liveOutput()",""]]]]]],["e","zen-doc-api-table",{"title":"جدول مرجع API اکوسیستم و همگام‌سازی دوره‌ای"},[[0,"rows","apiRows"]],[],[],[]],["e","zen-code-block",{"language":"typescript"},[[0,"code","snippet"]],[],[],[]],["e","zen-doc-notes",{"ssrNote":"تمام ابزارهای اکوسیستم (CLI, Figma, Storybook, Optimizers) توابع خالص بدون وابستگی به DOM هستند و در Node/SSR اجرا می‌شوند؛ ZenPeriodicSync قبل از فراخوانی navigator.serviceWorker را بررسی می‌کند.","a11yNote":"کدهای خروجی و گزارش ابزارها با جهت ایزوله LTR رندر شده و دکمه اجرا با نوع button و فوکوس قابل دسترس است.","edgeNote":"API همگام‌سازی دوره‌ای (periodicSync) تنها در مرورگرهای مبتنی بر Chromium هنگام نصب PWA پشتیبانی می‌شود و در سایر مرورگرها مقدار false برمی‌گرداند.","browserSupport":"Ecosystem Helpers: Universal JS/Node | ZenPeriodicSync: Chrome/Edge 80+ (PWA installed)"},[],[],[],[]]]]];
+ZenEcosystemDoc.__zenStyles = [];

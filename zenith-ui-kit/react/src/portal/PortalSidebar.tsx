@@ -2,6 +2,8 @@ import { PORTAL_NAV, type PortalNavSection } from './nav';
 
 const LINK_CLS =
   'flex items-center gap-2 px-2 py-1.5 text-[13px] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-[#27272A]/50 transition-colors cursor-pointer rounded outline-none block';
+const LINK_HIGHLIGHT_CLS =
+  'flex items-center gap-2 px-2 py-1.5 text-[13px] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/60 dark:hover:bg-[#27272A]/50 transition-colors cursor-pointer rounded outline-none block';
 const SECTION_TITLE_CLS =
   'flex items-center gap-2 px-3 py-2 hover:text-slate-900 dark:hover:text-slate-200 transition-colors text-sm cursor-pointer rounded hover:bg-slate-200/70 dark:hover:bg-[#27272A] font-medium text-slate-700 dark:text-slate-300';
 
@@ -9,7 +11,7 @@ function SectionTitle({ section }: { section: PortalNavSection }) {
   if (section.highlight) {
     return (
       <div className="flex items-center gap-2 px-3 py-2 text-sm cursor-pointer rounded bg-emerald-500/10 dark:bg-[#27272A]/40 font-semibold text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-        <span className="material-icons portal-icon-green">▶</span>
+        <span className="material-icons text-sm text-emerald-400">play_circle_filled</span>
         {section.title}
       </div>
     );
@@ -32,7 +34,7 @@ export function PortalSidebar({ currentPath, version, onNavigate }: PortalSideba
           Z
         </div>
         <span className="text-slate-900 dark:text-slate-100 font-semibold tracking-tight text-lg">
-          کیت رابط کاربری زنیث — React
+          کیت رابط کاربری زنیث
         </span>
       </div>
 
@@ -41,42 +43,23 @@ export function PortalSidebar({ currentPath, version, onNavigate }: PortalSideba
           فهرست مطالب
         </div>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('')}
-          aria-current={currentPath === '' ? 'page' : undefined}
-          className={`${LINK_CLS} w-full text-right ${currentPath === '' ? 'active-link' : ''}`}
-        >
-          خانه
-        </button>
-        <button
-          type="button"
-          onClick={() => onNavigate('catalog')}
-          aria-current={currentPath === 'catalog' ? 'page' : undefined}
-          className={`${LINK_CLS} w-full text-right ${currentPath === 'catalog' ? 'active-link' : ''}`}
-        >
-          کاتالوگ کامپوننت‌ها
-        </button>
-        <button
-          type="button"
-          onClick={() => onNavigate('clinic')}
-          aria-current={currentPath === 'clinic' ? 'page' : undefined}
-          className={`${LINK_CLS} w-full text-right ${currentPath === 'clinic' ? 'active-link' : ''}`}
-        >
-          دمو: سامانهٔ کلینیک
-        </button>
-
-        {PORTAL_NAV.map((section) => (
-          <div key={section.title} className="flex flex-col mt-2">
+        {PORTAL_NAV.map((section, index) => (
+          <div key={section.title} className={`flex flex-col ${index > 1 ? 'mt-2' : ''}`}>
             <SectionTitle section={section} />
-            <div className="mr-4 border-r border-slate-200 dark:border-[#27272A] space-y-1 mt-1 pr-3">
+            <div
+              className={`mr-4 border-r border-slate-200 dark:border-[#27272A] space-y-1 mt-1 pr-3 ${
+                index === 0 ? 'mb-2' : ''
+              }`}
+            >
               {section.links.map((link) => (
                 <button
                   key={link.path}
                   type="button"
                   onClick={() => onNavigate(link.path)}
                   aria-current={currentPath === link.path ? 'page' : undefined}
-                  className={`${LINK_CLS} w-full text-right ${currentPath === link.path ? 'active-link' : ''}`}
+                  className={`${section.highlight ? LINK_HIGHLIGHT_CLS : LINK_CLS} w-full text-right ${
+                    currentPath === link.path ? 'active-link' : ''
+                  }`}
                 >
                   {link.label}
                 </button>
