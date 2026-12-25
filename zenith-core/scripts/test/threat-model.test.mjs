@@ -28,8 +28,5 @@ describe('Security threat model documentation (#60)', () => {
     for (const rel of relLinks) {
       expect(existsSync(join(root, rel)), `Missing linked file: ${rel}`).toBe(true);
     }
-
-    const auditPkg = readFileSync(join(root, 'docs/security/AUDIT-PACKAGE.md'), 'utf8');
-    expect(auditPkg).toContain('threat-model.md');
   });
 });

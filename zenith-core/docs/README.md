@@ -57,16 +57,11 @@ Zenith یک فریم‌ورک فرانت‌اند نوآورانه با رویک
 - [📐 قرارداد API (API-CONVENTIONS) — نام‌گذاری، الگوی ساخت، فعل‌ها، ورودی واکنشی](./API-CONVENTIONS.md)
 - [🧾 گرامر attributeها و رویدادها (ATTRIBUTE-GRAMMAR) — قواعد zen-*، DirectiveMeta، zenith.meta.json](./ATTRIBUTE-GRAMMAR.md)
 - [🧱 معماری لایه‌ای L0–L5 (ARCHITECTURE-LAYERS)](./ARCHITECTURE-LAYERS.md)
-- [🔍 جدول ردیابی باگ‌ها و بهبودها (TRACEABILITY)](./TRACEABILITY.md)
-- [🛡️ بستهٔ ممیزی امنیتی (AUDIT-PACKAGE)](./security/AUDIT-PACKAGE.md)
-- [📦 ممیزی نام و اسکوپ npm (NPM-SCOPE-AUDIT)](./release/NPM-SCOPE-AUDIT.md)
 - [🧭 کدهای خطا و صفحهٔ هر کد (ERROR-CODES + docs/errors)](./errors/README.md)
 - [✅ مثال‌های مستندات با راستی‌آزمایی CI (DOC-EXAMPLES)](./DOC-EXAMPLES.md)
 - [🧩 تصمیم‌های معماری (ADR, MADR)](./adr/README.md)
 - [🗺️ نمودار وابستگی و معماری اجرایی (تولیدشده)](./ARCHITECTURE-GRAPH.md)
 - [👀 استاندارد و فرایند بازبینی کد (CODE-REVIEW)](./CODE-REVIEW.md)
-- [🧮 تریاژ ایشوهای باز و شاهد بستن (ISSUE-TRIAGE, `#80`)](./ISSUE-TRIAGE.md)
-- [🧭 کارهای باقی‌مانده و سطح‌بندی پس از 2.0.0 (REMAINING-WORK, `#80`/DEC-049)](./REMAINING-WORK.md)
 
 ## 🚀 شروع سریع
 
@@ -153,5 +148,4 @@ CI (`.github/workflows/main.yml`) روی push به `main`، تگ‌های `v*` �
 [نگه‌دارندگان](../MAINTAINERS.md)
 
 🔒 برای گزارش **آسیب‌پذیری امنیتی** هرگز issue عمومی باز نکنید؛ سیاست و کانال
-گزارش خصوصی در [`SECURITY.md`](../SECURITY.md) آمده است. مراحل دستی باقی‌مانده
-(فعال‌سازی Private vulnerability reporting) در [`docs/MANUAL-STEPS.md`](MANUAL-STEPS.md) ثبت شده است.
+گزارش خصوصی در [`SECURITY.md`](../SECURITY.md) آمده است.

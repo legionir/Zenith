@@ -1,8 +1,6 @@
 // @vitest-environment jsdom
 /* global document, window */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import {
   notify,
   clearAllNotifications,
@@ -98,9 +96,5 @@ describe('WCAG 2.2 AA accessibility audit & compliance (#98)', () => {
     expect(region?.getAttribute('role')).toBe('status');
     expect(region?.getAttribute('aria-live')).toBe('polite');
     expect(region?.textContent).toBe('صفحه تنظیمات');
-
-    const auditDoc = join(process.cwd(), 'docs/A11Y-AUDIT.md');
-    expect(existsSync(auditDoc)).toBe(true);
-    expect(readFileSync(auditDoc, 'utf8')).toContain('WCAG 2.2');
   });
 });

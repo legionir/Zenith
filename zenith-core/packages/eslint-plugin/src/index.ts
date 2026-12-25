@@ -2,7 +2,7 @@ import type { Linter, Rule } from 'eslint';
 import { createOptionsObjectRule, optionsObjectRule } from './rules/options-object.js';
 import { codeRules } from './rules/code';
 import { htmlProcessor, templateRules } from './template';
-/** API-CONVENTIONS traceability; template contracts follow NEW-PACKAGES-SPEC §3.10. @public */
+/** API-CONVENTIONS traceability; template contracts follow templates/APG. @public */
 export const ruleContracts: Readonly<Record<string, string>> = Object.freeze(
   Object.fromEntries([
     ['no-console', 'API-CONVENTIONS §4; DEC-031'],
@@ -15,7 +15,7 @@ export const ruleContracts: Readonly<Record<string, string>> = Object.freeze(
     ['no-global-name-collision', 'API-CONVENTIONS §1.7'],
     ['tsdoc-default', 'API-CONVENTIONS §4; DEC-029'],
     ['options-object', 'API-CONVENTIONS §1.1/§4'],
-    ...Object.keys(templateRules).map((name) => [name, 'NEW-PACKAGES-SPEC §3.10 templates/APG']),
+    ...Object.keys(templateRules).map((name) => [name, 'API-CONVENTIONS §3.10 templates/APG']),
   ]),
 );
 /** Published rule map (`zenith/*`). @public */

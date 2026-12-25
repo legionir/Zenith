@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// #172 — Scaffold tool for new Zenith workspace packages (NEW-PACKAGES-SPEC.md §6).
+// #172 — Scaffold tool for new Zenith workspace packages.
 // Usage:
 //   npm run new:package -- <name> --layer <L0|L1|L2|L3|L4|L5|tooling> [--budget "4 kb"] [--no-peers] [--dual]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

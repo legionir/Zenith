@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * DEC index generator — `docs/decisions/README.md` (#108/#112، AGENT-INSTRUCTIONS §4).
+ * DEC index generator — `docs/decisions/README.md` (#108/#112).
  *
  * چرا اسکریپت و نه نوشتن دستی؟ شمارهٔ بعدی، شمارش و لینک‌ها باید همیشه با پوشهٔ
  * `docs/decisions/` هم‌گام باشند؛ فهرست دست‌نویس در عمل عقب می‌ماند (همان
@@ -55,16 +55,14 @@ export function buildDecisionIndex(decDir = DEC_DIR) {
     '## قواعد ثبت',
     '',
     '1. برای تصمیم جدید `npm run new:decision -- "<title>" --slug <slug>` (اسکریپت',
-    '   `scripts/new-decision.mjs`) فایل MADR را با شمارهٔ بعدی می‌سازد، بند',
-    '   `docs/progress/PROGRESS.md` را می‌افزاید و همین فهرست را بازتولید می‌کند.',
+    '   `scripts/new-decision.mjs`) فایل MADR را با شمارهٔ بعدی می‌سازد و همین',
+    '   فهرست را بازتولید می‌کند.',
     '2. شماره بعدی = بزرگ‌ترین شمارهٔ موجود + ۱؛ شمارهٔ تکراری یا جاافتاده خطاست',
     '   (`scripts/test/rfc-decisions.test.mjs`؛ سقف از دیسک مشتق می‌شود و دستی نیست).',
     '3. قالب: تیتر `# DEC-NNN: …` و بخش‌های `## زمینه`، `## گزینه‌ها`،',
     '   `## تصمیم و دلیل`، `## پیامدها` (+ لینک issueهای تحت‌تأثیر).',
-    '4. تصمیم‌های جزئی در پیام کامیت کافی است؛ فقط تصمیم معماری/قرارداد DEC می‌گیرد',
-    '   (AGENT-INSTRUCTIONS §4).',
-    '5. هر DEC جدید باید در این فهرست دیده شود و در `docs/progress/PROGRESS.md`',
-    '   شرح داده شود.',
+    '4. تصمیم‌های جزئی در پیام کامیت کافی است؛ فقط تصمیم معماری/قرارداد DEC می‌گیرد.',
+    '5. هر DEC جدید باید در این فهرست دیده شود.',
     '',
   ];
   return lines.join('\n');

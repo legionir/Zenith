@@ -132,10 +132,8 @@ describe('explicit tools build/package (#51/#97)', () => {
   });
 
   it('no live file references the pre-#51 packages/ extension paths', () => {
-    // The two extensions used to live under packages/; since the #51 move the
-    // only legitimate mentions of the old paths are dated history snapshots
-    // (docs/progress/*, immutable per R01) — everything else is live config,
-    // code or docs and must use tools/.
+    // The two extensions used to live under packages/; since the #51 move
+    // everything in live config, code or docs must use tools/.
     const OLD = new RegExp(
       'packages/(?:devtools-extension|vscode-extension|zenith-vscode)(?![\\w-])',
     );
@@ -149,18 +147,14 @@ describe('explicit tools build/package (#51/#97)', () => {
       '.vscode-test',
       'tmp-scaffold-verify',
     ]);
-    const HISTORY_PREFIXES = ['docs/progress/'];
     // All relative paths in this test are forward-slash: `join` yields
-    // backslashes on Windows, which would defeat the HISTORY_PREFIXES
-    // `startsWith` check above and flag the dated history snapshots as
-    // live references. `readFileSync` accepts forward slashes on Windows.
+    // backslashes on Windows. `readFileSync` accepts forward slashes on Windows.
     const SELF = 'scripts/test/tools-build.test.mjs';
     const TEXT_EXT = /\.(mjs|cjs|js|jsx|ts|tsx|mts|cts|json|md|mdx|yml|yaml|html|css|txt)$/;
     const TEXT_BASENAMES = new Set(['CODEOWNERS', '.vscodeignore']);
     const offenders = [];
     function scanFile(rel) {
       if (rel === SELF) return;
-      if (HISTORY_PREFIXES.some((p) => rel.startsWith(p))) return;
       const base = rel.split(/[\\/]/).pop();
       if (!TEXT_EXT.test(base) && !TEXT_BASENAMES.has(base)) return;
       let text;
@@ -191,9 +185,6 @@ describe('explicit tools build/package (#51/#97)', () => {
       'README.md',
       'ARCHITECTURE.md',
       '.size-limit.json',
-      'docs/reports/STANDARDIZATION-PLAN.md',
-      'docs/reports/NEW-PACKAGES-SPEC.md',
-      'docs/reports/PRODUCTION-READINESS.md',
       'CODEOWNERS',
     ]) {
       if (existsSync(file)) scanFile(file);

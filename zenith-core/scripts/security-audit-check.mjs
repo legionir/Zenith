@@ -3,8 +3,8 @@
  * #61 — Automated Security Audit Verification Gate
  *
  * Verifies that:
- *  1) All security audit documentation (`SECURITY.md`, `docs/security/auth.md`,
- *     `docs/security/AUDIT-PACKAGE.md`) is present and complete.
+ *  1) Required security documentation (`SECURITY.md`, `docs/security/auth.md`,
+ *     `docs/security/threat-model.md`) is present and complete.
  *  2) No `eval(` or `new Function(` exists in runtime security-critical packages
  *     (`packages/security/src`, `packages/expressions/src`, `packages/auth/src`,
  *     `packages/ssr/src`).
@@ -15,7 +15,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const REQUIRED_DOCS = ['SECURITY.md', 'docs/security/auth.md', 'docs/security/AUDIT-PACKAGE.md'];
+const REQUIRED_DOCS = ['SECURITY.md', 'docs/security/auth.md', 'docs/security/threat-model.md'];
 
 const REQUIRED_TESTS = [
   'packages/security/test/xss-corpus.test.ts',

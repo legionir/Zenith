@@ -31,7 +31,6 @@
     "error-hygiene": "node scripts/error-hygiene.mjs",
     "cleanup-hygiene": "node scripts/cleanup-hygiene.mjs",
     "attribute-grammar": "node scripts/attribute-grammar.mjs",
-    "traceability": "node scripts/check-traceability.mjs",
     "peer:single-instance": "node scripts/peer-single-instance.mjs",
     "new:package": "node scripts/new-package.mjs",
     "new:decision": "node scripts/new-decision.mjs",

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 //
-// #141 — @zenith/shared: ابزارهای خالص L0 (مطابق NEW-PACKAGES-SPEC بند ۲.۱).
+// #141 — @zenith/shared: ابزارهای خالص L0.
 // قراردادها که این فایل می‌قفل کند:
 //   • mergeOptions امن در برابر prototype pollution (بندهای «معیار پذیرش» #141)
 //   • parseDuration مرزها: "0"، "1.5s"، "-1"، "abc" (+ قاعدهٔ بند ۰.۲: عدد = ms)

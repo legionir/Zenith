@@ -20,7 +20,7 @@ is agreed.
 
 **Fallback (while private reporting is being enabled on the repo):** email
 **security@zenith-framework.dev** with the word `ZENITH-SEC` in the subject
-(owners should confirm/replace this address — see `docs/MANUAL-STEPS.md`).
+(owners should confirm/replace this address).
 Do **not** open a public issue.
 
 ### What to include

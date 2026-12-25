@@ -312,9 +312,9 @@
 | برچسب‌های PR | `review:security`, `review:2`, `needs-changeset`, `hotfix` |
 | `npm run lint`, `typecheck`, `test` | خودبررسی Author پیش از PR |
 
-> **Branch Protection** یک تنظیم GitHub است و در مخزن ذخیره نمی‌شود؛ فهرست
-> دقیق آن در [`docs/MANUAL-STEPS.md`](./MANUAL-STEPS.md) آمده است. این سند
-> سیاست را تعریف می‌کند و آن فایل گام اجرایی را.
+> **Branch Protection** یک تنظیم GitHub است و در مخزن ذخیره نمی‌شود؛ اعمال
+> قابل‌تکرار آن با `scripts/apply-branch-protection.mjs` انجام می‌شود. این سند
+> سیاست را تعریف می‌کند.
 
 ---
 

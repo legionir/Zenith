@@ -1,5 +1,5 @@
 // DX item 12 — DEC scaffold (scripts/new-decision.mjs): next free number,
-// MADR file + PROGRESS bullet + regenerated index, and clear failures.
+// MADR file + regenerated index, and clear failures.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -13,7 +13,7 @@ import {
 
 const tempRoots = [];
 
-function makeRoot({ numbers = [], progress = '# Progress\n' } = {}) {
+function makeRoot({ numbers = [] } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'zenith-new-decision-'));
   tempRoots.push(dir);
   const decDir = join(dir, 'docs', 'decisions');
@@ -26,10 +26,7 @@ function makeRoot({ numbers = [], progress = '# Progress\n' } = {}) {
       'utf8',
     );
   }
-  const progressDir = join(dir, 'docs', 'progress');
-  mkdirSync(progressDir, { recursive: true });
-  writeFileSync(join(progressDir, 'PROGRESS.md'), progress, 'utf8');
-  return { dir, decDir, progressFile: join(progressDir, 'PROGRESS.md') };
+  return { dir, decDir };
 }
 
 afterEach(() => {
@@ -97,11 +94,8 @@ describe('new-decision scaffold (DX item 12)', () => {
     expect(parsed.status).toBe('accepted');
   });
 
-  it('creates a MADR file with the next number, appends PROGRESS and regenerates the index', () => {
-    const { dir, decDir, progressFile } = makeRoot({
-      numbers: [1, 2],
-      progress: '# Progress\n\n- **DEC-002 (old)**: old\n\n',
-    });
+  it('creates a MADR file with the next number and regenerates the index', () => {
+    const { dir, decDir } = makeRoot({ numbers: [1, 2] });
 
     const created = createDecision({
       rootDir: dir,
@@ -126,10 +120,6 @@ describe('new-decision scaffold (DX item 12)', () => {
     expect(text).toContain('## تصمیم و دلیل');
     expect(text).toContain('## پیامدها');
 
-    const progress = readFileSync(progressFile, 'utf8');
-    expect(progress).toContain('- **DEC-003 (Subpath decision)**: خلاصهٔ تصمیم');
-    expect(progress).toMatch(/- \*\*DEC-002 \(old\)\*\*: old\n\n- \*\*DEC-003/);
-
     const index = readFileSync(join(decDir, 'README.md'), 'utf8');
     expect(index).toContain('`DEC-003-subpath-decision.md`');
     expect(index).toContain('آخرین شماره: **DEC-003**');
@@ -147,7 +137,7 @@ describe('new-decision scaffold (DX item 12)', () => {
   });
 
   it('defaults date to today and status to accepted; summary falls back to title', () => {
-    const { dir, progressFile } = makeRoot();
+    const { dir } = makeRoot();
     const created = createDecision({
       rootDir: dir,
       title: 'Default fields',
@@ -155,14 +145,12 @@ describe('new-decision scaffold (DX item 12)', () => {
     });
     expect(created.status).toBe('پذیرفته‌شده');
     expect(created.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(readFileSync(progressFile, 'utf8')).toContain(
-      '- **DEC-001 (Default fields)**: Default fields',
-    );
+    expect(created.summary).toBe('Default fields');
     const text = readFileSync(created.filePath, 'utf8');
     expect(text).not.toContain('- **مرتبط:**');
   });
 
-  it('fails clearly for invalid slug, existing file, duplicate number and missing PROGRESS', () => {
+  it('fails clearly for invalid slug, existing file, duplicate number and missing decisions dir', () => {
     const { dir, decDir } = makeRoot({ numbers: [1] });
     expect(() => createDecision({ rootDir: dir, title: 'Bad', slug: 'Bad Slug' })).toThrow(
       /اسلاگ نامعتبر/,
@@ -181,13 +169,12 @@ describe('new-decision scaffold (DX item 12)', () => {
       createDecision({ rootDir: dir, title: 'Duplicate', slug: 'other', number: 1 }),
     ).toThrow(/قبلاً استفاده شده/);
 
-    // Missing PROGRESS.md.
+    // Missing docs/decisions directory.
     const broken = mkdtempSync(join(tmpdir(), 'zenith-new-decision-broken-'));
     tempRoots.push(broken);
-    mkdirSync(join(broken, 'docs', 'decisions'), { recursive: true });
     expect(() =>
-      createDecision({ rootDir: broken, title: 'No progress', slug: 'no-progress' }),
-    ).toThrow(/PROGRESS\.md/);
-    expect(existsSync(join(decDir, 'DEC-002-no-progress.md'))).toBe(false);
+      createDecision({ rootDir: broken, title: 'No decisions dir', slug: 'no-decisions' }),
+    ).toThrow(/پوشهٔ تصمیم‌ها پیدا نشد/);
+    expect(existsSync(join(decDir, 'DEC-002-no-decisions.md'))).toBe(false);
   });
 });

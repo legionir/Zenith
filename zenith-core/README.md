@@ -9,11 +9,6 @@
 
 > محصولات Zenith: **Zenith Core** (این مخزن؛ پکیج‌های هسته، مستندات و دموهای پایه) · [Zenith Demo](../zenith-demo/README.md) (دموهای کاربردی) · [Zenith UI Kit](../zenith-ui-kit/README.md) (کیت‌های رابط کاربری برای Angular، React و Vue).
 
-> **Remediation در جریان است:** کد و تست‌های جدید هنوز اعتبارسنجی نشده‌اند؛ CI
-> تاریخی یا badge شاخهٔ main گواه dirty tree این نشست نیست. وضعیت همهٔ کارت‌ها:
-> [دفتر code-first](docs/progress/REMEDIATION-CODE-FIRST-2026-10-16.md).
-> هیچ تکمیل کل پلن یا آمادگی انتشار اعلام نشده است.
-
 **Zenith یک فریم‌ورک فرانت‌اند HTML-First است** — UI را مستقیم روی HTML واقعی با directiveهایی مثل `zen-text`، `zen-if` و `zen-bind:*` می‌سازد؛ هستهٔ آن یک سیستم **Signal** ریزدانه (fine-grained) بدون Virtual DOM است. بدون bundler شروع کنید، با compiler و vite-plugin بزرگ شوید.
 
 - ⚡ **Fine-grained reactivity** — فقط وابستگی‌های واقعی update می‌شوند (بدون diff درخت)
@@ -206,7 +201,6 @@ CI کامل (۱۱ job موازی: lint/format/typecheck/unit+coverage/audit/deps
 
 - مشارکت: [docs/README.md](docs/README.md) · گزارش باگ/ویژگی: [Issues](https://github.com/legionir/zenith-core/issues) (CONTRIBUTING.md کامل → [#107](https://github.com/legionir/zenith-core/issues/107))
 - 🔒 **آسیب‌پذیری امنیتی را عمومی report نکنید** → [SECURITY.md](SECURITY.md)
-- مراحل دستی باقی‌مانده برای مالکین: [docs/MANUAL-STEPS.md](docs/MANUAL-STEPS.md)
 
 ## 📜 مستندات بیشتر
 
@@ -214,9 +208,8 @@ CI کامل (۱۱ job موازی: lint/format/typecheck/unit+coverage/audit/deps
 - [سیاست پشتیبانی و چرخهٔ عمر نسخه‌ها](SUPPORT.md) · [مشارکت در پروژه](CONTRIBUTING.md)
 - [آیین‌نامهٔ رفتار](CODE_OF_CONDUCT.md) · [حاکمیت پروژه](GOVERNANCE.md) · [نقشهٔ راه](ROADMAP.md) · [نگه‌دارندگان](MAINTAINERS.md)
 - [راهنمای مهاجرت](docs/migration-guide.md) · [CHANGELOG](docs/CHANGELOG.md)
-- [راهنمای LLM/دستیار کدنویسی](docs/LLM-GUIDE.md) · [بنچمارک‌ها](docs/BENCHMARKS.md)
+- [بنچمارک‌ها](docs/BENCHMARKS.md)
 - [مرجع کامل API پکیج‌ها](docs/api/INDEX.md) · [نسخهٔ وب مرجع API (TypeDoc، روی Pages)](https://legionir.github.io/zenith-core/api/)
-- [معیارهای آماده‌به‌تولید](docs/reports/PRODUCTION-READINESS.md) · [طرح استانداردسازی](docs/reports/STANDARDIZATION-PLAN.md)
 
 ## مجوز
 

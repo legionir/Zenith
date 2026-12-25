@@ -1,6 +1,4 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import {
   readWorkflowJobs,
   expandJobCheckNames,
@@ -127,10 +125,5 @@ describe('branch protection automation (#80)', () => {
     for (const label of ['review:security', 'review:2', 'needs-changeset', 'hotfix']) {
       expect(names).toContain(label);
     }
-  });
-
-  it('is documented in MANUAL-STEPS next to the manual checklist', () => {
-    const manual = readFileSync(join(root, 'docs', 'MANUAL-STEPS.md'), 'utf8');
-    expect(manual).toContain('apply-branch-protection.mjs');
   });
 });

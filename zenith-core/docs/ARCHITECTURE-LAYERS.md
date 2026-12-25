@@ -1,6 +1,6 @@
 # لایه‌های معماری Zenith (`L0`–`L5` + `Tooling`)
 
-> **وضعیت:** مصوب و قفل‌شده در CI با `.dependency-cruiser.cjs` (`#48`، `#49`، `NEW-PACKAGES-SPEC.md` §1).
+> **وضعیت:** مصوب و قفل‌شده در CI با `.dependency-cruiser.cjs` (`#48`، `#49`).
 
 ---
 

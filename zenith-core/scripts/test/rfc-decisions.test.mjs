@@ -4,13 +4,11 @@ import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { generateDecIndex } from '../generate-dec-index.mjs';
 
-// #175 (RFC): هر ۸ تصمیم باز NEW-PACKAGES-SPEC باید ADR داشته باشد
-// (تصمیم، دلیل، پیامد) + لینک issueهای تحت‌تأثیر، و SPEC با تصمیم‌ها همگام شود.
-// AGENT-INSTRUCTIONS §4: ADRها در docs/decisions/ (DEC-NNN) — بدنۀ issue «docs/adr/»
-// نوشته بود؛ دستورالعمل (مقدم بر issue، §1 بندر امنیتی) و رویهٔ موجود مخزن مقدم است.
+// #175 (RFC): هر ۸ تصمیم باز باید ADR داشته باشد
+// (تصمیم، دلیل، پیامد) + لینک issueهای تحت‌تأثیر.
+// ADRها در docs/decisions/ (DEC-NNN) ثبت می‌شوند.
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DEC = join(ROOT, 'docs', 'decisions');
-const spec = readFileSync(join(ROOT, 'docs/reports/NEW-PACKAGES-SPEC.md'), 'utf8');
 
 const RFC_DECISIONS = [
   'DEC-020-error-code-space.md',
@@ -348,17 +346,6 @@ describe('RFC #175 — eight open design decisions are closed with ADRs', () => 
     expect(text).toContain('18.19');
     expect(text).toContain('DEC-007');
     expect(text).toMatch(/ESM/);
-  });
-
-  it('NEW-PACKAGES-SPEC risk list is annotated with the closing ADR for each item', () => {
-    const start = spec.indexOf('### ریسک‌ها و تصمیم‌های باز');
-    expect(start).toBeGreaterThan(-1);
-    let body = spec.slice(start);
-    const rest = body.indexOf('\n---');
-    if (rest >= 0) body = body.slice(0, rest);
-    for (const n of ['020', '021', '022', '023', '024', '025', '026', '027']) {
-      expect(body, `DEC-${n} referenced in spec risk list`).toContain(`DEC-${n}`);
-    }
   });
 
   it('ARCHITECTURE.md links the new RFC ADRs', () => {

@@ -3,9 +3,9 @@
 // - scripts/*.mjs and extension/plain JS: untyped, node or browser globals.
 // - no-explicit-any is an *error* for src since #38 (GH#38): the ~45 remaining
 //   `any`s in public APIs were replaced with precise/`unknown` types, and the
-//   4 justified internal ones carry eslint-disable comments with reasons
-//   (see docs/INTERNAL-ANY-INVENTORY.md). Test files keep `warn` — the
-//   test `any`s are out of #38's scope (issue counts internal anys in src).
+//   4 justified internal ones carry eslint-disable comments with reasons.
+//   Test files keep `warn` — the test `any`s are out of #38's scope
+//   (issue counts internal anys in src).
 // - no-console is enforced for package/tool source; only the actual logger sink
 //   owns the host console. CLI/IDE data uses explicit output writers.
 import { createJiti } from 'jiti';

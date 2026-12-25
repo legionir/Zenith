@@ -1,8 +1,7 @@
 # گرامر attributeها و رویدادهای Zenith (ATTRIBUTE-GRAMMAR)
 
 > **#173** — سند مبنا برای گرامر attributeهای `zen-*` و رویدادهای `CustomEvent`.
-> ریشه در [`NEW-PACKAGES-SPEC.md` بند ۰.۳](reports/NEW-PACKAGES-SPEC.md) دارد و مکمل
-> [قرارداد API](./API-CONVENTIONS.md) است (آن سند «فعل‌ها/نام نوع» را ثابت می‌کند،
+> مکمل [قرارداد API](./API-CONVENTIONS.md) است (آن سند «فعل‌ها/نام نوع» را ثابت می‌کند،
 > این سند «گرامر HTML + متادیتا» را).
 >
 > **لینک از CONTRIBUTING:** این سند از [docs/README.md](./README.md) فهرست شده است.

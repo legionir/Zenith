@@ -1,14 +1,13 @@
 #!/usr/bin/env node
 // DX item 12 — Scaffold a new architecture decision record (docs/decisions/DEC-NNN-<slug>.md).
 //
-// Creates the MADR file with the next free DEC number, appends the PROGRESS.md
-// bullet and regenerates docs/decisions/README.md, so authors never edit the
-// test ceiling / index by hand.
+// Creates the MADR file with the next free DEC number and regenerates
+// docs/decisions/README.md, so authors never edit the test ceiling / index by hand.
 //
 // Usage:
 //   npm run new:decision -- "<title>" --slug <kebab-slug> [--related "#123"] [--date YYYY-MM-DD]
 //                          [--summary "..."] [--status "پذیرفته‌شده"]
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateDecIndex } from './generate-dec-index.mjs';
@@ -80,8 +79,8 @@ export function parseDecisionArgs(argv) {
 }
 
 /**
- * Create a decision file, append its PROGRESS.md bullet and regenerate the DEC
- * index. Returns the paths and the assigned number.
+ * Create a decision file and regenerate the DEC index. Returns the paths and
+ * the assigned number.
  */
 export function createDecision(rawOptions = {}) {
   const {
@@ -110,13 +109,6 @@ export function createDecision(rawOptions = {}) {
   if (!existsSync(decDir)) {
     throw new Error(`پوشهٔ تصمیم‌ها پیدا نشد: ${decDir}`);
   }
-  const progressFile = join(resolvedRoot, 'docs', 'progress', 'PROGRESS.md');
-  if (!existsSync(progressFile)) {
-    throw new Error(
-      `فایل docs/progress/PROGRESS.md پیدا نشد — بند تصمیم باید در آن ثبت شود: ${progressFile}`,
-    );
-  }
-
   let number;
   if (requestedNumber === undefined) {
     number = nextDecisionNumber(decDir);
@@ -171,11 +163,6 @@ export function createDecision(rawOptions = {}) {
   ];
   writeFileSync(filePath, lines.join('\n'), 'utf8');
 
-  const progress = readFileSync(progressFile, 'utf8');
-  const prefix = progress.endsWith('\n\n') ? '' : progress.endsWith('\n') ? '\n' : '\n\n';
-  const bullet = `- **${id} (${title})**: ${resolvedSummary}`;
-  writeFileSync(progressFile, `${progress}${prefix}${bullet}\n`, 'utf8');
-
   const indexFile = join(decDir, 'README.md');
   generateDecIndex({ decDir, indexFile });
 
@@ -189,7 +176,6 @@ export function createDecision(rawOptions = {}) {
     status: resolvedStatus,
     related: relatedLine,
     summary: resolvedSummary,
-    progressFile,
     indexFile,
   };
 }
@@ -200,5 +186,5 @@ if (isMain) {
     process.argv.slice(2),
   );
   const created = createDecision({ rootDir, title, slug, related, date, summary, status });
-  console.log(`✅ ${created.file} ساخته شد، بند PROGRESS اضافه شد و فهرست DEC بازتولید شد.`);
+  console.log(`✅ ${created.file} ساخته شد و فهرست DEC بازتولید شد.`);
 }

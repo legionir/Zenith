@@ -24,7 +24,7 @@ import {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
-// کدهای مشخص‌شده در بدنهٔ issue #171 (منبع: NEW-PACKAGES-SPEC §۰.۴ و بندهای پکیج‌ها)
+// کدهای مشخص‌شده در بدنهٔ issue #171
 const REQUIRED_CODES = [
   'ZEN-1001',
   'ZEN-1002',

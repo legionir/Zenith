@@ -3,7 +3,7 @@
 // بهبودهای runtime؛ پیاده‌سازی در start.ts (teardown/delegation)، stop.ts
 // (پاکسازی registryها) و zen.ts (perf) است و این facade سطح عمومی بهبودیافته را
 // re-export می‌کند. در CHANGELOG توصیف جداگانه‌ای برای این چهار شناسه باقی
-// نمانده است؛ ردیابی در docs/TRACEABILITY.md.
+// نمانده است.
 export { Zen } from './zen';
 export type { PerfMeasure, ZenPerf, ZenithPlugin, ZenStartOptions, ZenApi } from './api-types';
 export {

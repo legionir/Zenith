@@ -47,10 +47,4 @@ describe('SECURITY.md (issue #59)', () => {
     const docsReadme = readFileSync(join(ROOT, 'docs', 'README.md'), 'utf8');
     expect(docsReadme).toMatch(/\[`SECURITY\.md`\]\(\.\.\/SECURITY\.md\)/);
   });
-
-  it('remaining manual step is recorded in docs/MANUAL-STEPS.md', () => {
-    const manual = readFileSync(join(ROOT, 'docs', 'MANUAL-STEPS.md'), 'utf8');
-    expect(manual).toMatch(/#59/);
-    expect(manual).toMatch(/Private vulnerability reporting/);
-  });
 });

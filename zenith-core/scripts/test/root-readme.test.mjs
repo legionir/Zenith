@@ -40,11 +40,10 @@ describe('root README.md (issue #69)', () => {
     expect(missing, `packages without README: ${missing.join(', ')}`).toEqual([]);
   });
 
-  it('links ARCHITECTURE, docs hub, SECURITY.md, MANUAL-STEPS and LICENSE', () => {
+  it('links ARCHITECTURE, docs hub, SECURITY.md and LICENSE', () => {
     expect(readme).toMatch(/\[ARCHITECTURE\.md\]\(ARCHITECTURE\.md\)/);
     expect(readme).toMatch(/\[docs\/README\.md\]\(docs\/README\.md\)/);
     expect(readme).toMatch(/\[SECURITY\.md\]\(SECURITY\.md\)/);
-    expect(readme).toMatch(/\[docs\/MANUAL-STEPS\.md\]\(docs\/MANUAL-STEPS\.md\)/);
     expect(readme).toMatch(/\[MIT\]\(LICENSE\)/);
   });
 

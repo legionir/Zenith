@@ -1,8 +1,7 @@
 # قرارداد API Zenith (API-CONVENTIONS)
 
 > **#117** — سند مبنا برای نام‌گذاری، الگوی ساخت، فعل‌ها، ورودی واکنشی و
-> ثبت/نصب در سراسر `@zenith/*`. ریشه در `STANDARDIZATION-PLAN.md` §۲.۳/§۲.۱۰/§۳.۱/§۳.۵
-> و `PRODUCTION-READINESS.md` §۳ دارد.
+> ثبت/نصب در سراسر `@zenith/*`.
 >
 > **لینک از CONTRIBUTING:** این سند از [docs/README.md](./README.md) فهرست شده است.
 > لینک از `CONTRIBUTING.md` پس از نگارش آن در **#107** افزوده می‌شود (این سند در

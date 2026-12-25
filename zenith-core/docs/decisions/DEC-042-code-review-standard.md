@@ -56,7 +56,7 @@ API دارد؛ هیچ‌جا **استاندارد بازبینی** (چه چیز�
 - **منفی:** حداقل تأییدیه‌ها سرعت merge را کم می‌کند (به‌ویژه قابلیت جدید و
   امنیتی)؛ نیازمند بازبین فعال و فرهنگ پاسخ‌گویی است.
 - **خنثی:** هیچ گیت CI جدیدی اضافه نمی‌شود؛ Branch Protection (Require reviews،
-  Dismiss stale، No force-push) یک تنظیم GitHub است و در
-  [`docs/MANUAL-STEPS.md`](../MANUAL-STEPS.md) فهرست شده است.
+  Dismiss stale، No force-push) یک تنظیم GitHub است و با
+  `scripts/apply-branch-protection.mjs` قابل اعمال است.
 - **بازبینی سند:** تغییرات ساختاری این استاندارد (نقش‌ها، حداقل تأییدیه‌ها،
   مسیرهای حساس) نیازمند DEC جدید است.

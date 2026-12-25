@@ -1,6 +1,6 @@
 <!--
 #85 (STD): قالب PR — چک‌لیست انطباق با قرارداد API و کیفیت.
-فصل‌های docs/API-CONVENTIONS.md و AGENT-INSTRUCTIONS.md مرجعند.
+فصل‌های docs/API-CONVENTIONS.md مرجعند.
 -->
 
 ## توضیح تغییر

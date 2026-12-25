@@ -4,7 +4,7 @@
  *
  * چرا اسکریپت و نه کلیک دستی؟ تنظیمات محافظت شاخه در مخزن ذخیره نمی‌شوند، پس
  * هیچ تستی نمی‌تواند نبودشان را بگیرد و هر بازسازی مخزن دوباره دستی می‌خواهد.
- * این اسکریپت همان چک‌لیست `docs/MANUAL-STEPS.md` است به‌صورت قابل‌تکرار و
+ * این اسکریپت همان چک‌لیست محافظت شاخه را به‌صورت قابل‌تکرار و
  * idempotent: فهرست چک‌های لازم از `.github/workflows/zenith-core.yml` (ریشهٔ monorepo) خوانده می‌شود
  * تا با اضافه‌شدن job جدید، فهرست قدیمی نماند.
  *
@@ -40,7 +40,7 @@ import { execFileSync } from 'node:child_process';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const WORKFLOW = join(ROOT, '..', '.github', 'workflows', 'zenith-core.yml');
 
-/** برچسب‌های PR که `docs/CODE-REVIEW.md` و `docs/MANUAL-STEPS.md` به آن‌ها ارجاع می‌دهند. */
+/** برچسب‌های PR که `docs/CODE-REVIEW.md` به آن‌ها ارجاع می‌دهد. */
 export const PR_LABELS = [
   { name: 'review:security', color: 'b60205', description: 'مسیر حساس — نیازمند تأیید تیم امنیت' },
   { name: 'review:2', color: 'd93f0b', description: 'نیازمند بازبین دوم (قابلیت جدید/API عمومی)' },
