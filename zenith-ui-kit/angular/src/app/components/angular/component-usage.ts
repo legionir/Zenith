@@ -27,8 +27,8 @@ interface CategoryItem {
   template: `
     <div class="space-y-6 text-right" dir="rtl" id="zen-angular-component-usage-container">
       <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">استفاده در کامپوننت Angular 21</h1>
-        <p class="text-slate-600 dark:text-slate-400">مدیریت واکنش‌پذیر محصولات با Signal، فرم افزودن داخلی و سرویس‌های تزریق‌شده Zenith بدون وابستگی به popup مرورگر.</p>
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">استفاده در کامپوننت‌ها</h1>
+        <p class="text-slate-600 dark:text-slate-400">مدیریت واکنش‌پذیر محصولات با Signal، فرم افزودن داخلی و سرویس‌های Zenith بدون وابستگی به popup مرورگر؛ نمونهٔ Angular در کنار معادل‌های React، Vue و Web Components.</p>
       </div>
 
       <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
@@ -132,11 +132,11 @@ interface CategoryItem {
             <mat-icon class="text-sm text-indigo-500 dark:text-indigo-400">code</mat-icon>
             نمای کد پیاده‌سازی در کامپوننت
           </h3>
-          <zen-code-block [code]="snippet" language="typescript"></zen-code-block>
+          <zen-code-block [snippets]="snippets" />
         </div>
       </div>
 
-      <zen-doc-api-table title="الگوهای استاندارد مصرف در کامپوننت Angular" [rows]="apiRows" />
+      <zen-doc-api-table title="الگوهای استاندارد مصرف در کامپوننت‌ها" [rows]="apiRows" />
 
       <zen-doc-notes
         ssrNote="با استفاده از signal و computed بدون تغییر مستقیم window/document، رندر اولیه در سرور کامل و بدون عدم‌تطابق (Hydration Mismatch) انجام می‌شود."
@@ -186,14 +186,17 @@ export class ZenAngularComponentUsage {
     return list;
   });
 
-  readonly snippet = `import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { ZenNotificationService, ZenThemeService } from '@zenith/angular';
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ZenNotificationService, ZenThemeService } from '@zenith/ui-angular';
 
 @Component({
   selector: 'app-product-manager',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: \`<button (click)="save()">ذخیره</button>\`
+  template: '<button (click)="save()">ذخیره</button>'
 })
 export class ProductManagerComponent {
   private readonly notifications = inject(ZenNotificationService);
@@ -201,9 +204,72 @@ export class ProductManagerComponent {
   readonly items = signal<string[]>([]);
 
   save(): void {
+    this.items.update((list) => [...list, 'محصول جدید']);
     this.notifications.success('تغییرات ذخیره شد.');
   }
-}`;
+}`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useState } from 'react';
+import { ZenButton, useZenNotification, useZenTheme } from '@zenith/ui-react';
+
+export function ProductManager() {
+  const notifications = useZenNotification();
+  const theme = useZenTheme();
+  const [items, setItems] = useState<string[]>([]);
+
+  function save() {
+    setItems((prev) => [...prev, 'محصول جدید']);
+    notifications.success('تغییرات ذخیره شد.');
+  }
+
+  return (
+    <ZenButton variant="primary" onClick={save}>
+      ذخیره ({items.length}) — تم: {theme.theme}
+    </ZenButton>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { atom, ZenNotificationManager } from '@zenith/ui-elements';
+import { useZenSignal } from '@zenith/ui-vue';
+
+const items = atom<string[]>([]);
+const list = useZenSignal(items);
+
+function save() {
+  items.update((prev) => [...prev, 'محصول جدید']);
+  ZenNotificationManager.show('تغییرات ذخیره شد.', 'success');
+}
+</script>
+
+<template>
+  <zen-button variant="primary" @click="save">
+    ذخیره ({{ list.length }})
+  </zen-button>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-button id="save-btn" variant="primary">ذخیره</zen-button>
+
+<script type="module">
+  import { atom, ZenNotificationManager } from '@zenith/ui-elements';
+
+  const items = atom([]);
+  const button = document.getElementById('save-btn');
+
+  button?.addEventListener('click', () => {
+    items.update((list) => [...list, 'محصول جدید']);
+    button.textContent = 'ذخیره (' + items.get().length + ')';
+    ZenNotificationManager.show('تغییرات ذخیره شد.', 'success');
+  });
+</script>`,
+    },
+  };
 
   onSearchInput(event: Event): void {
     this.searchQuery.set((event.target as HTMLInputElement).value);

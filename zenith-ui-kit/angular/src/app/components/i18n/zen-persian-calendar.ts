@@ -118,7 +118,7 @@ import { JalaliDate } from '@zenith/index';
               <mat-icon class="text-sm text-indigo-500 dark:text-indigo-400">description</mat-icon>
               کدهای مرجع استفاده (JalaliDate)
             </h3>
-            <zen-code-block [code]="tsCheatCode" language="typescript"></zen-code-block>
+            <zen-code-block [snippets]="tsCheatSnippets" />
           </div>
         </div>
       </div>
@@ -162,17 +162,6 @@ export class ZenPersianCalendarDoc implements OnInit {
     { name: 'jalali.isHoliday()', kind: 'Method', type: 'boolean', defaultValue: 'false', description: 'تشخیص جمعه و تعطیلات رسمی تقویم ایران' }
   ];
 
-  readonly tsCheatCode = `import { JalaliDate } from '@zenith/index';
-
-const jalali = JalaliDate.fromGregorian(new Date());
-console.log(jalali.format('jYYYY/jMM/jDD'));
-
-const day = JalaliDate.parse('1404/05/20');
-console.log(day.toGregorian());
-
-const nextWeek = jalali.add(7, 'day');
-const isFree = nextWeek.isHoliday();`;
-
   ngOnInit() {
     this.baseJalaliDate.set(JalaliDate.now());
   }
@@ -208,5 +197,60 @@ const isFree = nextWeek.isHoliday();`;
       this.parsedStrResult.set(`خطا در پردازش: ${err?.message || String(e)}`);
     }
   }
+
+  readonly tsCheatSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { JalaliDate } from '@zenith/index';
+
+const jalali = JalaliDate.fromGregorian(new Date());
+console.log(jalali.format('jYYYY/jMM/jDD'));
+
+const day = JalaliDate.parse('1404/05/20');
+console.log(day.toGregorian());
+
+const nextWeek = jalali.add(7, 'day');
+const isFree = nextWeek.isHoliday();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { JalaliDate } from '@zenith/index';
+
+const jalali = JalaliDate.fromGregorian(new Date());
+console.log(jalali.format('jYYYY/jMM/jDD'));
+
+const day = JalaliDate.parse('1404/05/20');
+console.log(day.toGregorian());
+
+const nextWeek = jalali.add(7, 'day');
+const isFree = nextWeek.isHoliday();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { JalaliDate } from '@zenith/index';
+
+const jalali = JalaliDate.fromGregorian(new Date());
+console.log(jalali.format('jYYYY/jMM/jDD'));
+
+const day = JalaliDate.parse('1404/05/20');
+console.log(day.toGregorian());
+
+const nextWeek = jalali.add(7, 'day');
+const isFree = nextWeek.isHoliday();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { JalaliDate } from '@zenith/index';
+
+const jalali = JalaliDate.fromGregorian(new Date());
+console.log(jalali.format('jYYYY/jMM/jDD'));
+
+const day = JalaliDate.parse('1404/05/20');
+console.log(day.toGregorian());
+
+const nextWeek = jalali.add(7, 'day');
+const isFree = nextWeek.isHoliday();`,
+    },
+  };
 }
 export default ZenPersianCalendarDoc;

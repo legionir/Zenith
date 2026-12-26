@@ -42,7 +42,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">نحوه استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -58,15 +58,6 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenAppearDoc {
   readonly visible = signal(true);
 
-  readonly htmlExample = `<div zen-appear="zen-fade-in" data-zen-delay="200">
-  محتوای انیمیشن دار
-</div>
-
-<script type="module">
-  import { ZenAppear } from '@zenith/ui-elements/directives/zen-appear';
-  ZenAppear.apply(document.body);
-</script>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-appear', kind: 'Attribute', type: 'string', defaultValue: "'zen-fade-in'", description: 'نام کلاس CSS که هنگام ورود المان به viewport به آن اضافه می‌شود.' },
     { name: 'data-zen-delay', kind: 'Attribute', type: 'string (ms)', defaultValue: 'undefined', description: 'تاخیر شروع انیمیشن بر حسب میلی‌ثانیه روی animationDelay.' },
@@ -81,4 +72,71 @@ export class ZenAppearDoc {
       this.visible.set(true);
     }
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-appear="zen-fade-in" data-zen-delay="200">
+  محتوای انیمیشن دار
+</div>
+
+<script type="module">
+  import { ZenAppear } from '@zenith/ui-elements/directives/zen-appear';
+  ZenAppear.apply(document.body);
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenAppear } from '@zenith/ui-elements/directives/zen-appear';
+
+export function AppearExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenAppear.apply(rootRef.current);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <div zen-appear="zen-fade-in" data-zen-delay="200">محتوای انیمیشن دار</div>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenAppear } from '@zenith/ui-elements/directives/zen-appear';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenAppear.apply(root.value);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <div zen-appear="zen-fade-in" data-zen-delay="200">
+      محتوای انیمیشن دار
+    </div>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-appear="zen-fade-in" data-zen-delay="200">
+  محتوای انیمیشن دار
+</div>
+
+<script type="module">
+  import { ZenAppear } from '@zenith/ui-elements/directives/zen-appear';
+  ZenAppear.apply(document.body);
+</script>`,
+    },
+  };
 }

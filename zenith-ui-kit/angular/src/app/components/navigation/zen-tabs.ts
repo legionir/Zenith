@@ -174,23 +174,82 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">مثال استفاده اعلانی (HTML)</h2>
-        <zen-code-block language="html">
-          &lt;zen-tabs active="general" variant="bordered"&gt;<br>
-          &nbsp;&nbsp;&lt;div slot="tabs"&gt;<br>
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;zen-tab tab="general" icon="settings"&gt;تنظیمات عمومی&lt;/zen-tab&gt;<br>
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;zen-tab tab="security" icon="shield" badge="!"&gt;امنیت حساب&lt;/zen-tab&gt;<br>
-          &nbsp;&nbsp;&lt;/div&gt;<br>
-          <br>
-          &nbsp;&nbsp;&lt;zen-tab-panel tab="general"&gt;<br>
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;پنل تنظیمات عمومی...&lt;/p&gt;<br>
-          &nbsp;&nbsp;&lt;/zen-tab-panel&gt;<br>
-          &nbsp;&nbsp;&lt;zen-tab-panel tab="security"&gt;<br>
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;پنل مربوط به سطح دسترسی‌ها و امنیت...&lt;/p&gt;<br>
-          &nbsp;&nbsp;&lt;/zen-tab-panel&gt;<br>
-          &lt;/zen-tabs&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenTabsSnippets" />
       </div>
     </div>
   `
 })
-export class ZenTabsDoc {}
+export class ZenTabsDoc {
+
+  readonly zenTabsSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-tabs active="general" variant="bordered">
+  <div slot="tabs">
+    <zen-tab tab="general" icon="settings">تنظیمات عمومی</zen-tab>
+    <zen-tab tab="security" icon="shield" badge="!">امنیت حساب</zen-tab>
+  </div>
+
+  <zen-tab-panel tab="general">
+    <p>پنل تنظیمات عمومی...</p>
+  </zen-tab-panel>
+  <zen-tab-panel tab="security">
+    <p>پنل مربوط به سطح دسترسی‌ها و امنیت...</p>
+  </zen-tab-panel>
+</zen-tabs>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenTab, ZenTabPanel, ZenTabs } from '@zenith/ui-react';
+
+export function TabsExample() {
+  return (
+    <ZenTabs active="general" variant="bordered">
+      <div slot="tabs">
+        <ZenTab tab="general" icon="settings">تنظیمات عمومی</ZenTab>
+        <ZenTab tab="security" icon="shield" badge="!">امنیت حساب</ZenTab>
+      </div>
+      <ZenTabPanel tab="general">
+        <p>پنل تنظیمات عمومی...</p>
+      </ZenTabPanel>
+      <ZenTabPanel tab="security">
+        <p>پنل مربوط به سطح دسترسی‌ها و امنیت...</p>
+      </ZenTabPanel>
+    </ZenTabs>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-tabs active="general" variant="bordered">
+  <div slot="tabs">
+    <zen-tab tab="general" icon="settings">تنظیمات عمومی</zen-tab>
+    <zen-tab tab="security" icon="shield" badge="!">امنیت حساب</zen-tab>
+  </div>
+
+  <zen-tab-panel tab="general">
+    <p>پنل تنظیمات عمومی...</p>
+  </zen-tab-panel>
+  <zen-tab-panel tab="security">
+    <p>پنل مربوط به سطح دسترسی‌ها و امنیت...</p>
+  </zen-tab-panel>
+</zen-tabs>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-tabs active="general" variant="bordered">
+  <div slot="tabs">
+    <zen-tab tab="general" icon="settings">تنظیمات عمومی</zen-tab>
+    <zen-tab tab="security" icon="shield" badge="!">امنیت حساب</zen-tab>
+  </div>
+
+  <zen-tab-panel tab="general">
+    <p>پنل تنظیمات عمومی...</p>
+  </zen-tab-panel>
+  <zen-tab-panel tab="security">
+    <p>پنل مربوط به سطح دسترسی‌ها و امنیت...</p>
+  </zen-tab-panel>
+</zen-tabs>`,
+    },
+  };
+}

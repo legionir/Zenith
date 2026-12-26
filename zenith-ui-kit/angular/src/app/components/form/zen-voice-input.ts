@@ -118,14 +118,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <div class="my-8 space-y-4">
         <h2 class="text-lg font-semibold text-slate-100 mb-2">طرز استفاده درون کدهای پلتفرم</h2>
         <div class="p-4 bg-[#121214] border border-[#27272A] rounded-lg">
-          <zen-code-block language="html">
-&lt;zen-voice-input 
-  label="شرح صوتی خرابی سیستم" 
-  lang="fa-IR" 
-  placeholder="لطفاً شرح خرابی را با گفتار بیان کنید..." 
-  required&gt;
-&lt;/zen-voice-input&gt;
-          </zen-code-block>
+          <zen-code-block [snippets]="zenVoiceInputSnippets" />
         </div>
       </div>
 
@@ -145,4 +138,44 @@ export class ZenVoiceInputDoc {
     const el = document.getElementById('playground-voiceinput') as (HTMLElement & { reset?: () => void }) | null;
     el?.reset?.();
   }
+
+  readonly zenVoiceInputSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-voice-input
+  label="شرح صوتی خرابی سیستم"
+  lang="fa-IR"
+  placeholder="لطفاً شرح خرابی را با گفتار بیان کنید..."
+  required>
+</zen-voice-input>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenVoiceInput } from '@zenith/ui-react';
+
+export function VoiceInputExample() {
+  return (
+    <ZenVoiceInput label="شرح صوتی خرابی سیستم" lang="fa-IR" placeholder="لطفاً شرح خرابی را با گفتار بیان کنید..." required />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-voice-input
+  label="شرح صوتی خرابی سیستم"
+  lang="fa-IR"
+  placeholder="لطفاً شرح خرابی را با گفتار بیان کنید..."
+  required>
+</zen-voice-input>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-voice-input
+  label="شرح صوتی خرابی سیستم"
+  lang="fa-IR"
+  placeholder="لطفاً شرح خرابی را با گفتار بیان کنید..."
+  required>
+</zen-voice-input>`,
+    },
+  };
 }

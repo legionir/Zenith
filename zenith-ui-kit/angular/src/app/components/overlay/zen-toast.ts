@@ -46,12 +46,12 @@ import { ZenNotificationManager } from '@zenith/core';
       <!-- Code Documentation -->
       <div class="prose prose-invert prose-slate max-w-none text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه فراخوانی برنامه‌نویسی شده (Programmatic)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <div class="prose prose-invert prose-slate max-w-none text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">روش تعریف تگ اعلامی (Declarative HTML)</h3>
-        <zen-code-block language="html" [code]="htmlExample"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -106,40 +106,6 @@ import { ZenNotificationManager } from '@zenith/core';
   `
 })
 export class ZenToastDoc {
-  tsExample = `
-import { ToastManager } from '@zenith/core';
-
-// متدهای آسان و سریع
-ToastManager.success('تغییرات شما با موفقیت ذخیره شد.');
-ToastManager.error('بروز خطا در برقراری ارتباط با بانک اطلاعاتی.');
-ToastManager.warning('سرعت اینترنت شما برای ادامه عملیات کم است.');
-
-// فراخوانی دستی همراه با کلید عملیات
-ToastManager.show({
-  type: 'success',
-  message: 'فایل با موفقیت حذف شد',
-  duration: 5000,
-  position: 'bottom-start',
-  action: {
-    text: 'بازگردانی',
-    handler: () => {
-      console.log('فایل با موفقیت بازگردانده شد.');
-    }
-  }
-});
-`;
-
-  htmlExample = `
-<!-- حالت تعریف تگ اعلامی در پرونده های بافت صفحه کامپوننت -->
-<zen-toast 
-  id="system-toast" 
-  type="warning" 
-  message="به روزرسانی جدید سیستم آماده نصب است."
-  duration="6000"
-  show-progress
-  closable>
-</zen-toast>
-`;
 
   triggerToast(type: 'success' | 'error' | 'warning' | 'info') {
     const defaultMessages = {
@@ -201,4 +167,151 @@ ToastManager.show({
       });
     }
   }
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ToastManager } from '@zenith/core';
+
+// متدهای آسان و سریع
+ToastManager.success('تغییرات شما با موفقیت ذخیره شد.');
+ToastManager.error('بروز خطا در برقراری ارتباط با بانک اطلاعاتی.');
+ToastManager.warning('سرعت اینترنت شما برای ادامه عملیات کم است.');
+
+// فراخوانی دستی همراه با کلید عملیات
+ToastManager.show({
+  type: 'success',
+  message: 'فایل با موفقیت حذف شد',
+  duration: 5000,
+  position: 'bottom-start',
+  action: {
+    text: 'بازگردانی',
+    handler: () => {
+      console.log('فایل با موفقیت بازگردانده شد.');
+    }
+  }
+});`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ToastManager } from '@zenith/core';
+
+// متدهای آسان و سریع
+ToastManager.success('تغییرات شما با موفقیت ذخیره شد.');
+ToastManager.error('بروز خطا در برقراری ارتباط با بانک اطلاعاتی.');
+ToastManager.warning('سرعت اینترنت شما برای ادامه عملیات کم است.');
+
+// فراخوانی دستی همراه با کلید عملیات
+ToastManager.show({
+  type: 'success',
+  message: 'فایل با موفقیت حذف شد',
+  duration: 5000,
+  position: 'bottom-start',
+  action: {
+    text: 'بازگردانی',
+    handler: () => {
+      console.log('فایل با موفقیت بازگردانده شد.');
+    }
+  }
+});`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ToastManager } from '@zenith/core';
+
+// متدهای آسان و سریع
+ToastManager.success('تغییرات شما با موفقیت ذخیره شد.');
+ToastManager.error('بروز خطا در برقراری ارتباط با بانک اطلاعاتی.');
+ToastManager.warning('سرعت اینترنت شما برای ادامه عملیات کم است.');
+
+// فراخوانی دستی همراه با کلید عملیات
+ToastManager.show({
+  type: 'success',
+  message: 'فایل با موفقیت حذف شد',
+  duration: 5000,
+  position: 'bottom-start',
+  action: {
+    text: 'بازگردانی',
+    handler: () => {
+      console.log('فایل با موفقیت بازگردانده شد.');
+    }
+  }
+});`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ToastManager } from '@zenith/core';
+
+// متدهای آسان و سریع
+ToastManager.success('تغییرات شما با موفقیت ذخیره شد.');
+ToastManager.error('بروز خطا در برقراری ارتباط با بانک اطلاعاتی.');
+ToastManager.warning('سرعت اینترنت شما برای ادامه عملیات کم است.');
+
+// فراخوانی دستی همراه با کلید عملیات
+ToastManager.show({
+  type: 'success',
+  message: 'فایل با موفقیت حذف شد',
+  duration: 5000,
+  position: 'bottom-start',
+  action: {
+    text: 'بازگردانی',
+    handler: () => {
+      console.log('فایل با موفقیت بازگردانده شد.');
+    }
+  }
+});`,
+    },
+  };
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- حالت تعریف تگ اعلامی در پرونده های بافت صفحه کامپوننت -->
+<zen-toast 
+  id="system-toast" 
+  type="warning" 
+  message="به روزرسانی جدید سیستم آماده نصب است."
+  duration="6000"
+  show-progress
+  closable>
+</zen-toast>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenToast } from '@zenith/ui-react';
+
+export function ToastExample() {
+  return (
+    <>
+      {/*  حالت تعریف تگ اعلامی در پرونده های بافت صفحه کامپوننت  */}
+      <ZenToast id="system-toast" type="warning" message="به روزرسانی جدید سیستم آماده نصب است." duration="6000" show-progress closable />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- حالت تعریف تگ اعلامی در پرونده های بافت صفحه کامپوننت -->
+<zen-toast 
+  id="system-toast" 
+  type="warning" 
+  message="به روزرسانی جدید سیستم آماده نصب است."
+  duration="6000"
+  show-progress
+  closable>
+</zen-toast>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- حالت تعریف تگ اعلامی در پرونده های بافت صفحه کامپوننت -->
+<zen-toast 
+  id="system-toast" 
+  type="warning" 
+  message="به روزرسانی جدید سیستم آماده نصب است."
+  duration="6000"
+  show-progress
+  closable>
+</zen-toast>`,
+    },
+  };
 }

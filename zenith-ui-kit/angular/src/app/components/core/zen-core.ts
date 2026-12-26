@@ -19,7 +19,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="coreSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="coreSnippets" />
 
         <div class="bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 rounded-xl p-4 text-sm text-indigo-800 dark:text-indigo-300 mt-6">
           <strong class="font-medium text-indigo-900 dark:text-indigo-200">نکته معماری:</strong> لایه هسته بدون وابستگی به فریم‌ورک ساخته شده و در Angular، وب استاندارد و محیط‌های SSR به صورت یکسان رفتار می‌کند.
@@ -35,14 +35,6 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenCoreDoc {
-  readonly coreSnippet = `import { zenCore, ZenButton } from '@zenith/index';
-
-zenCore.setConfig({
-  theme: 'dark',
-  rtl: true
-});
-
-zenCore.registerElement('zen-button', ZenButton);`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zenCore.setConfig(config)', kind: 'Method', type: 'void', defaultValue: '-', description: 'تنظیم تم، جهت RTL و پیکربندی سراسری در ریشه' },
@@ -50,5 +42,52 @@ zenCore.registerElement('zen-button', ZenButton);`;
     { name: 'zenCore.registerElement(tag, ctor)', kind: 'Method', type: 'void', defaultValue: '-', description: 'ثبت امن Custom Element بدون خطای ثبت تکراری' },
     { name: 'ZenCore.getInstance()', kind: 'Method', type: 'ZenCore', defaultValue: '-', description: 'دریافت نمونه یگانه (Singleton) هسته زنیث' }
   ];
+
+  readonly coreSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { zenCore, ZenButton } from '@zenith/index';
+
+zenCore.setConfig({
+  theme: 'dark',
+  rtl: true
+});
+
+zenCore.registerElement('zen-button', ZenButton);`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { zenCore, ZenButton } from '@zenith/index';
+
+zenCore.setConfig({
+  theme: 'dark',
+  rtl: true
+});
+
+zenCore.registerElement('zen-button', ZenButton);`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { zenCore, ZenButton } from '@zenith/index';
+
+zenCore.setConfig({
+  theme: 'dark',
+  rtl: true
+});
+
+zenCore.registerElement('zen-button', ZenButton);`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { zenCore, ZenButton } from '@zenith/index';
+
+zenCore.setConfig({
+  theme: 'dark',
+  rtl: true
+});
+
+zenCore.registerElement('zen-button', ZenButton);`,
+    },
+  };
 }
 export default ZenCoreDoc;

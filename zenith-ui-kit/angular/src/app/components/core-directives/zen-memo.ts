@@ -20,8 +20,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">مثال کاربردی</h3>
-        <zen-code-block [code]="htmlSnippet" language="html"></zen-code-block>
-        <zen-code-block [code]="tsSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
+        <zen-code-block [snippets]="tsSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -33,18 +33,72 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenMemoDoc {
-  readonly htmlSnippet = `<section zen-memo>
-  <h2>عنوان ثابت</h2>
-  <p>محتوای ایستا بدون تغییر واکنشی.</p>
-</section>`;
-
-  readonly tsSnippet = `import { ZenMemo } from '@zenith/index';
-
-ZenMemo.apply(document.body);`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-memo', kind: 'Attribute', type: 'boolean', defaultValue: 'false', description: 'نشانه‌گذاری زیردرخت DOM به عنوان ایستا برای پرش از به‌روزرسانی‌های مکرر' },
     { name: 'ZenMemo.apply(root)', kind: 'Method', type: 'void', defaultValue: '-', description: 'اعمال نشانه‌گذاری روی المان‌های دارای zen-memo در زیرمجموعه root' }
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<section zen-memo>
+  <h2>عنوان ثابت</h2>
+  <p>محتوای ایستا بدون تغییر واکنشی.</p>
+</section>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `export function MemoExample() {
+  return (
+    <section zen-memo="">
+      <h2>عنوان ثابت</h2>
+      <p>محتوای ایستا بدون تغییر واکنشی.</p>
+    </section>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<section zen-memo>
+  <h2>عنوان ثابت</h2>
+  <p>محتوای ایستا بدون تغییر واکنشی.</p>
+</section>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<section zen-memo>
+  <h2>عنوان ثابت</h2>
+  <p>محتوای ایستا بدون تغییر واکنشی.</p>
+</section>`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenMemo } from '@zenith/index';
+
+ZenMemo.apply(document.body);`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenMemo } from '@zenith/index';
+
+ZenMemo.apply(document.body);`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenMemo } from '@zenith/index';
+
+ZenMemo.apply(document.body);`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenMemo } from '@zenith/index';
+
+ZenMemo.apply(document.body);`,
+    },
+  };
 }
 export default ZenMemoDoc;

@@ -20,7 +20,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="atomSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="atomSnippets" />
 
         <div class="bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 rounded-xl p-4 text-sm text-indigo-800 dark:text-indigo-300 mt-6">
           <strong class="font-medium text-indigo-900 dark:text-indigo-200">الگوی پیشنهادی:</strong> زمانی که مقدار جدید به مقدار قبلی وابسته است از متد <code dir="ltr">counterAtom.update(prev => prev + 1)</code> استفاده کنید.
@@ -36,7 +36,19 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenAtomDoc {
-  readonly atomSnippet = `import { atom } from '@zenith/index';
+
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'atom<T>(initialValue, options?)', kind: 'Method', type: 'Atom<T>', defaultValue: '-', description: 'ایجاد یک اتم جدید با مقدار اولیه و پشتیبانی اختیاری از persistence' },
+    { name: 'atom.get()', kind: 'Method', type: 'T', defaultValue: '-', description: 'خواندن مقدار فعلی اتم' },
+    { name: 'atom.set(value)', kind: 'Method', type: 'void', defaultValue: '-', description: 'تنظیم مقدار جدید و اطلاع‌رسانی در صورت تغییر' },
+    { name: 'atom.update(fn)', kind: 'Method', type: 'void', defaultValue: '-', description: 'به‌روزرسانی مقدار بر پایه مقدار قبلی' },
+    { name: 'atom.subscribe(listener)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'ثبت شنونده تغییر و دریافت تابع لغو اشتراک' }
+  ];
+
+  readonly atomSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { atom } from '@zenith/index';
 
 export const counterAtom = atom(0);
 
@@ -47,14 +59,53 @@ counterAtom.update((prev) => prev + 1);
 const unsubscribe = counterAtom.subscribe((newValue) => {
   console.log('Value changed:', newValue);
 });
-unsubscribe();`;
+unsubscribe();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { atom } from '@zenith/index';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'atom<T>(initialValue, options?)', kind: 'Method', type: 'Atom<T>', defaultValue: '-', description: 'ایجاد یک اتم جدید با مقدار اولیه و پشتیبانی اختیاری از persistence' },
-    { name: 'atom.get()', kind: 'Method', type: 'T', defaultValue: '-', description: 'خواندن مقدار فعلی اتم' },
-    { name: 'atom.set(value)', kind: 'Method', type: 'void', defaultValue: '-', description: 'تنظیم مقدار جدید و اطلاع‌رسانی در صورت تغییر' },
-    { name: 'atom.update(fn)', kind: 'Method', type: 'void', defaultValue: '-', description: 'به‌روزرسانی مقدار بر پایه مقدار قبلی' },
-    { name: 'atom.subscribe(listener)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'ثبت شنونده تغییر و دریافت تابع لغو اشتراک' }
-  ];
+export const counterAtom = atom(0);
+
+console.log(counterAtom.get()); // 0
+counterAtom.set(10);
+counterAtom.update((prev) => prev + 1);
+
+const unsubscribe = counterAtom.subscribe((newValue) => {
+  console.log('Value changed:', newValue);
+});
+unsubscribe();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { atom } from '@zenith/index';
+
+export const counterAtom = atom(0);
+
+console.log(counterAtom.get()); // 0
+counterAtom.set(10);
+counterAtom.update((prev) => prev + 1);
+
+const unsubscribe = counterAtom.subscribe((newValue) => {
+  console.log('Value changed:', newValue);
+});
+unsubscribe();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { atom } from '@zenith/index';
+
+export const counterAtom = atom(0);
+
+console.log(counterAtom.get()); // 0
+counterAtom.set(10);
+counterAtom.update((prev) => prev + 1);
+
+const unsubscribe = counterAtom.subscribe((newValue) => {
+  console.log('Value changed:', newValue);
+});
+unsubscribe();`,
+    },
+  };
 }
 export default ZenAtomDoc;

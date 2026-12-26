@@ -60,12 +60,12 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
       <!-- Docs Code -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه تولتیپ ساده</h3>
-        <zen-code-block language="html" [code]="simpleTooltipExample"></zen-code-block>
+        <zen-code-block [snippets]="simpleTooltipSnippets" />
       </div>
 
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">تولتیپ کلیکی با محتوای HTML</h3>
-        <zen-code-block language="html" [code]="htmlTooltipExample"></zen-code-block>
+        <zen-code-block [snippets]="htmlTooltipSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -110,17 +110,56 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   `
 })
 export class ZenTooltipDoc {
-  simpleTooltipExample = `
-<!-- تولتیپ ساده متنی بالای دکمه -->
+
+  readonly simpleTooltipSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- تولتیپ ساده متنی بالای دکمه -->
 <zen-tooltip content="ذخیره تغییرات (Ctrl+S)" position="top">
   <button class="p-2 bg-indigo-650 text-white rounded">
     ذخیره اطلاعات
   </button>
-</zen-tooltip>
-`;
+</zen-tooltip>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenTooltip } from '@zenith/ui-react';
 
-  htmlTooltipExample = `
-<!-- تولتیپ با محتوای HTML اسلات که با کلیک باز می شود -->
+export function TooltipExample() {
+  return (
+    <>
+      {/*  تولتیپ ساده متنی بالای دکمه  */}
+      <ZenTooltip content="ذخیره تغییرات (Ctrl+S)" position="top">
+        <button className="p-2 bg-indigo-650 text-white rounded">ذخیره اطلاعات</button>
+      </ZenTooltip>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- تولتیپ ساده متنی بالای دکمه -->
+<zen-tooltip content="ذخیره تغییرات (Ctrl+S)" position="top">
+  <button class="p-2 bg-indigo-650 text-white rounded">
+    ذخیره اطلاعات
+  </button>
+</zen-tooltip>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- تولتیپ ساده متنی بالای دکمه -->
+<zen-tooltip content="ذخیره تغییرات (Ctrl+S)" position="top">
+  <button class="p-2 bg-indigo-650 text-white rounded">
+    ذخیره اطلاعات
+  </button>
+</zen-tooltip>`,
+    },
+  };
+
+  readonly htmlTooltipSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- تولتیپ با محتوای HTML اسلات که با کلیک باز می شود -->
 <zen-tooltip position="bottom" trigger="click">
   <button class="px-4 py-2 bg-stone-700 text-white rounded">
     بیشتر بدانید
@@ -129,6 +168,52 @@ export class ZenTooltipDoc {
     <p class="font-bold text-amber-400">راهنما</p>
     <p class="text-xs text-slate-300 mt-1">این عملیات غیر قابل بازگشت است.</p>
   </div>
-</zen-tooltip>
-`;
+</zen-tooltip>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenTooltip } from '@zenith/ui-react';
+
+export function TooltipExample2() {
+  return (
+    <>
+      {/*  تولتیپ با محتوای HTML اسلات که با کلیک باز می شود  */}
+      <ZenTooltip position="bottom" trigger="click">
+        <button className="px-4 py-2 bg-stone-700 text-white rounded">بیشتر بدانید</button>
+        <div slot="content" className="p-2 text-right">
+          <p className="font-bold text-amber-400">راهنما</p>
+          <p className="text-xs text-slate-300 mt-1">این عملیات غیر قابل بازگشت است.</p>
+        </div>
+      </ZenTooltip>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- تولتیپ با محتوای HTML اسلات که با کلیک باز می شود -->
+<zen-tooltip position="bottom" trigger="click">
+  <button class="px-4 py-2 bg-stone-700 text-white rounded">
+    بیشتر بدانید
+  </button>
+  <div slot="content" class="p-2 text-right">
+    <p class="font-bold text-amber-400">راهنما</p>
+    <p class="text-xs text-slate-300 mt-1">این عملیات غیر قابل بازگشت است.</p>
+  </div>
+</zen-tooltip>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- تولتیپ با محتوای HTML اسلات که با کلیک باز می شود -->
+<zen-tooltip position="bottom" trigger="click">
+  <button class="px-4 py-2 bg-stone-700 text-white rounded">
+    بیشتر بدانید
+  </button>
+  <div slot="content" class="p-2 text-right">
+    <p class="font-bold text-amber-400">راهنما</p>
+    <p class="text-xs text-slate-300 mt-1">این عملیات غیر قابل بازگشت است.</p>
+  </div>
+</zen-tooltip>`,
+    },
+  };
 }

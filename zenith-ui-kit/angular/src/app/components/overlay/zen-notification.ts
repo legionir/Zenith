@@ -33,12 +33,12 @@ import { ZenNotificationManager } from '@zenith/core';
       <!-- Docs Code -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد فراخوانی برنامه‌نویسی شده (Programmatic)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه اعلامی (HTML Tag)</h3>
-        <zen-code-block language="html" [code]="htmlExample"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -98,35 +98,6 @@ import { ZenNotificationManager } from '@zenith/core';
   `
 })
 export class ZenNotificationDoc {
-  tsExample = `
-import { NotificationManager } from '@zenith/core';
-
-// نمایش اعلان همراه با دکمه اقدام
-NotificationManager.show({
-  title: 'پیام از طرف علی کریمی',
-  message: 'سلام، پروژه‌ای که صحبت کردیم آماده بررسی است.',
-  avatar: 'https://picsum.photos/seed/user/100/100',
-  icon: 'chat',
-  duration: 6000,
-  position: 'top-right',
-  actionText: 'مشاهده گفتگو',
-  onAction: () => {
-    console.log('انتقال به پیام‌ها...');
-  }
-});
-`;
-
-  htmlExample = `
-<zen-notification
-  id="system-notif"
-  title="به‌روزرسانی امنیتی"
-  message="سشن کاربری شما رو به پایان است لطفا وارد سیستم شوید."
-  icon="security"
-  duration="0"
-  position="top-left"
-  action-text="ورود مجدد">
-</zen-notification>
-`;
 
   triggerAvatarNotification() {
     const globalWindow = window as unknown as {
@@ -184,4 +155,128 @@ NotificationManager.show({
       });
     }
   }
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { NotificationManager } from '@zenith/core';
+
+// نمایش اعلان همراه با دکمه اقدام
+NotificationManager.show({
+  title: 'پیام از طرف علی کریمی',
+  message: 'سلام، پروژه‌ای که صحبت کردیم آماده بررسی است.',
+  avatar: 'https://picsum.photos/seed/user/100/100',
+  icon: 'chat',
+  duration: 6000,
+  position: 'top-right',
+  actionText: 'مشاهده گفتگو',
+  onAction: () => {
+    console.log('انتقال به پیام‌ها...');
+  }
+});`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { NotificationManager } from '@zenith/core';
+
+// نمایش اعلان همراه با دکمه اقدام
+NotificationManager.show({
+  title: 'پیام از طرف علی کریمی',
+  message: 'سلام، پروژه‌ای که صحبت کردیم آماده بررسی است.',
+  avatar: 'https://picsum.photos/seed/user/100/100',
+  icon: 'chat',
+  duration: 6000,
+  position: 'top-right',
+  actionText: 'مشاهده گفتگو',
+  onAction: () => {
+    console.log('انتقال به پیام‌ها...');
+  }
+});`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { NotificationManager } from '@zenith/core';
+
+// نمایش اعلان همراه با دکمه اقدام
+NotificationManager.show({
+  title: 'پیام از طرف علی کریمی',
+  message: 'سلام، پروژه‌ای که صحبت کردیم آماده بررسی است.',
+  avatar: 'https://picsum.photos/seed/user/100/100',
+  icon: 'chat',
+  duration: 6000,
+  position: 'top-right',
+  actionText: 'مشاهده گفتگو',
+  onAction: () => {
+    console.log('انتقال به پیام‌ها...');
+  }
+});`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { NotificationManager } from '@zenith/core';
+
+// نمایش اعلان همراه با دکمه اقدام
+NotificationManager.show({
+  title: 'پیام از طرف علی کریمی',
+  message: 'سلام، پروژه‌ای که صحبت کردیم آماده بررسی است.',
+  avatar: 'https://picsum.photos/seed/user/100/100',
+  icon: 'chat',
+  duration: 6000,
+  position: 'top-right',
+  actionText: 'مشاهده گفتگو',
+  onAction: () => {
+    console.log('انتقال به پیام‌ها...');
+  }
+});`,
+    },
+  };
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-notification
+  id="system-notif"
+  title="به‌روزرسانی امنیتی"
+  message="سشن کاربری شما رو به پایان است لطفا وارد سیستم شوید."
+  icon="security"
+  duration="0"
+  position="top-left"
+  action-text="ورود مجدد">
+</zen-notification>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenNotification } from '@zenith/ui-react';
+
+export function NotificationExample() {
+  return (
+    <ZenNotification id="system-notif" title="به‌روزرسانی امنیتی" message="سشن کاربری شما رو به پایان است لطفا وارد سیستم شوید." icon="security" duration="0" position="top-left" action-text="ورود مجدد" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-notification
+  id="system-notif"
+  title="به‌روزرسانی امنیتی"
+  message="سشن کاربری شما رو به پایان است لطفا وارد سیستم شوید."
+  icon="security"
+  duration="0"
+  position="top-left"
+  action-text="ورود مجدد">
+</zen-notification>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-notification
+  id="system-notif"
+  title="به‌روزرسانی امنیتی"
+  message="سشن کاربری شما رو به پایان است لطفا وارد سیستم شوید."
+  icon="security"
+  duration="0"
+  position="top-left"
+  action-text="ورود مجدد">
+</zen-notification>`,
+    },
+  };
 }

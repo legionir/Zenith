@@ -46,7 +46,7 @@ export interface ZenDataTableElement extends HTMLElement {
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="codeExample"></zen-code-block>
+        <zen-code-block [snippets]="codeSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -62,32 +62,6 @@ export interface ZenDataTableElement extends HTMLElement {
 export class ZenDataTableDoc implements AfterViewInit {
   private readonly platformId = inject(PLATFORM_ID);
   readonly selectedCount = signal(0);
-
-  readonly codeExample = `<zen-data-table
-  id="orders-table"
-  searchable
-  sortable
-  selectable
-  pagination
-  page-size="10"
-  striped
-  sticky-header>
-</zen-data-table>
-
-<script type="module">
-  const table = document.getElementById('orders-table');
-  table.columns = [
-    { key: 'id', label: 'شماره', sortable: true, width: '80px' },
-    { key: 'customer', label: 'مشتری', sortable: true },
-    { key: 'amount', label: 'مبلغ', sortable: true, align: 'left' },
-    { key: 'status', label: 'وضعیت', align: 'center' }
-  ];
-  table.data = [
-    { id: 1, customer: 'محمد علیزاده', amount: 1250000, status: 'پرداخت شده' },
-    { id: 2, customer: 'سارا رضایی', amount: 450000, status: 'در انتظار پرداخت' }
-  ];
-  table.addEventListener('zen-row-select', (e) => console.log(e.detail.selected));
-</script>`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'searchable', kind: 'Attribute', type: 'boolean attribute', defaultValue: 'false', description: 'نمایش باکس جستجوی آنی روی ردیف‌های جدول.' },
@@ -142,4 +116,155 @@ export class ZenDataTableDoc implements AfterViewInit {
       }
     }, 100);
   }
+
+  readonly codeSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, afterNextRender, viewChild } from '@angular/core';
+
+interface ZenDataTableElement extends HTMLElement {
+  columns: Array<{ key: string; label: string; sortable?: boolean; width?: string; align?: string }>;
+  data: Array<Record<string, unknown>>;
+}
+
+@Component({
+  selector: 'app-orders-table',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: \`
+    <zen-data-table
+      #table
+      searchable
+      sortable
+      selectable
+      pagination
+      page-size="10"
+      striped
+      sticky-header>
+    </zen-data-table>
+  \`,
+})
+export class OrdersTableComponent {
+  private readonly table = viewChild.required<ElementRef<ZenDataTableElement>>('table');
+
+  constructor() {
+    afterNextRender(() => {
+      const el = this.table().nativeElement;
+      el.columns = [
+        { key: 'id', label: 'شماره', sortable: true, width: '80px' },
+        { key: 'customer', label: 'مشتری', sortable: true },
+        { key: 'amount', label: 'مبلغ', sortable: true, align: 'left' },
+        { key: 'status', label: 'وضعیت', align: 'center' }
+      ];
+      el.data = [
+        { id: 1, customer: 'محمد علیزاده', amount: 1250000, status: 'پرداخت شده' },
+        { id: 2, customer: 'سارا رضایی', amount: 450000, status: 'در انتظار پرداخت' }
+      ];
+      el.addEventListener('zen-row-select', (event) => {
+        console.log((event as CustomEvent<{ selected: unknown[] }>).detail.selected);
+      });
+    });
+  }
+}`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenDataTable } from '@zenith/ui-react';
+
+const columns = [
+  { key: 'id', label: 'شماره', sortable: true, width: '80px' },
+  { key: 'customer', label: 'مشتری', sortable: true },
+  { key: 'amount', label: 'مبلغ', sortable: true, align: 'left' },
+  { key: 'status', label: 'وضعیت', align: 'center' }
+];
+
+const data = [
+  { id: 1, customer: 'محمد علیزاده', amount: 1250000, status: 'پرداخت شده' },
+  { id: 2, customer: 'سارا رضایی', amount: 450000, status: 'در انتظار پرداخت' }
+];
+
+export function OrdersTableExample() {
+  return (
+    <ZenDataTable
+      id="orders-table"
+      searchable
+      sortable
+      selectable
+      pagination
+      pageSize="10"
+      striped
+      stickyHeader
+      columns={columns}
+      data={data}
+      onZenRowSelect={(event) =>
+        console.log((event as CustomEvent<{ selected: unknown[] }>).detail.selected)
+      }
+    />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+const columns = [
+  { key: 'id', label: 'شماره', sortable: true, width: '80px' },
+  { key: 'customer', label: 'مشتری', sortable: true },
+  { key: 'amount', label: 'مبلغ', sortable: true, align: 'left' },
+  { key: 'status', label: 'وضعیت', align: 'center' }
+];
+
+const data = [
+  { id: 1, customer: 'محمد علیزاده', amount: 1250000, status: 'پرداخت شده' },
+  { id: 2, customer: 'سارا رضایی', amount: 450000, status: 'در انتظار پرداخت' }
+];
+
+function onRowSelect(event: Event) {
+  console.log((event as CustomEvent<{ selected: unknown[] }>).detail.selected);
+}
+</script>
+
+<template>
+  <zen-data-table
+    :columns="columns"
+    :data="data"
+    searchable
+    sortable
+    selectable
+    pagination
+    page-size="10"
+    striped
+    sticky-header
+    @zen-row-select="onRowSelect">
+  </zen-data-table>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-data-table
+  id="orders-table"
+  searchable
+  sortable
+  selectable
+  pagination
+  page-size="10"
+  striped
+  sticky-header>
+</zen-data-table>
+
+<script type="module">
+  const table = document.getElementById('orders-table');
+  table.columns = [
+    { key: 'id', label: 'شماره', sortable: true, width: '80px' },
+    { key: 'customer', label: 'مشتری', sortable: true },
+    { key: 'amount', label: 'مبلغ', sortable: true, align: 'left' },
+    { key: 'status', label: 'وضعیت', align: 'center' }
+  ];
+  table.data = [
+    { id: 1, customer: 'محمد علیزاده', amount: 1250000, status: 'پرداخت شده' },
+    { id: 2, customer: 'سارا رضایی', amount: 450000, status: 'در انتظار پرداخت' }
+  ];
+  table.addEventListener('zen-row-select', (e) => console.log(e.detail.selected));
+</script>`,
+    },
+  };
 }

@@ -147,7 +147,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">مثال اعلانی ساده (HTML)</h2>
-        <zen-code-block language="html" [code]="htmlSnippet"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <zen-doc-notes
@@ -159,7 +159,6 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   `
 })
 export class ZenPinInputDoc {
-  readonly htmlSnippet = `<zen-pin-input length="4" mask="true"></zen-pin-input>`;
   pinValue = signal('');
   isComplete = signal(false);
   isMasked = signal(true);
@@ -187,4 +186,29 @@ export class ZenPinInputDoc {
     const element = document.getElementById('sh-pin') as (HTMLElement & { reset?: () => void }) | null;
     element?.reset?.();
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-pin-input length="4" mask="true"></zen-pin-input>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenPinInput } from '@zenith/ui-react';
+
+export function PinInputExample() {
+  return (
+    <ZenPinInput length="4" mask="true" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-pin-input length="4" mask="true"></zen-pin-input>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-pin-input length="4" mask="true"></zen-pin-input>`,
+    },
+  };
 }

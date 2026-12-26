@@ -130,7 +130,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           <mat-icon class="text-sm text-indigo-400">code</mat-icon>
           تنظیمات توکن در فایل استایل پایه
         </h3>
-        <zen-code-block [code]="snippet" language="css"></zen-code-block>
+        <zen-code-block [snippets]="snippets" />
       </div>
 
       <zen-doc-api-table title="جدول توکن‌های انیمیشن و زمان‌بندی (CSS Tokens)" [rows]="apiRows" />
@@ -170,7 +170,24 @@ export class ZenAnimationsDoc {
     { name: '--zen-ease-bounce', label: 'جهش بانس در مقصد (Bounce)', formula: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)' }
   ];
 
-  snippet = `:root {
+  triggerAnimation() {
+    this.boxTriggered.set(!this.boxTriggered());
+  }
+
+  setEasing(event: Event) {
+    const target = event.target as HTMLSelectElement;
+    this.selectedEasing.set(target.value);
+  }
+
+  setDuration(event: Event) {
+    const target = event.target as HTMLSelectElement;
+    this.selectedDuration.set(target.value);
+  }
+
+  readonly snippets = {
+    angular: {
+      language: 'css',
+      code: `:root {
   --zen-duration-fast:    150ms;
   --zen-duration-normal:  250ms;
   --zen-duration-slow:    400ms;
@@ -190,20 +207,80 @@ export class ZenAnimationsDoc {
     --zen-duration-slow:   0ms;
     --zen-duration-slower: 0ms;
   }
-}`;
+}`,
+    },
+    react: {
+      language: 'css',
+      code: `:root {
+  --zen-duration-fast:    150ms;
+  --zen-duration-normal:  250ms;
+  --zen-duration-slow:    400ms;
+  --zen-duration-slower:  600ms;
 
-  triggerAnimation() {
-    this.boxTriggered.set(!this.boxTriggered());
-  }
+  --zen-ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --zen-ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --zen-ease-in-out:  cubic-bezier(0.4, 0, 0.2, 1);
+  --zen-ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --zen-ease-bounce:  cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
 
-  setEasing(event: Event) {
-    const target = event.target as HTMLSelectElement;
-    this.selectedEasing.set(target.value);
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --zen-duration-fast:   0ms;
+    --zen-duration-normal: 0ms;
+    --zen-duration-slow:   0ms;
+    --zen-duration-slower: 0ms;
   }
+}`,
+    },
+    vue: {
+      language: 'css',
+      code: `:root {
+  --zen-duration-fast:    150ms;
+  --zen-duration-normal:  250ms;
+  --zen-duration-slow:    400ms;
+  --zen-duration-slower:  600ms;
 
-  setDuration(event: Event) {
-    const target = event.target as HTMLSelectElement;
-    this.selectedDuration.set(target.value);
+  --zen-ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --zen-ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --zen-ease-in-out:  cubic-bezier(0.4, 0, 0.2, 1);
+  --zen-ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --zen-ease-bounce:  cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --zen-duration-fast:   0ms;
+    --zen-duration-normal: 0ms;
+    --zen-duration-slow:   0ms;
+    --zen-duration-slower: 0ms;
   }
+}`,
+    },
+    vanilla: {
+      language: 'css',
+      code: `:root {
+  --zen-duration-fast:    150ms;
+  --zen-duration-normal:  250ms;
+  --zen-duration-slow:    400ms;
+  --zen-duration-slower:  600ms;
+
+  --zen-ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --zen-ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --zen-ease-in-out:  cubic-bezier(0.4, 0, 0.2, 1);
+  --zen-ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --zen-ease-bounce:  cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --zen-duration-fast:   0ms;
+    --zen-duration-normal: 0ms;
+    --zen-duration-slow:   0ms;
+    --zen-duration-slower: 0ms;
+  }
+}`,
+    },
+  };
 }
 export default ZenAnimationsDoc;

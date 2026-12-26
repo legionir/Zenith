@@ -114,7 +114,7 @@ import { ZenDevPanel, ZenDevRegistry } from '@zenith/index';
               کافیست در فایل اصلی راه‌اندازی مروگر (مانند <code class="text-pink-400 font-mono">main.ts</code>) یا در فاز اولیه ماژول مربوطه، متد <code class="text-pink-400 font-mono">ZenDevPanel.init</code> را صدا بزنید تا در محیط توسعه فعال شود.
             </p>
 
-            <zen-code-block [code]="cheatCode" language="typescript"></zen-code-block>
+            <zen-code-block [snippets]="cheatSnippets" />
           </div>
 
           <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6">
@@ -137,15 +137,6 @@ import { ZenDevPanel, ZenDevRegistry } from '@zenith/index';
   styles: []
 })
 export class ZenDevPanelDoc implements OnInit {
-  cheatCode = `import { ZenDevPanel } from '@zenith/dev';
-
-/**
- * پیکربندی مجزای پنل مانیتورینگ
- */
-ZenDevPanel.init({
-  position: 'bottom-right',
-  tabs: ['state', 'events', 'network', 'performance', 'a11y']
-});`;
 
   ngOnInit() {
     // Initialize the ZenDevPanel live so they can instantly see and use it!
@@ -178,5 +169,56 @@ ZenDevPanel.init({
     if (!name) return;
     ZenDevRegistry.logPerformance(name, Math.random() * 45 + 5);
   }
+
+  readonly cheatSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenDevPanel } from '@zenith/dev';
+
+/**
+ * پیکربندی مجزای پنل مانیتورینگ
+ */
+ZenDevPanel.init({
+  position: 'bottom-right',
+  tabs: ['state', 'events', 'network', 'performance', 'a11y']
+});`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenDevPanel } from '@zenith/dev';
+
+/**
+ * پیکربندی مجزای پنل مانیتورینگ
+ */
+ZenDevPanel.init({
+  position: 'bottom-right',
+  tabs: ['state', 'events', 'network', 'performance', 'a11y']
+});`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenDevPanel } from '@zenith/dev';
+
+/**
+ * پیکربندی مجزای پنل مانیتورینگ
+ */
+ZenDevPanel.init({
+  position: 'bottom-right',
+  tabs: ['state', 'events', 'network', 'performance', 'a11y']
+});`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenDevPanel } from '@zenith/dev';
+
+/**
+ * پیکربندی مجزای پنل مانیتورینگ
+ */
+ZenDevPanel.init({
+  position: 'bottom-right',
+  tabs: ['state', 'events', 'network', 'performance', 'a11y']
+});`,
+    },
+  };
 }
 export default ZenDevPanelDoc;

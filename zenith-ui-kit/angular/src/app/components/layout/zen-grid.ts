@@ -46,7 +46,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -62,13 +62,6 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenGridDoc {
   readonly splitMode = signal(false);
 
-  readonly htmlExample = `<zen-grid container="true">
-  <zen-row gap="1rem" align="center" justify="space-between">
-    <zen-col span="8">محتوای اصلی</zen-col>
-    <zen-col span="4">نوار کناری</zen-col>
-  </zen-row>
-</zen-grid>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'container (zen-grid)', kind: 'Attribute', type: 'boolean attribute', defaultValue: 'false', description: 'محدودسازی عرض حداکثر و وسط‌چین کردن گرید.' },
     { name: 'gap (zen-row)', kind: 'Attribute', type: 'CSS length', defaultValue: "'1rem'", description: 'فاصله افقی و عمودی بین ستون‌ها.' },
@@ -76,4 +69,49 @@ export class ZenGridDoc {
     { name: 'justify (zen-row)', kind: 'Attribute', type: 'CSS justify-content', defaultValue: "'flex-start'", description: 'ترازبندی افقی ستون‌ها درون ردیف.' },
     { name: 'span (zen-col)', kind: 'Attribute', type: 'number (1-12)', defaultValue: "'12'", description: 'تعداد ستون‌های اشغال‌شده از مجموع ۱۲ ستون.' },
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-grid container="true">
+  <zen-row gap="1rem" align="center" justify="space-between">
+    <zen-col span="8">محتوای اصلی</zen-col>
+    <zen-col span="4">نوار کناری</zen-col>
+  </zen-row>
+</zen-grid>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenCol, ZenGrid, ZenRow } from '@zenith/ui-react';
+
+export function GridExample() {
+  return (
+    <ZenGrid container="true">
+      <ZenRow gap="1rem" align="center" justify="space-between">
+        <ZenCol span="8">محتوای اصلی</ZenCol>
+        <ZenCol span="4">نوار کناری</ZenCol>
+      </ZenRow>
+    </ZenGrid>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-grid container="true">
+  <zen-row gap="1rem" align="center" justify="space-between">
+    <zen-col span="8">محتوای اصلی</zen-col>
+    <zen-col span="4">نوار کناری</zen-col>
+  </zen-row>
+</zen-grid>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-grid container="true">
+  <zen-row gap="1rem" align="center" justify="space-between">
+    <zen-col span="8">محتوای اصلی</zen-col>
+    <zen-col span="4">نوار کناری</zen-col>
+  </zen-row>
+</zen-grid>`,
+    },
+  };
 }

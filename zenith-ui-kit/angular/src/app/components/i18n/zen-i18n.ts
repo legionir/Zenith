@@ -105,7 +105,7 @@ import { ZenTDirective } from '@zenith/angular';
               <mat-icon class="text-sm text-indigo-500 dark:text-indigo-400">code</mat-icon>
               راهنمای استفاده و راه‌اندازی (ZenI18n)
             </h3>
-            <zen-code-block [code]="initCode" language="typescript"></zen-code-block>
+            <zen-code-block [snippets]="initSnippets" />
           </div>
 
           <div class="bg-white dark:bg-[#18181b]/40 border border-slate-200 dark:border-[#27272A] rounded-2xl p-6">
@@ -113,7 +113,7 @@ import { ZenTDirective } from '@zenith/angular';
               <mat-icon class="text-sm text-indigo-500 dark:text-indigo-400">integration_instructions</mat-icon>
               کدهای الگو در کامپوننت انگولار
             </h3>
-            <zen-code-block [code]="angularHtmlCode" language="html"></zen-code-block>
+            <zen-code-block [snippets]="angularHtmlSnippets" />
           </div>
         </div>
       </div>
@@ -154,19 +154,6 @@ export class ZenI18nDoc implements OnInit {
     { name: '[zen-t]', kind: 'API', type: 'Angular Directive', defaultValue: '-', description: 'دایرکتیو مستقیم انگولار برای بایند خودکار متن ترجمه در قالب' }
   ];
 
-  readonly initCode = `import { ZenI18n } from '@zenith/index';
-
-await ZenI18n.init({ locale: 'fa', fallback: 'en', lazy: true });
-
-ZenI18n.load('fa', {
-  'welcome': 'خوش آمدید',
-  'user.greeting': 'سلام {{name}} عزیز',
-  'cart.items': 'شما {{count}} آیتم دارید'
-});`;
-
-  readonly angularHtmlCode = `<span zen-t="welcome"></span>
-<span zen-t="user.greeting" [zen-t-name]="userName()"></span>`;
-
   constructor() {
     effect(() => {
       ZenI18n.setLocale(this.currentLang());
@@ -202,5 +189,110 @@ ZenI18n.load('fa', {
     const value = parseInt((event.target as HTMLInputElement).value, 10);
     this.itemQuantity.set(isNaN(value) ? 3 : value);
   }
+
+  readonly initSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenI18n } from '@zenith/index';
+
+await ZenI18n.init({ locale: 'fa', fallback: 'en', lazy: true });
+
+ZenI18n.load('fa', {
+  'welcome': 'خوش آمدید',
+  'user.greeting': 'سلام {{name}} عزیز',
+  'cart.items': 'شما {{count}} آیتم دارید'
+});`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenI18n } from '@zenith/index';
+
+await ZenI18n.init({ locale: 'fa', fallback: 'en', lazy: true });
+
+ZenI18n.load('fa', {
+  'welcome': 'خوش آمدید',
+  'user.greeting': 'سلام {{name}} عزیز',
+  'cart.items': 'شما {{count}} آیتم دارید'
+});`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenI18n } from '@zenith/index';
+
+await ZenI18n.init({ locale: 'fa', fallback: 'en', lazy: true });
+
+ZenI18n.load('fa', {
+  'welcome': 'خوش آمدید',
+  'user.greeting': 'سلام {{name}} عزیز',
+  'cart.items': 'شما {{count}} آیتم دارید'
+});`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenI18n } from '@zenith/index';
+
+await ZenI18n.init({ locale: 'fa', fallback: 'en', lazy: true });
+
+ZenI18n.load('fa', {
+  'welcome': 'خوش آمدید',
+  'user.greeting': 'سلام {{name}} عزیز',
+  'cart.items': 'شما {{count}} آیتم دارید'
+});`,
+    },
+  };
+
+  readonly angularHtmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<span zen-t="welcome"></span>
+<span zen-t="user.greeting" [zen-t-name]="userName()"></span>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useZenEvent } from '@zenith/ui-react';
+import { ZenI18n } from '@zenith/ui-elements';
+
+export function WelcomeMessage({ userName }: { userName: string }) {
+  useZenEvent('zen:locale-change', () => undefined);
+
+  return (
+    <>
+      <span>{ZenI18n.t('welcome')}</span>
+      <span>{ZenI18n.t('user.greeting', { name: userName })}</span>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { computed } from 'vue';
+import { ZenI18n } from '@zenith/ui-elements';
+
+const props = defineProps<{ userName: string }>();
+
+const welcome = computed(() => ZenI18n.t('welcome'));
+const greeting = computed(() => ZenI18n.t('user.greeting', { name: props.userName }));
+</script>
+
+<template>
+  <span>{{ welcome }}</span>
+  <span>{{ greeting }}</span>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<span id="welcome"></span>
+<span id="greeting"></span>
+
+<script type="module">
+  import { ZenI18n } from '@zenith/ui-elements';
+
+  const userName = 'زهرا';
+  document.getElementById('welcome').textContent = ZenI18n.t('welcome');
+  document.getElementById('greeting').textContent = ZenI18n.t('user.greeting', { name: userName });
+</script>`,
+    },
+  };
 }
 export default ZenI18nDoc;

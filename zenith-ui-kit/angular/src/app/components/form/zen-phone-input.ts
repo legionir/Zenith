@@ -149,9 +149,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">مثال استفاده اعلانی ساده (HTML)</h2>
-        <zen-code-block language="html">
-          &lt;zen-phone-input label="شماره همراه" required&gt;&lt;/zen-phone-input&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenPhoneInputSnippets" />
       </div>
     </div>
   `
@@ -174,4 +172,29 @@ export class ZenPhoneInputDoc {
     const el = document.getElementById('playground-phone') as (HTMLElement & { reset?: () => void }) | null;
     el?.reset?.();
   }
+
+  readonly zenPhoneInputSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-phone-input label="شماره همراه" required></zen-phone-input>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenPhoneInput } from '@zenith/ui-react';
+
+export function PhoneInputExample() {
+  return (
+    <ZenPhoneInput label="شماره همراه" required />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-phone-input label="شماره همراه" required></zen-phone-input>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-phone-input label="شماره همراه" required></zen-phone-input>`,
+    },
+  };
 }

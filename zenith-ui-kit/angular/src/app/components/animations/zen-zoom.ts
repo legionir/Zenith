@@ -42,7 +42,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -59,15 +59,69 @@ export class ZenZoomDoc {
   readonly zoomed = signal(false);
   readonly factor = signal(1.08);
 
-  readonly htmlExample = `<img src="banner.webp" alt="بنر محصول" zen-zoom="1.1" />
-
-<script type="module">
-  import { ZenZoom } from '@zenith/ui-elements/directives/zen-zoom';
-  ZenZoom.apply(document.body);
-</script>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-zoom', kind: 'Attribute', type: 'number (string)', defaultValue: "'1.1'", description: 'ضریب بزرگنمایی المان هنگام قرار گرفتن ماوس روی آن.' },
     { name: 'ZenZoom.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'اتصال transition و رویدادهای بزرگنمایی به تمام المان‌های [zen-zoom].' },
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<img src="banner.webp" alt="بنر محصول" zen-zoom="1.1" />
+
+<script type="module">
+  import { ZenZoom } from '@zenith/ui-elements/directives/zen-zoom';
+  ZenZoom.apply(document.body);
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenZoom } from '@zenith/ui-elements/directives/zen-zoom';
+
+export function ZoomExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenZoom.apply(rootRef.current);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <img src="banner.webp" alt="بنر محصول" zen-zoom="1.1" />
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenZoom } from '@zenith/ui-elements/directives/zen-zoom';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenZoom.apply(root.value);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <img src="banner.webp" alt="بنر محصول" zen-zoom="1.1" />
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<img src="banner.webp" alt="بنر محصول" zen-zoom="1.1" />
+
+<script type="module">
+  import { ZenZoom } from '@zenith/ui-elements/directives/zen-zoom';
+  ZenZoom.apply(document.body);
+</script>`,
+    },
+  };
 }

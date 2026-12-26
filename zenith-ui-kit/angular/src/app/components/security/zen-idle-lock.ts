@@ -19,8 +19,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           چنانچه کاربر برای مدت زمان تعیین‌شده در <code dir="ltr">data-zen-timeout</code> هیچ تعاملی (موس، کیبورد، لمس یا اسکرول) نداشته باشد، دایرکتیو <code class="font-mono text-indigo-600 dark:text-indigo-400" dir="ltr">zen-idle-lock</code> تابع قفل‌کننده را اجرا می‌کند.
         </p>
 
-        <zen-code-block [code]="htmlSnippet" language="html"></zen-code-block>
-        <zen-code-block [code]="tsSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
+        <zen-code-block [snippets]="tsSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -32,19 +32,73 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenIdleLockDoc {
-  readonly htmlSnippet = `<div zen-idle-lock="lockApp" data-zen-timeout="60000"></div>`;
-
-  readonly tsSnippet = `import { ZenIdleLock } from '@zenith/index';
-
-const dispose = ZenIdleLock.apply(document.body, {
-  lockApp: () => console.log('برنامه قفل شد')
-});
-// dispose();`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-idle-lock', kind: 'Attribute', type: 'string', defaultValue: '-', description: 'نام متد موجود در کانتکست برای اجرا پس از بیکاری کاربر' },
     { name: 'data-zen-timeout', kind: 'Attribute', type: 'number (ms)', defaultValue: '60000', description: 'مدت زمان عدم فعالیت به میلی‌ثانیه پیش از قفل شدن' },
     { name: 'ZenIdleLock.apply(root, ctx)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'فعال‌سازی پایش تعامل کاربر و بازگرداندن تابع لغو تایمر و شنونده‌ها' }
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-idle-lock="lockApp" data-zen-timeout="60000"></div>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `export function IdleLockExample() {
+  return (
+    <div zen-idle-lock="lockApp" data-zen-timeout="60000"></div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<div zen-idle-lock="lockApp" data-zen-timeout="60000"></div>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-idle-lock="lockApp" data-zen-timeout="60000"></div>`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenIdleLock } from '@zenith/index';
+
+const dispose = ZenIdleLock.apply(document.body, {
+  lockApp: () => console.log('برنامه قفل شد')
+});
+// dispose();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenIdleLock } from '@zenith/index';
+
+const dispose = ZenIdleLock.apply(document.body, {
+  lockApp: () => console.log('برنامه قفل شد')
+});
+// dispose();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenIdleLock } from '@zenith/index';
+
+const dispose = ZenIdleLock.apply(document.body, {
+  lockApp: () => console.log('برنامه قفل شد')
+});
+// dispose();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenIdleLock } from '@zenith/index';
+
+const dispose = ZenIdleLock.apply(document.body, {
+  lockApp: () => console.log('برنامه قفل شد')
+});
+// dispose();`,
+    },
+  };
 }
 export default ZenIdleLockDoc;

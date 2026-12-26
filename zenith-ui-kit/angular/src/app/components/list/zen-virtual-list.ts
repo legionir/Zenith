@@ -38,7 +38,7 @@ export interface ZenVirtualListElement extends HTMLElement {
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="codeExample"></zen-code-block>
+        <zen-code-block [snippets]="codeSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -54,19 +54,6 @@ export interface ZenVirtualListElement extends HTMLElement {
 export class ZenVirtualListDoc implements AfterViewInit {
   private readonly platformId = inject(PLATFORM_ID);
   readonly count = signal(5000);
-
-  readonly codeExample = `<zen-virtual-list id="transactions-list" item-height="72" height="400px"></zen-virtual-list>
-
-<script type="module">
-  const list = document.getElementById('transactions-list');
-  list.renderItem = (item) => \`
-    <zen-list-item title="\${item.title}" description="\${item.time}" icon="receipt"></zen-list-item>
-  \`;
-  list.items = Array.from({ length: 10000 }).map((_, i) => ({
-    title: \`تراکنش شماره \${i + 1}\`,
-    time: new Date().toLocaleTimeString('fa-IR')
-  }));
-</script>`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'item-height', kind: 'Attribute', type: 'number (px)', defaultValue: "'64'", description: 'ارتفاع ثابت هر ردیف بر حسب پیکسل جهت محاسبه پنجره رندر.' },
@@ -95,4 +82,109 @@ export class ZenVirtualListDoc implements AfterViewInit {
       }
     }, 100);
   }
+
+  readonly codeSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, afterNextRender, viewChild } from '@angular/core';
+
+interface ZenVirtualListElement extends HTMLElement {
+  renderItem: (item: { title: string; time: string }) => string;
+  items: Array<{ title: string; time: string }>;
+}
+
+@Component({
+  selector: 'app-transactions-list',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: \`<zen-virtual-list #list id="transactions-list" item-height="72" height="400px"></zen-virtual-list>\`,
+})
+export class TransactionsListComponent {
+  private readonly list = viewChild.required<ElementRef<ZenVirtualListElement>>('list');
+
+  constructor() {
+    afterNextRender(() => {
+      const el = this.list().nativeElement;
+      el.renderItem = (item) => \`
+        <zen-list-item title="\${item.title}" description="\${item.time}" icon="receipt"></zen-list-item>
+      \`;
+      el.items = Array.from({ length: 10000 }).map((_, i) => ({
+        title: \`تراکنش شماره \${i + 1}\`,
+        time: new Date().toLocaleTimeString('fa-IR')
+      }));
+    });
+  }
+}`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenList, ZenVirtualList } from '@zenith/ui-react';
+import type { ZenVirtualListElement } from '@zenith/ui-elements/components';
+
+const items = Array.from({ length: 10000 }).map((_, i) => ({
+  title: \`تراکنش شماره \${i + 1}\`,
+  time: new Date().toLocaleTimeString('fa-IR')
+}));
+
+const renderItem = (item: { title: string; time: string }) => (
+  <ZenList title={item.title} description={item.time} icon="receipt" />
+);
+
+export function TransactionsListExample() {
+  return (
+    <ZenVirtualList
+      id="transactions-list"
+      itemHeight="72"
+      height="400px"
+      items={items}
+      renderItem={renderItem}
+    />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { h } from 'vue';
+
+interface ZenVirtualListElement extends HTMLElement {
+  renderItem: (item: { title: string; time: string }) => string;
+  items: Array<{ title: string; time: string }>;
+}
+
+const list = ref<ZenVirtualListElement | null>(null);
+
+onMounted(() => {
+  if (!list.value) return;
+  list.value.renderItem = (item) => \`
+    <zen-list-item title="\${item.title}" description="\${item.time}" icon="receipt"></zen-list-item>
+  \`;
+  list.value.items = Array.from({ length: 10000 }).map((_, i) => ({
+    title: \`تراکنش شماره \${i + 1}\`,
+    time: new Date().toLocaleTimeString('fa-IR')
+  }));
+});
+</script>
+
+<template>
+  <zen-virtual-list ref="list" id="transactions-list" item-height="72" height="400px"></zen-virtual-list>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-virtual-list id="transactions-list" item-height="72" height="400px"></zen-virtual-list>
+
+<script type="module">
+  const list = document.getElementById('transactions-list');
+  list.renderItem = (item) => \`
+    <zen-list-item title="\${item.title}" description="\${item.time}" icon="receipt"></zen-list-item>
+  \`;
+  list.items = Array.from({ length: 10000 }).map((_, i) => ({
+    title: \`تراکنش شماره \${i + 1}\`,
+    time: new Date().toLocaleTimeString('fa-IR')
+  }));
+</script>`,
+    },
+  };
 }

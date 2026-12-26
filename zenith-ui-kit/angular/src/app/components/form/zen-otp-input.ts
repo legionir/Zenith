@@ -129,9 +129,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">الگوی راه‌اندازی اعلانی (HTML)</h2>
-        <zen-code-block language="html">
-          &lt;zen-otp-input length="5" (zen-complete)="yourHandler($event)"&gt;&lt;/zen-otp-input&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenOtpInputSnippets" />
       </div>
     </div>
   `
@@ -159,4 +157,46 @@ export class ZenOtpInputDoc {
     const element = document.getElementById('sh-otp') as (HTMLElement & { reset?: () => void }) | null;
     element?.reset?.();
   }
+
+  readonly zenOtpInputSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-otp-input length="5" (zen-complete)="yourHandler($event)"></zen-otp-input>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenOtpInput } from '@zenith/ui-react';
+
+export function OtpExample() {
+  return (
+    <ZenOtpInput
+      length="5"
+      onZenComplete={(event) => console.log('OTP complete', event)}
+    />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+function yourHandler(event: Event) {
+  console.log('OTP complete', event);
+}
+</script>
+
+<template>
+  <zen-otp-input length="5" @zen-complete="yourHandler"></zen-otp-input>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-otp-input id="otp" length="5"></zen-otp-input>
+
+<script type="module">
+  document.getElementById('otp')?.addEventListener('zen-complete', (event) => {
+    console.log('OTP complete', event.detail);
+  });
+</script>`,
+    },
+  };
 }

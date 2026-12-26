@@ -141,14 +141,47 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">مثال استفاده اعلانی (HTML)</h2>
-        <zen-code-block language="html">
-          &lt;zen-navbar title="تنظیمات حساب" sticky blur&gt;<br>
-          &nbsp;&nbsp;&lt;zen-button slot="start" icon="arrow_forward" size="icon" variant="ghost"&gt;&lt;/zen-button&gt;<br>
-          &nbsp;&nbsp;&lt;zen-button slot="end" icon="more_vert" size="icon" variant="ghost"&gt;&lt;/zen-button&gt;<br>
-          &lt;/zen-navbar&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenNavbarSnippets" />
       </div>
     </div>
   `
 })
-export class ZenNavbarDoc {}
+export class ZenNavbarDoc {
+
+  readonly zenNavbarSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-navbar title="تنظیمات حساب" sticky blur>
+  <zen-button slot="start" icon="arrow_forward" size="icon" variant="ghost"></zen-button>
+  <zen-button slot="end" icon="more_vert" size="icon" variant="ghost"></zen-button>
+</zen-navbar>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenButton, ZenNavbar } from '@zenith/ui-react';
+
+export function NavbarExample() {
+  return (
+    <ZenNavbar title="تنظیمات حساب" sticky blur>
+      <ZenButton slot="start" icon="arrow_forward" size="icon" variant="ghost" />
+      <ZenButton slot="end" icon="more_vert" size="icon" variant="ghost" />
+    </ZenNavbar>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-navbar title="تنظیمات حساب" sticky blur>
+  <zen-button slot="start" icon="arrow_forward" size="icon" variant="ghost"></zen-button>
+  <zen-button slot="end" icon="more_vert" size="icon" variant="ghost"></zen-button>
+</zen-navbar>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-navbar title="تنظیمات حساب" sticky blur>
+  <zen-button slot="start" icon="arrow_forward" size="icon" variant="ghost"></zen-button>
+  <zen-button slot="end" icon="more_vert" size="icon" variant="ghost"></zen-button>
+</zen-navbar>`,
+    },
+  };
+}

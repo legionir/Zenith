@@ -56,12 +56,12 @@ interface HeatmapItem {
       <!-- Docs Code - HTML -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی نمودار نقشه گرمایی (HTML)</h3>
-        <zen-code-block language="html" [code]="htmlExample"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <div class="prose prose-invert prose-slate max-w-none mt-6 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">تولید داده‌های دوره‌ای پویا (JS/TS)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -120,35 +120,6 @@ export class ZenHeatmapDoc implements OnInit {
   persianActivityData: HeatmapItem[] = [];
   gregorianActivityData: HeatmapItem[] = [];
 
-  htmlExample = `
-<!-- لایه نقشه تقویمی با راهنما و بالن تعاملی -->
-<zen-heatmap
-  id="commits-tracker"
-  weeks="53"
-  locale="fa"
-  color="#10b981"
-  tooltip>
-</zen-heatmap>
-`;
-
-  tsExample = `
-interface ZenHeatmapElement extends HTMLElement {
-  data: Array<{ date: string; value: number }>;
-}
-
-const heatmap = document.getElementById('commits-tracker') as ZenHeatmapElement | null;
-
-// آرایش داده‌ها به فرم تاریخ‌های میلادی و مقدار چگالی عددی
-if (heatmap) {
-  heatmap.data = [
-    { date: "2026-01-10", value: 4 },
-    { date: "2026-01-11", value: 12 },
-    { date: "2026-01-12", value: 0 },
-    { date: "2026-02-15", value: 7 }
-  ];
-}
-`;
-
   ngOnInit() {
     this.persianActivityData = this.generateActivityData(53);
     this.gregorianActivityData = this.generateActivityData(26);
@@ -184,4 +155,128 @@ if (heatmap) {
 
     return arr;
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- لایه نقشه تقویمی با راهنما و بالن تعاملی -->
+<zen-heatmap
+  id="commits-tracker"
+  weeks="53"
+  locale="fa"
+  color="#10b981"
+  tooltip>
+</zen-heatmap>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenHeatmap } from '@zenith/ui-react';
+
+export function HeatmapExample() {
+  return (
+    <>
+      {/*  لایه نقشه تقویمی با راهنما و بالن تعاملی  */}
+      <ZenHeatmap id="commits-tracker" weeks="53" locale="fa" color="#10b981" tooltip />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- لایه نقشه تقویمی با راهنما و بالن تعاملی -->
+<zen-heatmap
+  id="commits-tracker"
+  weeks="53"
+  locale="fa"
+  color="#10b981"
+  tooltip>
+</zen-heatmap>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- لایه نقشه تقویمی با راهنما و بالن تعاملی -->
+<zen-heatmap
+  id="commits-tracker"
+  weeks="53"
+  locale="fa"
+  color="#10b981"
+  tooltip>
+</zen-heatmap>`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `interface ZenHeatmapElement extends HTMLElement {
+  data: Array<{ date: string; value: number }>;
+}
+
+const heatmap = document.getElementById('commits-tracker') as ZenHeatmapElement | null;
+
+// آرایش داده‌ها به فرم تاریخ‌های میلادی و مقدار چگالی عددی
+if (heatmap) {
+  heatmap.data = [
+    { date: "2026-01-10", value: 4 },
+    { date: "2026-01-11", value: 12 },
+    { date: "2026-01-12", value: 0 },
+    { date: "2026-02-15", value: 7 }
+  ];
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `interface ZenHeatmapElement extends HTMLElement {
+  data: Array<{ date: string; value: number }>;
+}
+
+const heatmap = document.getElementById('commits-tracker') as ZenHeatmapElement | null;
+
+// آرایش داده‌ها به فرم تاریخ‌های میلادی و مقدار چگالی عددی
+if (heatmap) {
+  heatmap.data = [
+    { date: "2026-01-10", value: 4 },
+    { date: "2026-01-11", value: 12 },
+    { date: "2026-01-12", value: 0 },
+    { date: "2026-02-15", value: 7 }
+  ];
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `interface ZenHeatmapElement extends HTMLElement {
+  data: Array<{ date: string; value: number }>;
+}
+
+const heatmap = document.getElementById('commits-tracker') as ZenHeatmapElement | null;
+
+// آرایش داده‌ها به فرم تاریخ‌های میلادی و مقدار چگالی عددی
+if (heatmap) {
+  heatmap.data = [
+    { date: "2026-01-10", value: 4 },
+    { date: "2026-01-11", value: 12 },
+    { date: "2026-01-12", value: 0 },
+    { date: "2026-02-15", value: 7 }
+  ];
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `interface ZenHeatmapElement extends HTMLElement {
+  data: Array<{ date: string; value: number }>;
+}
+
+const heatmap = document.getElementById('commits-tracker') as ZenHeatmapElement | null;
+
+// آرایش داده‌ها به فرم تاریخ‌های میلادی و مقدار چگالی عددی
+if (heatmap) {
+  heatmap.data = [
+    { date: "2026-01-10", value: 4 },
+    { date: "2026-01-11", value: 12 },
+    { date: "2026-01-12", value: 0 },
+    { date: "2026-02-15", value: 7 }
+  ];
+}`,
+    },
+  };
 }

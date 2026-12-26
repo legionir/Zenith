@@ -69,8 +69,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <div class="space-y-4">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">نمونه راه‌اندازی معماری</h2>
-        <zen-code-block [code]="configSnippet" language="typescript" />
-        <zen-code-block [code]="usageSnippet" language="html" />
+        <zen-code-block [snippets]="configSnippets" />
+        <zen-code-block [snippets]="usageSnippets" />
       </div>
 
       <zen-doc-notes
@@ -119,7 +119,10 @@ export class Architecture {
     { name: '@zenith/mobile', kind: 'API', type: 'Module', defaultValue: '—', description: 'SafeArea, Keyboard, BackHandler, PullGuard' },
   ];
 
-  readonly configSnippet = `import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
+  readonly configSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
 import { provideZenith } from '@zenith/angular';
 
 export const appConfig: ApplicationConfig = {
@@ -127,12 +130,87 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideZenith(),
   ],
-};`;
+};`,
+    },
+    react: {
+      language: 'tsx',
+      code: `// main.tsx
+import { createRoot } from 'react-dom/client';
+import { ZenithProvider } from '@zenith/ui-react';
+import { App } from './App';
 
-  readonly usageSnippet = `<zen-app theme="dark">
+createRoot(document.getElementById('root')!).render(
+  <ZenithProvider config={{ theme: 'dark', rtl: true, locale: 'fa' }}>
+    <App />
+  </ZenithProvider>
+);`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `// main.ts
+import { createApp } from 'vue';
+import { Zen } from '@zenith/ui-elements';
+import { ZenVueAdapter } from '@zenith/ui-vue';
+import App from './App.vue';
+
+Zen.config({ theme: 'dark', rtl: true, locale: 'fa' });
+
+const app = createApp(App);
+ZenVueAdapter.install(app);
+app.mount('#app');`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `// main.ts
+import { Zen, registerComponents } from '@zenith/ui-elements';
+
+Zen.config({ theme: 'dark', rtl: true, locale: 'fa' });
+registerComponents();`,
+    },
+  };
+
+  readonly usageSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-app theme="dark">
   <zen-navbar title="داشبورد"></zen-navbar>
   <zen-page scroll>
     <zen-stack gap="16"><zen-card title="آماده"></zen-card></zen-stack>
   </zen-page>
-</zen-app>`;
+</zen-app>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenApp, ZenCard, ZenNavbar, ZenPage, ZenStack } from '@zenith/ui-react';
+
+export function ArchitectureExample() {
+  return (
+    <ZenApp theme="dark">
+      <ZenNavbar title="داشبورد" />
+      <ZenPage scroll>
+        <ZenStack gap="16"><ZenCard title="آماده" /></ZenStack>
+      </ZenPage>
+    </ZenApp>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-app theme="dark">
+  <zen-navbar title="داشبورد"></zen-navbar>
+  <zen-page scroll>
+    <zen-stack gap="16"><zen-card title="آماده"></zen-card></zen-stack>
+  </zen-page>
+</zen-app>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-app theme="dark">
+  <zen-navbar title="داشبورد"></zen-navbar>
+  <zen-page scroll>
+    <zen-stack gap="16"><zen-card title="آماده"></zen-card></zen-stack>
+  </zen-page>
+</zen-app>`,
+    },
+  };
 }

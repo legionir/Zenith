@@ -127,13 +127,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <div class="my-8 space-y-4">
         <h2 class="text-lg font-semibold text-slate-100 mb-2">طرز استفاده کدهای Zenith</h2>
         <div class="p-4 bg-[#121214] border border-[#27272A] rounded-lg">
-          <zen-code-block language="html">
-&lt;zen-rich-text-editor 
-  label="شرح کامل مشکلات بوجود آمده" 
-  placeholder="توضیحات گام های بازتولید..." 
-  required&gt;
-&lt;/zen-rich-text-editor&gt;
-          </zen-code-block>
+          <zen-code-block [snippets]="zenRichTextEditorSnippets" />
         </div>
       </div>
 
@@ -162,4 +156,41 @@ export class ZenRichTextEditorDoc {
     const el = document.getElementById('playground-rte') as (HTMLElement & { reset?: () => void }) | null;
     el?.reset?.();
   }
+
+  readonly zenRichTextEditorSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-rich-text-editor
+  label="شرح کامل مشکلات بوجود آمده"
+  placeholder="توضیحات گام های بازتولید..."
+  required>
+</zen-rich-text-editor>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenRichTextEditor } from '@zenith/ui-react';
+
+export function RichTextEditorExample() {
+  return (
+    <ZenRichTextEditor label="شرح کامل مشکلات بوجود آمده" placeholder="توضیحات گام های بازتولید..." required />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-rich-text-editor
+  label="شرح کامل مشکلات بوجود آمده"
+  placeholder="توضیحات گام های بازتولید..."
+  required>
+</zen-rich-text-editor>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-rich-text-editor
+  label="شرح کامل مشکلات بوجود آمده"
+  placeholder="توضیحات گام های بازتولید..."
+  required>
+</zen-rich-text-editor>`,
+    },
+  };
 }

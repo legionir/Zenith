@@ -109,7 +109,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">مثال استفاده اعلانی همراه با زیرگروه‌ها (HTML)</h2>
-        <zen-code-block language="html" [code]="htmlSnippet"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <zen-doc-notes
@@ -121,9 +121,45 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   `
 })
 export class ZenBreadcrumbsDoc {
-  readonly htmlSnippet = `<zen-breadcrumbs separator="chevron_left">
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-breadcrumbs separator="chevron_left">
   <zen-breadcrumb-item href="/" icon="home">خانه</zen-breadcrumb-item>
   <zen-breadcrumb-item href="/shop">فروشگاه</zen-breadcrumb-item>
   <zen-breadcrumb-item active>سبد خرید</zen-breadcrumb-item>
-</zen-breadcrumbs>`;
+</zen-breadcrumbs>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenBreadcrumbItem, ZenBreadcrumbs } from '@zenith/ui-react';
+
+export function BreadcrumbsExample() {
+  return (
+    <ZenBreadcrumbs separator="chevron_left">
+      <ZenBreadcrumbItem href="/" icon="home">خانه</ZenBreadcrumbItem>
+      <ZenBreadcrumbItem href="/shop">فروشگاه</ZenBreadcrumbItem>
+      <ZenBreadcrumbItem active>سبد خرید</ZenBreadcrumbItem>
+    </ZenBreadcrumbs>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-breadcrumbs separator="chevron_left">
+  <zen-breadcrumb-item href="/" icon="home">خانه</zen-breadcrumb-item>
+  <zen-breadcrumb-item href="/shop">فروشگاه</zen-breadcrumb-item>
+  <zen-breadcrumb-item active>سبد خرید</zen-breadcrumb-item>
+</zen-breadcrumbs>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-breadcrumbs separator="chevron_left">
+  <zen-breadcrumb-item href="/" icon="home">خانه</zen-breadcrumb-item>
+  <zen-breadcrumb-item href="/shop">فروشگاه</zen-breadcrumb-item>
+  <zen-breadcrumb-item active>سبد خرید</zen-breadcrumb-item>
+</zen-breadcrumbs>`,
+    },
+  };
 }

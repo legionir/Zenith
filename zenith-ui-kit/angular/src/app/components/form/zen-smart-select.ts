@@ -120,14 +120,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
         <h2 class="text-lg font-semibold text-slate-100 mb-4">پروپرتی‌های آرایه گزینه‌ها (ZenSelectOption Interface)</h2>
         <div class="p-4 bg-[#121214] border border-[#27272A] rounded-lg">
           <p class="text-sm text-slate-300 mb-3 leading-relaxed">برای معرفی گزینه‌ها، یک آرایه تحت اینترفیس زیر تهیه کرده و به پراپرتی <code class="text-indigo-400 font-mono">.options</code> المان شلیک کنید:</p>
-          <zen-code-block language="typescript">
-interface ZenSelectOption {{ '{' }}
-  value: string;         // شناسه منحصر‌به‌فرد مقدار
-  label: string;         // متن نمایشی اصلی گزینه
-  description?: string;  // زیرعنوان توضیحی کوچک (اختیاری)
-  icon?: string;         // نام آیکون متریال مانند payment/wallet (اختیاری)
-{{ '}' }}
-          </zen-code-block>
+          <zen-code-block [snippets]="zenSmartSelectSnippets" />
         </div>
       </div>
 
@@ -190,4 +183,43 @@ export class ZenSmartSelectDoc implements AfterViewInit {
     const el = document.getElementById('playground-select') as (HTMLElement & { reset?: () => void }) | null;
     el?.reset?.();
   }
+
+  readonly zenSmartSelectSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `interface ZenSelectOption {
+  value: string;         // شناسه منحصر‌به‌فرد مقدار
+  label: string;         // متن نمایشی اصلی گزینه
+  description?: string;  // زیرعنوان توضیحی کوچک (اختیاری)
+  icon?: string;         // نام آیکون متریال مانند payment/wallet (اختیاری)
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `interface ZenSelectOption {
+  value: string;         // شناسه منحصر‌به‌فرد مقدار
+  label: string;         // متن نمایشی اصلی گزینه
+  description?: string;  // زیرعنوان توضیحی کوچک (اختیاری)
+  icon?: string;         // نام آیکون متریال مانند payment/wallet (اختیاری)
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `interface ZenSelectOption {
+  value: string;         // شناسه منحصر‌به‌فرد مقدار
+  label: string;         // متن نمایشی اصلی گزینه
+  description?: string;  // زیرعنوان توضیحی کوچک (اختیاری)
+  icon?: string;         // نام آیکون متریال مانند payment/wallet (اختیاری)
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `interface ZenSelectOption {
+  value: string;         // شناسه منحصر‌به‌فرد مقدار
+  label: string;         // متن نمایشی اصلی گزینه
+  description?: string;  // زیرعنوان توضیحی کوچک (اختیاری)
+  icon?: string;         // نام آیکون متریال مانند payment/wallet (اختیاری)
+}`,
+    },
+  };
 }

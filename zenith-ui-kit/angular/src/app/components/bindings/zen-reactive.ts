@@ -20,8 +20,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="htmlSnippet" language="html"></zen-code-block>
-        <zen-code-block [code]="tsSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
+        <zen-code-block [snippets]="tsSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -33,21 +33,86 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenReactiveDoc {
-  readonly htmlSnippet = `<label for="email-input">ایمیل</label>
-<input id="email-input" type="email" zen-model="email" placeholder="ایمیل شما" />`;
 
-  readonly tsSnippet = `import { atom, ZenReactive } from '@zenith/index';
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'ZenReactive.applyModel(root, models)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'برقراری اتصال دوطرفه بین فیلدهای [zen-model] و اتم‌ها با بازگرداندن تابع cleanup' },
+    { name: 'zen-model', kind: 'Attribute', type: 'string', defaultValue: '-', description: 'نام کلید اتم در آبجکت مدل‌ها برای input، checkbox و select' }
+  ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<label for="email-input">ایمیل</label>
+<input id="email-input" type="email" zen-model="email" placeholder="ایمیل شما" />`,
+    },
+    react: {
+      language: 'tsx',
+      code: `export function ReactiveExample() {
+  return (
+    <>
+      <label htmlFor="email-input">ایمیل</label>
+      <input id="email-input" type="email" zen-model="email" placeholder="ایمیل شما" />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<label for="email-input">ایمیل</label>
+<input id="email-input" type="email" zen-model="email" placeholder="ایمیل شما" />`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<label for="email-input">ایمیل</label>
+<input id="email-input" type="email" zen-model="email" placeholder="ایمیل شما" />`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { atom, ZenReactive } from '@zenith/index';
 
 const emailAtom = atom('');
 const dispose = ZenReactive.applyModel(document.body, { email: emailAtom });
 
 emailAtom.subscribe((val) => console.log('Email Input:', val));
 // پس از خروج از صفحه:
-dispose();`;
+dispose();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { atom, ZenReactive } from '@zenith/index';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'ZenReactive.applyModel(root, models)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'برقراری اتصال دوطرفه بین فیلدهای [zen-model] و اتم‌ها با بازگرداندن تابع cleanup' },
-    { name: 'zen-model', kind: 'Attribute', type: 'string', defaultValue: '-', description: 'نام کلید اتم در آبجکت مدل‌ها برای input، checkbox و select' }
-  ];
+const emailAtom = atom('');
+const dispose = ZenReactive.applyModel(document.body, { email: emailAtom });
+
+emailAtom.subscribe((val) => console.log('Email Input:', val));
+// پس از خروج از صفحه:
+dispose();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { atom, ZenReactive } from '@zenith/index';
+
+const emailAtom = atom('');
+const dispose = ZenReactive.applyModel(document.body, { email: emailAtom });
+
+emailAtom.subscribe((val) => console.log('Email Input:', val));
+// پس از خروج از صفحه:
+dispose();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { atom, ZenReactive } from '@zenith/index';
+
+const emailAtom = atom('');
+const dispose = ZenReactive.applyModel(document.body, { email: emailAtom });
+
+emailAtom.subscribe((val) => console.log('Email Input:', val));
+// پس از خروج از صفحه:
+dispose();`,
+    },
+  };
 }
 export default ZenReactiveDoc;

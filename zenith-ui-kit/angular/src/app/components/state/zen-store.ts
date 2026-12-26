@@ -20,7 +20,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="storeSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="storeSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -32,7 +32,18 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenStoreDoc {
-  readonly storeSnippet = `import { createStore } from '@zenith/index';
+
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'createStore<T>(initialState, options?)', kind: 'Method', type: 'ZenStore<T>', defaultValue: '-', description: 'ایجاد استور شیءمحور با قابلیت به‌روزرسانی مقطعی' },
+    { name: 'store.get()', kind: 'Method', type: 'T', defaultValue: '-', description: 'دریافت وضعیت فعلی استور' },
+    { name: 'store.set(partialOrUpdater)', kind: 'Method', type: 'void', defaultValue: '-', description: 'به‌روزرسانی بخشی از فیلدهای استور با آبجکت یا تابع' },
+    { name: 'store.subscribe(listener)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'ثبت شنونده تغییرات استور' }
+  ];
+
+  readonly storeSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { createStore } from '@zenith/index';
 
 const userStore = createStore({
   id: 1,
@@ -46,13 +57,62 @@ const unsub = userStore.subscribe((newState) => {
 
 userStore.set({ theme: 'light' });
 userStore.set((state) => ({ name: state.name + ' Rezaei' }));
-unsub();`;
+unsub();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { createStore } from '@zenith/index';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'createStore<T>(initialState, options?)', kind: 'Method', type: 'ZenStore<T>', defaultValue: '-', description: 'ایجاد استور شیءمحور با قابلیت به‌روزرسانی مقطعی' },
-    { name: 'store.get()', kind: 'Method', type: 'T', defaultValue: '-', description: 'دریافت وضعیت فعلی استور' },
-    { name: 'store.set(partialOrUpdater)', kind: 'Method', type: 'void', defaultValue: '-', description: 'به‌روزرسانی بخشی از فیلدهای استور با آبجکت یا تابع' },
-    { name: 'store.subscribe(listener)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'ثبت شنونده تغییرات استور' }
-  ];
+const userStore = createStore({
+  id: 1,
+  name: 'Ali',
+  theme: 'dark'
+});
+
+const unsub = userStore.subscribe((newState) => {
+  console.log('Store updated:', newState);
+});
+
+userStore.set({ theme: 'light' });
+userStore.set((state) => ({ name: state.name + ' Rezaei' }));
+unsub();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { createStore } from '@zenith/index';
+
+const userStore = createStore({
+  id: 1,
+  name: 'Ali',
+  theme: 'dark'
+});
+
+const unsub = userStore.subscribe((newState) => {
+  console.log('Store updated:', newState);
+});
+
+userStore.set({ theme: 'light' });
+userStore.set((state) => ({ name: state.name + ' Rezaei' }));
+unsub();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { createStore } from '@zenith/index';
+
+const userStore = createStore({
+  id: 1,
+  name: 'Ali',
+  theme: 'dark'
+});
+
+const unsub = userStore.subscribe((newState) => {
+  console.log('Store updated:', newState);
+});
+
+userStore.set({ theme: 'light' });
+userStore.set((state) => ({ name: state.name + ' Rezaei' }));
+unsub();`,
+    },
+  };
 }
 export default ZenStoreDoc;

@@ -20,7 +20,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="routerSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="routerSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -32,7 +32,18 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenRouterDoc {
-  readonly routerSnippet = `import { zenRouter } from '@zenith/index';
+
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'zenRouter.register(routes)', kind: 'Method', type: 'void', defaultValue: '-', description: 'ثبت آرایه مسیرها، کامپوننت هدف و گارد دسترسی' },
+    { name: 'zenRouter.setOutlet(el)', kind: 'Method', type: 'void', defaultValue: '-', description: 'تعیین المان میزبان برای رندر کامپوننت مسیر فعال' },
+    { name: 'zenRouter.navigate(path)', kind: 'Method', type: 'Promise<boolean>', defaultValue: '-', description: 'انتقال به مسیر جدید و اجرای گاردهای مسیر' },
+    { name: 'zenRouter.subscribe(listener)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'اشتراک در رویداد تغییر مسیر فعال' }
+  ];
+
+  readonly routerSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { zenRouter } from '@zenith/index';
 
 zenRouter.register([
   { path: '/', component: 'home-page' },
@@ -46,13 +57,62 @@ if (appRoot) zenRouter.setOutlet(appRoot);
 const unsubscribe = zenRouter.subscribe((path) => {
   console.log('Navigated to:', path);
 });
-// unsubscribe();`;
+// unsubscribe();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { zenRouter } from '@zenith/index';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'zenRouter.register(routes)', kind: 'Method', type: 'void', defaultValue: '-', description: 'ثبت آرایه مسیرها، کامپوننت هدف و گارد دسترسی' },
-    { name: 'zenRouter.setOutlet(el)', kind: 'Method', type: 'void', defaultValue: '-', description: 'تعیین المان میزبان برای رندر کامپوننت مسیر فعال' },
-    { name: 'zenRouter.navigate(path)', kind: 'Method', type: 'Promise<boolean>', defaultValue: '-', description: 'انتقال به مسیر جدید و اجرای گاردهای مسیر' },
-    { name: 'zenRouter.subscribe(listener)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'اشتراک در رویداد تغییر مسیر فعال' }
-  ];
+zenRouter.register([
+  { path: '/', component: 'home-page' },
+  { path: '/users/:id', component: 'user-detail' },
+  { path: '/admin', component: 'admin-panel', guard: () => true }
+]);
+
+const appRoot = document.getElementById('app-root');
+if (appRoot) zenRouter.setOutlet(appRoot);
+
+const unsubscribe = zenRouter.subscribe((path) => {
+  console.log('Navigated to:', path);
+});
+// unsubscribe();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { zenRouter } from '@zenith/index';
+
+zenRouter.register([
+  { path: '/', component: 'home-page' },
+  { path: '/users/:id', component: 'user-detail' },
+  { path: '/admin', component: 'admin-panel', guard: () => true }
+]);
+
+const appRoot = document.getElementById('app-root');
+if (appRoot) zenRouter.setOutlet(appRoot);
+
+const unsubscribe = zenRouter.subscribe((path) => {
+  console.log('Navigated to:', path);
+});
+// unsubscribe();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { zenRouter } from '@zenith/index';
+
+zenRouter.register([
+  { path: '/', component: 'home-page' },
+  { path: '/users/:id', component: 'user-detail' },
+  { path: '/admin', component: 'admin-panel', guard: () => true }
+]);
+
+const appRoot = document.getElementById('app-root');
+if (appRoot) zenRouter.setOutlet(appRoot);
+
+const unsubscribe = zenRouter.subscribe((path) => {
+  console.log('Navigated to:', path);
+});
+// unsubscribe();`,
+    },
+  };
 }
 export default ZenRouterDoc;

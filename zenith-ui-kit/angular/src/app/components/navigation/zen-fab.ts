@@ -117,14 +117,47 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">مثال استفاده برای دکمه‌های شناور تو در تو (HTML)</h2>
-        <zen-code-block language="html">
-          &lt;zen-fab icon="add" active-icon="close" position="bottom-right"&gt;<br>
-          &nbsp;&nbsp;&lt;zen-fab-item icon="phone" label="تماس با ما"&gt;&lt;/zen-fab-item&gt;<br>
-          &nbsp;&nbsp;&lt;zen-fab-item icon="email" label="ارسال ایمیل"&gt;&lt;/zen-fab-item&gt;<br>
-          &lt;/zen-fab&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenFabSnippets" />
       </div>
     </div>
   `
 })
-export class ZenFabDoc {}
+export class ZenFabDoc {
+
+  readonly zenFabSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-fab icon="add" active-icon="close" position="bottom-right">
+  <zen-fab-item icon="phone" label="تماس با ما"></zen-fab-item>
+  <zen-fab-item icon="email" label="ارسال ایمیل"></zen-fab-item>
+</zen-fab>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenFab, ZenFabItem } from '@zenith/ui-react';
+
+export function FabExample() {
+  return (
+    <ZenFab icon="add" active-icon="close" position="bottom-right">
+      <ZenFabItem icon="phone" label="تماس با ما" />
+      <ZenFabItem icon="email" label="ارسال ایمیل" />
+    </ZenFab>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-fab icon="add" active-icon="close" position="bottom-right">
+  <zen-fab-item icon="phone" label="تماس با ما"></zen-fab-item>
+  <zen-fab-item icon="email" label="ارسال ایمیل"></zen-fab-item>
+</zen-fab>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-fab icon="add" active-icon="close" position="bottom-right">
+  <zen-fab-item icon="phone" label="تماس با ما"></zen-fab-item>
+  <zen-fab-item icon="email" label="ارسال ایمیل"></zen-fab-item>
+</zen-fab>`,
+    },
+  };
+}

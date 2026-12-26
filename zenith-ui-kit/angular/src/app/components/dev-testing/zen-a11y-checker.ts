@@ -92,7 +92,7 @@ import { ZenA11yChecker, A11yIssue } from '@zenith/index';
               <mat-icon class="text-sm text-indigo-500 dark:text-indigo-400">code</mat-icon>
               مثال کدنویسی و اجرای ممیزی دسترسی‌پذیری
             </h3>
-            <zen-code-block [code]="a11ySnippet" language="typescript"></zen-code-block>
+            <zen-code-block [snippets]="a11ySnippets" />
           </div>
         </div>
       </div>
@@ -114,16 +114,6 @@ export class ZenA11yCheckerDoc {
     { name: 'ZenA11yChecker.report(options)', kind: 'Method', type: 'Promise<void>', defaultValue: '-', description: 'تولید گزارش ساختاریافته (HTML/JSON) و ذخیره آخرین خروجی' },
     { name: 'A11yIssue', kind: 'API', type: '{ rule, severity, message, target }', defaultValue: '-', description: 'ساختار داده هر خطای کشف‌شده همراه با شدت و المان هدف' }
   ];
-
-  readonly a11ySnippet = `import { ZenA11yChecker } from '@zenith/index';
-
-const issues = await ZenA11yChecker.check(document.body);
-console.log('ممیزی‌ها:', issues);
-
-await ZenA11yChecker.report({
-  format: 'html',
-  output: 'a11y-report.html'
-});`;
 
   async runSandboxAudit(rawHtml: string) {
     if (!rawHtml) return;
@@ -150,5 +140,56 @@ await ZenA11yChecker.report({
       URL.revokeObjectURL(url);
     }
   }
+
+  readonly a11ySnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenA11yChecker } from '@zenith/index';
+
+const issues = await ZenA11yChecker.check(document.body);
+console.log('ممیزی‌ها:', issues);
+
+await ZenA11yChecker.report({
+  format: 'html',
+  output: 'a11y-report.html'
+});`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenA11yChecker } from '@zenith/index';
+
+const issues = await ZenA11yChecker.check(document.body);
+console.log('ممیزی‌ها:', issues);
+
+await ZenA11yChecker.report({
+  format: 'html',
+  output: 'a11y-report.html'
+});`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenA11yChecker } from '@zenith/index';
+
+const issues = await ZenA11yChecker.check(document.body);
+console.log('ممیزی‌ها:', issues);
+
+await ZenA11yChecker.report({
+  format: 'html',
+  output: 'a11y-report.html'
+});`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenA11yChecker } from '@zenith/index';
+
+const issues = await ZenA11yChecker.check(document.body);
+console.log('ممیزی‌ها:', issues);
+
+await ZenA11yChecker.report({
+  format: 'html',
+  output: 'a11y-report.html'
+});`,
+    },
+  };
 }
 export default ZenA11yCheckerDoc;

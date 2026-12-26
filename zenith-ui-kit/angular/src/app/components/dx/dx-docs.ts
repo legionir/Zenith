@@ -45,7 +45,7 @@ import { validateZenField } from '@zenith/dx';
 
       <zen-doc-api-table title="جدول API کامپوننت zen-page-state" [rows]="apiRows" />
 
-      <zen-code-block [code]="snippet" language="html" />
+      <zen-code-block [snippets]="snippets" />
 
       <zen-doc-notes
         ssrNote="اسلات محتوای اصلی و وضعیت اولیه در SSR رندر می‌شوند و تغییر وضعیت با سیگنال یا صفت state بدون فلش رخ می‌دهد."
@@ -77,6 +77,65 @@ export class ZenPageStateDoc {
     this.notifications.info('در حال تلاش مجدد...');
     setTimeout(() => this.state.set('loaded'), 600);
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-page-state
+  state="error"
+  error-title="خطا در بارگذاری"
+  (zen-retry)="reload()">
+  <div>محتوای اصلی</div>
+</zen-page-state>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenPageState } from '@zenith/ui-react';
+
+export function PageStateExample() {
+  const reload = () => console.log('retry requested');
+
+  return (
+    <ZenPageState
+      state="error"
+      errorTitle="خطا در بارگذاری"
+      onZenRetry={reload}
+    >
+      <div>محتوای اصلی</div>
+    </ZenPageState>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+function reload() {
+  console.log('retry requested');
+}
+</script>
+
+<template>
+  <zen-page-state
+    state="error"
+    error-title="خطا در بارگذاری"
+    @zen-retry="reload">
+    <div>محتوای اصلی</div>
+  </zen-page-state>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-page-state id="page-state" state="error" error-title="خطا در بارگذاری">
+  <div>محتوای اصلی</div>
+</zen-page-state>
+
+<script type="module">
+  document.getElementById('page-state')?.addEventListener('zen-retry', () => {
+    console.log('retry requested');
+  });
+</script>`,
+    },
+  };
 }
 
 @Component({
@@ -111,7 +170,7 @@ export class ZenPageStateDoc {
 
       <zen-doc-api-table title="جدول API بسته @zenith/dx" [rows]="apiRows" />
 
-      <zen-code-block [code]="snippet" language="typescript" />
+      <zen-code-block [snippets]="snippets" />
 
       <zen-doc-notes
         ssrNote="توابع validateZenField و scorePasswordStrength کاملاً خالص هستند و موتورهای DOM تنها هنگام اجرا در مرورگر گره می‌سازند."
@@ -144,4 +203,47 @@ export class ZenDxOverviewDoc {
     const err = validateZenField(value, 'required|pattern:^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
     this.validationError.set(err);
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import {
+  ZenLayoutEngine,
+  ZenModalSystem,
+  ZenThemeProvider,
+  ZenFormFactory,
+  ZenListFactory
+} from '@zenith/dx';`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import {
+  ZenLayoutEngine,
+  ZenModalSystem,
+  ZenThemeProvider,
+  ZenFormFactory,
+  ZenListFactory
+} from '@zenith/dx';`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import {
+  ZenLayoutEngine,
+  ZenModalSystem,
+  ZenThemeProvider,
+  ZenFormFactory,
+  ZenListFactory
+} from '@zenith/dx';`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import {
+  ZenLayoutEngine,
+  ZenModalSystem,
+  ZenThemeProvider,
+  ZenFormFactory,
+  ZenListFactory
+} from '@zenith/dx';`,
+    },
+  };
 }

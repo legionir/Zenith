@@ -20,7 +20,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="effectSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="effectSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -32,7 +32,16 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenEffectDoc {
-  readonly effectSnippet = `import { atom, effect } from '@zenith/index';
+
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'effect(fn, options?)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'اجرای واکنشی تابع اثر جانبی و بازگرداندن تابع توقف کامل' },
+    { name: 'get(subscribable)', kind: 'API', type: '<T>(s: Subscribable<T>) => T', defaultValue: '-', description: 'خواندن مقدار وابستگی و ثبت خودکار آن برای اجرای مجدد افکت' }
+  ];
+
+  readonly effectSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { atom, effect } from '@zenith/index';
 
 const themeAtom = atom('dark');
 
@@ -46,11 +55,62 @@ const cleanup = effect(({ get }) => {
 });
 
 themeAtom.set('light');
-cleanup();`;
+cleanup();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { atom, effect } from '@zenith/index';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'effect(fn, options?)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'اجرای واکنشی تابع اثر جانبی و بازگرداندن تابع توقف کامل' },
-    { name: 'get(subscribable)', kind: 'API', type: '<T>(s: Subscribable<T>) => T', defaultValue: '-', description: 'خواندن مقدار وابستگی و ثبت خودکار آن برای اجرای مجدد افکت' }
-  ];
+const themeAtom = atom('dark');
+
+const cleanup = effect(({ get }) => {
+  const currentTheme = get(themeAtom);
+  document.documentElement.setAttribute('data-theme', currentTheme);
+
+  return () => {
+    console.log('Cleanup before next run or destroy');
+  };
+});
+
+themeAtom.set('light');
+cleanup();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { atom, effect } from '@zenith/index';
+
+const themeAtom = atom('dark');
+
+const cleanup = effect(({ get }) => {
+  const currentTheme = get(themeAtom);
+  document.documentElement.setAttribute('data-theme', currentTheme);
+
+  return () => {
+    console.log('Cleanup before next run or destroy');
+  };
+});
+
+themeAtom.set('light');
+cleanup();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { atom, effect } from '@zenith/index';
+
+const themeAtom = atom('dark');
+
+const cleanup = effect(({ get }) => {
+  const currentTheme = get(themeAtom);
+  document.documentElement.setAttribute('data-theme', currentTheme);
+
+  return () => {
+    console.log('Cleanup before next run or destroy');
+  };
+});
+
+themeAtom.set('light');
+cleanup();`,
+    },
+  };
 }
 export default ZenEffectDoc;

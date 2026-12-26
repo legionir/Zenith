@@ -29,7 +29,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -44,13 +44,6 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 })
 export class ZenTypewriterDoc {
   readonly shownText = signal('Welcome to Zenith UI Kit');
-
-  readonly htmlExample = `<div zen-typewriter="Welcome to Zenith" data-zen-speed="50"></div>
-
-<script type="module">
-  import { ZenTypewriter } from '@zenith/ui-elements/directives/zen-typewriter';
-  ZenTypewriter.apply(document.body);
-</script>`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-typewriter', kind: 'Attribute', type: 'string', defaultValue: "''", description: 'متن نهایی که کاراکتر به کاراکتر نمایش داده می‌شود.' },
@@ -67,4 +60,65 @@ export class ZenTypewriterDoc {
       this.shownText.set(full);
     }
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-typewriter="Welcome to Zenith" data-zen-speed="50"></div>
+
+<script type="module">
+  import { ZenTypewriter } from '@zenith/ui-elements/directives/zen-typewriter';
+  ZenTypewriter.apply(document.body);
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenTypewriter } from '@zenith/ui-elements/directives/zen-typewriter';
+
+export function TypewriterExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenTypewriter.apply(rootRef.current);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <div zen-typewriter="Welcome to Zenith" data-zen-speed="50"></div>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenTypewriter } from '@zenith/ui-elements/directives/zen-typewriter';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenTypewriter.apply(root.value);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <div zen-typewriter="Welcome to Zenith" data-zen-speed="50"></div>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-typewriter="Welcome to Zenith" data-zen-speed="50"></div>
+
+<script type="module">
+  import { ZenTypewriter } from '@zenith/ui-elements/directives/zen-typewriter';
+  ZenTypewriter.apply(document.body);
+</script>`,
+    },
+  };
 }

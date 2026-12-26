@@ -97,7 +97,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           <mat-icon class="text-sm text-indigo-500 dark:text-indigo-400">code</mat-icon>
           پیکربندی استایل ریشه توکن‌های رنگ
         </h3>
-        <zen-code-block [code]="snippet" language="css"></zen-code-block>
+        <zen-code-block [snippets]="snippets" />
       </div>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -139,7 +139,10 @@ export class ZenColorsDoc {
     { name: '--zen-success | warning | danger | info', kind: 'CSS Token', type: 'color', defaultValue: '#22c55e ...', description: 'رنگ‌های معنایی برای وضعیت‌ها و پیام‌ها' }
   ];
 
-  readonly snippet = `:root {
+  readonly snippets = {
+    angular: {
+      language: 'css',
+      code: `:root {
   /* رنگ اصلی */
   --zen-primary-50:  #eef2ff;
   --zen-primary-100: #e0e7ff;
@@ -176,6 +179,131 @@ export class ZenColorsDoc {
   --zen-text:        #f8fafc;
   --zen-text-muted:  #94a3b8;
   --zen-text-subtle: #64748b;
-}`;
+}`,
+    },
+    react: {
+      language: 'css',
+      code: `:root {
+  /* رنگ اصلی */
+  --zen-primary-50:  #eef2ff;
+  --zen-primary-100: #e0e7ff;
+  --zen-primary-200: #c7d2fe;
+  --zen-primary-300: #a5b4fc;
+  --zen-primary-400: #818cf8;
+  --zen-primary-500: #6366f1; /* پایه */
+  --zen-primary-600: #4f46e5;
+  --zen-primary-700: #4338ca;
+  --zen-primary-800: #3730a3;
+  --zen-primary-900: #312e81;
+
+  /* معنایی */
+  --zen-success:  #22c55e;
+  --zen-warning:  #f59e0b;
+  --zen-danger:   #ef4444;
+  --zen-info:     #3b82f6;
+
+  /* خنثی */
+  --zen-surface:     #ffffff;
+  --zen-surface-2:   #f8fafc;
+  --zen-surface-3:   #f1f5f9;
+  --zen-border:      #e2e8f0;
+  --zen-text:        #0f172a;
+  --zen-text-muted:  #64748b;
+  --zen-text-subtle: #94a3b8;
+}
+
+[data-theme="dark"] {
+  --zen-surface:     #0f172a;
+  --zen-surface-2:   #1e293b;
+  --zen-surface-3:   #334155;
+  --zen-border:      #334155;
+  --zen-text:        #f8fafc;
+  --zen-text-muted:  #94a3b8;
+  --zen-text-subtle: #64748b;
+}`,
+    },
+    vue: {
+      language: 'css',
+      code: `:root {
+  /* رنگ اصلی */
+  --zen-primary-50:  #eef2ff;
+  --zen-primary-100: #e0e7ff;
+  --zen-primary-200: #c7d2fe;
+  --zen-primary-300: #a5b4fc;
+  --zen-primary-400: #818cf8;
+  --zen-primary-500: #6366f1; /* پایه */
+  --zen-primary-600: #4f46e5;
+  --zen-primary-700: #4338ca;
+  --zen-primary-800: #3730a3;
+  --zen-primary-900: #312e81;
+
+  /* معنایی */
+  --zen-success:  #22c55e;
+  --zen-warning:  #f59e0b;
+  --zen-danger:   #ef4444;
+  --zen-info:     #3b82f6;
+
+  /* خنثی */
+  --zen-surface:     #ffffff;
+  --zen-surface-2:   #f8fafc;
+  --zen-surface-3:   #f1f5f9;
+  --zen-border:      #e2e8f0;
+  --zen-text:        #0f172a;
+  --zen-text-muted:  #64748b;
+  --zen-text-subtle: #94a3b8;
+}
+
+[data-theme="dark"] {
+  --zen-surface:     #0f172a;
+  --zen-surface-2:   #1e293b;
+  --zen-surface-3:   #334155;
+  --zen-border:      #334155;
+  --zen-text:        #f8fafc;
+  --zen-text-muted:  #94a3b8;
+  --zen-text-subtle: #64748b;
+}`,
+    },
+    vanilla: {
+      language: 'css',
+      code: `:root {
+  /* رنگ اصلی */
+  --zen-primary-50:  #eef2ff;
+  --zen-primary-100: #e0e7ff;
+  --zen-primary-200: #c7d2fe;
+  --zen-primary-300: #a5b4fc;
+  --zen-primary-400: #818cf8;
+  --zen-primary-500: #6366f1; /* پایه */
+  --zen-primary-600: #4f46e5;
+  --zen-primary-700: #4338ca;
+  --zen-primary-800: #3730a3;
+  --zen-primary-900: #312e81;
+
+  /* معنایی */
+  --zen-success:  #22c55e;
+  --zen-warning:  #f59e0b;
+  --zen-danger:   #ef4444;
+  --zen-info:     #3b82f6;
+
+  /* خنثی */
+  --zen-surface:     #ffffff;
+  --zen-surface-2:   #f8fafc;
+  --zen-surface-3:   #f1f5f9;
+  --zen-border:      #e2e8f0;
+  --zen-text:        #0f172a;
+  --zen-text-muted:  #64748b;
+  --zen-text-subtle: #94a3b8;
+}
+
+[data-theme="dark"] {
+  --zen-surface:     #0f172a;
+  --zen-surface-2:   #1e293b;
+  --zen-surface-3:   #334155;
+  --zen-border:      #334155;
+  --zen-text:        #f8fafc;
+  --zen-text-muted:  #94a3b8;
+  --zen-text-subtle: #64748b;
+}`,
+    },
+  };
 }
 export default ZenColorsDoc;

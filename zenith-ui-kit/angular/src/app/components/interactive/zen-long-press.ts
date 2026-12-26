@@ -30,7 +30,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال کاربردی</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -46,7 +46,16 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenLongPressDoc {
   readonly triggerCount = signal(0);
 
-  readonly htmlExample = `<div zen-long-press="showMenu" data-zen-delay="800">
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'zen-long-press', kind: 'Attribute', type: 'string (method key)', defaultValue: "''", description: 'نام متد داخل context که پس از پایان تاخیر با رویداد اصلی فراخوانی می‌شود.' },
+    { name: 'data-zen-delay', kind: 'Attribute', type: 'string (ms)', defaultValue: "'500'", description: 'مدت زمان نگه داشتن مورد نیاز بر حسب میلی‌ثانیه.' },
+    { name: 'ZenLongPress.apply(root, context)', kind: 'Method', type: '(root: HTMLElement, context: Record<string, unknown>) => () => void', defaultValue: '-', description: 'اتصال دایرکتیو و بازگرداندن تابع cleanup برای حذف شنونده‌ها و تایمرها.' },
+  ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-long-press="showMenu" data-zen-delay="800">
   برای باز شدن منو نگه دارید
 </div>
 
@@ -55,11 +64,70 @@ export class ZenLongPressDoc {
   const cleanup = ZenLongPress.apply(document.body, {
     showMenu: () => console.log('Long press detected!'),
   });
-</script>`;
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenLongPress } from '@zenith/ui-elements/directives/zen-long-press';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'zen-long-press', kind: 'Attribute', type: 'string (method key)', defaultValue: "''", description: 'نام متد داخل context که پس از پایان تاخیر با رویداد اصلی فراخوانی می‌شود.' },
-    { name: 'data-zen-delay', kind: 'Attribute', type: 'string (ms)', defaultValue: "'500'", description: 'مدت زمان نگه داشتن مورد نیاز بر حسب میلی‌ثانیه.' },
-    { name: 'ZenLongPress.apply(root, context)', kind: 'Method', type: '(root: HTMLElement, context: Record<string, unknown>) => () => void', defaultValue: '-', description: 'اتصال دایرکتیو و بازگرداندن تابع cleanup برای حذف شنونده‌ها و تایمرها.' },
-  ];
+export function LongPressExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    const cleanup = ZenLongPress.apply(rootRef.current, {
+    showMenu: () => console.log('Long press detected!'),
+  });
+    return cleanup;
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <div zen-long-press="showMenu" data-zen-delay="800">برای باز شدن منو نگه دارید</div>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue';
+import { ZenLongPress } from '@zenith/ui-elements/directives/zen-long-press';
+
+const root = ref<HTMLElement | null>(null);
+let cleanup: (() => void) | undefined;
+
+onMounted(() => {
+  if (!root.value) return;
+  cleanup = ZenLongPress.apply(root.value, {
+    showMenu: () => console.log('Long press detected!'),
+  });
+});
+
+onUnmounted(() => cleanup?.());
+</script>
+
+<template>
+  <div ref="root">
+    <div zen-long-press="showMenu" data-zen-delay="800">
+      برای باز شدن منو نگه دارید
+    </div>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-long-press="showMenu" data-zen-delay="800">
+  برای باز شدن منو نگه دارید
+</div>
+
+<script type="module">
+  import { ZenLongPress } from '@zenith/ui-elements/directives/zen-long-press';
+  const cleanup = ZenLongPress.apply(document.body, {
+    showMenu: () => console.log('Long press detected!'),
+  });
+</script>`,
+    },
+  };
 }

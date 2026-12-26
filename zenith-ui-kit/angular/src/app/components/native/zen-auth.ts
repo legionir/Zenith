@@ -57,7 +57,7 @@ import { ZenAuth, AuthenticateResult } from '@zenith/services';
       <!-- Docs Code - API Usage -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">نحوه استفاده از سرویس (TypeScript)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <!-- Methods table -->
@@ -95,30 +95,6 @@ export class ZenAuthDoc {
   authStatus = '';
   authSuccess = false;
 
-  tsExample = `
-import { ZenAuth } from '@zenith/services';
-
-async function performSecureOperation() {
-  // ۱. بررسی دسترسی به سخت‌افزار
-  if (await ZenAuth.isAvailable()) {
-    
-    // ۲. شروع فرآیند احراز هویت زیستی
-    const result = await ZenAuth.authenticate({
-      reason: 'جهت تایید تراکنش انتقال به حساب توسعه‌دهنده به مبلغ ۵۰۰,۰۰۰ تومان',
-      fallback: 'pin' // در صورت عدم دسترسی به حسگر، رمز عبور یا PIN دریافت می‌شود
-    });
-
-    if (result.success) {
-      console.log('احراز هویت با موفقیت انجام شد!');
-    } else if (result.error === 'user-cancel') {
-      console.warn('کاربر عملیات را لغو کرد.');
-    } else {
-      console.error('خطای احراز هویت:', result.error);
-    }
-  }
-}
-`;
-
   async triggerAuth() {
     this.authStatus = 'در حال ارتباط با سخت‌افزار...';
     try {
@@ -138,4 +114,103 @@ async function performSecureOperation() {
       this.authStatus = `وقوع خطا در زیرساخت: ${err instanceof Error ? err.message : String(err)}`;
     }
   }
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenAuth } from '@zenith/services';
+
+async function performSecureOperation() {
+  // ۱. بررسی دسترسی به سخت‌افزار
+  if (await ZenAuth.isAvailable()) {
+    
+    // ۲. شروع فرآیند احراز هویت زیستی
+    const result = await ZenAuth.authenticate({
+      reason: 'جهت تایید تراکنش انتقال به حساب توسعه‌دهنده به مبلغ ۵۰۰,۰۰۰ تومان',
+      fallback: 'pin' // در صورت عدم دسترسی به حسگر، رمز عبور یا PIN دریافت می‌شود
+    });
+
+    if (result.success) {
+      console.log('احراز هویت با موفقیت انجام شد!');
+    } else if (result.error === 'user-cancel') {
+      console.warn('کاربر عملیات را لغو کرد.');
+    } else {
+      console.error('خطای احراز هویت:', result.error);
+    }
+  }
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenAuth } from '@zenith/services';
+
+async function performSecureOperation() {
+  // ۱. بررسی دسترسی به سخت‌افزار
+  if (await ZenAuth.isAvailable()) {
+    
+    // ۲. شروع فرآیند احراز هویت زیستی
+    const result = await ZenAuth.authenticate({
+      reason: 'جهت تایید تراکنش انتقال به حساب توسعه‌دهنده به مبلغ ۵۰۰,۰۰۰ تومان',
+      fallback: 'pin' // در صورت عدم دسترسی به حسگر، رمز عبور یا PIN دریافت می‌شود
+    });
+
+    if (result.success) {
+      console.log('احراز هویت با موفقیت انجام شد!');
+    } else if (result.error === 'user-cancel') {
+      console.warn('کاربر عملیات را لغو کرد.');
+    } else {
+      console.error('خطای احراز هویت:', result.error);
+    }
+  }
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenAuth } from '@zenith/services';
+
+async function performSecureOperation() {
+  // ۱. بررسی دسترسی به سخت‌افزار
+  if (await ZenAuth.isAvailable()) {
+    
+    // ۲. شروع فرآیند احراز هویت زیستی
+    const result = await ZenAuth.authenticate({
+      reason: 'جهت تایید تراکنش انتقال به حساب توسعه‌دهنده به مبلغ ۵۰۰,۰۰۰ تومان',
+      fallback: 'pin' // در صورت عدم دسترسی به حسگر، رمز عبور یا PIN دریافت می‌شود
+    });
+
+    if (result.success) {
+      console.log('احراز هویت با موفقیت انجام شد!');
+    } else if (result.error === 'user-cancel') {
+      console.warn('کاربر عملیات را لغو کرد.');
+    } else {
+      console.error('خطای احراز هویت:', result.error);
+    }
+  }
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenAuth } from '@zenith/services';
+
+async function performSecureOperation() {
+  // ۱. بررسی دسترسی به سخت‌افزار
+  if (await ZenAuth.isAvailable()) {
+    
+    // ۲. شروع فرآیند احراز هویت زیستی
+    const result = await ZenAuth.authenticate({
+      reason: 'جهت تایید تراکنش انتقال به حساب توسعه‌دهنده به مبلغ ۵۰۰,۰۰۰ تومان',
+      fallback: 'pin' // در صورت عدم دسترسی به حسگر، رمز عبور یا PIN دریافت می‌شود
+    });
+
+    if (result.success) {
+      console.log('احراز هویت با موفقیت انجام شد!');
+    } else if (result.error === 'user-cancel') {
+      console.warn('کاربر عملیات را لغو کرد.');
+    } else {
+      console.error('خطای احراز هویت:', result.error);
+    }
+  }
+}`,
+    },
+  };
 }

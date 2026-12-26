@@ -235,16 +235,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <div class="space-y-4 shadow-inner">
         <h2 class="text-lg font-semibold text-slate-100">نحوه اضافه کردن درون قالب HTML</h2>
         
-        <zen-code-block language="html">
-&lt;!-- بج ساده متنی --&gt;
-&lt;zen-badge variant="primary"&gt;جدید&lt;/zen-badge&gt;
-
-&lt;!-- بج مستطیلی دورگرد قرمز با نوشته عددی برای خط کش اعلانات --&gt;
-&lt;zen-badge variant="destructive" shape="rounded" size="sm"&gt;۱۲&lt;/zen-badge&gt;
-
-&lt;!-- نشانگر نقطه چشمک‌زن سبز برای حالت پخش زنده --&gt;
-&lt;zen-badge variant="success" dot pulse&gt;&lt;/zen-badge&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenBadgeSnippets" />
       </div>
     </div>
   `
@@ -314,4 +305,57 @@ export class ZenBadgeDoc {
   toggleParentDemo() {
     this.showParentDemo.update(v => !v);
   }
+
+  readonly zenBadgeSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- بج ساده متنی -->
+<zen-badge variant="primary">جدید</zen-badge>
+
+<!-- بج مستطیلی دورگرد قرمز با نوشته عددی برای خط کش اعلانات -->
+<zen-badge variant="destructive" shape="rounded" size="sm">۱۲</zen-badge>
+
+<!-- نشانگر نقطه چشمک‌زن سبز برای حالت پخش زنده -->
+<zen-badge variant="success" dot pulse></zen-badge>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenBadge } from '@zenith/ui-react';
+
+export function BadgeExample() {
+  return (
+    <>
+      {/*  بج ساده متنی  */}
+      <ZenBadge variant="primary">جدید</ZenBadge>
+      {/*  بج مستطیلی دورگرد قرمز با نوشته عددی برای خط کش اعلانات  */}
+      <ZenBadge variant="destructive" shape="rounded" size="sm">۱۲</ZenBadge>
+      {/*  نشانگر نقطه چشمک‌زن سبز برای حالت پخش زنده  */}
+      <ZenBadge variant="success" dot pulse />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- بج ساده متنی -->
+<zen-badge variant="primary">جدید</zen-badge>
+
+<!-- بج مستطیلی دورگرد قرمز با نوشته عددی برای خط کش اعلانات -->
+<zen-badge variant="destructive" shape="rounded" size="sm">۱۲</zen-badge>
+
+<!-- نشانگر نقطه چشمک‌زن سبز برای حالت پخش زنده -->
+<zen-badge variant="success" dot pulse></zen-badge>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- بج ساده متنی -->
+<zen-badge variant="primary">جدید</zen-badge>
+
+<!-- بج مستطیلی دورگرد قرمز با نوشته عددی برای خط کش اعلانات -->
+<zen-badge variant="destructive" shape="rounded" size="sm">۱۲</zen-badge>
+
+<!-- نشانگر نقطه چشمک‌زن سبز برای حالت پخش زنده -->
+<zen-badge variant="success" dot pulse></zen-badge>`,
+    },
+  };
 }

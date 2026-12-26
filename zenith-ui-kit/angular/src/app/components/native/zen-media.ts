@@ -179,7 +179,7 @@ import { ZenNotificationManager } from '@zenith/core';
       <!-- Live Demo Code documentation -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی ماژول عکاسی و ضبط صدا (TS)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <!-- Attributes & Parameters -->
@@ -235,35 +235,6 @@ export class ZenMediaDoc implements OnDestroy {
   durationSeconds = 0;
   durationString = '00:00';
   private durationInterval: ReturnType<typeof setInterval> | null = null;
-
-  tsExample = `
-import { ZenMedia } from '@zenith/services';
-
-// ۱. راه‌اندازی استریم زنده دوربین
-async function initLiveFeed() {
-  const video = document.querySelector('video')!;
-  const stream = await ZenMedia.openCamera(video, 'environment');
-}
-
-// ۲. تصویربرداری فوری (Snapshot Capture)
-function captureSnapshot() {
-  const video = document.querySelector('video')!;
-  const base64Uri = ZenMedia.takePhoto(video);
-  console.log('تصویر ثبت‌شده:', base64Uri);
-}
-
-// ۳. ایجاد و راه‌اندازی ضبط صدای پیشرفته
-async function recordVoice() {
-  await ZenMedia.startRecording({ quality: 'high', format: 'webm' });
-}
-
-// ۴. پایان ضبط و بازیابی فایل صوتی برای ذخیره یا آپلود به سرور
-async function saveVoice() {
-  const audioBlob = await ZenMedia.stopRecording();
-  const fileUrl = URL.createObjectURL(audioBlob);
-  console.log('فایل صوتی آماده شد:', fileUrl);
-}
-`;
 
   async startCamera(video: HTMLVideoElement) {
     try {
@@ -346,4 +317,123 @@ async function saveVoice() {
       clearInterval(this.durationInterval);
     }
   }
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenMedia } from '@zenith/services';
+
+// ۱. راه‌اندازی استریم زنده دوربین
+async function initLiveFeed() {
+  const video = document.querySelector('video')!;
+  const stream = await ZenMedia.openCamera(video, 'environment');
+}
+
+// ۲. تصویربرداری فوری (Snapshot Capture)
+function captureSnapshot() {
+  const video = document.querySelector('video')!;
+  const base64Uri = ZenMedia.takePhoto(video);
+  console.log('تصویر ثبت‌شده:', base64Uri);
+}
+
+// ۳. ایجاد و راه‌اندازی ضبط صدای پیشرفته
+async function recordVoice() {
+  await ZenMedia.startRecording({ quality: 'high', format: 'webm' });
+}
+
+// ۴. پایان ضبط و بازیابی فایل صوتی برای ذخیره یا آپلود به سرور
+async function saveVoice() {
+  const audioBlob = await ZenMedia.stopRecording();
+  const fileUrl = URL.createObjectURL(audioBlob);
+  console.log('فایل صوتی آماده شد:', fileUrl);
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenMedia } from '@zenith/services';
+
+// ۱. راه‌اندازی استریم زنده دوربین
+async function initLiveFeed() {
+  const video = document.querySelector('video')!;
+  const stream = await ZenMedia.openCamera(video, 'environment');
+}
+
+// ۲. تصویربرداری فوری (Snapshot Capture)
+function captureSnapshot() {
+  const video = document.querySelector('video')!;
+  const base64Uri = ZenMedia.takePhoto(video);
+  console.log('تصویر ثبت‌شده:', base64Uri);
+}
+
+// ۳. ایجاد و راه‌اندازی ضبط صدای پیشرفته
+async function recordVoice() {
+  await ZenMedia.startRecording({ quality: 'high', format: 'webm' });
+}
+
+// ۴. پایان ضبط و بازیابی فایل صوتی برای ذخیره یا آپلود به سرور
+async function saveVoice() {
+  const audioBlob = await ZenMedia.stopRecording();
+  const fileUrl = URL.createObjectURL(audioBlob);
+  console.log('فایل صوتی آماده شد:', fileUrl);
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenMedia } from '@zenith/services';
+
+// ۱. راه‌اندازی استریم زنده دوربین
+async function initLiveFeed() {
+  const video = document.querySelector('video')!;
+  const stream = await ZenMedia.openCamera(video, 'environment');
+}
+
+// ۲. تصویربرداری فوری (Snapshot Capture)
+function captureSnapshot() {
+  const video = document.querySelector('video')!;
+  const base64Uri = ZenMedia.takePhoto(video);
+  console.log('تصویر ثبت‌شده:', base64Uri);
+}
+
+// ۳. ایجاد و راه‌اندازی ضبط صدای پیشرفته
+async function recordVoice() {
+  await ZenMedia.startRecording({ quality: 'high', format: 'webm' });
+}
+
+// ۴. پایان ضبط و بازیابی فایل صوتی برای ذخیره یا آپلود به سرور
+async function saveVoice() {
+  const audioBlob = await ZenMedia.stopRecording();
+  const fileUrl = URL.createObjectURL(audioBlob);
+  console.log('فایل صوتی آماده شد:', fileUrl);
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenMedia } from '@zenith/services';
+
+// ۱. راه‌اندازی استریم زنده دوربین
+async function initLiveFeed() {
+  const video = document.querySelector('video')!;
+  const stream = await ZenMedia.openCamera(video, 'environment');
+}
+
+// ۲. تصویربرداری فوری (Snapshot Capture)
+function captureSnapshot() {
+  const video = document.querySelector('video')!;
+  const base64Uri = ZenMedia.takePhoto(video);
+  console.log('تصویر ثبت‌شده:', base64Uri);
+}
+
+// ۳. ایجاد و راه‌اندازی ضبط صدای پیشرفته
+async function recordVoice() {
+  await ZenMedia.startRecording({ quality: 'high', format: 'webm' });
+}
+
+// ۴. پایان ضبط و بازیابی فایل صوتی برای ذخیره یا آپلود به سرور
+async function saveVoice() {
+  const audioBlob = await ZenMedia.stopRecording();
+  const fileUrl = URL.createObjectURL(audioBlob);
+  console.log('فایل صوتی آماده شد:', fileUrl);
+}`,
+    },
+  };
 }

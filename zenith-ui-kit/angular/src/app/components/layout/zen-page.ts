@@ -34,7 +34,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -50,10 +50,6 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenPageDoc {
   readonly safeArea = signal(true);
 
-  readonly htmlExample = `<zen-page padding="2rem" safe-area pull-guard title="داشبورد">
-  <h1>نمای کلی</h1>
-</zen-page>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'padding', kind: 'Attribute', type: 'CSS length', defaultValue: "'1rem'", description: 'فاصله داخلی محتوای صفحه.' },
     { name: 'safe-area', kind: 'Attribute', type: 'boolean attribute', defaultValue: 'false', description: 'اعمال حاشیه امن سیستم‌عامل (ناچ موبایل و نوار وضعیت).' },
@@ -62,4 +58,37 @@ export class ZenPageDoc {
     { name: 'layout / title', kind: 'Attribute', type: 'string', defaultValue: "''", description: 'تنظیم چیدمان صفحه و عنوان هدر داخلی در صورت استفاده از layout.' },
     { name: 'navbarActions', kind: 'Property', type: 'ZenPageNavbarAction[]', defaultValue: '[]', description: 'تنظیم دکمه‌های عملیات نوار بالای صفحه.' },
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-page padding="2rem" safe-area pull-guard title="داشبورد">
+  <h1>نمای کلی</h1>
+</zen-page>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenPage } from '@zenith/ui-react';
+
+export function PageExample() {
+  return (
+    <ZenPage padding="2rem" safe-area pull-guard title="داشبورد">
+      <h1>نمای کلی</h1>
+    </ZenPage>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-page padding="2rem" safe-area pull-guard title="داشبورد">
+  <h1>نمای کلی</h1>
+</zen-page>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-page padding="2rem" safe-area pull-guard title="داشبورد">
+  <h1>نمای کلی</h1>
+</zen-page>`,
+    },
+  };
 }

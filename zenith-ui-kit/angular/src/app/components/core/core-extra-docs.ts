@@ -24,7 +24,7 @@ import { createZenContext, zenMemo } from '@zenith/core';
       </div>
 
       <zen-doc-api-table title="جدول API ماژول ZenContext" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="typescript" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="در SSR مقدار defaultValue بدون خطای DOM برگردانده می‌شود و provide/consume در درخت DOM مرورگر فعال است."
         a11yNote="تغییر مقدار کانتکست به‌صورت واکنشی مشترکان را به‌روزرسانی می‌کند و کنترل‌های تست دارای focus استاندارد هستند."
@@ -57,6 +57,49 @@ handle.dispose();`;
     this.index = (this.index + 1) % this.roles.length;
     this.role.set(this.roles[this.index]);
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { createZenContext } from '@zenith/core';
+
+export const ThemeContext = createZenContext<'light' | 'dark'>('dark');
+const handle = ThemeContext.provide(hostEl, 'light');
+const current = ThemeContext.consume(childEl);
+handle.update('dark');
+handle.dispose();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { createZenContext } from '@zenith/core';
+
+export const ThemeContext = createZenContext<'light' | 'dark'>('dark');
+const handle = ThemeContext.provide(hostEl, 'light');
+const current = ThemeContext.consume(childEl);
+handle.update('dark');
+handle.dispose();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { createZenContext } from '@zenith/core';
+
+export const ThemeContext = createZenContext<'light' | 'dark'>('dark');
+const handle = ThemeContext.provide(hostEl, 'light');
+const current = ThemeContext.consume(childEl);
+handle.update('dark');
+handle.dispose();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { createZenContext } from '@zenith/core';
+
+export const ThemeContext = createZenContext<'light' | 'dark'>('dark');
+const handle = ThemeContext.provide(hostEl, 'light');
+const current = ThemeContext.consume(childEl);
+handle.update('dark');
+handle.dispose();`,
+    },
+  };
 }
 
 @Component({
@@ -82,7 +125,7 @@ handle.dispose();`;
       </div>
 
       <zen-doc-api-table title="جدول API ماژول ZenHydration" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="typescript" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="zenHydrate در SSR بدون خطای IntersectionObserver یا requestIdleCallback خارج شده و منتظر کلاینت می‌ماند."
         edgeNote="تابع لغو بازگشتی، Observer و Listenerهای تعاملی ثبت‌شده را به صورت خودکار آزاد می‌کند."
@@ -102,6 +145,45 @@ zenHydrate(widgetEl, {
   strategy: 'visible',
   hydrate: () => import('./heavy-widget').then(m => m.mount(widgetEl))
 });`;
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { zenHydrate } from '@zenith/core';
+
+zenHydrate(widgetEl, {
+  strategy: 'visible',
+  hydrate: () => import('./heavy-widget').then(m => m.mount(widgetEl))
+});`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { zenHydrate } from '@zenith/core';
+
+zenHydrate(widgetEl, {
+  strategy: 'visible',
+  hydrate: () => import('./heavy-widget').then(m => m.mount(widgetEl))
+});`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { zenHydrate } from '@zenith/core';
+
+zenHydrate(widgetEl, {
+  strategy: 'visible',
+  hydrate: () => import('./heavy-widget').then(m => m.mount(widgetEl))
+});`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { zenHydrate } from '@zenith/core';
+
+zenHydrate(widgetEl, {
+  strategy: 'visible',
+  hydrate: () => import('./heavy-widget').then(m => m.mount(widgetEl))
+});`,
+    },
+  };
 }
 
 @Component({
@@ -127,7 +209,7 @@ zenHydrate(widgetEl, {
       </div>
 
       <zen-doc-api-table title="جدول API تابع zenMemo" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="typescript" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="zenMemo یک الگوریتم خالص Map/LRU است و بدون هیچ وابستگی مرورگر روی سرور و کلاینت یکسان عمل می‌کند."
         edgeNote="هنگام رسیدن به سقف maxSize، قدیمی‌ترین کلید بر اساس ترتیب استفاده از کش حذف می‌شود."
@@ -161,4 +243,39 @@ expensive(12); // cached`;
   compute(n: number): void {
     this.lastResult.set(this.square(n));
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { zenMemo } from '@zenith/core';
+
+const expensive = zenMemo((x: number) => x * x, { maxSize: 64, ttlMs: 10_000 });
+expensive(12); // computed
+expensive(12); // cached`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { zenMemo } from '@zenith/core';
+
+const expensive = zenMemo((x: number) => x * x, { maxSize: 64, ttlMs: 10_000 });
+expensive(12); // computed
+expensive(12); // cached`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { zenMemo } from '@zenith/core';
+
+const expensive = zenMemo((x: number) => x * x, { maxSize: 64, ttlMs: 10_000 });
+expensive(12); // computed
+expensive(12); // cached`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { zenMemo } from '@zenith/core';
+
+const expensive = zenMemo((x: number) => x * x, { maxSize: 64, ttlMs: 10_000 });
+expensive(12); // computed
+expensive(12); // cached`,
+    },
+  };
 }

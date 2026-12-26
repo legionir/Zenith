@@ -44,7 +44,7 @@ import { ZenKeyboardService, ZenNotificationService } from '@zenith/angular';
       </div>
 
       <zen-doc-api-table title="جدول API سرویس ZenKeyboard" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="typescript" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="در SSR بدون visualViewport به شکل ایمن مقادیر پیش‌فرض صفر برگردانده می‌شود و شنونده تنها در مرورگر ثبت می‌گردد."
         a11yNote="مخفی شدن خودکار bottom-nav هنگام باز شدن کیبورد مانع پوشانده شدن فیلد فوکوس‌شده می‌شود."
@@ -68,6 +68,37 @@ ZenKeyboard.init();
   constructor() {
     ZenKeyboard.init();
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenKeyboard } from '@zenith/mobile';
+
+ZenKeyboard.init();
+// --zen-keyboard-height, --zen-viewport-height, html[keyboard-open]`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenKeyboard } from '@zenith/mobile';
+
+ZenKeyboard.init();
+// --zen-keyboard-height, --zen-viewport-height, html[keyboard-open]`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenKeyboard } from '@zenith/mobile';
+
+ZenKeyboard.init();
+// --zen-keyboard-height, --zen-viewport-height, html[keyboard-open]`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenKeyboard } from '@zenith/mobile';
+
+ZenKeyboard.init();
+// --zen-keyboard-height, --zen-viewport-height, html[keyboard-open]`,
+    },
+  };
 }
 
 @Component({
@@ -96,7 +127,7 @@ ZenKeyboard.init();
       </button>
 
       <zen-doc-api-table title="جدول API ماژول ZenSafeArea" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="typescript" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="در محیط Node/SSR بدون دسترسی به document، خروجی { top: 0, right: 0, bottom: 0, left: 0 } بازگردانده می‌شود."
         edgeNote="برای اعمال واقعی ناچ در iOS حتماً viewport-fit=cover را در متای viewport قرار دهید."
@@ -129,6 +160,37 @@ const current = ZenSafeArea.getInsets();`;
       { label: '--zen-safe-left', value: values.left },
     ]);
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenSafeArea } from '@zenith/mobile';
+
+ZenSafeArea.init();
+const current = ZenSafeArea.getInsets();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenSafeArea } from '@zenith/mobile';
+
+ZenSafeArea.init();
+const current = ZenSafeArea.getInsets();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenSafeArea } from '@zenith/mobile';
+
+ZenSafeArea.init();
+const current = ZenSafeArea.getInsets();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenSafeArea } from '@zenith/mobile';
+
+ZenSafeArea.init();
+const current = ZenSafeArea.getInsets();`,
+    },
+  };
 }
 
 @Component({
@@ -151,7 +213,7 @@ const current = ZenSafeArea.getInsets();`;
       </div>
 
       <zen-doc-api-table title="جدول API ماژول ZenPullGuard" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="typescript" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="در سرور از دستکاری touchstart/touchmove خودداری شده و تابع cleanup خالی بازمی‌گردد."
         edgeNote="فراخوانی تابع بازگشتی cleanup در ngOnDestroy برای آزادسازی شنونده‌های لمسی ضروری است."
@@ -184,6 +246,37 @@ unguard();`;
   ngOnDestroy(): void {
     this.unguard?.();
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenPullGuard } from '@zenith/mobile';
+
+const unguard = ZenPullGuard.guard(element, { blockTop: true, blockBottom: false });
+unguard();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenPullGuard } from '@zenith/mobile';
+
+const unguard = ZenPullGuard.guard(element, { blockTop: true, blockBottom: false });
+unguard();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenPullGuard } from '@zenith/mobile';
+
+const unguard = ZenPullGuard.guard(element, { blockTop: true, blockBottom: false });
+unguard();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenPullGuard } from '@zenith/mobile';
+
+const unguard = ZenPullGuard.guard(element, { blockTop: true, blockBottom: false });
+unguard();`,
+    },
+  };
 }
 
 @Component({
@@ -209,7 +302,7 @@ unguard();`;
       </div>
 
       <zen-doc-api-table title="جدول API ماژول ZenBackHandler" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="typescript" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="رویداد popstate و کلید تاریخچه مرورگر تنها در محیط مرورگر فعال می‌شود."
         a11yNote="بستن مودال با دکمه بازگشت فیزیکی همانند Escape فوکوس را مدیریت کرده و مانع خروج ناخواسته از مسیر می‌شود."
@@ -258,6 +351,61 @@ const dispose = ZenBackHandler.register(() => {
   ngOnDestroy(): void {
     this.unregisterAll();
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenBackHandler } from '@zenith/mobile';
+
+ZenBackHandler.init();
+const dispose = ZenBackHandler.register(() => {
+  if (sheetIsOpen) {
+    closeSheet();
+    return true;
+  }
+  return false;
+});`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenBackHandler } from '@zenith/mobile';
+
+ZenBackHandler.init();
+const dispose = ZenBackHandler.register(() => {
+  if (sheetIsOpen) {
+    closeSheet();
+    return true;
+  }
+  return false;
+});`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenBackHandler } from '@zenith/mobile';
+
+ZenBackHandler.init();
+const dispose = ZenBackHandler.register(() => {
+  if (sheetIsOpen) {
+    closeSheet();
+    return true;
+  }
+  return false;
+});`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenBackHandler } from '@zenith/mobile';
+
+ZenBackHandler.init();
+const dispose = ZenBackHandler.register(() => {
+  if (sheetIsOpen) {
+    closeSheet();
+    return true;
+  }
+  return false;
+});`,
+    },
+  };
 }
 
 @Component({
@@ -289,7 +437,7 @@ const dispose = ZenBackHandler.register(() => {
       </div>
 
       <zen-doc-api-table title="جدول API ماژول ZenOrientationManager" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="typescript" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="در سرور مقدار پیش‌فرض portrait برگردانده می‌شود و متدهای قفل با true/false صادقانه پاسخ می‌دهند."
         edgeNote="API استاندارد screen.orientation.lock در اغلب مرورگرهای دسکتاپ یا خارج از حالت تمام‌صفحه مقدار false برمی‌گرداند."
@@ -319,4 +467,35 @@ await ZenOrientationManager.unlock();`;
     await ZenOrientationManager.unlock();
     this.status.set(ZenOrientationManager.current);
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenOrientationManager } from '@zenith/mobile';
+
+await ZenOrientationManager.lock('landscape');
+await ZenOrientationManager.unlock();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenOrientationManager } from '@zenith/mobile';
+
+await ZenOrientationManager.lock('landscape');
+await ZenOrientationManager.unlock();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenOrientationManager } from '@zenith/mobile';
+
+await ZenOrientationManager.lock('landscape');
+await ZenOrientationManager.unlock();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenOrientationManager } from '@zenith/mobile';
+
+await ZenOrientationManager.lock('landscape');
+await ZenOrientationManager.unlock();`,
+    },
+  };
 }

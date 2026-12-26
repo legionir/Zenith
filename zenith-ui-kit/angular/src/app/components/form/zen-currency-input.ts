@@ -157,9 +157,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">مثال استفاده اعلانی ساده (HTML)</h2>
-        <zen-code-block language="html">
-          &lt;zen-currency-input label="مبلغ پرداختی" currency="تومان" value="1500000"&gt;&lt;/zen-currency-input&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenCurrencyInputSnippets" />
       </div>
     </div>
   `
@@ -182,4 +180,29 @@ export class ZenCurrencyInputDoc {
     const el = document.getElementById('playground-currency') as (HTMLElement & { reset?: () => void }) | null;
     el?.reset?.();
   }
+
+  readonly zenCurrencyInputSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-currency-input label="مبلغ پرداختی" currency="تومان" value="1500000"></zen-currency-input>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenCurrencyInput } from '@zenith/ui-react';
+
+export function CurrencyInputExample() {
+  return (
+    <ZenCurrencyInput label="مبلغ پرداختی" currency="تومان" value="1500000" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-currency-input label="مبلغ پرداختی" currency="تومان" value="1500000"></zen-currency-input>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-currency-input label="مبلغ پرداختی" currency="تومان" value="1500000"></zen-currency-input>`,
+    },
+  };
 }

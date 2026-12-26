@@ -27,7 +27,7 @@ import { zenDI } from '@zenith/core/zen-di';
 
       <div class="space-y-3">
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="snippet" language="typescript" />
+        <zen-code-block [snippets]="snippets" />
       </div>
 
       <zen-doc-notes
@@ -45,7 +45,16 @@ export class ZenDIDoc {
     { name: 'zenDI.has(token)', kind: 'Method', type: 'boolean', defaultValue: 'false', description: 'بررسی وجود توکن در کانتینر پیش از resolve' },
   ];
 
-  readonly snippet = `import { zenDI } from '@zenith/core/zen-di';
+  testDI(): void {
+    zenDI.provide('DEMO_SERVICE', { status: 'ready', ts: Date.now() });
+    const item = zenDI.resolve<{ status: string; ts: number }>('DEMO_SERVICE');
+    this.resolvedValue.set(`resolved: ${item.status} @ ${item.ts}`);
+  }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { zenDI } from '@zenith/core/zen-di';
 
 class Logger {
   log(msg: string): void {
@@ -55,11 +64,49 @@ class Logger {
 
 zenDI.provide('LOGGER', new Logger());
 const logger = zenDI.resolve<Logger>('LOGGER');
-logger.log('Hello Zenith DI!');`;
+logger.log('Hello Zenith DI!');`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { zenDI } from '@zenith/core/zen-di';
 
-  testDI(): void {
-    zenDI.provide('DEMO_SERVICE', { status: 'ready', ts: Date.now() });
-    const item = zenDI.resolve<{ status: string; ts: number }>('DEMO_SERVICE');
-    this.resolvedValue.set(`resolved: ${item.status} @ ${item.ts}`);
+class Logger {
+  log(msg: string): void {
+    console.log(msg);
   }
+}
+
+zenDI.provide('LOGGER', new Logger());
+const logger = zenDI.resolve<Logger>('LOGGER');
+logger.log('Hello Zenith DI!');`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { zenDI } from '@zenith/core/zen-di';
+
+class Logger {
+  log(msg: string): void {
+    console.log(msg);
+  }
+}
+
+zenDI.provide('LOGGER', new Logger());
+const logger = zenDI.resolve<Logger>('LOGGER');
+logger.log('Hello Zenith DI!');`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { zenDI } from '@zenith/core/zen-di';
+
+class Logger {
+  log(msg: string): void {
+    console.log(msg);
+  }
+}
+
+zenDI.provide('LOGGER', new Logger());
+const logger = zenDI.resolve<Logger>('LOGGER');
+logger.log('Hello Zenith DI!');`,
+    },
+  };
 }

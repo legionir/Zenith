@@ -111,7 +111,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
         <h2 class="text-lg font-semibold text-slate-100 mb-4">ساختار گزینه‌های پیشنهادی (ZenComboboxOption Interface)</h2>
         <div class="p-4 bg-[#121214] border border-[#27272A] rounded-lg">
           <p class="text-sm text-slate-300 mb-3 leading-relaxed">برای مقداردهی گزینه‌های پیشنهادی کامبوباکس، از ساختار زیر استفاده کنید:</p>
-          <zen-code-block language="typescript" [code]="tsSnippet"></zen-code-block>
+          <zen-code-block [snippets]="tsSnippets" />
         </div>
       </div>
 
@@ -124,11 +124,6 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   `
 })
 export class ZenComboboxDoc implements AfterViewInit {
-  readonly tsSnippet = `interface ZenComboboxOption {
-  value: string;         // شناسه منحصر‌به‌فرد یا آیدی مقدار
-  label: string;         // متن اصلی جهت نمایش و جستجو
-  description?: string;  // متن تبیینی ظریف پایین گزینه (اختیاری)
-}`;
   selectedValue = signal('tehran');
 
   optionsData = [
@@ -169,4 +164,39 @@ export class ZenComboboxDoc implements AfterViewInit {
     const el = document.getElementById('playground-combobox') as (HTMLElement & { reset?: () => void }) | null;
     el?.reset?.();
   }
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `interface ZenComboboxOption {
+  value: string;         // شناسه منحصر‌به‌فرد یا آیدی مقدار
+  label: string;         // متن اصلی جهت نمایش و جستجو
+  description?: string;  // متن تبیینی ظریف پایین گزینه (اختیاری)
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `interface ZenComboboxOption {
+  value: string;         // شناسه منحصر‌به‌فرد یا آیدی مقدار
+  label: string;         // متن اصلی جهت نمایش و جستجو
+  description?: string;  // متن تبیینی ظریف پایین گزینه (اختیاری)
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `interface ZenComboboxOption {
+  value: string;         // شناسه منحصر‌به‌فرد یا آیدی مقدار
+  label: string;         // متن اصلی جهت نمایش و جستجو
+  description?: string;  // متن تبیینی ظریف پایین گزینه (اختیاری)
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `interface ZenComboboxOption {
+  value: string;         // شناسه منحصر‌به‌فرد یا آیدی مقدار
+  label: string;         // متن اصلی جهت نمایش و جستجو
+  description?: string;  // متن تبیینی ظریف پایین گزینه (اختیاری)
+}`,
+    },
+  };
 }

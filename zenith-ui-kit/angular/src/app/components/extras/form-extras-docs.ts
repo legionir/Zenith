@@ -31,7 +31,7 @@ import type { ZenMention, ZenMentionItem } from '@zenith/components';
         <p class="text-xs text-slate-500 dark:text-slate-400">آخرین انتخاب: {{ lastSelected() }}</p>
       </div>
       <zen-doc-api-table title="جدول API کامپوننت zen-mention" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="html" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="در SSR فیلد پایه رندر می‌شود و لیست پیشنهادها پس از مقداردهی items در مرورگر فعال می‌شود."
         a11yNote="پشتیبانی از ناوبری ArrowUp/ArrowDown، تایید با Enter و بستن منو با Escape."
@@ -72,6 +72,31 @@ export class ZenMentionDoc implements AfterViewInit {
       this.lastSelected.set(`${detail.trigger ?? '@'}${detail.item.handle} (${detail.item.label})`);
     }
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-mention triggers="@,#" placeholder="پیام خود را بنویسید..."></zen-mention>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenMention } from '@zenith/ui-react';
+
+export function FormExtrasDocsExample() {
+  return (
+    <ZenMention triggers="@,#" placeholder="پیام خود را بنویسید..." />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-mention triggers="@,#" placeholder="پیام خود را بنویسید..."></zen-mention>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-mention triggers="@,#" placeholder="پیام خود را بنویسید..."></zen-mention>`,
+    },
+  };
 }
 
 @Component({
@@ -91,7 +116,7 @@ export class ZenMentionDoc implements AfterViewInit {
         <span class="text-sm text-slate-600 dark:text-slate-400 tabular-nums" dir="ltr">value: {{ currentValue() }}</span>
       </div>
       <zen-doc-api-table title="جدول API کامپوننت zen-number-input" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="html" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="ورودی عددی در SSR بدون خطای window رندر می‌شود و کلیدهای گام در مرورگر فعال می‌شوند."
         a11yNote="دکمه‌های افزایش/کاهش دارای برچسب ARIA هستند و کلیدهای ArrowUp/ArrowDown گام را تغییر می‌دهند."
@@ -115,6 +140,31 @@ export class ZenNumberInputDoc {
     const val = (event as CustomEvent<{ value: number }>).detail?.value;
     if (typeof val === 'number') this.currentValue.set(val);
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-number-input value="12500" min="0" max="50000" step="500" locale="fa"></zen-number-input>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenNumberInput } from '@zenith/ui-react';
+
+export function FormExtrasDocsExample2() {
+  return (
+    <ZenNumberInput value="12500" min="0" max="50000" step="500" locale="fa" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-number-input value="12500" min="0" max="50000" step="500" locale="fa"></zen-number-input>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-number-input value="12500" min="0" max="50000" step="500" locale="fa"></zen-number-input>`,
+    },
+  };
 }
 
 @Component({
@@ -131,7 +181,7 @@ export class ZenNumberInputDoc {
       </div>
       <zen-markdown-editor [attr.value]="initialMd"></zen-markdown-editor>
       <zen-doc-api-table title="جدول API کامپوننت zen-markdown-editor" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="html" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="تابع renderSafeMarkdown مستقل از DOM بوده و در سرور و کلاینت خروجی یکسان تولید می‌کند."
         a11yNote="دکمه‌های نوار ابزار با عنوان و نقش button مشخص شده و نمای دوستونه در موبایل به شکل عمودی می‌چیند."
@@ -149,6 +199,34 @@ export class ZenMarkdownEditorDoc {
     { name: 'renderSafeMarkdown(md)', kind: 'Method', type: 'string => string', defaultValue: '—', description: 'تبدیل ایمن مارک‌داون به HTML بدون خطر XSS' },
   ];
   readonly snippet = `<zen-markdown-editor value="## عنوان\nمتن **نمونه**"></zen-markdown-editor>`;
+
+  readonly snippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-markdown-editor value="## عنوان
+متن **نمونه**"></zen-markdown-editor>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenMarkdownEditor } from '@zenith/ui-react';
+
+export function FormExtrasDocsExample3() {
+  return (
+    <ZenMarkdownEditor value={"## عنوان\\nمتن **نمونه**"} />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-markdown-editor value="## عنوان
+متن **نمونه**"></zen-markdown-editor>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-markdown-editor value="## عنوان
+متن **نمونه**"></zen-markdown-editor>`,
+    },
+  };
 }
 
 @Component({
@@ -168,7 +246,7 @@ export class ZenMarkdownEditorDoc {
         <p class="text-xs text-slate-500 dark:text-slate-400 tabular-nums" dir="ltr">result: {{ resultLabel() }}</p>
       </div>
       <zen-doc-api-table title="جدول API کامپوننت zen-formula-input" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="html" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="پارسر evaluateFormula کاملاً خالص بوده و روی سرور و کلاینت بدون eval یا Function اجرا می‌شود."
         a11yNote="نتیجه زنده و خطای عبارت در زیر ورودی با کنتراست خوانا نمایش داده می‌شود."
@@ -191,4 +269,29 @@ export class ZenFormulaInputDoc {
     const detail = (event as CustomEvent<{ ok: boolean; value: number | null; error: string | null }>).detail;
     this.resultLabel.set(detail?.ok ? String(detail.value ?? '—') : detail?.error ?? 'error');
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-formula-input value="(1200 + 350) * 1.09"></zen-formula-input>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenFormulaInput } from '@zenith/ui-react';
+
+export function FormExtrasDocsExample4() {
+  return (
+    <ZenFormulaInput value="(1200 + 350) * 1.09" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-formula-input value="(1200 + 350) * 1.09"></zen-formula-input>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-formula-input value="(1200 + 350) * 1.09"></zen-formula-input>`,
+    },
+  };
 }

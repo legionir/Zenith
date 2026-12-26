@@ -68,12 +68,12 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <!-- Docs Code -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کده نمونه استفاده از تصویر تنبل</h3>
-        <zen-code-block language="html" [code]="lazyImgExample"></zen-code-block>
+        <zen-code-block [snippets]="lazyImgSnippets" />
       </div>
 
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">تصویر با افکت زوم (لایت‌باکس)</h3>
-        <zen-code-block language="html" [code]="lazyImgZoomExample"></zen-code-block>
+        <zen-code-block [snippets]="lazyImgZoomSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -128,24 +128,99 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
   `
 })
 export class ZenLazyImgDoc {
-  lazyImgExample = `
-<!-- تصویر تنبل همراه با آدرس پیش‌نمایش بلور -->
+
+  readonly lazyImgSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- تصویر تنبل همراه با آدرس پیش‌نمایش بلور -->
 <zen-lazy-img 
   src="https://picsum.photos/seed/tech/600/400" 
   placeholder="https://picsum.photos/seed/tech/30/20" 
   alt="محصول جدید"
   width="100%"
   height="300px">
-</zen-lazy-img>
-`;
+</zen-lazy-img>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenLazyImg } from '@zenith/ui-react';
 
-  lazyImgZoomExample = `
-<!-- تصویر تنبل همراه با قابلیت کلیک زوم و لایت باکس تمام صفحه -->
+export function LazyImgExample() {
+  return (
+    <>
+      {/*  تصویر تنبل همراه با آدرس پیش‌نمایش بلور  */}
+      <ZenLazyImg src="https://picsum.photos/seed/tech/600/400" placeholder="https://picsum.photos/seed/tech/30/20" alt="محصول جدید" width="100%" height="300px" />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- تصویر تنبل همراه با آدرس پیش‌نمایش بلور -->
+<zen-lazy-img 
+  src="https://picsum.photos/seed/tech/600/400" 
+  placeholder="https://picsum.photos/seed/tech/30/20" 
+  alt="محصول جدید"
+  width="100%"
+  height="300px">
+</zen-lazy-img>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- تصویر تنبل همراه با آدرس پیش‌نمایش بلور -->
+<zen-lazy-img 
+  src="https://picsum.photos/seed/tech/600/400" 
+  placeholder="https://picsum.photos/seed/tech/30/20" 
+  alt="محصول جدید"
+  width="100%"
+  height="300px">
+</zen-lazy-img>`,
+    },
+  };
+
+  readonly lazyImgZoomSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- تصویر تنبل همراه با قابلیت کلیک زوم و لایت باکس تمام صفحه -->
 <zen-lazy-img 
   src="https://picsum.photos/seed/architecture/600/400" 
   placeholder="https://picsum.photos/seed/architecture/30/20" 
   alt="تصویر معماری ساختمانی"
   zen-zoom>
-</zen-lazy-img>
-`;
+</zen-lazy-img>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenLazyImg } from '@zenith/ui-react';
+
+export function LazyImgExample2() {
+  return (
+    <>
+      {/*  تصویر تنبل همراه با قابلیت کلیک زوم و لایت باکس تمام صفحه  */}
+      <ZenLazyImg src="https://picsum.photos/seed/architecture/600/400" placeholder="https://picsum.photos/seed/architecture/30/20" alt="تصویر معماری ساختمانی" zen-zoom />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- تصویر تنبل همراه با قابلیت کلیک زوم و لایت باکس تمام صفحه -->
+<zen-lazy-img 
+  src="https://picsum.photos/seed/architecture/600/400" 
+  placeholder="https://picsum.photos/seed/architecture/30/20" 
+  alt="تصویر معماری ساختمانی"
+  zen-zoom>
+</zen-lazy-img>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- تصویر تنبل همراه با قابلیت کلیک زوم و لایت باکس تمام صفحه -->
+<zen-lazy-img 
+  src="https://picsum.photos/seed/architecture/600/400" 
+  placeholder="https://picsum.photos/seed/architecture/30/20" 
+  alt="تصویر معماری ساختمانی"
+  zen-zoom>
+</zen-lazy-img>`,
+    },
+  };
 }

@@ -44,7 +44,7 @@ import type {
         <zen-mini-map #mapEl target="#mini-map-demo-scroll"></zen-mini-map>
       </div>
       <zen-doc-api-table title="جدول API کامپوننت zen-mini-map" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="html" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="شنونده اسکرول هدف تنها در مرورگر متصل شده و هنگام حذف المان پاکسازی می‌شود."
         a11yNote="بخش‌های نقشه برچسب متنی مشخص داشته و با کلیک یا درگ قابل پیمایش هستند."
@@ -74,6 +74,31 @@ export class ZenMiniMapDoc implements AfterViewInit {
       ];
     }
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-mini-map target="#content-area"></zen-mini-map>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenMiniMap } from '@zenith/ui-react';
+
+export function NavExtrasDocsExample() {
+  return (
+    <ZenMiniMap target="#content-area" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-mini-map target="#content-area"></zen-mini-map>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-mini-map target="#content-area"></zen-mini-map>`,
+    },
+  };
 }
 
 @Component({
@@ -93,7 +118,7 @@ export class ZenMiniMapDoc implements AfterViewInit {
         <p class="text-xs text-slate-500 dark:text-slate-400">آیتم انتخاب‌شده: {{ activeLabel() }}</p>
       </div>
       <zen-doc-api-table title="جدول API کامپوننت zen-dock" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="html" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="آیتم‌های داک پس از اتصال کلاینت مقداردهی می‌شوند تا SSR بدون خطا اجرا شود."
         a11yNote="هر دکمه داک دارای title و aria-label بوده و با Tab قابل پیمایش است."
@@ -130,6 +155,31 @@ export class ZenDockDoc implements AfterViewInit {
     const item = (event as CustomEvent<{ item?: ZenDockItem }>).detail?.item;
     if (item) this.activeLabel.set(item.label);
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-dock position="bottom"></zen-dock>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenDock } from '@zenith/ui-react';
+
+export function NavExtrasDocsExample2() {
+  return (
+    <ZenDock position="bottom" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-dock position="bottom"></zen-dock>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-dock position="bottom"></zen-dock>`,
+    },
+  };
 }
 
 @Component({
@@ -152,7 +202,7 @@ export class ZenDockDoc implements AfterViewInit {
       </div>
       <zen-spotlight #spotEl (zen-spotlight-select)="onPick($event)"></zen-spotlight>
       <zen-doc-api-table title="جدول API کامپوننت zen-spotlight" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="html" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="شنونده‌های سراسری کلید Ctrl/Cmd+Shift+K و Escape در disconnectedCallback کاملاً حذف می‌شوند."
         a11yNote="بستن مودال با کلید Escape فوکوس را به المان مبدا برمی‌گرداند و با ZenBackHandler در موبایل هماهنگ است."
@@ -193,6 +243,37 @@ export class ZenSpotlightDoc implements AfterViewInit {
     const item = (event as CustomEvent<{ item?: ZenSpotlightItem }>).detail?.item;
     if (item) this.picked.set(item.title);
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-spotlight></zen-spotlight>
+<!-- shortcut: Ctrl/Cmd + Shift + K -->`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenSpotlight } from '@zenith/ui-react';
+
+export function NavExtrasDocsExample3() {
+  return (
+    <>
+      <ZenSpotlight />
+      {/*  shortcut: Ctrl/Cmd + Shift + K  */}
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-spotlight></zen-spotlight>
+<!-- shortcut: Ctrl/Cmd + Shift + K -->`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-spotlight></zen-spotlight>
+<!-- shortcut: Ctrl/Cmd + Shift + K -->`,
+    },
+  };
 }
 
 @Component({
@@ -212,7 +293,7 @@ export class ZenSpotlightDoc implements AfterViewInit {
         <zen-speed-dial #dialEl layout="linear" (zen-action)="onAction($event)"></zen-speed-dial>
       </div>
       <zen-doc-api-table title="جدول API کامپوننت zen-speed-dial" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="html" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="شنونده‌های Escape و کلیک خارج از محدوده فقط در مرورگر ثبت شده و در disconnectedCallback حذف می‌شوند."
         a11yNote="دکمه اصلی دارای aria-expanded بوده و هر اقدام زیرمجموعه برچسب خوانا دارد."
@@ -249,6 +330,31 @@ export class ZenSpeedDialDoc implements AfterViewInit {
     const action = (event as CustomEvent<{ action?: ZenSpeedDialAction }>).detail?.action;
     if (action) this.lastAction.set(action.label);
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-speed-dial layout="radial" icon="add"></zen-speed-dial>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenSpeedDial } from '@zenith/ui-react';
+
+export function NavExtrasDocsExample4() {
+  return (
+    <ZenSpeedDial layout="radial" icon="add" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-speed-dial layout="radial" icon="add"></zen-speed-dial>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-speed-dial layout="radial" icon="add"></zen-speed-dial>`,
+    },
+  };
 }
 
 @Component({
@@ -266,7 +372,7 @@ export class ZenSpeedDialDoc implements AfterViewInit {
       <zen-mega-menu #menuEl (zen-menu-select)="onSelect($event)"></zen-mega-menu>
       <p class="text-xs text-slate-500 dark:text-slate-400">لینک انتخاب‌شده: {{ selectedLink() }}</p>
       <zen-doc-api-table title="جدول API کامپوننت zen-mega-menu" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="html" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="پنل منو در SSR بدون وابستگی به رویدادهای document رندر شده و در کلاینت تعاملی می‌شود."
         a11yNote="دکمه‌های دسته‌ها از aria-expanded پشتیبانی می‌کنند و با کلید Escape منوی باز بسته می‌شود."
@@ -328,4 +434,29 @@ export class ZenMegaMenuDoc implements AfterViewInit {
     const link = (event as CustomEvent<{ link?: { label: string } }>).detail?.link;
     if (link) this.selectedLink.set(link.label);
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-mega-menu></zen-mega-menu>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenMegaMenu } from '@zenith/ui-react';
+
+export function NavExtrasDocsExample5() {
+  return (
+    <ZenMegaMenu />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-mega-menu></zen-mega-menu>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-mega-menu></zen-mega-menu>`,
+    },
+  };
 }

@@ -134,7 +134,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
       <div class="my-8 space-y-4">
         <h2 class="text-lg font-semibold text-slate-100 mb-2">طرز قرار دادن تگ امنیتی درون Zenith</h2>
         <div class="p-4 bg-[#121214] border border-[#27272A] rounded-lg">
-          <zen-code-block language="html" [code]="htmlSnippet"></zen-code-block>
+          <zen-code-block [snippets]="htmlSnippets" />
         </div>
       </div>
 
@@ -147,11 +147,6 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   `
 })
 export class ZenCaptchaDoc {
-  readonly htmlSnippet = `<zen-captcha
-  label="تاییدیه هویت انسانی"
-  placeholder="پاسخ را اینجا بنویسید..."
-  required>
-</zen-captcha>`;
   captchaValue = signal('');
   targetCode = signal('');
   validationStatus = signal<'idle' | 'success' | 'error'>('idle');
@@ -185,4 +180,41 @@ export class ZenCaptchaDoc {
     const el = document.getElementById('playground-captcha') as (HTMLElement & { reset?: () => void }) | null;
     el?.reset?.();
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-captcha
+  label="تاییدیه هویت انسانی"
+  placeholder="پاسخ را اینجا بنویسید..."
+  required>
+</zen-captcha>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenCaptcha } from '@zenith/ui-react';
+
+export function CaptchaExample() {
+  return (
+    <ZenCaptcha label="تاییدیه هویت انسانی" placeholder="پاسخ را اینجا بنویسید..." required />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-captcha
+  label="تاییدیه هویت انسانی"
+  placeholder="پاسخ را اینجا بنویسید..."
+  required>
+</zen-captcha>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-captcha
+  label="تاییدیه هویت انسانی"
+  placeholder="پاسخ را اینجا بنویسید..."
+  required>
+</zen-captcha>`,
+    },
+  };
 }

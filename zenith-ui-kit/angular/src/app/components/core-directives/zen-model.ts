@@ -20,8 +20,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">مثال کاربردی</h3>
-        <zen-code-block [code]="htmlSnippet" language="html"></zen-code-block>
-        <zen-code-block [code]="tsSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
+        <zen-code-block [snippets]="tsSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -33,18 +33,74 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenModelDoc {
-  readonly htmlSnippet = `<label for="username-field">نام کاربری</label>
-<input id="username-field" type="text" zen-model="username" />`;
-
-  readonly tsSnippet = `import { atom, ZenReactive } from '@zenith/index';
-
-const usernameAtom = atom('کاربر مهمان');
-const dispose = ZenReactive.applyModel(document.body, { username: usernameAtom });
-// dispose();`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-model', kind: 'Attribute', type: 'string', defaultValue: '-', description: 'نام کلید اتم متناظر برای همگام‌سازی دوطرفه مقدار فرم' },
     { name: 'ZenReactive.applyModel(root, map)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'فعال‌سازی بایندینگ دوطرفه و بازگرداندن تابع لغو شنونده‌ها' }
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<label for="username-field">نام کاربری</label>
+<input id="username-field" type="text" zen-model="username" />`,
+    },
+    react: {
+      language: 'tsx',
+      code: `export function ModelExample() {
+  return (
+    <>
+      <label htmlFor="username-field">نام کاربری</label>
+      <input id="username-field" type="text" zen-model="username" />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<label for="username-field">نام کاربری</label>
+<input id="username-field" type="text" zen-model="username" />`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<label for="username-field">نام کاربری</label>
+<input id="username-field" type="text" zen-model="username" />`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { atom, ZenReactive } from '@zenith/index';
+
+const usernameAtom = atom('کاربر مهمان');
+const dispose = ZenReactive.applyModel(document.body, { username: usernameAtom });
+// dispose();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { atom, ZenReactive } from '@zenith/index';
+
+const usernameAtom = atom('کاربر مهمان');
+const dispose = ZenReactive.applyModel(document.body, { username: usernameAtom });
+// dispose();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { atom, ZenReactive } from '@zenith/index';
+
+const usernameAtom = atom('کاربر مهمان');
+const dispose = ZenReactive.applyModel(document.body, { username: usernameAtom });
+// dispose();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { atom, ZenReactive } from '@zenith/index';
+
+const usernameAtom = atom('کاربر مهمان');
+const dispose = ZenReactive.applyModel(document.body, { username: usernameAtom });
+// dispose();`,
+    },
+  };
 }
 export default ZenModelDoc;

@@ -31,13 +31,13 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <!-- Docs Code - HTML -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه اعلامی (HTML)</h3>
-        <zen-code-block language="html" [code]="htmlExample"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <!-- Docs Code - TS -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه برنامه‌نویسی (TypeScript)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -82,39 +82,6 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
   `
 })
 export class ZenImageGalleryDoc implements AfterViewInit {
-  htmlExample = `
-<!-- تعریف گالری با قابلیت‌های کامل لایت‌باکس و دانلود -->
-<zen-image-gallery
-  id="product-gallery"
-  columns="3"
-  lightbox
-  zoom
-  download>
-</zen-image-gallery>
-`;
-
-  tsExample = `
-import { AfterViewInit, Component } from '@angular/core';
-
-interface ZenImageGalleryElement extends HTMLElement {
-  images: Array<{ src: string; thumbnail?: string; alt?: string }>;
-}
-
-@Component({ selector: 'app-gallery-demo', standalone: true, template: '<zen-image-gallery id="product-gallery"></zen-image-gallery>' })
-export class MyComponent implements AfterViewInit {
-  ngAfterViewInit(): void {
-    if (typeof document === 'undefined') return;
-    const gallery = document.getElementById('product-gallery') as ZenImageGalleryElement | null;
-    if (gallery) {
-      gallery.images = [
-        { src: 'https://picsum.photos/id/10/800/600', thumbnail: 'https://picsum.photos/id/10/300/300', alt: 'نمای جنگل پاییزی' },
-        { src: 'https://picsum.photos/id/20/800/600', thumbnail: 'https://picsum.photos/id/20/300/300', alt: 'غروب کوهستان سرسبز' },
-        { src: 'https://picsum.photos/id/30/800/600', thumbnail: 'https://picsum.photos/id/30/300/300', alt: 'کار پشت لپ‌تاپ' }
-      ];
-    }
-  }
-}
-`;
 
   ngAfterViewInit() {
     if (typeof document === 'undefined') return;
@@ -133,4 +100,144 @@ export class MyComponent implements AfterViewInit {
       }
     }, 100);
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- تعریف گالری با قابلیت‌های کامل لایت‌باکس و دانلود -->
+<zen-image-gallery
+  id="product-gallery"
+  columns="3"
+  lightbox
+  zoom
+  download>
+</zen-image-gallery>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenImageGallery } from '@zenith/ui-react';
+
+export function ImageGalleryExample() {
+  return (
+    <>
+      {/*  تعریف گالری با قابلیت‌های کامل لایت‌باکس و دانلود  */}
+      <ZenImageGallery id="product-gallery" columns="3" lightbox zoom download />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- تعریف گالری با قابلیت‌های کامل لایت‌باکس و دانلود -->
+<zen-image-gallery
+  id="product-gallery"
+  columns="3"
+  lightbox
+  zoom
+  download>
+</zen-image-gallery>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- تعریف گالری با قابلیت‌های کامل لایت‌باکس و دانلود -->
+<zen-image-gallery
+  id="product-gallery"
+  columns="3"
+  lightbox
+  zoom
+  download>
+</zen-image-gallery>`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { AfterViewInit, Component } from '@angular/core';
+
+interface ZenImageGalleryElement extends HTMLElement {
+  images: Array<{ src: string; thumbnail?: string; alt?: string }>;
+}
+
+@Component({ selector: 'app-gallery-demo', standalone: true, template: '<zen-image-gallery id="product-gallery"></zen-image-gallery>' })
+export class MyComponent implements AfterViewInit {
+  ngAfterViewInit(): void {
+    if (typeof document === 'undefined') return;
+    const gallery = document.getElementById('product-gallery') as ZenImageGalleryElement | null;
+    if (gallery) {
+      gallery.images = [
+  { src: 'https://picsum.photos/id/10/800/600', thumbnail: 'https://picsum.photos/id/10/300/300', alt: 'نمای جنگل پاییزی' },
+  { src: 'https://picsum.photos/id/20/800/600', thumbnail: 'https://picsum.photos/id/20/300/300', alt: 'غروب کوهستان سرسبز' },
+  { src: 'https://picsum.photos/id/30/800/600', thumbnail: 'https://picsum.photos/id/30/300/300', alt: 'کار پشت لپ‌تاپ' }
+];
+    }
+  }
+}`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenImageGallery } from '@zenith/ui-react';
+
+interface ZenImageGalleryElement extends HTMLElement {
+  images: Array<{ src: string; thumbnail?: string; alt?: string }>;
+}
+
+export function GalleryExample() {
+  const galleryRef = useRef<ZenImageGalleryElement>(null);
+
+  useEffect(() => {
+    if (!galleryRef.current) return;
+    galleryRef.current.images = [
+  { src: 'https://picsum.photos/id/10/800/600', thumbnail: 'https://picsum.photos/id/10/300/300', alt: 'نمای جنگل پاییزی' },
+  { src: 'https://picsum.photos/id/20/800/600', thumbnail: 'https://picsum.photos/id/20/300/300', alt: 'غروب کوهستان سرسبز' },
+  { src: 'https://picsum.photos/id/30/800/600', thumbnail: 'https://picsum.photos/id/30/300/300', alt: 'کار پشت لپ‌تاپ' }
+];
+  }, []);
+
+  return <ZenImageGallery ref={galleryRef} id="product-gallery" />;
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+
+interface ZenImageGalleryElement extends HTMLElement {
+  images: Array<{ src: string; thumbnail?: string; alt?: string }>;
+}
+
+const galleryRef = ref<ZenImageGalleryElement | null>(null);
+
+onMounted(() => {
+  if (!galleryRef.value) return;
+  galleryRef.value.images = [
+  { src: 'https://picsum.photos/id/10/800/600', thumbnail: 'https://picsum.photos/id/10/300/300', alt: 'نمای جنگل پاییزی' },
+  { src: 'https://picsum.photos/id/20/800/600', thumbnail: 'https://picsum.photos/id/20/300/300', alt: 'غروب کوهستان سرسبز' },
+  { src: 'https://picsum.photos/id/30/800/600', thumbnail: 'https://picsum.photos/id/30/300/300', alt: 'کار پشت لپ‌تاپ' }
+];
+});
+</script>
+
+<template>
+  <zen-image-gallery ref="galleryRef" id="product-gallery"></zen-image-gallery>
+</template>`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `interface ZenImageGalleryElement extends HTMLElement {
+  images: Array<{ src: string; thumbnail?: string; alt?: string }>;
+}
+
+// HTML: <zen-image-gallery id="product-gallery"></zen-image-gallery>
+const gallery = document.getElementById('product-gallery') as ZenImageGalleryElement | null;
+if (gallery) {
+  gallery.images = [
+  { src: 'https://picsum.photos/id/10/800/600', thumbnail: 'https://picsum.photos/id/10/300/300', alt: 'نمای جنگل پاییزی' },
+  { src: 'https://picsum.photos/id/20/800/600', thumbnail: 'https://picsum.photos/id/20/300/300', alt: 'غروب کوهستان سرسبز' },
+  { src: 'https://picsum.photos/id/30/800/600', thumbnail: 'https://picsum.photos/id/30/300/300', alt: 'کار پشت لپ‌تاپ' }
+];
+}`,
+    },
+  };
 }

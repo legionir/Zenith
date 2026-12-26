@@ -201,7 +201,7 @@ interface BrandPreset {
           <mat-icon class="text-sm text-indigo-500 dark:text-indigo-400">code</mat-icon>
           نمونه کد ثبت و اعمال تم
         </h3>
-        <zen-code-block [code]="snippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="snippets" />
       </div>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -230,21 +230,6 @@ export class ZenThemeDoc {
     { name: 'Zen.config({ theme })', kind: 'API', type: 'ZenConfig', defaultValue: '-', description: 'تنظیم و فعال‌سازی سراسری تم در کل اپلیکیشن Zenith' },
     { name: '[data-theme="dark"]', kind: 'CSS Token', type: 'selector', defaultValue: 'auto', description: 'انتخابگر استاندارد حالت تاریک در DOM' }
   ];
-
-  readonly snippet = `import { ThemeRegistry, Zen, ToastManager } from '@zenith/index';
-
-ThemeRegistry.register('brand-gold', {
-  colors: {
-    primary: { 500: '#d97706', 600: '#b45309' },
-    surface: '#0a0a0a',
-    text: '#f5f0e8'
-  },
-  radius: { md: '4px', lg: '8px' },
-  fonts: { sans: "'Vazirmatn', sans-serif" }
-});
-
-Zen.config({ theme: 'brand-gold' });
-ToastManager.success('تم اختصاصی با موفقیت بارگذاری شد!');`;
 
   applyPreset(preset: BrandPreset) {
     this.userPrimary500.set(preset.primary500);
@@ -292,5 +277,76 @@ ToastManager.success('تم اختصاصی با موفقیت بارگذاری ش�
     Zen.config({ theme: 'custom-playground-theme' });
     ToastManager.success('تم ویژه با موفقیت تولید و اعمال گشت');
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ThemeRegistry, Zen, ToastManager } from '@zenith/index';
+
+ThemeRegistry.register('brand-gold', {
+  colors: {
+    primary: { 500: '#d97706', 600: '#b45309' },
+    surface: '#0a0a0a',
+    text: '#f5f0e8'
+  },
+  radius: { md: '4px', lg: '8px' },
+  fonts: { sans: "'Vazirmatn', sans-serif" }
+});
+
+Zen.config({ theme: 'brand-gold' });
+ToastManager.success('تم اختصاصی با موفقیت بارگذاری شد!');`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ThemeRegistry, Zen, ToastManager } from '@zenith/index';
+
+ThemeRegistry.register('brand-gold', {
+  colors: {
+    primary: { 500: '#d97706', 600: '#b45309' },
+    surface: '#0a0a0a',
+    text: '#f5f0e8'
+  },
+  radius: { md: '4px', lg: '8px' },
+  fonts: { sans: "'Vazirmatn', sans-serif" }
+});
+
+Zen.config({ theme: 'brand-gold' });
+ToastManager.success('تم اختصاصی با موفقیت بارگذاری شد!');`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ThemeRegistry, Zen, ToastManager } from '@zenith/index';
+
+ThemeRegistry.register('brand-gold', {
+  colors: {
+    primary: { 500: '#d97706', 600: '#b45309' },
+    surface: '#0a0a0a',
+    text: '#f5f0e8'
+  },
+  radius: { md: '4px', lg: '8px' },
+  fonts: { sans: "'Vazirmatn', sans-serif" }
+});
+
+Zen.config({ theme: 'brand-gold' });
+ToastManager.success('تم اختصاصی با موفقیت بارگذاری شد!');`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ThemeRegistry, Zen, ToastManager } from '@zenith/index';
+
+ThemeRegistry.register('brand-gold', {
+  colors: {
+    primary: { 500: '#d97706', 600: '#b45309' },
+    surface: '#0a0a0a',
+    text: '#f5f0e8'
+  },
+  radius: { md: '4px', lg: '8px' },
+  fonts: { sans: "'Vazirmatn', sans-serif" }
+});
+
+Zen.config({ theme: 'brand-gold' });
+ToastManager.success('تم اختصاصی با موفقیت بارگذاری شد!');`,
+    },
+  };
 }
 export default ZenThemeDoc;

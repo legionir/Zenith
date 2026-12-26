@@ -20,7 +20,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="navSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="navSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -32,16 +32,46 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenNavigationDoc {
-  readonly navSnippet = `import { zenRouter } from '@zenith/index';
-
-async function onLoginSuccess() {
-  await zenRouter.navigate('/dashboard');
-}`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zenRouter.navigate(path)', kind: 'Method', type: 'Promise<boolean>', defaultValue: '-', description: 'انتقال برنامه‌ای به مسیر هدف همراه با اجرای گاردها و ثبت در تاریخچه' },
     { name: 'zenRouter.back()', kind: 'Method', type: 'void', defaultValue: '-', description: 'بازگشت به مسیر قبلی در تاریخچه مرورگر' },
     { name: 'zen-link', kind: 'Attribute', type: 'boolean', defaultValue: 'false', description: 'فعال‌سازی ناوبری SPA روی تگ‌های <a> بدون بارگذاری مجدد صفحه' }
   ];
+
+  readonly navSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { zenRouter } from '@zenith/index';
+
+async function onLoginSuccess() {
+  await zenRouter.navigate('/dashboard');
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { zenRouter } from '@zenith/index';
+
+async function onLoginSuccess() {
+  await zenRouter.navigate('/dashboard');
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { zenRouter } from '@zenith/index';
+
+async function onLoginSuccess() {
+  await zenRouter.navigate('/dashboard');
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { zenRouter } from '@zenith/index';
+
+async function onLoginSuccess() {
+  await zenRouter.navigate('/dashboard');
+}`,
+    },
+  };
 }
 export default ZenNavigationDoc;

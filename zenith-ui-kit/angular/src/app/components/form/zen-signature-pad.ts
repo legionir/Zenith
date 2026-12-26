@@ -123,7 +123,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
       <div class="my-8 space-y-4">
         <h2 class="text-lg font-semibold text-slate-100 mb-2">نمونه کد تعاملی به کارگیری مستقیم</h2>
         <div class="p-4 bg-[#121214] border border-[#27272A] rounded-lg">
-          <zen-code-block language="html" [code]="htmlSnippet"></zen-code-block>
+          <zen-code-block [snippets]="htmlSnippets" />
         </div>
       </div>
 
@@ -137,12 +137,6 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 })
 export class ZenSignaturePadDoc implements AfterViewInit {
   private readonly platformId = inject(PLATFORM_ID);
-  readonly htmlSnippet = `<zen-signature-pad
-  label="امضای خریدار"
-  color="#10B981"
-  linewidth="4"
-  required>
-</zen-signature-pad>`;
   signatureValue = signal('');
   brushColor = signal('#6366f1');
 
@@ -174,4 +168,44 @@ export class ZenSignaturePadDoc implements AfterViewInit {
     const el = document.getElementById('playground-signature') as (HTMLElement & { reset?: () => void }) | null;
     el?.reset?.();
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-signature-pad
+  label="امضای خریدار"
+  color="#10B981"
+  linewidth="4"
+  required>
+</zen-signature-pad>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenSignaturePad } from '@zenith/ui-react';
+
+export function SignaturePadExample() {
+  return (
+    <ZenSignaturePad label="امضای خریدار" color="#10B981" linewidth="4" required />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-signature-pad
+  label="امضای خریدار"
+  color="#10B981"
+  linewidth="4"
+  required>
+</zen-signature-pad>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-signature-pad
+  label="امضای خریدار"
+  color="#10B981"
+  linewidth="4"
+  required>
+</zen-signature-pad>`,
+    },
+  };
 }

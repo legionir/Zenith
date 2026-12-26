@@ -117,14 +117,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <div class="my-8 space-y-4">
         <h2 class="text-lg font-semibold text-slate-100 mb-2">طرز استفاده در قالب کدهای Zenith</h2>
         <div class="p-4 bg-[#121214] border border-[#27272A] rounded-lg">
-          <zen-code-block language="html">
-&lt;zen-date-picker 
-  label="تاریخ شروع دوره" 
-  placeholder="تاریخ مورد نظر را وارد یا انتخاب نمایید" 
-  required
-  value="2026-06-15"&gt;
-&lt;/zen-date-picker&gt;
-          </zen-code-block>
+          <zen-code-block [snippets]="zenDatePickerSnippets" />
         </div>
       </div>
 
@@ -163,4 +156,44 @@ export class ZenDatePickerDoc implements AfterViewInit {
     const el = document.getElementById('playground-datepicker') as (HTMLElement & { reset?: () => void }) | null;
     el?.reset?.();
   }
+
+  readonly zenDatePickerSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-date-picker
+  label="تاریخ شروع دوره"
+  placeholder="تاریخ مورد نظر را وارد یا انتخاب نمایید"
+  required
+  value="2026-06-15">
+</zen-date-picker>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenDatePicker } from '@zenith/ui-react';
+
+export function DatePickerExample() {
+  return (
+    <ZenDatePicker label="تاریخ شروع دوره" placeholder="تاریخ مورد نظر را وارد یا انتخاب نمایید" required value="2026-06-15" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-date-picker
+  label="تاریخ شروع دوره"
+  placeholder="تاریخ مورد نظر را وارد یا انتخاب نمایید"
+  required
+  value="2026-06-15">
+</zen-date-picker>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-date-picker
+  label="تاریخ شروع دوره"
+  placeholder="تاریخ مورد نظر را وارد یا انتخاب نمایید"
+  required
+  value="2026-06-15">
+</zen-date-picker>`,
+    },
+  };
 }

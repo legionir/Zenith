@@ -36,7 +36,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -52,15 +52,47 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenStackDoc {
   readonly direction = signal<'column' | 'row'>('row');
 
-  readonly htmlExample = `<zen-stack direction="column" gap="1.5rem" align="center" justify="space-between">
-  <div>آیتم ۱</div>
-  <div>آیتم ۲</div>
-</zen-stack>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'direction', kind: 'Attribute', type: "'column' | 'row' | 'column-reverse' | 'row-reverse'", defaultValue: "'column'", description: 'جهت چیدمان فرزندان.' },
     { name: 'gap', kind: 'Attribute', type: 'CSS length', defaultValue: "'1rem'", description: 'فاصله یکنواخت بین آیتم‌های درون استک.' },
     { name: 'align', kind: 'Attribute', type: 'CSS align-items', defaultValue: "'stretch'", description: 'ترازبندی فرزندان در محور عمود بر محور اصلی.' },
     { name: 'justify', kind: 'Attribute', type: 'CSS justify-content', defaultValue: "'flex-start'", description: 'نحوه توزیع فضا در محور اصلی.' },
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-stack direction="column" gap="1.5rem" align="center" justify="space-between">
+  <div>آیتم ۱</div>
+  <div>آیتم ۲</div>
+</zen-stack>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenStack } from '@zenith/ui-react';
+
+export function StackExample() {
+  return (
+    <ZenStack direction="column" gap="1.5rem" align="center" justify="space-between">
+      <div>آیتم ۱</div>
+      <div>آیتم ۲</div>
+    </ZenStack>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-stack direction="column" gap="1.5rem" align="center" justify="space-between">
+  <div>آیتم ۱</div>
+  <div>آیتم ۲</div>
+</zen-stack>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-stack direction="column" gap="1.5rem" align="center" justify="space-between">
+  <div>آیتم ۱</div>
+  <div>آیتم ۲</div>
+</zen-stack>`,
+    },
+  };
 }

@@ -35,7 +35,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال کاربردی</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -51,18 +51,76 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenResizableDoc {
   readonly wide = signal(false);
 
-  readonly htmlExample = `<div zen-resizable class="w-64 h-48 border rounded-xl p-4">
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'zen-resizable', kind: 'Attribute', type: 'boolean attribute', defaultValue: "''", description: 'فعال‌سازی دستگیره تغییر عرض و ارتفاع در گوشه المان.' },
+    { name: 'zen-resize-handle', kind: 'CSS Token', type: 'CSS class', defaultValue: '12x12 handle', description: 'کلاس دستگیره ایجادشده با نشانگر se-resize.' },
+    { name: 'ZenResizable.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'اتصال قابلیت تغییر اندازه به تمام المان‌های [zen-resizable] درون root.' },
+  ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-resizable class="w-64 h-48 border rounded-xl p-4">
   پنل قابل تغییر اندازه
 </div>
 
 <script type="module">
   import { ZenResizable } from '@zenith/ui-elements/directives/zen-resizable';
   ZenResizable.apply(document.body);
-</script>`;
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenResizable } from '@zenith/ui-elements/directives/zen-resizable';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'zen-resizable', kind: 'Attribute', type: 'boolean attribute', defaultValue: "''", description: 'فعال‌سازی دستگیره تغییر عرض و ارتفاع در گوشه المان.' },
-    { name: 'zen-resize-handle', kind: 'CSS Token', type: 'CSS class', defaultValue: '12x12 handle', description: 'کلاس دستگیره ایجادشده با نشانگر se-resize.' },
-    { name: 'ZenResizable.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'اتصال قابلیت تغییر اندازه به تمام المان‌های [zen-resizable] درون root.' },
-  ];
+export function ResizableExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenResizable.apply(rootRef.current);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <div zen-resizable="" className="w-64 h-48 border rounded-xl p-4">پنل قابل تغییر اندازه</div>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenResizable } from '@zenith/ui-elements/directives/zen-resizable';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenResizable.apply(root.value);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <div zen-resizable class="w-64 h-48 border rounded-xl p-4">
+      پنل قابل تغییر اندازه
+    </div>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-resizable class="w-64 h-48 border rounded-xl p-4">
+  پنل قابل تغییر اندازه
+</div>
+
+<script type="module">
+  import { ZenResizable } from '@zenith/ui-elements/directives/zen-resizable';
+  ZenResizable.apply(document.body);
+</script>`,
+    },
+  };
 }

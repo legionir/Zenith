@@ -40,7 +40,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال کاربردی</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -56,7 +56,16 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenScrollSpyDoc {
   readonly activeSection = signal('معرفی');
 
-  readonly htmlExample = `<a zen-scroll-spy="section-about" zen-spy-class="text-indigo-500 font-semibold">
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'zen-scroll-spy', kind: 'Attribute', type: 'string (element ID)', defaultValue: "''", description: 'شناسه (id) بخش هدف که دیده شدن آن بررسی می‌شود.' },
+    { name: 'zen-spy-class', kind: 'Attribute', type: 'string (CSS classes)', defaultValue: "'zen-spy-active'", description: 'نام کلاس یا کلاس‌های اضافه‌شده هنگام فعال بودن بخش هدف.' },
+    { name: 'ZenScrollSpy.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'راه‌اندازی ناظر برای تمام لینک‌های [zen-scroll-spy] داخل root.' },
+  ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<a zen-scroll-spy="section-about" zen-spy-class="text-indigo-500 font-semibold">
   درباره ما
 </a>
 <section id="section-about">...</section>
@@ -64,11 +73,65 @@ export class ZenScrollSpyDoc {
 <script type="module">
   import { ZenScrollSpy } from '@zenith/ui-elements/directives/zen-scroll-spy';
   ZenScrollSpy.apply(document.body);
-</script>`;
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenScrollSpy } from '@zenith/ui-elements/directives/zen-scroll-spy';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'zen-scroll-spy', kind: 'Attribute', type: 'string (element ID)', defaultValue: "''", description: 'شناسه (id) بخش هدف که دیده شدن آن بررسی می‌شود.' },
-    { name: 'zen-spy-class', kind: 'Attribute', type: 'string (CSS classes)', defaultValue: "'zen-spy-active'", description: 'نام کلاس یا کلاس‌های اضافه‌شده هنگام فعال بودن بخش هدف.' },
-    { name: 'ZenScrollSpy.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'راه‌اندازی ناظر برای تمام لینک‌های [zen-scroll-spy] داخل root.' },
-  ];
+export function ScrollSpyExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenScrollSpy.apply(rootRef.current);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <>
+        <a zen-scroll-spy="section-about" zen-spy-class="text-indigo-500 font-semibold">درباره ما</a>
+        <section id="section-about">...</section>
+      </>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenScrollSpy } from '@zenith/ui-elements/directives/zen-scroll-spy';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenScrollSpy.apply(root.value);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <a zen-scroll-spy="section-about" zen-spy-class="text-indigo-500 font-semibold">
+      درباره ما
+    </a>
+    <section id="section-about">...</section>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<a zen-scroll-spy="section-about" zen-spy-class="text-indigo-500 font-semibold">
+  درباره ما
+</a>
+<section id="section-about">...</section>
+
+<script type="module">
+  import { ZenScrollSpy } from '@zenith/ui-elements/directives/zen-scroll-spy';
+  ZenScrollSpy.apply(document.body);
+</script>`,
+    },
+  };
 }

@@ -19,8 +19,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           این دایرکتیو هنگام خروج فوکوس از صفحه یا اجرای دستور چاپ، محتوای حساس را به صورت خودکار تار یا مخفی می‌سازد.
         </p>
 
-        <zen-code-block [code]="htmlSnippet" language="html"></zen-code-block>
-        <zen-code-block [code]="tsSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
+        <zen-code-block [snippets]="tsSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -32,16 +32,64 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenScreenshotProtectDoc {
-  readonly htmlSnippet = `<div zen-screenshot-protect>اطلاعات محرمانه حساب</div>`;
-
-  readonly tsSnippet = `import { ZenScreenshotProtect } from '@zenith/index';
-
-const dispose = ZenScreenshotProtect.apply(document.body);
-// dispose();`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-screenshot-protect', kind: 'Attribute', type: 'boolean', defaultValue: 'false', description: 'اعمال افکت محوشدگی هنگام از دست رفتن فوکوس و چاپ' },
     { name: 'ZenScreenshotProtect.apply(root)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'اتصال شنونده‌های فوکوس و بازگرداندن تابع cleanup' }
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-screenshot-protect>اطلاعات محرمانه حساب</div>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `export function ScreenshotProtectExample() {
+  return (
+    <div zen-screenshot-protect="">اطلاعات محرمانه حساب</div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<div zen-screenshot-protect>اطلاعات محرمانه حساب</div>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-screenshot-protect>اطلاعات محرمانه حساب</div>`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenScreenshotProtect } from '@zenith/index';
+
+const dispose = ZenScreenshotProtect.apply(document.body);
+// dispose();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenScreenshotProtect } from '@zenith/index';
+
+const dispose = ZenScreenshotProtect.apply(document.body);
+// dispose();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenScreenshotProtect } from '@zenith/index';
+
+const dispose = ZenScreenshotProtect.apply(document.body);
+// dispose();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenScreenshotProtect } from '@zenith/index';
+
+const dispose = ZenScreenshotProtect.apply(document.body);
+// dispose();`,
+    },
+  };
 }
 export default ZenScreenshotProtectDoc;

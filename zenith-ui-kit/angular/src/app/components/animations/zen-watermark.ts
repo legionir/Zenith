@@ -43,7 +43,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -59,15 +59,6 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenWatermarkDoc {
   readonly watermarkText = signal('CONFIDENTIAL');
 
-  readonly htmlExample = `<div zen-watermark="CONFIDENTIAL" data-zen-color="rgba(239,68,68,0.12)">
-  محتوای حساس سازمانی
-</div>
-
-<script type="module">
-  import { ZenWatermark } from '@zenith/ui-elements/directives/zen-watermark';
-  ZenWatermark.apply(document.body);
-</script>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-watermark', kind: 'Attribute', type: 'string', defaultValue: "'CONFIDENTIAL'", description: 'متن واترمارک نمایش‌داده‌شده در مرکز المان.' },
     { name: 'data-zen-color', kind: 'Attribute', type: 'CSS color', defaultValue: "'rgba(0,0,0,0.1)'", description: 'رنگ و شفافیت متن واترمارک.' },
@@ -80,4 +71,71 @@ export class ZenWatermarkDoc {
       this.watermarkText.set(input.value);
     }
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-watermark="CONFIDENTIAL" data-zen-color="rgba(239,68,68,0.12)">
+  محتوای حساس سازمانی
+</div>
+
+<script type="module">
+  import { ZenWatermark } from '@zenith/ui-elements/directives/zen-watermark';
+  ZenWatermark.apply(document.body);
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenWatermark } from '@zenith/ui-elements/directives/zen-watermark';
+
+export function WatermarkExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenWatermark.apply(rootRef.current);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <div zen-watermark="CONFIDENTIAL" data-zen-color="rgba(239,68,68,0.12)">محتوای حساس سازمانی</div>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenWatermark } from '@zenith/ui-elements/directives/zen-watermark';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenWatermark.apply(root.value);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <div zen-watermark="CONFIDENTIAL" data-zen-color="rgba(239,68,68,0.12)">
+      محتوای حساس سازمانی
+    </div>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-watermark="CONFIDENTIAL" data-zen-color="rgba(239,68,68,0.12)">
+  محتوای حساس سازمانی
+</div>
+
+<script type="module">
+  import { ZenWatermark } from '@zenith/ui-elements/directives/zen-watermark';
+  ZenWatermark.apply(document.body);
+</script>`,
+    },
+  };
 }

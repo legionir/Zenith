@@ -253,8 +253,8 @@ import { ZenAppear } from '@zenith/directives/zen-appear';
       <!-- Code Examples & Architecture Notes -->
       <section class="space-y-4">
         <h2 class="text-lg font-semibold text-white">کد نمونه استفاده از Atom، Store و Directives</h2>
-        <zen-code-block [code]="demoTsCode" language="typescript" />
-        <zen-code-block [code]="demoHtmlCode" language="html" />
+        <zen-code-block [snippets]="demoTsSnippets" />
+        <zen-code-block [snippets]="demoHtmlSnippets" />
       </section>
 
       <zen-doc-notes
@@ -266,17 +266,6 @@ import { ZenAppear } from '@zenith/directives/zen-appear';
   `
 })
 export class ZenBasicDemo implements AfterViewInit, OnDestroy {
-  readonly demoTsCode = `import { atom, selector, effect } from '@zenith/state';
-import { zenEventBus } from '@zenith/core/zen-event-bus';
-
-const counter = atom(5);
-const doubled = selector([counter], ([n]) => n * 2);
-const stopEffect = effect([doubled], ([val]) => {
-  zenEventBus.emit('COUNTER_UPDATED', { val });
-});`;
-
-  readonly demoHtmlCode = `<div class="text-4xl font-mono" zen-bind="countVal">0</div>
-<button type="button" zen-ripple zen-on-click="increment">+ افزایش</button>`;
   // UI logs console
   eventLogs: { event: string; payloadString: string; timestamp: Date }[] = [];
   private unsubscribeBus?: () => void;
@@ -408,4 +397,80 @@ const stopEffect = effect([doubled], ([val]) => {
   clearLogs(): void {
     this.eventLogs = [];
   }
+
+  readonly demoTsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { atom, selector, effect } from '@zenith/state';
+import { zenEventBus } from '@zenith/core/zen-event-bus';
+
+const counter = atom(5);
+const doubled = selector([counter], ([n]) => n * 2);
+const stopEffect = effect([doubled], ([val]) => {
+  zenEventBus.emit('COUNTER_UPDATED', { val });
+});`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { atom, selector, effect } from '@zenith/state';
+import { zenEventBus } from '@zenith/core/zen-event-bus';
+
+const counter = atom(5);
+const doubled = selector([counter], ([n]) => n * 2);
+const stopEffect = effect([doubled], ([val]) => {
+  zenEventBus.emit('COUNTER_UPDATED', { val });
+});`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { atom, selector, effect } from '@zenith/state';
+import { zenEventBus } from '@zenith/core/zen-event-bus';
+
+const counter = atom(5);
+const doubled = selector([counter], ([n]) => n * 2);
+const stopEffect = effect([doubled], ([val]) => {
+  zenEventBus.emit('COUNTER_UPDATED', { val });
+});`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { atom, selector, effect } from '@zenith/state';
+import { zenEventBus } from '@zenith/core/zen-event-bus';
+
+const counter = atom(5);
+const doubled = selector([counter], ([n]) => n * 2);
+const stopEffect = effect([doubled], ([val]) => {
+  zenEventBus.emit('COUNTER_UPDATED', { val });
+});`,
+    },
+  };
+
+  readonly demoHtmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div class="text-4xl font-mono" zen-bind="countVal">0</div>
+<button type="button" zen-ripple zen-on-click="increment">+ افزایش</button>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `export function BasicDemoExample() {
+  return (
+    <>
+      <div className="text-4xl font-mono" zen-bind="countVal">0</div>
+      <button type="button" zen-ripple="" zen-on-click="increment">+ افزایش</button>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<div class="text-4xl font-mono" zen-bind="countVal">0</div>
+<button type="button" zen-ripple zen-on-click="increment">+ افزایش</button>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div class="text-4xl font-mono" zen-bind="countVal">0</div>
+<button type="button" zen-ripple zen-on-click="increment">+ افزایش</button>`,
+    },
+  };
 }

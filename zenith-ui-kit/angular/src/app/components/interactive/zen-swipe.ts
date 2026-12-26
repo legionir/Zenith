@@ -32,7 +32,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال کاربردی</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -48,17 +48,77 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenSwipeDoc {
   readonly direction = signal('none');
 
-  readonly htmlExample = `<div zen-swipe="handleSwipe">روی این کارت سوایپ کنید</div>
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'zen-swipe', kind: 'Attribute', type: 'string (method key)', defaultValue: "''", description: 'نام متد داخل context جهت دریافت { direction, originalEvent } با یکی از مقادیر left/right/up/down.' },
+    { name: 'ZenSwipe.apply(root, context)', kind: 'Method', type: '(root: HTMLElement, context: Record<string, unknown>) => void', defaultValue: '-', description: 'اتصال تشخیص سوایپ به تمام المان‌های [zen-swipe] داخل root.' },
+  ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-swipe="handleSwipe">روی این کارت سوایپ کنید</div>
 
 <script type="module">
   import { ZenSwipe } from '@zenith/ui-elements/directives/zen-swipe';
   ZenSwipe.apply(document.body, {
     handleSwipe: ({ direction }) => console.log('Swipe direction:', direction),
   });
-</script>`;
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenSwipe } from '@zenith/ui-elements/directives/zen-swipe';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'zen-swipe', kind: 'Attribute', type: 'string (method key)', defaultValue: "''", description: 'نام متد داخل context جهت دریافت { direction, originalEvent } با یکی از مقادیر left/right/up/down.' },
-    { name: 'ZenSwipe.apply(root, context)', kind: 'Method', type: '(root: HTMLElement, context: Record<string, unknown>) => void', defaultValue: '-', description: 'اتصال تشخیص سوایپ به تمام المان‌های [zen-swipe] داخل root.' },
-  ];
+export function SwipeExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenSwipe.apply(rootRef.current, {
+    handleSwipe: ({ direction }) => console.log('Swipe direction:', direction),
+  });
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <div zen-swipe="handleSwipe">روی این کارت سوایپ کنید</div>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenSwipe } from '@zenith/ui-elements/directives/zen-swipe';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenSwipe.apply(root.value, {
+    handleSwipe: ({ direction }) => console.log('Swipe direction:', direction),
+  });
+});
+</script>
+
+<template>
+  <div ref="root">
+    <div zen-swipe="handleSwipe">روی این کارت سوایپ کنید</div>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-swipe="handleSwipe">روی این کارت سوایپ کنید</div>
+
+<script type="module">
+  import { ZenSwipe } from '@zenith/ui-elements/directives/zen-swipe';
+  ZenSwipe.apply(document.body, {
+    handleSwipe: ({ direction }) => console.log('Swipe direction:', direction),
+  });
+</script>`,
+    },
+  };
 }

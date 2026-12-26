@@ -126,16 +126,56 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">مثال استفاده اعلانی همه‌کاره (HTML)</h2>
-        <zen-code-block language="html">
-          &lt;button zen-action="modal-open" zen-target="#my-palette"&gt;جستجو&lt;/button&gt;<br>
-          <br>
-          &lt;zen-command-palette id="my-palette" placeholder="فرمانی تایپ کنید..."&gt;<br>
-          &nbsp;&nbsp;&lt;zen-command-item icon="home" shortcut="A" value="home"&gt;خانه&lt;/zen-command-item&gt;<br>
-          &nbsp;&nbsp;&lt;zen-command-item icon="settings" shortcut="B" value="settings"&gt;تنظیمات&lt;/zen-command-item&gt;<br>
-          &lt;/zen-command-palette&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenCommandPaletteSnippets" />
       </div>
     </div>
   `
 })
-export class ZenCommandPaletteDoc {}
+export class ZenCommandPaletteDoc {
+
+  readonly zenCommandPaletteSnippets = {
+    angular: {
+      language: 'html',
+      code: `<button zen-action="modal-open" zen-target="#my-palette">جستجو</button>
+
+<zen-command-palette id="my-palette" placeholder="فرمانی تایپ کنید...">
+  <zen-command-item icon="home" shortcut="A" value="home">خانه</zen-command-item>
+  <zen-command-item icon="settings" shortcut="B" value="settings">تنظیمات</zen-command-item>
+</zen-command-palette>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenCommandItem, ZenCommandPalette } from '@zenith/ui-react';
+
+export function CommandPaletteExample() {
+  return (
+    <>
+      <button zen-action="modal-open" zen-target="#my-palette">جستجو</button>
+      <ZenCommandPalette id="my-palette" placeholder="فرمانی تایپ کنید...">
+        <ZenCommandItem icon="home" shortcut="A" value="home">خانه</ZenCommandItem>
+        <ZenCommandItem icon="settings" shortcut="B" value="settings">تنظیمات</ZenCommandItem>
+      </ZenCommandPalette>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<button zen-action="modal-open" zen-target="#my-palette">جستجو</button>
+
+<zen-command-palette id="my-palette" placeholder="فرمانی تایپ کنید...">
+  <zen-command-item icon="home" shortcut="A" value="home">خانه</zen-command-item>
+  <zen-command-item icon="settings" shortcut="B" value="settings">تنظیمات</zen-command-item>
+</zen-command-palette>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<button zen-action="modal-open" zen-target="#my-palette">جستجو</button>
+
+<zen-command-palette id="my-palette" placeholder="فرمانی تایپ کنید...">
+  <zen-command-item icon="home" shortcut="A" value="home">خانه</zen-command-item>
+  <zen-command-item icon="settings" shortcut="B" value="settings">تنظیمات</zen-command-item>
+</zen-command-palette>`,
+    },
+  };
+}

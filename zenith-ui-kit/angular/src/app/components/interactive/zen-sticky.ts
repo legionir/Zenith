@@ -40,7 +40,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال کاربردی</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -56,19 +56,77 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenStickyDoc {
   readonly stuck = signal(false);
 
-  readonly htmlExample = `<header zen-sticky data-zen-top="0" zen-stuck-class="shadow-md">
-  نوار بالای صفحه
-</header>
-
-<script type="module">
-  import { ZenSticky } from '@zenith/ui-elements/directives/zen-sticky';
-  ZenSticky.apply(document.body);
-</script>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-sticky', kind: 'Attribute', type: 'boolean attribute', defaultValue: "''", description: 'تنظیم position: sticky و رصد زمان چسبیدن المان.' },
     { name: 'data-zen-top', kind: 'Attribute', type: 'string (px)', defaultValue: "'0'", description: 'فاصله از بالای کانتینر بر حسب پیکسل.' },
     { name: 'zen-stuck-class', kind: 'Attribute', type: 'string (CSS classes)', defaultValue: "'zen-is-stuck'", description: 'کلاس یا کلاس‌های اضافه‌شده هنگام چسبیدن المان.' },
     { name: 'ZenSticky.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'راه‌اندازی تمام المان‌های [zen-sticky] داخل root.' },
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<header zen-sticky data-zen-top="0" zen-stuck-class="shadow-md">
+  نوار بالای صفحه
+</header>
+
+<script type="module">
+  import { ZenSticky } from '@zenith/ui-elements/directives/zen-sticky';
+  ZenSticky.apply(document.body);
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenSticky } from '@zenith/ui-elements/directives/zen-sticky';
+
+export function StickyExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenSticky.apply(rootRef.current);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <header zen-sticky="" data-zen-top="0" zen-stuck-class="shadow-md">نوار بالای صفحه</header>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenSticky } from '@zenith/ui-elements/directives/zen-sticky';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenSticky.apply(root.value);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <header zen-sticky data-zen-top="0" zen-stuck-class="shadow-md">
+      نوار بالای صفحه
+    </header>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<header zen-sticky data-zen-top="0" zen-stuck-class="shadow-md">
+  نوار بالای صفحه
+</header>
+
+<script type="module">
+  import { ZenSticky } from '@zenith/ui-elements/directives/zen-sticky';
+  ZenSticky.apply(document.body);
+</script>`,
+    },
+  };
 }

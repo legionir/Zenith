@@ -93,8 +93,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <div class="space-y-4">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">نمونه پیاده‌سازی در Angular Standalone و HTML بومی</h2>
-        <zen-code-block [code]="vanillaSnippet" language="html" />
-        <zen-code-block [code]="angularSnippet" language="typescript" />
+        <zen-code-block [snippets]="vanillaSnippets" />
+        <zen-code-block [snippets]="angularSnippets" />
       </div>
 
       <zen-doc-notes
@@ -139,16 +139,47 @@ export class CorePrinciples {
     { name: 'registerZenithComponents()', kind: 'Method', type: '() => void', defaultValue: '—', description: 'ثبت ایمن تمامی تگ‌های سفارشی <zen-*> در مرورگر' },
   ];
 
-  readonly vanillaSnippet = `<script type="module">
-  import { registerZenithComponents } from '@zenith/components';
-  registerZenithComponents();
+  readonly vanillaSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- پس از ثبت تگ‌ها با provideZenith() و افزودن CUSTOM_ELEMENTS_SCHEMA -->
+<zen-card title="سلام زنیث">رابط کاربری استاندارد بدون وابستگی فریم‌ورک</zen-card>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenCard } from '@zenith/ui-react';
+
+export function WelcomeCard() {
+  return (
+    <ZenCard title="سلام زنیث">رابط کاربری استاندارد بدون وابستگی فریم‌ورک</ZenCard>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+// ZenVueAdapter.install(app) در main.ts ثبت تگ‌ها را انجام می‌دهد.
 </script>
-<zen-card title="سلام زنیث">رابط کاربری استاندارد بدون وابستگی فریم‌ورک</zen-card>`;
 
-  readonly angularSnippet = `import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
-import { registerZenithComponents } from '@zenith/components';
+<template>
+  <zen-card title="سلام زنیث">رابط کاربری استاندارد بدون وابستگی فریم‌ورک</zen-card>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-card title="سلام زنیث">رابط کاربری استاندارد بدون وابستگی فریم‌ورک</zen-card>
 
-registerZenithComponents();
+<script type="module">
+  import { registerComponents } from '@zenith/ui-elements/components';
+  registerComponents();
+</script>`,
+    },
+  };
+
+  readonly angularSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
 
 @Component({
   selector: 'app-welcome',
@@ -159,5 +190,46 @@ registerZenithComponents();
 })
 export class WelcomeComponent {
   readonly title = signal('زنیث ۲۱');
-}`;
+}`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenInput, useZenSignal } from '@zenith/ui-react';
+import { zenSignal } from '@zenith/ui-elements/core/zen-signals';
+
+const titleSignal = zenSignal('زنیث ۲۱');
+
+export function Welcome() {
+  const title = useZenSignal(titleSignal);
+
+  return <ZenInput value={title} label="عنوان" />;
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { useZenSignal } from '@zenith/ui-vue';
+import { zenSignal } from '@zenith/ui-elements/core/zen-signals';
+
+const title = useZenSignal(zenSignal('زنیث ۲۱'));
+</script>
+
+<template>
+  <zen-input :value="title" label="عنوان"></zen-input>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-input id="title-input" label="عنوان"></zen-input>
+
+<script type="module">
+  import { zenSignal } from '@zenith/ui-elements/core/zen-signals';
+
+  const title = zenSignal('زنیث ۲۱');
+  const input = document.getElementById('title-input');
+  input.value = title.get();
+  title.subscribe((value) => (input.value = value));
+</script>`,
+    },
+  };
 }

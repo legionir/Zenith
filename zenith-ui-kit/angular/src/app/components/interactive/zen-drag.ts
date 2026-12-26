@@ -35,7 +35,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال کاربردی</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -51,16 +51,70 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenDragDoc {
   readonly dragging = signal(false);
 
-  readonly htmlExample = `<div zen-drag="task-123" class="task-card">کارت وظیفه</div>
-
-<script type="module">
-  import { ZenDrag } from '@zenith/ui-elements/directives/zen-drag';
-  ZenDrag.apply(document.body);
-</script>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-drag', kind: 'Attribute', type: 'string', defaultValue: "''", description: 'مقدار متنی ارسالی در dataTransfer هنگام شروع کشیدن (text/plain).' },
     { name: 'zen-dragging', kind: 'CSS Token', type: 'CSS class', defaultValue: 'applied on dragstart', description: 'کلاس موقت اضافه‌شده به المان در حین کشیدن همراه با opacity: 0.5.' },
     { name: 'ZenDrag.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'آماده‌سازی تمام المان‌های [zen-drag] داخل root.' },
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-drag="task-123" class="task-card">کارت وظیفه</div>
+
+<script type="module">
+  import { ZenDrag } from '@zenith/ui-elements/directives/zen-drag';
+  ZenDrag.apply(document.body);
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenDrag } from '@zenith/ui-elements/directives/zen-drag';
+
+export function DragExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenDrag.apply(rootRef.current);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <div zen-drag="task-123" className="task-card">کارت وظیفه</div>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenDrag } from '@zenith/ui-elements/directives/zen-drag';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenDrag.apply(root.value);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <div zen-drag="task-123" class="task-card">کارت وظیفه</div>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-drag="task-123" class="task-card">کارت وظیفه</div>
+
+<script type="module">
+  import { ZenDrag } from '@zenith/ui-elements/directives/zen-drag';
+  ZenDrag.apply(document.body);
+</script>`,
+    },
+  };
 }

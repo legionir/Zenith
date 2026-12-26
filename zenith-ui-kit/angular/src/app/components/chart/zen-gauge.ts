@@ -95,12 +95,12 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
       <!-- Docs Code - HTML -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی نمودار عقربه‌دار (HTML)</h3>
-        <zen-code-block language="html" [code]="htmlExample"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <div class="prose prose-invert prose-slate max-w-none mt-6 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیکربندی آستانه‌های رنگی تعاملی (TS/JS)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -191,8 +191,15 @@ export class ZenGaugeDoc {
   ];
   freqThresholdsJson = JSON.stringify(this.freqThresholds);
 
-  htmlExample = `
-<!-- نمودار عقربه‌دار با آستانه‌های رنگی متغیر -->
+  updateLiveValue(event: Event) {
+    const target = event.target as HTMLInputElement;
+    this.liveValue = parseInt(target.value, 10);
+  }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- نمودار عقربه‌دار با آستانه‌های رنگی متغیر -->
 <zen-gauge
   value="78"
   min="0"
@@ -205,11 +212,61 @@ export class ZenGaugeDoc {
     {"value": 100, "color": "#10b981"}
   ]'
   animate>
-</zen-gauge>
-`;
+</zen-gauge>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenGauge } from '@zenith/ui-react';
 
-  tsExample = `
-interface ZenGaugeElement extends HTMLElement {
+export function GaugeExample() {
+  return (
+    <>
+      {/*  نمودار عقربه‌دار با آستانه‌های رنگی متغیر  */}
+      <ZenGauge value="78" min="0" max="100" label="امتیاز کیفیت سیستم" suffix="٪" thresholds={[ {"value": 33, "color": "#ef4444"}, {"value": 66, "color": "#f59e0b"}, {"value": 100, "color": "#10b981"} ]} animate />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- نمودار عقربه‌دار با آستانه‌های رنگی متغیر -->
+<zen-gauge
+  value="78"
+  min="0"
+  max="100"
+  label="امتیاز کیفیت سیستم"
+  suffix="٪"
+  thresholds='[
+    {"value": 33, "color": "#ef4444"},
+    {"value": 66, "color": "#f59e0b"},
+    {"value": 100, "color": "#10b981"}
+  ]'
+  animate>
+</zen-gauge>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- نمودار عقربه‌دار با آستانه‌های رنگی متغیر -->
+<zen-gauge
+  value="78"
+  min="0"
+  max="100"
+  label="امتیاز کیفیت سیستم"
+  suffix="٪"
+  thresholds='[
+    {"value": 33, "color": "#ef4444"},
+    {"value": 66, "color": "#f59e0b"},
+    {"value": 100, "color": "#10b981"}
+  ]'
+  animate>
+</zen-gauge>`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `interface ZenGaugeElement extends HTMLElement {
   value: number;
   thresholds: Array<{ value: number; color: string }>;
 }
@@ -224,11 +281,64 @@ if (gauge) {
     { value: 66, color: '#f59e0b' },
     { value: 100, color: '#10b981' }
   ];
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `interface ZenGaugeElement extends HTMLElement {
+  value: number;
+  thresholds: Array<{ value: number; color: string }>;
 }
-`;
 
-  updateLiveValue(event: Event) {
-    const target = event.target as HTMLInputElement;
-    this.liveValue = parseInt(target.value, 10);
-  }
+// تعریف آستانه‌های رنگی و مقدار برای تعامل داینامیک
+const gauge = document.querySelector('zen-gauge') as ZenGaugeElement | null;
+
+if (gauge) {
+  gauge.value = 78;
+  gauge.thresholds = [
+    { value: 33, color: '#ef4444' },
+    { value: 66, color: '#f59e0b' },
+    { value: 100, color: '#10b981' }
+  ];
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `interface ZenGaugeElement extends HTMLElement {
+  value: number;
+  thresholds: Array<{ value: number; color: string }>;
+}
+
+// تعریف آستانه‌های رنگی و مقدار برای تعامل داینامیک
+const gauge = document.querySelector('zen-gauge') as ZenGaugeElement | null;
+
+if (gauge) {
+  gauge.value = 78;
+  gauge.thresholds = [
+    { value: 33, color: '#ef4444' },
+    { value: 66, color: '#f59e0b' },
+    { value: 100, color: '#10b981' }
+  ];
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `interface ZenGaugeElement extends HTMLElement {
+  value: number;
+  thresholds: Array<{ value: number; color: string }>;
+}
+
+// تعریف آستانه‌های رنگی و مقدار برای تعامل داینامیک
+const gauge = document.querySelector('zen-gauge') as ZenGaugeElement | null;
+
+if (gauge) {
+  gauge.value = 78;
+  gauge.thresholds = [
+    { value: 33, color: '#ef4444' },
+    { value: 66, color: '#f59e0b' },
+    { value: 100, color: '#10b981' }
+  ];
+}`,
+    },
+  };
 }

@@ -49,7 +49,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
       <!-- Docs Code -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه منوی پاپ‌اور</h3>
-        <zen-code-block language="html" [code]="popoverExample"></zen-code-block>
+        <zen-code-block [snippets]="popoverSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -94,8 +94,11 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   `
 })
 export class ZenPopoverDoc {
-  popoverExample = `
-<!-- دکمه مرجع با شناسه دلخواه -->
+
+  readonly popoverSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- دکمه مرجع با شناسه دلخواه -->
 <button id="more-options" class="p-2 border rounded hover:bg-slate-105">
   <span class="material-icons">dots-vertical</span>
 </button>
@@ -114,6 +117,77 @@ export class ZenPopoverDoc {
       حذف پرونده
     </button>
   </div>
-</zen-popover>
-`;
+</zen-popover>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenPopover } from '@zenith/ui-react';
+
+export function PopoverExample() {
+  return (
+    <>
+      {/*  دکمه مرجع با شناسه دلخواه  */}
+      <button id="more-options" className="p-2 border rounded hover:bg-slate-105">
+        <span className="material-icons">dots-vertical</span>
+      </button>
+      {/*  منوی شناور که به شناسه بالا متصل است  */}
+      <ZenPopover target="more-options" position="bottom-end" width="180px">
+        <div className="py-1">
+          <button className="w-full text-right px-4 py-2 text-xs hover:bg-indigo-600 hover:text-white">ویرایش</button>
+          <button className="w-full text-right px-4 py-2 text-xs hover:bg-indigo-600 hover:text-white">کپی پیوند</button>
+          <hr className="border-gray-200 dark:border-gray-800 my-1" />
+          <button className="w-full text-right px-4 py-2 text-xs text-red-500 hover:bg-red-600 hover:text-white">حذف پرونده</button>
+        </div>
+      </ZenPopover>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- دکمه مرجع با شناسه دلخواه -->
+<button id="more-options" class="p-2 border rounded hover:bg-slate-105">
+  <span class="material-icons">dots-vertical</span>
+</button>
+
+<!-- منوی شناور که به شناسه بالا متصل است -->
+<zen-popover target="more-options" position="bottom-end" width="180px">
+  <div class="py-1">
+    <button class="w-full text-right px-4 py-2 text-xs hover:bg-indigo-600 hover:text-white">
+      ویرایش
+    </button>
+    <button class="w-full text-right px-4 py-2 text-xs hover:bg-indigo-600 hover:text-white">
+      کپی پیوند
+    </button>
+    <hr class="border-gray-200 dark:border-gray-800 my-1"/>
+    <button class="w-full text-right px-4 py-2 text-xs text-red-500 hover:bg-red-600 hover:text-white">
+      حذف پرونده
+    </button>
+  </div>
+</zen-popover>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- دکمه مرجع با شناسه دلخواه -->
+<button id="more-options" class="p-2 border rounded hover:bg-slate-105">
+  <span class="material-icons">dots-vertical</span>
+</button>
+
+<!-- منوی شناور که به شناسه بالا متصل است -->
+<zen-popover target="more-options" position="bottom-end" width="180px">
+  <div class="py-1">
+    <button class="w-full text-right px-4 py-2 text-xs hover:bg-indigo-600 hover:text-white">
+      ویرایش
+    </button>
+    <button class="w-full text-right px-4 py-2 text-xs hover:bg-indigo-600 hover:text-white">
+      کپی پیوند
+    </button>
+    <hr class="border-gray-200 dark:border-gray-800 my-1"/>
+    <button class="w-full text-right px-4 py-2 text-xs text-red-500 hover:bg-red-600 hover:text-white">
+      حذف پرونده
+    </button>
+  </div>
+</zen-popover>`,
+    },
+  };
 }

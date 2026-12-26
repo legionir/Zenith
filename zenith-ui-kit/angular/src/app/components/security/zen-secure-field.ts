@@ -19,8 +19,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           این دایرکتیو ذخیره‌شدن تاریخچه خودکار مرورگر (<code dir="ltr">autocomplete</code>) و عملیات کپی و برش را روی فیلدهای حساس غیرفعال می‌کند.
         </p>
 
-        <zen-code-block [code]="htmlSnippet" language="html"></zen-code-block>
-        <zen-code-block [code]="tsSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
+        <zen-code-block [snippets]="tsSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -32,17 +32,70 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenSecureFieldDoc {
-  readonly htmlSnippet = `<label for="secure-pass">رمز عبور</label>
-<input id="secure-pass" type="password" zen-secure-field />`;
-
-  readonly tsSnippet = `import { ZenSecureField } from '@zenith/index';
-
-const dispose = ZenSecureField.apply(document.body);
-// dispose();`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-secure-field', kind: 'Attribute', type: 'boolean', defaultValue: 'false', description: 'غیرفعال‌سازی autocomplete و جلوگیری از کپی/برش در فیلدهای حساس' },
     { name: 'ZenSecureField.apply(root)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'اتصال تنظیمات امنیتی روی ورودی‌های [zen-secure-field]' }
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<label for="secure-pass">رمز عبور</label>
+<input id="secure-pass" type="password" zen-secure-field />`,
+    },
+    react: {
+      language: 'tsx',
+      code: `export function SecureFieldExample() {
+  return (
+    <>
+      <label htmlFor="secure-pass">رمز عبور</label>
+      <input id="secure-pass" type="password" zen-secure-field="" />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<label for="secure-pass">رمز عبور</label>
+<input id="secure-pass" type="password" zen-secure-field />`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<label for="secure-pass">رمز عبور</label>
+<input id="secure-pass" type="password" zen-secure-field />`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenSecureField } from '@zenith/index';
+
+const dispose = ZenSecureField.apply(document.body);
+// dispose();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenSecureField } from '@zenith/index';
+
+const dispose = ZenSecureField.apply(document.body);
+// dispose();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenSecureField } from '@zenith/index';
+
+const dispose = ZenSecureField.apply(document.body);
+// dispose();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenSecureField } from '@zenith/index';
+
+const dispose = ZenSecureField.apply(document.body);
+// dispose();`,
+    },
+  };
 }
 export default ZenSecureFieldDoc;

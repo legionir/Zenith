@@ -20,7 +20,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="selectorSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="selectorSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -32,7 +32,17 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenSelectorDoc {
-  readonly selectorSnippet = `import { atom, selector } from '@zenith/index';
+
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'selector({ get })', kind: 'Method', type: 'Subscribable<T>', defaultValue: '-', description: 'ایجاد مقدار محاسبه‌شده واکنشی از یک یا چند اتم' },
+    { name: 'selector.get()', kind: 'Method', type: 'T', defaultValue: '-', description: 'خواندن آخرین مقدار کش‌شده یا بازمحاسبه آن' },
+    { name: 'selector.subscribe(fn)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'اشتراک در تغییرات مقدار خروجی سلکتور' }
+  ];
+
+  readonly selectorSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { atom, selector } from '@zenith/index';
 
 const priceAtom = atom(100);
 const discountAtom = atom(10);
@@ -47,12 +57,65 @@ const finalPriceSelector = selector({
 
 console.log(finalPriceSelector.get()); // 90
 priceAtom.set(200);
-console.log(finalPriceSelector.get()); // 180`;
+console.log(finalPriceSelector.get()); // 180`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { atom, selector } from '@zenith/index';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'selector({ get })', kind: 'Method', type: 'Subscribable<T>', defaultValue: '-', description: 'ایجاد مقدار محاسبه‌شده واکنشی از یک یا چند اتم' },
-    { name: 'selector.get()', kind: 'Method', type: 'T', defaultValue: '-', description: 'خواندن آخرین مقدار کش‌شده یا بازمحاسبه آن' },
-    { name: 'selector.subscribe(fn)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'اشتراک در تغییرات مقدار خروجی سلکتور' }
-  ];
+const priceAtom = atom(100);
+const discountAtom = atom(10);
+
+const finalPriceSelector = selector({
+  get: ({ get }) => {
+    const originalPrice = get(priceAtom);
+    const discount = get(discountAtom);
+    return originalPrice - originalPrice * (discount / 100);
+  }
+});
+
+console.log(finalPriceSelector.get()); // 90
+priceAtom.set(200);
+console.log(finalPriceSelector.get()); // 180`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { atom, selector } from '@zenith/index';
+
+const priceAtom = atom(100);
+const discountAtom = atom(10);
+
+const finalPriceSelector = selector({
+  get: ({ get }) => {
+    const originalPrice = get(priceAtom);
+    const discount = get(discountAtom);
+    return originalPrice - originalPrice * (discount / 100);
+  }
+});
+
+console.log(finalPriceSelector.get()); // 90
+priceAtom.set(200);
+console.log(finalPriceSelector.get()); // 180`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { atom, selector } from '@zenith/index';
+
+const priceAtom = atom(100);
+const discountAtom = atom(10);
+
+const finalPriceSelector = selector({
+  get: ({ get }) => {
+    const originalPrice = get(priceAtom);
+    const discount = get(discountAtom);
+    return originalPrice - originalPrice * (discount / 100);
+  }
+});
+
+console.log(finalPriceSelector.get()); // 90
+priceAtom.set(200);
+console.log(finalPriceSelector.get()); // 180`,
+    },
+  };
 }
 export default ZenSelectorDoc;

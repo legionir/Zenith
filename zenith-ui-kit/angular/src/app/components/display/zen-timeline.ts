@@ -260,30 +260,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <div class="space-y-4 shadow-inner">
         <h2 class="text-lg font-semibold text-slate-100">نحوه به کارگیری در HTML</h2>
         
-        <zen-code-block language="html">
-&lt;!-- کدهای والد خط زمانی کلس --&gt;
-&lt;zen-timeline layout="left" line-style="dashed"&gt;
-  
-  &lt;!-- ردیف اول تکمیل شده --&gt;
-  &lt;zen-timeline-item 
-    title="ثبت رزومه" 
-    description="فرد متقاضی مدارک و رزومه خود را درون پورتال اداری تخصیص داد." 
-    time="۱۴۰۲/۰۱/۱۰"
-    status="completed"
-    icon="description"&gt;
-  &lt;/zen-timeline-item&gt;
-
-  &lt;!-- ردیف دوم فعال جاری --&gt;
-  &lt;zen-timeline-item 
-    title="بررسی توسط کارشناس" 
-    description="پرونده در نوبت دهی بررسی است" 
-    time="امروز"
-    status="active"
-    icon="rate_review"&gt;
-  &lt;/zen-timeline-item&gt;
-
-&lt;/zen-timeline&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenTimelineSnippets" />
       </div>
     </div>
   `
@@ -310,4 +287,100 @@ export class ZenTimelineDoc {
   onLineStyleChange(event: Event) {
     this.playLineStyle.set((event.target as HTMLSelectElement).value);
   }
+
+  readonly zenTimelineSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- کدهای والد خط زمانی کلس -->
+<zen-timeline layout="left" line-style="dashed">
+
+  <!-- ردیف اول تکمیل شده -->
+  <zen-timeline-item
+    title="ثبت رزومه"
+    description="فرد متقاضی مدارک و رزومه خود را درون پورتال اداری تخصیص داد."
+    time="۱۴۰۲/۰۱/۱۰"
+    status="completed"
+    icon="description">
+  </zen-timeline-item>
+
+  <!-- ردیف دوم فعال جاری -->
+  <zen-timeline-item
+    title="بررسی توسط کارشناس"
+    description="پرونده در نوبت دهی بررسی است"
+    time="امروز"
+    status="active"
+    icon="rate_review">
+  </zen-timeline-item>
+
+</zen-timeline>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenTimeline, ZenTimelineItem } from '@zenith/ui-react';
+
+export function TimelineExample() {
+  return (
+    <>
+      {/*  کدهای والد خط زمانی کلس  */}
+      <ZenTimeline layout="left" line-style="dashed">
+        {/*  ردیف اول تکمیل شده  */}
+        <ZenTimelineItem title="ثبت رزومه" description="فرد متقاضی مدارک و رزومه خود را درون پورتال اداری تخصیص داد." time="۱۴۰۲/۰۱/۱۰" status="completed" icon="description" />
+        {/*  ردیف دوم فعال جاری  */}
+        <ZenTimelineItem title="بررسی توسط کارشناس" description="پرونده در نوبت دهی بررسی است" time="امروز" status="active" icon="rate_review" />
+      </ZenTimeline>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- کدهای والد خط زمانی کلس -->
+<zen-timeline layout="left" line-style="dashed">
+
+  <!-- ردیف اول تکمیل شده -->
+  <zen-timeline-item
+    title="ثبت رزومه"
+    description="فرد متقاضی مدارک و رزومه خود را درون پورتال اداری تخصیص داد."
+    time="۱۴۰۲/۰۱/۱۰"
+    status="completed"
+    icon="description">
+  </zen-timeline-item>
+
+  <!-- ردیف دوم فعال جاری -->
+  <zen-timeline-item
+    title="بررسی توسط کارشناس"
+    description="پرونده در نوبت دهی بررسی است"
+    time="امروز"
+    status="active"
+    icon="rate_review">
+  </zen-timeline-item>
+
+</zen-timeline>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- کدهای والد خط زمانی کلس -->
+<zen-timeline layout="left" line-style="dashed">
+
+  <!-- ردیف اول تکمیل شده -->
+  <zen-timeline-item
+    title="ثبت رزومه"
+    description="فرد متقاضی مدارک و رزومه خود را درون پورتال اداری تخصیص داد."
+    time="۱۴۰۲/۰۱/۱۰"
+    status="completed"
+    icon="description">
+  </zen-timeline-item>
+
+  <!-- ردیف دوم فعال جاری -->
+  <zen-timeline-item
+    title="بررسی توسط کارشناس"
+    description="پرونده در نوبت دهی بررسی است"
+    time="امروز"
+    status="active"
+    icon="rate_review">
+  </zen-timeline-item>
+
+</zen-timeline>`,
+    },
+  };
 }

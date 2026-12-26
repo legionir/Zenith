@@ -160,7 +160,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
       <div class="space-y-4 shadow-inner">
         <h2 class="text-lg font-semibold text-slate-100">نحوه به کارگیری در HTML</h2>
         
-        <zen-code-block language="html" [code]="htmlSnippet"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <zen-doc-notes
@@ -172,14 +172,6 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   `
 })
 export class ZenQrCodeDoc {
-  readonly htmlSnippet = `<!-- به کارگیری درگاه پرداخت الکترونیکی با لوگوی سفارشی -->
-<zen-qr-code
-  value="https://zarinpal.com/pay/v1/98421"
-  size="220"
-  error-correction="H"
-  logo="/assets/brand/zarinpal-icon.png"
-  logo-size="44">
-</zen-qr-code>`;
   // Playground state signals
   readonly playValue = signal<string>('https://google.com/search?q=Zenith+UI');
   readonly playSize = signal<string>('180');
@@ -219,4 +211,53 @@ export class ZenQrCodeDoc {
   onLogoSizeChange(event: Event) {
     this.playLogoSize.set((event.target as HTMLInputElement).value);
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- به کارگیری درگاه پرداخت الکترونیکی با لوگوی سفارشی -->
+<zen-qr-code
+  value="https://zarinpal.com/pay/v1/98421"
+  size="220"
+  error-correction="H"
+  logo="/assets/brand/zarinpal-icon.png"
+  logo-size="44">
+</zen-qr-code>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenQrCode } from '@zenith/ui-react';
+
+export function QrCodeExample() {
+  return (
+    <>
+      {/*  به کارگیری درگاه پرداخت الکترونیکی با لوگوی سفارشی  */}
+      <ZenQrCode value="https://zarinpal.com/pay/v1/98421" size="220" error-correction="H" logo="/assets/brand/zarinpal-icon.png" logo-size="44" />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- به کارگیری درگاه پرداخت الکترونیکی با لوگوی سفارشی -->
+<zen-qr-code
+  value="https://zarinpal.com/pay/v1/98421"
+  size="220"
+  error-correction="H"
+  logo="/assets/brand/zarinpal-icon.png"
+  logo-size="44">
+</zen-qr-code>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- به کارگیری درگاه پرداخت الکترونیکی با لوگوی سفارشی -->
+<zen-qr-code
+  value="https://zarinpal.com/pay/v1/98421"
+  size="220"
+  error-correction="H"
+  logo="/assets/brand/zarinpal-icon.png"
+  logo-size="44">
+</zen-qr-code>`,
+    },
+  };
 }

@@ -179,7 +179,7 @@ interface CacheItem {
       <!-- Live Demo Code documentation -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی در فایل Service Worker (sw.ts)</h3>
-        <zen-code-block language="typescript" [code]="swTsCode"></zen-code-block>
+        <zen-code-block [snippets]="swTsSnippets" />
       </div>
 
     </div>
@@ -225,42 +225,6 @@ export class ZenCacheStrategyDoc implements OnInit {
     cacheName: 'api-products',
     description: this.routeMap['/api/products'].description
   };
-
-  swTsCode = `
-// در فایل Service Worker (sw.ts)
-import { ZenCacheStrategy } from '@zenith/pwa/sw';
-
-ZenCacheStrategy.register([
-  {
-    match: /\\/api\\/products/,
-    strategy: 'stale-while-revalidate',
-    cacheName: 'api-products',
-    maxAge: 3600 // یک ساعت کش‌پذیری مجاز
-  },
-  {
-    match: /\\.(js|css|woff2)$/,
-    strategy: 'cache-first',
-    cacheName: 'static-assets',
-    maxAge: 604800 // یک هفته
-  },
-  {
-    match: /\\/api\\/user-profile/,
-    strategy: 'network-first',
-    cacheName: 'user-profile',
-    timeout: 2000 // فالبک به کش اگر پاسخ شبکه بیشتر از ۲ ثانیه زمان برد
-  },
-  {
-    match: /\\/api\\/live-status/,
-    strategy: 'network-only',
-    cacheName: 'none'
-  },
-  {
-    match: /\\/api\\/local-dictionary/,
-    strategy: 'cache-only',
-    cacheName: 'offline-dictionaries'
-  }
-]);
-`;
 
   ngOnInit() {
     this.addLog('SYS', 'سیستم مدیریت استراتژی‌های کش Zenith با موفقیت لود گردید.');
@@ -439,4 +403,151 @@ ZenCacheStrategy.register([
     this.cachedAssets = [];
     this.addLog('SYS', `کل کش شبیه‌ساز با دستور مستقیم کاربر تخلیه گشت.`);
   }
+
+  readonly swTsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `// در فایل Service Worker (sw.ts)
+import { ZenCacheStrategy } from '@zenith/pwa/sw';
+
+ZenCacheStrategy.register([
+  {
+    match: /\\/api\\/products/,
+    strategy: 'stale-while-revalidate',
+    cacheName: 'api-products',
+    maxAge: 3600 // یک ساعت کش‌پذیری مجاز
+  },
+  {
+    match: /\\.(js|css|woff2)$/,
+    strategy: 'cache-first',
+    cacheName: 'static-assets',
+    maxAge: 604800 // یک هفته
+  },
+  {
+    match: /\\/api\\/user-profile/,
+    strategy: 'network-first',
+    cacheName: 'user-profile',
+    timeout: 2000 // فالبک به کش اگر پاسخ شبکه بیشتر از ۲ ثانیه زمان برد
+  },
+  {
+    match: /\\/api\\/live-status/,
+    strategy: 'network-only',
+    cacheName: 'none'
+  },
+  {
+    match: /\\/api\\/local-dictionary/,
+    strategy: 'cache-only',
+    cacheName: 'offline-dictionaries'
+  }
+]);`,
+    },
+    react: {
+      language: 'typescript',
+      code: `// در فایل Service Worker (sw.ts)
+import { ZenCacheStrategy } from '@zenith/pwa/sw';
+
+ZenCacheStrategy.register([
+  {
+    match: /\\/api\\/products/,
+    strategy: 'stale-while-revalidate',
+    cacheName: 'api-products',
+    maxAge: 3600 // یک ساعت کش‌پذیری مجاز
+  },
+  {
+    match: /\\.(js|css|woff2)$/,
+    strategy: 'cache-first',
+    cacheName: 'static-assets',
+    maxAge: 604800 // یک هفته
+  },
+  {
+    match: /\\/api\\/user-profile/,
+    strategy: 'network-first',
+    cacheName: 'user-profile',
+    timeout: 2000 // فالبک به کش اگر پاسخ شبکه بیشتر از ۲ ثانیه زمان برد
+  },
+  {
+    match: /\\/api\\/live-status/,
+    strategy: 'network-only',
+    cacheName: 'none'
+  },
+  {
+    match: /\\/api\\/local-dictionary/,
+    strategy: 'cache-only',
+    cacheName: 'offline-dictionaries'
+  }
+]);`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `// در فایل Service Worker (sw.ts)
+import { ZenCacheStrategy } from '@zenith/pwa/sw';
+
+ZenCacheStrategy.register([
+  {
+    match: /\\/api\\/products/,
+    strategy: 'stale-while-revalidate',
+    cacheName: 'api-products',
+    maxAge: 3600 // یک ساعت کش‌پذیری مجاز
+  },
+  {
+    match: /\\.(js|css|woff2)$/,
+    strategy: 'cache-first',
+    cacheName: 'static-assets',
+    maxAge: 604800 // یک هفته
+  },
+  {
+    match: /\\/api\\/user-profile/,
+    strategy: 'network-first',
+    cacheName: 'user-profile',
+    timeout: 2000 // فالبک به کش اگر پاسخ شبکه بیشتر از ۲ ثانیه زمان برد
+  },
+  {
+    match: /\\/api\\/live-status/,
+    strategy: 'network-only',
+    cacheName: 'none'
+  },
+  {
+    match: /\\/api\\/local-dictionary/,
+    strategy: 'cache-only',
+    cacheName: 'offline-dictionaries'
+  }
+]);`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `// در فایل Service Worker (sw.ts)
+import { ZenCacheStrategy } from '@zenith/pwa/sw';
+
+ZenCacheStrategy.register([
+  {
+    match: /\\/api\\/products/,
+    strategy: 'stale-while-revalidate',
+    cacheName: 'api-products',
+    maxAge: 3600 // یک ساعت کش‌پذیری مجاز
+  },
+  {
+    match: /\\.(js|css|woff2)$/,
+    strategy: 'cache-first',
+    cacheName: 'static-assets',
+    maxAge: 604800 // یک هفته
+  },
+  {
+    match: /\\/api\\/user-profile/,
+    strategy: 'network-first',
+    cacheName: 'user-profile',
+    timeout: 2000 // فالبک به کش اگر پاسخ شبکه بیشتر از ۲ ثانیه زمان برد
+  },
+  {
+    match: /\\/api\\/live-status/,
+    strategy: 'network-only',
+    cacheName: 'none'
+  },
+  {
+    match: /\\/api\\/local-dictionary/,
+    strategy: 'cache-only',
+    cacheName: 'offline-dictionaries'
+  }
+]);`,
+    },
+  };
 }

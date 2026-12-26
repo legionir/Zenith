@@ -29,7 +29,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="codeExample"></zen-code-block>
+        <zen-code-block [snippets]="codeSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -45,18 +45,55 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenListDoc {
   readonly selectedTitle = signal('هیچ‌کدام');
 
-  readonly codeExample = `<zen-list>
-  <zen-list-item
-    title="پروفایل کاربری"
-    description="تنظیمات ناحیه کاربری"
-    icon="person">
-  </zen-list-item>
-</zen-list>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'title', kind: 'Attribute', type: 'string', defaultValue: "''", description: 'عنوان اصلی ردیف در zen-list-item.' },
     { name: 'description', kind: 'Attribute', type: 'string', defaultValue: "''", description: 'متن فرعی زیر عنوان.' },
     { name: 'icon', kind: 'Attribute', type: 'Material Icon name', defaultValue: "''", description: 'نام آیکون متریال در ابتدای ردیف.' },
     { name: 'avatar', kind: 'Attribute', type: 'image URL', defaultValue: "''", description: 'نشانی تصویر آواتار (پس از اعتبارسنجی sanitizeUrl).' },
   ];
+
+  readonly codeSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-list>
+  <zen-list-item
+    title="پروفایل کاربری"
+    description="تنظیمات ناحیه کاربری"
+    icon="person">
+  </zen-list-item>
+</zen-list>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenList, ZenListItem } from '@zenith/ui-react';
+
+export function ListExample() {
+  return (
+    <ZenList>
+      <ZenListItem title="پروفایل کاربری" description="تنظیمات ناحیه کاربری" icon="person" />
+    </ZenList>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-list>
+  <zen-list-item
+    title="پروفایل کاربری"
+    description="تنظیمات ناحیه کاربری"
+    icon="person">
+  </zen-list-item>
+</zen-list>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-list>
+  <zen-list-item
+    title="پروفایل کاربری"
+    description="تنظیمات ناحیه کاربری"
+    icon="person">
+  </zen-list-item>
+</zen-list>`,
+    },
+  };
 }

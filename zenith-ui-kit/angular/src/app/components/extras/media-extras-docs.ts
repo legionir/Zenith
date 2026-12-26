@@ -30,7 +30,7 @@ import type { ZenAvatarGroup } from '@zenith/components';
         <span class="text-xs text-slate-500 dark:text-slate-400">۶ عضو (نمایش ۴ نفر اول)</span>
       </div>
       <zen-doc-api-table title="جدول API کامپوننت zen-avatar-group" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="html" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="المان در SSR بدون وابستگی به DOM کلاینت رندر شده و آرایه members پس از اتصال مقداردهی می‌شود."
         a11yNote="هر آواتار دارای متن جایگزین یا عنوان نام عضو بوده و شمارنده مازاد تعداد نفرات باقی‌مانده را نمایش می‌دهد."
@@ -63,6 +63,31 @@ export class ZenAvatarGroupDoc implements AfterViewInit {
       ];
     }
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-avatar-group max="4" size="40"></zen-avatar-group>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenAvatarGroup } from '@zenith/ui-react';
+
+export function MediaExtrasDocsExample() {
+  return (
+    <ZenAvatarGroup max="4" size="40" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-avatar-group max="4" size="40"></zen-avatar-group>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-avatar-group max="4" size="40"></zen-avatar-group>`,
+    },
+  };
 }
 
 @Component({
@@ -79,7 +104,7 @@ export class ZenAvatarGroupDoc implements AfterViewInit {
       </div>
       <zen-panorama height="260px" alt="نمای آزمایشی پانوراما"></zen-panorama>
       <zen-doc-api-table title="جدول API کامپوننت zen-panorama" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="html" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="ابعاد قاب در SSR تنظیم شده و رویدادهای درگ/چرخ ماوس تنها در مرورگر متصل می‌شوند."
         a11yNote="کلیدهای جهت‌دار چپ/راست زاویه دید را تغییر می‌دهند و صفت alt برای متن جایگزین تصویر تنظیم می‌شود."
@@ -95,4 +120,29 @@ export class ZenPanoramaDoc {
     { name: 'alt', kind: 'Attribute', type: 'string', defaultValue: "''", description: 'متن جایگزین دسترس‌پذیر تصویر' },
   ];
   readonly snippet = `<zen-panorama src="https://example.com/pano.jpg" height="320px" alt="تور مجازی"></zen-panorama>`;
+
+  readonly snippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-panorama src="https://example.com/pano.jpg" height="320px" alt="تور مجازی"></zen-panorama>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenPanorama } from '@zenith/ui-react';
+
+export function MediaExtrasDocsExample2() {
+  return (
+    <ZenPanorama src="https://example.com/pano.jpg" height="320px" alt="تور مجازی" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-panorama src="https://example.com/pano.jpg" height="320px" alt="تور مجازی"></zen-panorama>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-panorama src="https://example.com/pano.jpg" height="320px" alt="تور مجازی"></zen-panorama>`,
+    },
+  };
 }

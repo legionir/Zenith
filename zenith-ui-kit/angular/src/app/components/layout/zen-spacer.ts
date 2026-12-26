@@ -38,7 +38,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -54,13 +54,48 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenSpacerDoc {
   readonly enabled = signal(true);
 
-  readonly htmlExample = `<div style="display: flex; align-items: center;">
-  <span>لوگو</span>
-  <zen-spacer></zen-spacer>
-  <span>ورود به حساب</span>
-</div>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'flex', kind: 'CSS Token', type: 'flex: 1 1 0%', defaultValue: 'automatic', description: 'گسترش خودکار برای پر کردن فضای خالی موجود در محور اصلی کانتینر Flex.' },
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div style="display: flex; align-items: center;">
+  <span>لوگو</span>
+  <zen-spacer></zen-spacer>
+  <span>ورود به حساب</span>
+</div>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenSpacer } from '@zenith/ui-react';
+
+export function SpacerExample() {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center' }}>
+      <span>لوگو</span>
+      <ZenSpacer />
+      <span>ورود به حساب</span>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<div style="display: flex; align-items: center;">
+  <span>لوگو</span>
+  <zen-spacer></zen-spacer>
+  <span>ورود به حساب</span>
+</div>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div style="display: flex; align-items: center;">
+  <span>لوگو</span>
+  <zen-spacer></zen-spacer>
+  <span>ورود به حساب</span>
+</div>`,
+    },
+  };
 }

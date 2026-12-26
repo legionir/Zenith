@@ -47,7 +47,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           <mat-icon class="text-sm text-indigo-500 dark:text-indigo-400">code</mat-icon>
           کدهای متناظر لایه استایل سایه‌ها
         </h3>
-        <zen-code-block [code]="snippet" language="css"></zen-code-block>
+        <zen-code-block [snippets]="snippets" />
       </div>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -75,12 +75,47 @@ export class ZenShadowsDoc {
     { name: '--zen-shadow-glass', kind: 'CSS Token', type: 'box-shadow', defaultValue: '0 8px 32px ...', description: 'سایه اختصاصی کارت‌های شیشه‌ای' }
   ];
 
-  readonly snippet = `:root {
+  readonly snippets = {
+    angular: {
+      language: 'css',
+      code: `:root {
   --zen-shadow-sm:  0 1px 2px 0 rgb(0 0 0 / 0.05);
   --zen-shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --zen-shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --zen-shadow-xl:  0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   --zen-shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
-}`;
+}`,
+    },
+    react: {
+      language: 'css',
+      code: `:root {
+  --zen-shadow-sm:  0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --zen-shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --zen-shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --zen-shadow-xl:  0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --zen-shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}`,
+    },
+    vue: {
+      language: 'css',
+      code: `:root {
+  --zen-shadow-sm:  0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --zen-shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --zen-shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --zen-shadow-xl:  0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --zen-shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}`,
+    },
+    vanilla: {
+      language: 'css',
+      code: `:root {
+  --zen-shadow-sm:  0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --zen-shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --zen-shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --zen-shadow-xl:  0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --zen-shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}`,
+    },
+  };
 }
 export default ZenShadowsDoc;

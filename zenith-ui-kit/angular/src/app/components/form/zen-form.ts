@@ -185,7 +185,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">نمونه کد پیاده‌سازی فرم تعاملی با کنترل سفارشی (HTML)</h2>
-        <zen-code-block language="html" [code]="htmlSnippet"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <zen-doc-notes
@@ -197,11 +197,6 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   `
 })
 export class ZenFormDoc {
-  readonly htmlSnippet = `<zen-form id="user-form">
-  <zen-input label="نام کاربری" name="username" required></zen-input>
-  <zen-input label="ایمیل" name="email" type="email" required></zen-input>
-  <button type="submit">ثبت نام</button>
-</zen-form>`;
   isLoading = signal(false);
   isSuccess = signal(false);
   submittedData = signal<Record<string, unknown> | null>(null);
@@ -236,4 +231,45 @@ export class ZenFormDoc {
     const form = document.getElementById('showcase-form') as (HTMLElement & { reset?: () => void }) | null;
     form?.reset?.();
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-form id="user-form">
+  <zen-input label="نام کاربری" name="username" required></zen-input>
+  <zen-input label="ایمیل" name="email" type="email" required></zen-input>
+  <button type="submit">ثبت نام</button>
+</zen-form>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenForm, ZenInput } from '@zenith/ui-react';
+
+export function FormExample() {
+  return (
+    <ZenForm id="user-form">
+      <ZenInput label="نام کاربری" name="username" required />
+      <ZenInput label="ایمیل" name="email" type="email" required />
+      <button type="submit">ثبت نام</button>
+    </ZenForm>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-form id="user-form">
+  <zen-input label="نام کاربری" name="username" required></zen-input>
+  <zen-input label="ایمیل" name="email" type="email" required></zen-input>
+  <button type="submit">ثبت نام</button>
+</zen-form>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-form id="user-form">
+  <zen-input label="نام کاربری" name="username" required></zen-input>
+  <zen-input label="ایمیل" name="email" type="email" required></zen-input>
+  <button type="submit">ثبت نام</button>
+</zen-form>`,
+    },
+  };
 }

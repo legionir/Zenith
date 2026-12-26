@@ -110,7 +110,7 @@ import { ZenHaptics } from '@zenith/services';
       <!-- Docs Code - API Usage -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی در پروژه‌های مختلف (TS)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <!-- Styles for shaking visual effect -->
@@ -138,31 +138,6 @@ export class ZenHapticsDoc {
   isVibrating = false;
   private vibrateTimer: ReturnType<typeof setTimeout> | null = null;
 
-  tsExample = `
-import { ZenHaptics } from '@zenith/services';
-
-// ۱. لرزش کوتاه و ضربتی هنگام لمس دکمه لیست یا تب‌ها
-function onTabClick() {
-  ZenHaptics.vibrate('light');
-}
-
-// ۲. وقوع مواردی مانند ورود تراکنش یا خرید موفق
-function onPurchaseComplete() {
-  ZenHaptics.vibrate('success');
-}
-
-// ۳. هشدار یا اشتباه بودن فرم‌ها
-function onValidationError() {
-  ZenHaptics.vibrate('error');
-}
-
-// ۴. ایجاد ارتعاش با فرکانس زمانی متغیر و شخصی‌سازی‌شده (بر حسب میلی‌ثانیه)
-function playRetroHapticPattern() {
-  // ۱۰۰ میلی‌ثانیه کارکرد، ۵۰ میلی‌ثانیه خاموشی، ۱۵۰ میلی‌ثانیه لرزش نهایی
-  ZenHaptics.vibrate([100, 50, 150]);
-}
-`;
-
   triggerHaptic(type: 'light' | 'medium' | 'heavy' | 'success' | 'warning' | 'error') {
     ZenHaptics.vibrate(type);
     this.sparkSimulator(type === 'heavy' || type === 'error' ? 500 : 250);
@@ -183,4 +158,107 @@ function playRetroHapticPattern() {
       this.isVibrating = false;
     }, dur);
   }
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenHaptics } from '@zenith/services';
+
+// ۱. لرزش کوتاه و ضربتی هنگام لمس دکمه لیست یا تب‌ها
+function onTabClick() {
+  ZenHaptics.vibrate('light');
+}
+
+// ۲. وقوع مواردی مانند ورود تراکنش یا خرید موفق
+function onPurchaseComplete() {
+  ZenHaptics.vibrate('success');
+}
+
+// ۳. هشدار یا اشتباه بودن فرم‌ها
+function onValidationError() {
+  ZenHaptics.vibrate('error');
+}
+
+// ۴. ایجاد ارتعاش با فرکانس زمانی متغیر و شخصی‌سازی‌شده (بر حسب میلی‌ثانیه)
+function playRetroHapticPattern() {
+  // ۱۰۰ میلی‌ثانیه کارکرد، ۵۰ میلی‌ثانیه خاموشی، ۱۵۰ میلی‌ثانیه لرزش نهایی
+  ZenHaptics.vibrate([100, 50, 150]);
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenHaptics } from '@zenith/services';
+
+// ۱. لرزش کوتاه و ضربتی هنگام لمس دکمه لیست یا تب‌ها
+function onTabClick() {
+  ZenHaptics.vibrate('light');
+}
+
+// ۲. وقوع مواردی مانند ورود تراکنش یا خرید موفق
+function onPurchaseComplete() {
+  ZenHaptics.vibrate('success');
+}
+
+// ۳. هشدار یا اشتباه بودن فرم‌ها
+function onValidationError() {
+  ZenHaptics.vibrate('error');
+}
+
+// ۴. ایجاد ارتعاش با فرکانس زمانی متغیر و شخصی‌سازی‌شده (بر حسب میلی‌ثانیه)
+function playRetroHapticPattern() {
+  // ۱۰۰ میلی‌ثانیه کارکرد، ۵۰ میلی‌ثانیه خاموشی، ۱۵۰ میلی‌ثانیه لرزش نهایی
+  ZenHaptics.vibrate([100, 50, 150]);
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenHaptics } from '@zenith/services';
+
+// ۱. لرزش کوتاه و ضربتی هنگام لمس دکمه لیست یا تب‌ها
+function onTabClick() {
+  ZenHaptics.vibrate('light');
+}
+
+// ۲. وقوع مواردی مانند ورود تراکنش یا خرید موفق
+function onPurchaseComplete() {
+  ZenHaptics.vibrate('success');
+}
+
+// ۳. هشدار یا اشتباه بودن فرم‌ها
+function onValidationError() {
+  ZenHaptics.vibrate('error');
+}
+
+// ۴. ایجاد ارتعاش با فرکانس زمانی متغیر و شخصی‌سازی‌شده (بر حسب میلی‌ثانیه)
+function playRetroHapticPattern() {
+  // ۱۰۰ میلی‌ثانیه کارکرد، ۵۰ میلی‌ثانیه خاموشی، ۱۵۰ میلی‌ثانیه لرزش نهایی
+  ZenHaptics.vibrate([100, 50, 150]);
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenHaptics } from '@zenith/services';
+
+// ۱. لرزش کوتاه و ضربتی هنگام لمس دکمه لیست یا تب‌ها
+function onTabClick() {
+  ZenHaptics.vibrate('light');
+}
+
+// ۲. وقوع مواردی مانند ورود تراکنش یا خرید موفق
+function onPurchaseComplete() {
+  ZenHaptics.vibrate('success');
+}
+
+// ۳. هشدار یا اشتباه بودن فرم‌ها
+function onValidationError() {
+  ZenHaptics.vibrate('error');
+}
+
+// ۴. ایجاد ارتعاش با فرکانس زمانی متغیر و شخصی‌سازی‌شده (بر حسب میلی‌ثانیه)
+function playRetroHapticPattern() {
+  // ۱۰۰ میلی‌ثانیه کارکرد، ۵۰ میلی‌ثانیه خاموشی، ۱۵۰ میلی‌ثانیه لرزش نهایی
+  ZenHaptics.vibrate([100, 50, 150]);
+}`,
+    },
+  };
 }

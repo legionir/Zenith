@@ -29,7 +29,7 @@ import type { ZenCalendar, ZenGantt, ZenGanttTask, ZenPivotTable } from '@zenith
       <zen-gantt #ganttEl (zen-task-select)="onSelect($event)"></zen-gantt>
       <p class="text-xs text-slate-500 dark:text-slate-400">فعالیت انتخاب‌شده: {{ selectedTask() }}</p>
       <zen-doc-api-table title="جدول API کامپوننت zen-gantt" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="html" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="در SSR کانتینر پایه رندر می‌شود و ترسیم نوارهای زمانی پس از تخصیص آرایه tasks در مرورگر انجام می‌گیرد."
         a11yNote="هر نوار وظیفه دارای دکمه تعاملی قابل فوکوس با اعلام برچسب و درصد پیشرفت است."
@@ -65,6 +65,31 @@ export class ZenGanttDoc implements AfterViewInit {
     const task = (event as CustomEvent<{ task?: ZenGanttTask }>).detail?.task;
     if (task) this.selectedTask.set(task.label);
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-gantt scale="28"></zen-gantt>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenGantt } from '@zenith/ui-react';
+
+export function DataExtrasDocsExample() {
+  return (
+    <ZenGantt scale="28" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-gantt scale="28"></zen-gantt>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-gantt scale="28"></zen-gantt>`,
+    },
+  };
 }
 
 @Component({
@@ -82,7 +107,7 @@ export class ZenGanttDoc implements AfterViewInit {
       <zen-calendar #calEl mode="jalali" view="month" (zen-date-select)="onDate($event)"></zen-calendar>
       <p class="text-xs text-slate-500 dark:text-slate-400 tabular-nums" dir="ltr">selected: {{ selectedDate() }}</p>
       <zen-doc-api-table title="جدول API کامپوننت zen-calendar" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="html" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="محاسبات تبدیل جلالی/میلادی بدون وابستگی به DOM است و رندر شبکه تقویم در مرورگر انجام می‌شود."
         a11yNote="دکمه‌های تغییر ماه، سوییچ حالت jalali/gregorian و روزهای قابل انتخاب دارای برچسب متنی شفاف هستند."
@@ -123,6 +148,31 @@ export class ZenCalendarDoc implements AfterViewInit {
     const date = (event as CustomEvent<{ date?: string }>).detail?.date;
     if (date) this.selectedDate.set(date);
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-calendar mode="jalali" view="month"></zen-calendar>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenCalendar } from '@zenith/ui-react';
+
+export function DataExtrasDocsExample2() {
+  return (
+    <ZenCalendar mode="jalali" view="month" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-calendar mode="jalali" view="month"></zen-calendar>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-calendar mode="jalali" view="month"></zen-calendar>`,
+    },
+  };
 }
 
 @Component({
@@ -139,7 +189,7 @@ export class ZenCalendarDoc implements AfterViewInit {
       </div>
       <zen-pivot-table #pivotEl></zen-pivot-table>
       <zen-doc-api-table title="جدول API کامپوننت zen-pivot-table" [rows]="apiRows" />
-      <zen-code-block [code]="snippet" language="typescript" />
+      <zen-code-block [snippets]="snippets" />
       <zen-doc-notes
         ssrNote="در SSR ساختار جدول خالی رندر شده و تجمیع سطرها پس از ست کردن data و config در کلاینت اجرا می‌شود."
         a11yNote="جداول خروجی دارای هدرهای استاندارد ستونی/سطری و اسکرول افقی ایمن در نمایشگرهای کوچک هستند."
@@ -171,4 +221,23 @@ export class ZenPivotTableDoc implements AfterViewInit {
       { region: 'شیراز', quarter: 'Q2', sales: 110 },
     ];
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `pivot.config = { rowField: 'region', colField: 'quarter', valueField: 'sales', aggregator: 'sum' };`,
+    },
+    react: {
+      language: 'typescript',
+      code: `pivot.config = { rowField: 'region', colField: 'quarter', valueField: 'sales', aggregator: 'sum' };`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `pivot.config = { rowField: 'region', colField: 'quarter', valueField: 'sales', aggregator: 'sum' };`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `pivot.config = { rowField: 'region', colField: 'quarter', valueField: 'sales', aggregator: 'sum' };`,
+    },
+  };
 }

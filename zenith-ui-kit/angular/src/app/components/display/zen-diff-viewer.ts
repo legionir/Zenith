@@ -147,9 +147,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
       <div class="space-y-4 shadow-inner">
         <h2 class="text-lg font-semibold text-slate-100">راهنمای استفاده در JS و کدنویسی</h2>
         
-        <zen-code-block language="typescript">
-          {{ typescriptSample }}
-        </zen-code-block>
+        <zen-code-block [snippets]="zenDiffViewerSnippets" />
       </div>
 
       <zen-doc-notes
@@ -243,4 +241,63 @@ if (diffViewer) {
   onNewTitleChange(event: Event) {
     this.newTitleInput.set((event.target as HTMLInputElement).value);
   }
+
+  readonly zenDiffViewerSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `interface ZenDiffViewerElement extends HTMLElement {
+  oldValue: string;
+  newValue: string;
+}
+
+const diffViewer = document.querySelector('zen-diff-viewer') as ZenDiffViewerElement | null;
+
+if (diffViewer) {
+  diffViewer.oldValue = 'const name = "Poya";\\nconsole.log("Hello " + name);';
+  diffViewer.newValue = 'const name = "Poya Rahimi";\\nconsole.log(\`Hello \${name}\`);\\n// Added new comment here!';
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `interface ZenDiffViewerElement extends HTMLElement {
+  oldValue: string;
+  newValue: string;
+}
+
+const diffViewer = document.querySelector('zen-diff-viewer') as ZenDiffViewerElement | null;
+
+if (diffViewer) {
+  diffViewer.oldValue = 'const name = "Poya";\\nconsole.log("Hello " + name);';
+  diffViewer.newValue = 'const name = "Poya Rahimi";\\nconsole.log(\`Hello \${name}\`);\\n// Added new comment here!';
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `interface ZenDiffViewerElement extends HTMLElement {
+  oldValue: string;
+  newValue: string;
+}
+
+const diffViewer = document.querySelector('zen-diff-viewer') as ZenDiffViewerElement | null;
+
+if (diffViewer) {
+  diffViewer.oldValue = 'const name = "Poya";\\nconsole.log("Hello " + name);';
+  diffViewer.newValue = 'const name = "Poya Rahimi";\\nconsole.log(\`Hello \${name}\`);\\n// Added new comment here!';
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `interface ZenDiffViewerElement extends HTMLElement {
+  oldValue: string;
+  newValue: string;
+}
+
+const diffViewer = document.querySelector('zen-diff-viewer') as ZenDiffViewerElement | null;
+
+if (diffViewer) {
+  diffViewer.oldValue = 'const name = "Poya";\\nconsole.log("Hello " + name);';
+  diffViewer.newValue = 'const name = "Poya Rahimi";\\nconsole.log(\`Hello \${name}\`);\\n// Added new comment here!';
+}`,
+    },
+  };
 }

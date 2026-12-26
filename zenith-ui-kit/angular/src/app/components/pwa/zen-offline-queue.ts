@@ -153,7 +153,7 @@ import { CommonModule } from '@angular/common';
       <!-- Live Demo Code documentation -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">نمونه پیاده‌سازی همگام‌ساز آفلاین (TypeScript)</h3>
-        <zen-code-block language="typescript" [code]="offlineTsCode"></zen-code-block>
+        <zen-code-block [snippets]="offlineTsSnippets" />
       </div>
 
     </div>
@@ -164,28 +164,6 @@ export class ZenOfflineQueueDoc implements OnInit {
   pendingCount = 0;
   localPendingItems: { id: string; url: string; method: string; body?: unknown; headers?: Record<string, string> }[] = [];
   terminalLogs: { time: string; message: string; payload?: unknown }[] = [];
-
-  offlineTsCode = `
-import { ZenOfflineQueue } from '@zenith/pwa';
-
-// ثبت خرید جدید در فاز آفلاین
-function registerOrderOffline(orderData: Record<string, unknown>) {
-  ZenOfflineQueue.enqueue({
-    id: 'req_order_' + Date.now(),
-    url: 'https://api.my-app.com/v1/orders',
-    method: 'POST',
-    body: orderData,
-    headers: { 'Authorization': 'Bearer JWT_TOKEN' },
-    onSuccess: (data) => {
-      console.log('سفارش شما با موفقیت ثبت شد!', data);
-      ZenNotificationManager.show('موفقیت‌آمیز: فاکتور صادر گردید.', 'success');
-    },
-    onError: (err) => {
-      console.error('خطا در همگام‌سازی سفارش:', err);
-    }
-  });
-}
-`;
 
   ngOnInit() {
     this.isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
@@ -266,4 +244,95 @@ function registerOrderOffline(orderData: Record<string, unknown>) {
     this.refreshLocalQueueInfo();
     this.addLog('کل صف آفلاین به دستور کاربر حذف شد.');
   }
+
+  readonly offlineTsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenOfflineQueue } from '@zenith/pwa';
+
+// ثبت خرید جدید در فاز آفلاین
+function registerOrderOffline(orderData: Record<string, unknown>) {
+  ZenOfflineQueue.enqueue({
+    id: 'req_order_' + Date.now(),
+    url: 'https://api.my-app.com/v1/orders',
+    method: 'POST',
+    body: orderData,
+    headers: { 'Authorization': 'Bearer JWT_TOKEN' },
+    onSuccess: (data) => {
+      console.log('سفارش شما با موفقیت ثبت شد!', data);
+      ZenNotificationManager.show('موفقیت‌آمیز: فاکتور صادر گردید.', 'success');
+    },
+    onError: (err) => {
+      console.error('خطا در همگام‌سازی سفارش:', err);
+    }
+  });
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenOfflineQueue } from '@zenith/pwa';
+
+// ثبت خرید جدید در فاز آفلاین
+function registerOrderOffline(orderData: Record<string, unknown>) {
+  ZenOfflineQueue.enqueue({
+    id: 'req_order_' + Date.now(),
+    url: 'https://api.my-app.com/v1/orders',
+    method: 'POST',
+    body: orderData,
+    headers: { 'Authorization': 'Bearer JWT_TOKEN' },
+    onSuccess: (data) => {
+      console.log('سفارش شما با موفقیت ثبت شد!', data);
+      ZenNotificationManager.show('موفقیت‌آمیز: فاکتور صادر گردید.', 'success');
+    },
+    onError: (err) => {
+      console.error('خطا در همگام‌سازی سفارش:', err);
+    }
+  });
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenOfflineQueue } from '@zenith/pwa';
+
+// ثبت خرید جدید در فاز آفلاین
+function registerOrderOffline(orderData: Record<string, unknown>) {
+  ZenOfflineQueue.enqueue({
+    id: 'req_order_' + Date.now(),
+    url: 'https://api.my-app.com/v1/orders',
+    method: 'POST',
+    body: orderData,
+    headers: { 'Authorization': 'Bearer JWT_TOKEN' },
+    onSuccess: (data) => {
+      console.log('سفارش شما با موفقیت ثبت شد!', data);
+      ZenNotificationManager.show('موفقیت‌آمیز: فاکتور صادر گردید.', 'success');
+    },
+    onError: (err) => {
+      console.error('خطا در همگام‌سازی سفارش:', err);
+    }
+  });
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenOfflineQueue } from '@zenith/pwa';
+
+// ثبت خرید جدید در فاز آفلاین
+function registerOrderOffline(orderData: Record<string, unknown>) {
+  ZenOfflineQueue.enqueue({
+    id: 'req_order_' + Date.now(),
+    url: 'https://api.my-app.com/v1/orders',
+    method: 'POST',
+    body: orderData,
+    headers: { 'Authorization': 'Bearer JWT_TOKEN' },
+    onSuccess: (data) => {
+      console.log('سفارش شما با موفقیت ثبت شد!', data);
+      ZenNotificationManager.show('موفقیت‌آمیز: فاکتور صادر گردید.', 'success');
+    },
+    onError: (err) => {
+      console.error('خطا در همگام‌سازی سفارش:', err);
+    }
+  });
+}`,
+    },
+  };
 }

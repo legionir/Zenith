@@ -237,22 +237,7 @@ import { ZenNotificationManager } from '@zenith/core';
       <div class="space-y-4 shadow-inner">
         <h2 class="text-lg font-semibold text-slate-100">راهنمای به کارگیری در HTML</h2>
         
-        <zen-code-block language="html">
-&lt;!-- تگ کپسولی بنفش رنگ همراه با آیکون و ضربدر لغو --&gt;
-&lt;zen-chip variant="primary" icon="label" removable (remove)="handleRemove($event)"&gt;
-  رابط کاربری
-&lt;/zen-chip&gt;
-
-&lt;!-- تگ پروفایل کاربر انتخاب شده --&gt;
-&lt;zen-chip avatar="https://picsum.photos/32" selected&gt;
-  آریا امینی
-&lt;/zen-chip&gt;
-
-&lt;!-- چیپ غیرقابل ویرایش خاکستری --&gt;
-&lt;zen-chip variant="default" disabled&gt;
-  بایگانی شده
-&lt;/zen-chip&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenChipSnippets" />
       </div>
     </div>
   `
@@ -353,4 +338,78 @@ export class ZenChipDoc {
       { id: 5, name: 'جلسه توسعه', variant: 'warning', selected: false, removable: false }
     ]);
   }
+
+  readonly zenChipSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- تگ کپسولی بنفش رنگ همراه با آیکون و ضربدر لغو -->
+<zen-chip variant="primary" icon="label" removable (remove)="handleRemove($event)"> رابط کاربری
+</zen-chip>
+<!-- تگ پروفایل کاربر انتخاب شده -->
+<zen-chip avatar="https://picsum.photos/32" selected> آریا امینی
+</zen-chip>
+<!-- چیپ غیرقابل ویرایش خاکستری -->
+<zen-chip variant="default" disabled> بایگانی شده
+</zen-chip>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenChip } from '@zenith/ui-react';
+
+export function ChipsExample() {
+  const handleRemove = () => console.log('chip removed');
+
+  return (
+    <>
+      {/* تگ کپسولی بنفش رنگ همراه با آیکون و ضربدر لغو */}
+      <ZenChip variant="primary" icon="label" removable onRemove={handleRemove}>
+        رابط کاربری
+      </ZenChip>
+      {/* تگ پروفایل کاربر انتخاب شده */}
+      <ZenChip avatar="https://picsum.photos/32" selected>
+        آریا امینی
+      </ZenChip>
+      {/* چیپ غیرقابل ویرایش خاکستری */}
+      <ZenChip variant="default" disabled>
+        بایگانی شده
+      </ZenChip>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+function handleRemove(event: Event) {
+  console.log('chip removed', event);
+}
+</script>
+
+<template>
+  <!-- تگ کپسولی بنفش رنگ همراه با آیکون و ضربدر لغو -->
+  <zen-chip variant="primary" icon="label" removable @remove="handleRemove">
+    رابط کاربری
+  </zen-chip>
+  <!-- تگ پروفایل کاربر انتخاب شده -->
+  <zen-chip avatar="https://picsum.photos/32" selected> آریا امینی </zen-chip>
+  <!-- چیپ غیرقابل ویرایش خاکستری -->
+  <zen-chip variant="default" disabled> بایگانی شده </zen-chip>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- تگ کپسولی بنفش رنگ همراه با آیکون و ضربدر لغو -->
+<zen-chip id="ui-chip" variant="primary" icon="label" removable> رابط کاربری </zen-chip>
+<!-- تگ پروفایل کاربر انتخاب شده -->
+<zen-chip avatar="https://picsum.photos/32" selected> آریا امینی </zen-chip>
+<!-- چیپ غیرقابل ویرایش خاکستری -->
+<zen-chip variant="default" disabled> بایگانی شده </zen-chip>
+
+<script type="module">
+  document.getElementById('ui-chip')?.addEventListener('remove', (event) => {
+    console.log('chip removed', event);
+  });
+</script>`,
+    },
+  };
 }

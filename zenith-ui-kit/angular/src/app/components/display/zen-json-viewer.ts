@@ -147,26 +147,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <div class="space-y-4 shadow-inner">
         <h2 class="text-lg font-semibold text-slate-100">نحوه به کارگیری در فریمورک‌ها (TypeScript / Vanilla JS)</h2>
         
-        <zen-code-block language="typescript">
-interface ZenJsonViewerElement extends HTMLElement &#123;
-  data: unknown;
-&#125;
-
-// دسترسی به وب‌کامپوننت و پاس دادن اطلاعات به شکل مستقیم
-const viewer = document.getElementById('my-viewer') as ZenJsonViewerElement | null;
-
-if (viewer) &#123;
-  viewer.data = &#123;
-    status: "success",
-    code: 200,
-    data: &#123;
-      userName: "آریا امینی",
-      role: "Super Admin",
-      activeProjectCount: 14
-    &#125;
-  &#125;;
-&#125;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenJsonViewerSnippets" />
       </div>
     </div>
   `
@@ -264,4 +245,35 @@ export class ZenJsonViewerDoc implements AfterViewInit {
   onJsonInput(event: Event) {
     this.rawJsonText.set((event.target as HTMLTextAreaElement).value);
   }
+
+  readonly zenJsonViewerSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `interface ZenJsonViewerElement extends HTMLElement { data: unknown;
+} // دسترسی به وب‌کامپوننت و پاس دادن اطلاعات به شکل مستقیم
+const viewer = document.getElementById('my-viewer') as ZenJsonViewerElement | null; if (viewer) { viewer.data = { status: "success", code: 200, data: { userName: "آریا امینی", role: "Super Admin", activeProjectCount: 14 } };
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `interface ZenJsonViewerElement extends HTMLElement { data: unknown;
+} // دسترسی به وب‌کامپوننت و پاس دادن اطلاعات به شکل مستقیم
+const viewer = document.getElementById('my-viewer') as ZenJsonViewerElement | null; if (viewer) { viewer.data = { status: "success", code: 200, data: { userName: "آریا امینی", role: "Super Admin", activeProjectCount: 14 } };
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `interface ZenJsonViewerElement extends HTMLElement { data: unknown;
+} // دسترسی به وب‌کامپوننت و پاس دادن اطلاعات به شکل مستقیم
+const viewer = document.getElementById('my-viewer') as ZenJsonViewerElement | null; if (viewer) { viewer.data = { status: "success", code: 200, data: { userName: "آریا امینی", role: "Super Admin", activeProjectCount: 14 } };
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `interface ZenJsonViewerElement extends HTMLElement { data: unknown;
+} // دسترسی به وب‌کامپوننت و پاس دادن اطلاعات به شکل مستقیم
+const viewer = document.getElementById('my-viewer') as ZenJsonViewerElement | null; if (viewer) { viewer.data = { status: "success", code: 200, data: { userName: "آریا امینی", role: "Super Admin", activeProjectCount: 14 } };
+}`,
+    },
+  };
 }

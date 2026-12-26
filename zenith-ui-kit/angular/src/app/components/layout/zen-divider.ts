@@ -36,7 +36,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -52,7 +52,15 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenDividerDoc {
   readonly vertical = signal(false);
 
-  readonly htmlExample = `<div>بخش اول</div>
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'vertical', kind: 'Attribute', type: 'boolean attribute', defaultValue: 'false', description: 'در صورت وجود، خط جداکننده به‌صورت عمودی نمایش داده می‌شود.' },
+    { name: 'spacing', kind: 'Attribute', type: 'CSS length', defaultValue: "'1rem'", description: 'فاصله حاشیه (margin) بالا/پایین یا چپ/راست اطراف جداکننده.' },
+  ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div>بخش اول</div>
 <zen-divider spacing="2rem"></zen-divider>
 <div>بخش دوم</div>
 
@@ -60,10 +68,50 @@ export class ZenDividerDoc {
   <span>عنوان</span>
   <zen-divider vertical spacing="1rem"></zen-divider>
   <span>توضیح</span>
-</div>`;
+</div>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenDivider } from '@zenith/ui-react';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'vertical', kind: 'Attribute', type: 'boolean attribute', defaultValue: 'false', description: 'در صورت وجود، خط جداکننده به‌صورت عمودی نمایش داده می‌شود.' },
-    { name: 'spacing', kind: 'Attribute', type: 'CSS length', defaultValue: "'1rem'", description: 'فاصله حاشیه (margin) بالا/پایین یا چپ/راست اطراف جداکننده.' },
-  ];
+export function DividerExample() {
+  return (
+    <>
+      <div>بخش اول</div>
+      <ZenDivider spacing="2rem" />
+      <div>بخش دوم</div>
+      <div style={{ display: 'flex', height: '24px' }}>
+        <span>عنوان</span>
+        <ZenDivider vertical spacing="1rem" />
+        <span>توضیح</span>
+      </div>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<div>بخش اول</div>
+<zen-divider spacing="2rem"></zen-divider>
+<div>بخش دوم</div>
+
+<div style="display: flex; height: 24px;">
+  <span>عنوان</span>
+  <zen-divider vertical spacing="1rem"></zen-divider>
+  <span>توضیح</span>
+</div>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div>بخش اول</div>
+<zen-divider spacing="2rem"></zen-divider>
+<div>بخش دوم</div>
+
+<div style="display: flex; height: 24px;">
+  <span>عنوان</span>
+  <zen-divider vertical spacing="1rem"></zen-divider>
+  <span>توضیح</span>
+</div>`,
+    },
+  };
 }

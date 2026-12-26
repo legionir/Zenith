@@ -33,7 +33,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال کاربردی</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -49,17 +49,75 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenRippleDoc {
   readonly clicks = signal(0);
 
-  readonly htmlExample = `<button zen-ripple class="px-4 py-2 rounded bg-indigo-600 text-white">
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'zen-ripple', kind: 'Attribute', type: 'boolean attribute', defaultValue: "''", description: 'افزودن انیمیشن موجی ۵۰۰ms روی mousedown از مختصات کلیک.' },
+    { name: 'ZenRipple.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'اتصال دایرکتیو به تمام دکمه‌ها و المان‌های [zen-ripple].' },
+  ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<button zen-ripple class="px-4 py-2 rounded bg-indigo-600 text-white">
   کلیک کنید
 </button>
 
 <script type="module">
   import { ZenRipple } from '@zenith/ui-elements/directives/zen-ripple';
   ZenRipple.apply(document.body);
-</script>`;
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenRipple } from '@zenith/ui-elements/directives/zen-ripple';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'zen-ripple', kind: 'Attribute', type: 'boolean attribute', defaultValue: "''", description: 'افزودن انیمیشن موجی ۵۰۰ms روی mousedown از مختصات کلیک.' },
-    { name: 'ZenRipple.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'اتصال دایرکتیو به تمام دکمه‌ها و المان‌های [zen-ripple].' },
-  ];
+export function RippleExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenRipple.apply(rootRef.current);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <button zen-ripple="" className="px-4 py-2 rounded bg-indigo-600 text-white">کلیک کنید</button>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenRipple } from '@zenith/ui-elements/directives/zen-ripple';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenRipple.apply(root.value);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <button zen-ripple class="px-4 py-2 rounded bg-indigo-600 text-white">
+      کلیک کنید
+    </button>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<button zen-ripple class="px-4 py-2 rounded bg-indigo-600 text-white">
+  کلیک کنید
+</button>
+
+<script type="module">
+  import { ZenRipple } from '@zenith/ui-elements/directives/zen-ripple';
+  ZenRipple.apply(document.body);
+</script>`,
+    },
+  };
 }

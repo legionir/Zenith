@@ -38,12 +38,12 @@ interface ZenMapElement extends HTMLElement {
       <!-- Docs Code - HTML -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی نقشه و مختصات اولیه (HTML)</h3>
-        <zen-code-block language="html" [code]="htmlExample"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <div class="prose prose-invert prose-slate max-w-none mt-6 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">افزودن نشانگرها با جاوا اسکریپت (TS/JS)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -93,8 +93,27 @@ interface ZenMapElement extends HTMLElement {
   `
 })
 export class ZenMapViewDoc implements AfterViewInit {
-  htmlExample = `
-<zen-map-view
+
+  ngAfterViewInit() {
+    if (typeof document === 'undefined') return;
+    const map = document.getElementById('store-map-demo') as ZenMapElement | null;
+    if (map && typeof map.addMarker === 'function') {
+      setTimeout(() => {
+        map.addMarker({
+          lat: 35.6892, 
+          lng: 51.3890,
+          title: 'فروشگاه مرکزی زنیت',
+          icon: 'home',
+          popup: '<div class="text-right text-indigo-600 font-bold mb-1">دفتر مرکزی</div><div class="text-xs text-slate-600">خیابان ولیعصر</div>'
+        });
+      }, 1500);
+    }
+  }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-map-view
   id="store-map"
   lat="35.6892"
   lng="51.3890"
@@ -102,11 +121,48 @@ export class ZenMapViewDoc implements AfterViewInit {
   provider="cartodb-light"
   height="400px"
   rtl>
-</zen-map-view>
-`;
+</zen-map-view>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenMapView } from '@zenith/ui-react';
 
-  tsExample = `
-interface ZenMapElement extends HTMLElement {
+export function MapViewExample() {
+  return (
+    <ZenMapView id="store-map" lat="35.6892" lng="51.3890" zoom="14" provider="cartodb-light" height="400px" rtl />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-map-view
+  id="store-map"
+  lat="35.6892"
+  lng="51.3890"
+  zoom="14"
+  provider="cartodb-light"
+  height="400px"
+  rtl>
+</zen-map-view>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-map-view
+  id="store-map"
+  lat="35.6892"
+  lng="51.3890"
+  zoom="14"
+  provider="cartodb-light"
+  height="400px"
+  rtl>
+</zen-map-view>`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `interface ZenMapElement extends HTMLElement {
   addMarker(options: { lat: number; lng: number; title?: string; icon?: string; popup?: string }): void;
 }
 
@@ -129,22 +185,88 @@ if (map) {
     const detail = (e as CustomEvent<{ lat: number; lng: number }>).detail;
     console.log('مختصات کلیک کاربر:', detail.lat, detail.lng);
   });
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `interface ZenMapElement extends HTMLElement {
+  addMarker(options: { lat: number; lng: number; title?: string; icon?: string; popup?: string }): void;
 }
-`;
 
-  ngAfterViewInit() {
-    if (typeof document === 'undefined') return;
-    const map = document.getElementById('store-map-demo') as ZenMapElement | null;
-    if (map && typeof map.addMarker === 'function') {
-      setTimeout(() => {
-        map.addMarker({
-          lat: 35.6892, 
-          lng: 51.3890,
-          title: 'فروشگاه مرکزی زنیت',
-          icon: 'home',
-          popup: '<div class="text-right text-indigo-600 font-bold mb-1">دفتر مرکزی</div><div class="text-xs text-slate-600">خیابان ولیعصر</div>'
-        });
-      }, 1500);
-    }
-  }
+const map = document.getElementById('store-map') as ZenMapElement | null;
+
+// افزودن نشانگر پس از لود
+if (map) {
+  setTimeout(() => {
+    map.addMarker({
+      lat: 35.6892,
+      lng: 51.3890,
+      title: 'فروشگاه مرکزی',
+      icon: 'store',
+      popup: '<strong>فروشگاه مرکزی</strong><br>خیابان ولیعصر'
+    });
+  }, 1000);
+
+  // کنترل رویداد کلیک
+  map.addEventListener('zen-map-click', (e: Event) => {
+    const detail = (e as CustomEvent<{ lat: number; lng: number }>).detail;
+    console.log('مختصات کلیک کاربر:', detail.lat, detail.lng);
+  });
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `interface ZenMapElement extends HTMLElement {
+  addMarker(options: { lat: number; lng: number; title?: string; icon?: string; popup?: string }): void;
+}
+
+const map = document.getElementById('store-map') as ZenMapElement | null;
+
+// افزودن نشانگر پس از لود
+if (map) {
+  setTimeout(() => {
+    map.addMarker({
+      lat: 35.6892,
+      lng: 51.3890,
+      title: 'فروشگاه مرکزی',
+      icon: 'store',
+      popup: '<strong>فروشگاه مرکزی</strong><br>خیابان ولیعصر'
+    });
+  }, 1000);
+
+  // کنترل رویداد کلیک
+  map.addEventListener('zen-map-click', (e: Event) => {
+    const detail = (e as CustomEvent<{ lat: number; lng: number }>).detail;
+    console.log('مختصات کلیک کاربر:', detail.lat, detail.lng);
+  });
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `interface ZenMapElement extends HTMLElement {
+  addMarker(options: { lat: number; lng: number; title?: string; icon?: string; popup?: string }): void;
+}
+
+const map = document.getElementById('store-map') as ZenMapElement | null;
+
+// افزودن نشانگر پس از لود
+if (map) {
+  setTimeout(() => {
+    map.addMarker({
+      lat: 35.6892,
+      lng: 51.3890,
+      title: 'فروشگاه مرکزی',
+      icon: 'store',
+      popup: '<strong>فروشگاه مرکزی</strong><br>خیابان ولیعصر'
+    });
+  }, 1000);
+
+  // کنترل رویداد کلیک
+  map.addEventListener('zen-map-click', (e: Event) => {
+    const detail = (e as CustomEvent<{ lat: number; lng: number }>).detail;
+    console.log('مختصات کلیک کاربر:', detail.lat, detail.lng);
+  });
+}`,
+    },
+  };
 }

@@ -27,7 +27,7 @@ import { zenErrorBoundary } from '@zenith/core/zen-error-boundary';
 
       <div class="space-y-3">
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="snippet" language="typescript" />
+        <zen-code-block [snippets]="snippets" />
       </div>
 
       <zen-doc-notes
@@ -44,7 +44,17 @@ export class ZenErrorBoundaryDoc {
     { name: 'zenErrorBoundary.executeSafely(fn, fallback)', kind: 'Method', type: 'T', defaultValue: 'fallback', description: 'اجرای تابع در بلوک ایمن و بازگرداندن مقدار جایگزین هنگام بروز خطا' },
   ];
 
-  readonly snippet = `import { zenErrorBoundary } from '@zenith/core/zen-error-boundary';
+  runSafeTest(): void {
+    const result = zenErrorBoundary.executeSafely<string>(() => {
+      throw new Error('Simulated runtime fault');
+    }, 'Fallback Value Restored');
+    this.safeOutput.set(result ?? 'Fallback Value Restored');
+  }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { zenErrorBoundary } from '@zenith/core/zen-error-boundary';
 
 const unsubscribe = zenErrorBoundary.catch((error) => {
   console.error('[Zenith Error]:', error.message);
@@ -52,12 +62,43 @@ const unsubscribe = zenErrorBoundary.catch((error) => {
 
 const safeResult = zenErrorBoundary.executeSafely(() => {
   throw new Error('Something went wrong!');
-}, 'Default Value');`;
+}, 'Default Value');`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { zenErrorBoundary } from '@zenith/core/zen-error-boundary';
 
-  runSafeTest(): void {
-    const result = zenErrorBoundary.executeSafely<string>(() => {
-      throw new Error('Simulated runtime fault');
-    }, 'Fallback Value Restored');
-    this.safeOutput.set(result ?? 'Fallback Value Restored');
-  }
+const unsubscribe = zenErrorBoundary.catch((error) => {
+  console.error('[Zenith Error]:', error.message);
+});
+
+const safeResult = zenErrorBoundary.executeSafely(() => {
+  throw new Error('Something went wrong!');
+}, 'Default Value');`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { zenErrorBoundary } from '@zenith/core/zen-error-boundary';
+
+const unsubscribe = zenErrorBoundary.catch((error) => {
+  console.error('[Zenith Error]:', error.message);
+});
+
+const safeResult = zenErrorBoundary.executeSafely(() => {
+  throw new Error('Something went wrong!');
+}, 'Default Value');`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { zenErrorBoundary } from '@zenith/core/zen-error-boundary';
+
+const unsubscribe = zenErrorBoundary.catch((error) => {
+  console.error('[Zenith Error]:', error.message);
+});
+
+const safeResult = zenErrorBoundary.executeSafely(() => {
+  throw new Error('Something went wrong!');
+}, 'Default Value');`,
+    },
+  };
 }

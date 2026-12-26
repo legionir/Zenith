@@ -20,8 +20,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">مثال کاربردی</h3>
-        <zen-code-block [code]="htmlSnippet" language="html"></zen-code-block>
-        <zen-code-block [code]="tsSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
+        <zen-code-block [snippets]="tsSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -33,17 +33,68 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenLazyDoc {
-  readonly htmlSnippet = `<img zen-lazy="/assets/hero.webp" alt="تصویر نمونه" />`;
-
-  readonly tsSnippet = `import { ZenLazy } from '@zenith/index';
-
-const dispose = ZenLazy.apply(document.body);
-// هنگام خروج از صفحه:
-dispose();`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-lazy', kind: 'Attribute', type: 'string (URL)', defaultValue: '-', description: 'نشانی منبع تصویر یا فریم که هنگام ورود به Viewport روی src قرار می‌گیرد' },
     { name: 'ZenLazy.apply(root)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'فعال‌سازی ناظر بارگذاری تنبل زیرمجموعه root و بازگرداندن تابع cleanup' }
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<img zen-lazy="/assets/hero.webp" alt="تصویر نمونه" />`,
+    },
+    react: {
+      language: 'tsx',
+      code: `export function LazyExample() {
+  return (
+    <img zen-lazy="/assets/hero.webp" alt="تصویر نمونه" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<img zen-lazy="/assets/hero.webp" alt="تصویر نمونه" />`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<img zen-lazy="/assets/hero.webp" alt="تصویر نمونه" />`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenLazy } from '@zenith/index';
+
+const dispose = ZenLazy.apply(document.body);
+// هنگام خروج از صفحه:
+dispose();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenLazy } from '@zenith/index';
+
+const dispose = ZenLazy.apply(document.body);
+// هنگام خروج از صفحه:
+dispose();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenLazy } from '@zenith/index';
+
+const dispose = ZenLazy.apply(document.body);
+// هنگام خروج از صفحه:
+dispose();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenLazy } from '@zenith/index';
+
+const dispose = ZenLazy.apply(document.body);
+// هنگام خروج از صفحه:
+dispose();`,
+    },
+  };
 }
 export default ZenLazyDoc;

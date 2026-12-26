@@ -45,7 +45,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -61,13 +61,6 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenParallaxDoc {
   readonly speed = signal(0.4);
 
-  readonly htmlExample = `<div zen-parallax="0.5" class="hero-layer">محتوای پس‌زمینه</div>
-
-<script type="module">
-  import { ZenParallax } from '@zenith/ui-elements/directives/zen-parallax';
-  ZenParallax.apply(document.body);
-</script>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-parallax', kind: 'Attribute', type: 'number (string)', defaultValue: "'0.5'", description: 'ضریب نسبت سرعت جابجایی عمودی المان به اسکرول صفحه.' },
     { name: 'ZenParallax.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'ثبت شنونده اسکرول بهینه‌شده برای المان‌های [zen-parallax] درون root.' },
@@ -79,4 +72,65 @@ export class ZenParallaxDoc {
       this.speed.set(parseFloat(input.value) || 0.5);
     }
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-parallax="0.5" class="hero-layer">محتوای پس‌زمینه</div>
+
+<script type="module">
+  import { ZenParallax } from '@zenith/ui-elements/directives/zen-parallax';
+  ZenParallax.apply(document.body);
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenParallax } from '@zenith/ui-elements/directives/zen-parallax';
+
+export function ParallaxExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenParallax.apply(rootRef.current);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <div zen-parallax="0.5" className="hero-layer">محتوای پس‌زمینه</div>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenParallax } from '@zenith/ui-elements/directives/zen-parallax';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenParallax.apply(root.value);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <div zen-parallax="0.5" class="hero-layer">محتوای پس‌زمینه</div>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-parallax="0.5" class="hero-layer">محتوای پس‌زمینه</div>
+
+<script type="module">
+  import { ZenParallax } from '@zenith/ui-elements/directives/zen-parallax';
+  ZenParallax.apply(document.body);
+</script>`,
+    },
+  };
 }

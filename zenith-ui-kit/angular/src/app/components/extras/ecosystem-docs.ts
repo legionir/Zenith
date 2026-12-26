@@ -55,7 +55,7 @@ import {
 
       <zen-doc-api-table title="جدول مرجع API اکوسیستم و همگام‌سازی دوره‌ای" [rows]="apiRows" />
 
-      <zen-code-block [code]="snippet" language="typescript" />
+      <zen-code-block [snippets]="snippets" />
 
       <zen-doc-notes
         ssrNote="تمام ابزارهای اکوسیستم (CLI, Figma, Storybook, Optimizers) توابع خالص بدون وابستگی به DOM هستند و در Node/SSR اجرا می‌شوند؛ ZenPeriodicSync قبل از فراخوانی navigator.serviceWorker را بررسی می‌کند."
@@ -84,20 +84,6 @@ export class ZenEcosystemDoc {
     { name: 'ZenPeriodicSync.isSupported() / register()', kind: 'Method', type: 'boolean / Promise<boolean>', defaultValue: 'false', description: 'بررسی صادقانه و ثبت Background Periodic Sync روی ServiceWorker' },
   ];
 
-  readonly snippet = `import {
-  ZenVueAdapter, ZenReactAdapter, ZenAngularAdapter,
-  ZenCLI, ZenFigmaPlugin, ZenStorybookPlugin,
-  ZenTreeShaker, ZenCodeSplitter, ZenImageOptimizer, ZenFontSubset, ZenCriticalCSS
-} from '@zenith/ecosystem';
-import { ZenPeriodicSync } from '@zenith/pwa';
-
-const tokens = ZenFigmaPlugin.parseFigmaTokens({ brand: { primary: { $value: '#4f46e5', $type: 'color' } } });
-const unicodeRange = ZenFontSubset.toUnicodeRange('سلام زنیث');
-const story = ZenStorybookPlugin.generateStory({ tagName: 'zen-number-input', title: 'Form/NumberInput' });
-if (ZenPeriodicSync.isSupported()) {
-  await ZenPeriodicSync.register('content-sync', 12 * 60 * 60 * 1000);
-}`;
-
   runDemo(): void {
     const scaffold = ZenCLI.scaffoldComponent('zen-status-pill', 'display');
     const tokens = ZenFigmaPlugin.parseFigmaTokens({
@@ -125,4 +111,71 @@ if (ZenPeriodicSync.isSupported()) {
       ].join('\n\n')
     );
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import {
+  ZenVueAdapter, ZenReactAdapter, ZenAngularAdapter,
+  ZenCLI, ZenFigmaPlugin, ZenStorybookPlugin,
+  ZenTreeShaker, ZenCodeSplitter, ZenImageOptimizer, ZenFontSubset, ZenCriticalCSS
+} from '@zenith/ecosystem';
+import { ZenPeriodicSync } from '@zenith/pwa';
+
+const tokens = ZenFigmaPlugin.parseFigmaTokens({ brand: { primary: { $value: '#4f46e5', $type: 'color' } } });
+const unicodeRange = ZenFontSubset.toUnicodeRange('سلام زنیث');
+const story = ZenStorybookPlugin.generateStory({ tagName: 'zen-number-input', title: 'Form/NumberInput' });
+if (ZenPeriodicSync.isSupported()) {
+  await ZenPeriodicSync.register('content-sync', 12 * 60 * 60 * 1000);
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import {
+  ZenVueAdapter, ZenReactAdapter, ZenAngularAdapter,
+  ZenCLI, ZenFigmaPlugin, ZenStorybookPlugin,
+  ZenTreeShaker, ZenCodeSplitter, ZenImageOptimizer, ZenFontSubset, ZenCriticalCSS
+} from '@zenith/ecosystem';
+import { ZenPeriodicSync } from '@zenith/pwa';
+
+const tokens = ZenFigmaPlugin.parseFigmaTokens({ brand: { primary: { $value: '#4f46e5', $type: 'color' } } });
+const unicodeRange = ZenFontSubset.toUnicodeRange('سلام زنیث');
+const story = ZenStorybookPlugin.generateStory({ tagName: 'zen-number-input', title: 'Form/NumberInput' });
+if (ZenPeriodicSync.isSupported()) {
+  await ZenPeriodicSync.register('content-sync', 12 * 60 * 60 * 1000);
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import {
+  ZenVueAdapter, ZenReactAdapter, ZenAngularAdapter,
+  ZenCLI, ZenFigmaPlugin, ZenStorybookPlugin,
+  ZenTreeShaker, ZenCodeSplitter, ZenImageOptimizer, ZenFontSubset, ZenCriticalCSS
+} from '@zenith/ecosystem';
+import { ZenPeriodicSync } from '@zenith/pwa';
+
+const tokens = ZenFigmaPlugin.parseFigmaTokens({ brand: { primary: { $value: '#4f46e5', $type: 'color' } } });
+const unicodeRange = ZenFontSubset.toUnicodeRange('سلام زنیث');
+const story = ZenStorybookPlugin.generateStory({ tagName: 'zen-number-input', title: 'Form/NumberInput' });
+if (ZenPeriodicSync.isSupported()) {
+  await ZenPeriodicSync.register('content-sync', 12 * 60 * 60 * 1000);
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import {
+  ZenVueAdapter, ZenReactAdapter, ZenAngularAdapter,
+  ZenCLI, ZenFigmaPlugin, ZenStorybookPlugin,
+  ZenTreeShaker, ZenCodeSplitter, ZenImageOptimizer, ZenFontSubset, ZenCriticalCSS
+} from '@zenith/ecosystem';
+import { ZenPeriodicSync } from '@zenith/pwa';
+
+const tokens = ZenFigmaPlugin.parseFigmaTokens({ brand: { primary: { $value: '#4f46e5', $type: 'color' } } });
+const unicodeRange = ZenFontSubset.toUnicodeRange('سلام زنیث');
+const story = ZenStorybookPlugin.generateStory({ tagName: 'zen-number-input', title: 'Form/NumberInput' });
+if (ZenPeriodicSync.isSupported()) {
+  await ZenPeriodicSync.register('content-sync', 12 * 60 * 60 * 1000);
+}`,
+    },
+  };
 }

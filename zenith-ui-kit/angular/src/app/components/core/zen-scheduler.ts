@@ -27,7 +27,7 @@ import { zenScheduler } from '@zenith/core/zen-scheduler';
 
       <div class="space-y-3">
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="snippet" language="typescript" />
+        <zen-code-block [snippets]="snippets" />
       </div>
 
       <zen-doc-notes
@@ -44,15 +44,6 @@ export class ZenSchedulerDoc {
     { name: 'zenScheduler.write(task)', kind: 'Method', type: 'void', defaultValue: '—', description: 'افزودن وظیفه اعمال تغییرات DOM به صف فاز دوم' },
   ];
 
-  readonly snippet = `import { zenScheduler } from '@zenith/core/zen-scheduler';
-
-zenScheduler.read(() => {
-  const width = element.offsetWidth;
-  zenScheduler.write(() => {
-    element.style.width = width * 2 + 'px';
-  });
-});`;
-
   runBatch(): void {
     const order: string[] = [];
     zenScheduler.read(() => {
@@ -63,4 +54,51 @@ zenScheduler.read(() => {
       });
     });
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { zenScheduler } from '@zenith/core/zen-scheduler';
+
+zenScheduler.read(() => {
+  const width = element.offsetWidth;
+  zenScheduler.write(() => {
+    element.style.width = width * 2 + 'px';
+  });
+});`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { zenScheduler } from '@zenith/core/zen-scheduler';
+
+zenScheduler.read(() => {
+  const width = element.offsetWidth;
+  zenScheduler.write(() => {
+    element.style.width = width * 2 + 'px';
+  });
+});`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { zenScheduler } from '@zenith/core/zen-scheduler';
+
+zenScheduler.read(() => {
+  const width = element.offsetWidth;
+  zenScheduler.write(() => {
+    element.style.width = width * 2 + 'px';
+  });
+});`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { zenScheduler } from '@zenith/core/zen-scheduler';
+
+zenScheduler.read(() => {
+  const width = element.offsetWidth;
+  zenScheduler.write(() => {
+    element.style.width = width * 2 + 'px';
+  });
+});`,
+    },
+  };
 }

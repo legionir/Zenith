@@ -39,7 +39,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -61,16 +61,70 @@ export class ZenHighlightDoc {
     this.keyword.set(target?.value ?? '');
   }
 
-  readonly htmlExample = `<div zen-highlight="زنیث" data-zen-color="#fbbf24">فریمورک زنیث بسیار زیباست</div>
-
-<script type="module">
-  import { ZenHighlight } from '@zenith/ui-elements/directives/zen-highlight';
-  ZenHighlight.apply(document.body);
-</script>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-highlight', kind: 'Attribute', type: 'string', defaultValue: "''", description: 'کلمه یا عبارت کلیدی برای برجسته‌سازی در گره‌های متنی.' },
     { name: 'data-zen-color', kind: 'Attribute', type: 'CSS color', defaultValue: "'#fbbf24'", description: 'رنگ پس‌زمینه تگ <mark> (پس از اعتبارسنجی فرمت رنگ).' },
     { name: 'ZenHighlight.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'جستجو و برجسته‌سازی ایمن کلمات درون المان‌های [zen-highlight].' },
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-highlight="زنیث" data-zen-color="#fbbf24">فریمورک زنیث بسیار زیباست</div>
+
+<script type="module">
+  import { ZenHighlight } from '@zenith/ui-elements/directives/zen-highlight';
+  ZenHighlight.apply(document.body);
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenHighlight } from '@zenith/ui-elements/directives/zen-highlight';
+
+export function HighlightExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenHighlight.apply(rootRef.current);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <div zen-highlight="زنیث" data-zen-color="#fbbf24">فریمورک زنیث بسیار زیباست</div>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenHighlight } from '@zenith/ui-elements/directives/zen-highlight';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenHighlight.apply(root.value);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <div zen-highlight="زنیث" data-zen-color="#fbbf24">فریمورک زنیث بسیار زیباست</div>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-highlight="زنیث" data-zen-color="#fbbf24">فریمورک زنیث بسیار زیباست</div>
+
+<script type="module">
+  import { ZenHighlight } from '@zenith/ui-elements/directives/zen-highlight';
+  ZenHighlight.apply(document.body);
+</script>`,
+    },
+  };
 }

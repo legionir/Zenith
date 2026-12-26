@@ -83,7 +83,7 @@ interface TestResult {
               نمونه‌ای از نوشتن آزمون‌های واحد سبک برای دکمه‌ها و فرم‌ها بدون نیاز به راه‌اندازی‌های سنگین:
             </p>
 
-            <zen-code-block [code]="testUtilsSnippet" language="typescript"></zen-code-block>
+            <zen-code-block [snippets]="testUtilsSnippets" />
           </div>
 
           <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6">
@@ -109,25 +109,6 @@ interface TestResult {
 })
 export class ZenTestUtilsDoc {
   results = signal<TestResult[]>([]);
-
-  testUtilsSnippet = `import { ZenTestUtils } from '@zenith/test';
-
-describe('Zenith Button component tests', () => {
-  it('should click correct button and log action', async () => {
-    // 1. Render element
-    const btn = await ZenTestUtils.render('<button class="active">کلیک کنید</button>');
-
-    // 2. Assertions
-    expect(ZenTestUtils.hasClass(btn, 'active')).toBe(true);
-
-    // 3. Simulated Events
-    await ZenTestUtils.click(btn);
-    expect(ZenTestUtils.hasFiredEvent(btn, 'click')).toBe(true);
-
-    // 4. Cleanup
-    ZenTestUtils.cleanup();
-  });
-});`;
 
   async runSuite() {
     const list: TestResult[] = [];
@@ -192,5 +173,92 @@ describe('Zenith Button component tests', () => {
 
     this.results.set(list);
   }
+
+  readonly testUtilsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenTestUtils } from '@zenith/test';
+
+describe('Zenith Button component tests', () => {
+  it('should click correct button and log action', async () => {
+    // 1. Render element
+    const btn = await ZenTestUtils.render('<button class="active">کلیک کنید</button>');
+
+    // 2. Assertions
+    expect(ZenTestUtils.hasClass(btn, 'active')).toBe(true);
+
+    // 3. Simulated Events
+    await ZenTestUtils.click(btn);
+    expect(ZenTestUtils.hasFiredEvent(btn, 'click')).toBe(true);
+
+    // 4. Cleanup
+    ZenTestUtils.cleanup();
+  });
+});`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenTestUtils } from '@zenith/test';
+
+describe('Zenith Button component tests', () => {
+  it('should click correct button and log action', async () => {
+    // 1. Render element
+    const btn = await ZenTestUtils.render('<button class="active">کلیک کنید</button>');
+
+    // 2. Assertions
+    expect(ZenTestUtils.hasClass(btn, 'active')).toBe(true);
+
+    // 3. Simulated Events
+    await ZenTestUtils.click(btn);
+    expect(ZenTestUtils.hasFiredEvent(btn, 'click')).toBe(true);
+
+    // 4. Cleanup
+    ZenTestUtils.cleanup();
+  });
+});`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenTestUtils } from '@zenith/test';
+
+describe('Zenith Button component tests', () => {
+  it('should click correct button and log action', async () => {
+    // 1. Render element
+    const btn = await ZenTestUtils.render('<button class="active">کلیک کنید</button>');
+
+    // 2. Assertions
+    expect(ZenTestUtils.hasClass(btn, 'active')).toBe(true);
+
+    // 3. Simulated Events
+    await ZenTestUtils.click(btn);
+    expect(ZenTestUtils.hasFiredEvent(btn, 'click')).toBe(true);
+
+    // 4. Cleanup
+    ZenTestUtils.cleanup();
+  });
+});`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenTestUtils } from '@zenith/test';
+
+describe('Zenith Button component tests', () => {
+  it('should click correct button and log action', async () => {
+    // 1. Render element
+    const btn = await ZenTestUtils.render('<button class="active">کلیک کنید</button>');
+
+    // 2. Assertions
+    expect(ZenTestUtils.hasClass(btn, 'active')).toBe(true);
+
+    // 3. Simulated Events
+    await ZenTestUtils.click(btn);
+    expect(ZenTestUtils.hasFiredEvent(btn, 'click')).toBe(true);
+
+    // 4. Cleanup
+    ZenTestUtils.cleanup();
+  });
+});`,
+    },
+  };
 }
 export default ZenTestUtilsDoc;

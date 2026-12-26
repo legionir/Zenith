@@ -30,7 +30,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال کاربردی</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -46,7 +46,16 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenDropDoc {
   readonly lastDropped = signal('none');
 
-  readonly htmlExample = `<div zen-drop="dropItem" class="kanban-column">ستون هدف</div>
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'zen-drop', kind: 'Attribute', type: 'string (method key)', defaultValue: "''", description: 'نام متد داخل context برای دریافت { droppedData, originalEvent }.' },
+    { name: 'zen-drag-over', kind: 'CSS Token', type: 'CSS class', defaultValue: 'toggled on dragover', description: 'کلاس اضافه‌شده هنگام عبور آیتم کشیده‌شده از روی ناحیه هدف.' },
+    { name: 'ZenDrop.apply(root, context)', kind: 'Method', type: '(root: HTMLElement, context: Record<string, unknown>) => void', defaultValue: '-', description: 'راه‌اندازی نواحی رهاسازی داخل root.' },
+  ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-drop="dropItem" class="kanban-column">ستون هدف</div>
 
 <script type="module">
   import { ZenDrop } from '@zenith/ui-elements/directives/zen-drop';
@@ -54,11 +63,65 @@ export class ZenDropDoc {
     dropItem: ({ droppedData }) => console.log('Received ID:', droppedData),
   };
   ZenDrop.apply(document.body, ctx);
-</script>`;
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenDrop } from '@zenith/ui-elements/directives/zen-drop';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'zen-drop', kind: 'Attribute', type: 'string (method key)', defaultValue: "''", description: 'نام متد داخل context برای دریافت { droppedData, originalEvent }.' },
-    { name: 'zen-drag-over', kind: 'CSS Token', type: 'CSS class', defaultValue: 'toggled on dragover', description: 'کلاس اضافه‌شده هنگام عبور آیتم کشیده‌شده از روی ناحیه هدف.' },
-    { name: 'ZenDrop.apply(root, context)', kind: 'Method', type: '(root: HTMLElement, context: Record<string, unknown>) => void', defaultValue: '-', description: 'راه‌اندازی نواحی رهاسازی داخل root.' },
-  ];
+export function DropExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    const ctx = {
+        dropItem: ({ droppedData }) => console.log('Received ID:', droppedData),
+      };
+    ZenDrop.apply(rootRef.current, ctx);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <div zen-drop="dropItem" className="kanban-column">ستون هدف</div>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenDrop } from '@zenith/ui-elements/directives/zen-drop';
+
+const root = ref<HTMLElement | null>(null);
+const ctx = {
+    dropItem: ({ droppedData }) => console.log('Received ID:', droppedData),
+  };
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenDrop.apply(root.value, ctx);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <div zen-drop="dropItem" class="kanban-column">ستون هدف</div>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-drop="dropItem" class="kanban-column">ستون هدف</div>
+
+<script type="module">
+  import { ZenDrop } from '@zenith/ui-elements/directives/zen-drop';
+  const ctx = {
+    dropItem: ({ droppedData }) => console.log('Received ID:', droppedData),
+  };
+  ZenDrop.apply(document.body, ctx);
+</script>`,
+    },
+  };
 }

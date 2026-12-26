@@ -108,7 +108,7 @@ import { ZenNumberFormat } from '@zenith/index';
               <mat-icon class="text-sm text-indigo-500 dark:text-indigo-400">code</mat-icon>
               کدهای راهنمای استفاده (ZenNumberFormat)
             </h3>
-            <zen-code-block [code]="cheatCode" language="typescript"></zen-code-block>
+            <zen-code-block [snippets]="cheatSnippets" />
           </div>
         </div>
       </div>
@@ -138,14 +138,6 @@ export class ZenNumberFormatDoc {
     { name: 'ZenNumberFormat.toLatinDigits(str)', kind: 'Method', type: 'string', defaultValue: '-', description: 'تبدیل ارقام فارسی و عربی داخل رشته به لاتین جهت ارسال به سرور' }
   ];
 
-  readonly cheatCode = `import { ZenNumberFormat } from '@zenith/index';
-
-ZenNumberFormat.format(1234567, 'fa-IR');      // '۱٬۲۳۴٬۵۶۷'
-ZenNumberFormat.currency(45000, 'IRT', 'fa');  // '۴۵٬۰۰۰ تومان'
-ZenNumberFormat.toWords(500, 'fa');            // 'پانصد'
-ZenNumberFormat.toFarsiDigits('1403/3/15');    // '۱۴۰۳/۳/۱۵'
-ZenNumberFormat.toLatinDigits('۱۴۰۳');         // '1403'`;
-
   onNumberChange(event: Event) {
     const value = parseFloat((event.target as HTMLInputElement).value);
     this.rawNumber.set(isNaN(value) ? 0 : value);
@@ -156,5 +148,48 @@ ZenNumberFormat.toLatinDigits('۱۴۰۳');         // '1403'`;
       mode === 'toFarsi' ? ZenNumberFormat.toFarsiDigits(val) : ZenNumberFormat.toLatinDigits(val)
     );
   }
+
+  readonly cheatSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenNumberFormat } from '@zenith/index';
+
+ZenNumberFormat.format(1234567, 'fa-IR');      // '۱٬۲۳۴٬۵۶۷'
+ZenNumberFormat.currency(45000, 'IRT', 'fa');  // '۴۵٬۰۰۰ تومان'
+ZenNumberFormat.toWords(500, 'fa');            // 'پانصد'
+ZenNumberFormat.toFarsiDigits('1403/3/15');    // '۱۴۰۳/۳/۱۵'
+ZenNumberFormat.toLatinDigits('۱۴۰۳');         // '1403'`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenNumberFormat } from '@zenith/index';
+
+ZenNumberFormat.format(1234567, 'fa-IR');      // '۱٬۲۳۴٬۵۶۷'
+ZenNumberFormat.currency(45000, 'IRT', 'fa');  // '۴۵٬۰۰۰ تومان'
+ZenNumberFormat.toWords(500, 'fa');            // 'پانصد'
+ZenNumberFormat.toFarsiDigits('1403/3/15');    // '۱۴۰۳/۳/۱۵'
+ZenNumberFormat.toLatinDigits('۱۴۰۳');         // '1403'`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenNumberFormat } from '@zenith/index';
+
+ZenNumberFormat.format(1234567, 'fa-IR');      // '۱٬۲۳۴٬۵۶۷'
+ZenNumberFormat.currency(45000, 'IRT', 'fa');  // '۴۵٬۰۰۰ تومان'
+ZenNumberFormat.toWords(500, 'fa');            // 'پانصد'
+ZenNumberFormat.toFarsiDigits('1403/3/15');    // '۱۴۰۳/۳/۱۵'
+ZenNumberFormat.toLatinDigits('۱۴۰۳');         // '1403'`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenNumberFormat } from '@zenith/index';
+
+ZenNumberFormat.format(1234567, 'fa-IR');      // '۱٬۲۳۴٬۵۶۷'
+ZenNumberFormat.currency(45000, 'IRT', 'fa');  // '۴۵٬۰۰۰ تومان'
+ZenNumberFormat.toWords(500, 'fa');            // 'پانصد'
+ZenNumberFormat.toFarsiDigits('1403/3/15');    // '۱۴۰۳/۳/۱۵'
+ZenNumberFormat.toLatinDigits('۱۴۰۳');         // '1403'`,
+    },
+  };
 }
 export default ZenNumberFormatDoc;

@@ -36,7 +36,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="codeExample"></zen-code-block>
+        <zen-code-block [snippets]="codeSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -52,13 +52,6 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenTreeviewDoc implements AfterViewInit {
   private readonly platformId = inject(PLATFORM_ID);
   readonly lastEvent = signal('روی یکی از گره‌ها کلیک کنید');
-
-  readonly codeExample = `<zen-treeview checkable selectable>
-  <zen-tree-item label="مدیریت محتوا" icon="folder" expanded>
-    <zen-tree-item label="مقالات" icon="description" count="24"></zen-tree-item>
-    <zen-tree-item label="تصاویر" icon="image" count="156"></zen-tree-item>
-  </zen-tree-item>
-</zen-treeview>`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'checkable / selectable (zen-treeview)', kind: 'Attribute', type: 'boolean attribute', defaultValue: 'false', description: 'نمایش چک‌باکس کنار گره‌ها و فعال‌سازی انتخاب گره.' },
@@ -85,4 +78,49 @@ export class ZenTreeviewDoc implements AfterViewInit {
       }
     }, 100);
   }
+
+  readonly codeSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-treeview checkable selectable>
+  <zen-tree-item label="مدیریت محتوا" icon="folder" expanded>
+    <zen-tree-item label="مقالات" icon="description" count="24"></zen-tree-item>
+    <zen-tree-item label="تصاویر" icon="image" count="156"></zen-tree-item>
+  </zen-tree-item>
+</zen-treeview>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenTreeItem, ZenTreeview } from '@zenith/ui-react';
+
+export function TreeviewExample() {
+  return (
+    <ZenTreeview checkable selectable>
+      <ZenTreeItem label="مدیریت محتوا" icon="folder" expanded>
+        <ZenTreeItem label="مقالات" icon="description" count="24" />
+        <ZenTreeItem label="تصاویر" icon="image" count="156" />
+      </ZenTreeItem>
+    </ZenTreeview>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-treeview checkable selectable>
+  <zen-tree-item label="مدیریت محتوا" icon="folder" expanded>
+    <zen-tree-item label="مقالات" icon="description" count="24"></zen-tree-item>
+    <zen-tree-item label="تصاویر" icon="image" count="156"></zen-tree-item>
+  </zen-tree-item>
+</zen-treeview>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-treeview checkable selectable>
+  <zen-tree-item label="مدیریت محتوا" icon="folder" expanded>
+    <zen-tree-item label="مقالات" icon="description" count="24"></zen-tree-item>
+    <zen-tree-item label="تصاویر" icon="image" count="156"></zen-tree-item>
+  </zen-tree-item>
+</zen-treeview>`,
+    },
+  };
 }

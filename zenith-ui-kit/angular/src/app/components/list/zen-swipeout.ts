@@ -32,7 +32,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="codeExample"></zen-code-block>
+        <zen-code-block [snippets]="codeSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -49,14 +49,6 @@ export class ZenSwipeoutDoc {
   private readonly notifications = inject(ZenNotificationService);
   readonly lastAction = signal('هیچ‌کدام');
 
-  readonly codeExample = `<zen-list>
-  <zen-swipeout>
-    <button type="button" class="zen-swipeout-left w-20 bg-red-500 text-white">حذف</button>
-    <zen-list-item title="آیتم" icon="swipe"></zen-list-item>
-    <button type="button" class="zen-swipeout-right w-20 bg-blue-500 text-white">ذخیره</button>
-  </zen-swipeout>
-</zen-list>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: '.zen-swipeout-left', kind: 'Slot', type: 'CSS class slot', defaultValue: '-', description: 'کانتینر دکمه‌های اکشن در سمت چپ آیتم.' },
     { name: '.zen-swipeout-right', kind: 'Slot', type: 'CSS class slot', defaultValue: '-', description: 'کانتینر دکمه‌های اکشن در سمت راست آیتم.' },
@@ -71,4 +63,53 @@ export class ZenSwipeoutDoc {
     this.lastAction.set('ذخیره');
     this.notifications.success('آیتم ذخیره شد.');
   }
+
+  readonly codeSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-list>
+  <zen-swipeout>
+    <button type="button" class="zen-swipeout-left w-20 bg-red-500 text-white">حذف</button>
+    <zen-list-item title="آیتم" icon="swipe"></zen-list-item>
+    <button type="button" class="zen-swipeout-right w-20 bg-blue-500 text-white">ذخیره</button>
+  </zen-swipeout>
+</zen-list>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenList, ZenListItem, ZenSwipeout } from '@zenith/ui-react';
+
+export function SwipeoutExample() {
+  return (
+    <ZenList>
+      <ZenSwipeout>
+        <button type="button" className="zen-swipeout-left w-20 bg-red-500 text-white">حذف</button>
+        <ZenListItem title="آیتم" icon="swipe" />
+        <button type="button" className="zen-swipeout-right w-20 bg-blue-500 text-white">ذخیره</button>
+      </ZenSwipeout>
+    </ZenList>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-list>
+  <zen-swipeout>
+    <button type="button" class="zen-swipeout-left w-20 bg-red-500 text-white">حذف</button>
+    <zen-list-item title="آیتم" icon="swipe"></zen-list-item>
+    <button type="button" class="zen-swipeout-right w-20 bg-blue-500 text-white">ذخیره</button>
+  </zen-swipeout>
+</zen-list>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-list>
+  <zen-swipeout>
+    <button type="button" class="zen-swipeout-left w-20 bg-red-500 text-white">حذف</button>
+    <zen-list-item title="آیتم" icon="swipe"></zen-list-item>
+    <button type="button" class="zen-swipeout-right w-20 bg-blue-500 text-white">ذخیره</button>
+  </zen-swipeout>
+</zen-list>`,
+    },
+  };
 }

@@ -115,7 +115,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
       <div class="my-8 space-y-4">
         <h2 class="text-lg font-semibold text-slate-100 mb-2">نمونه کد مستقیم Zenith</h2>
         <div class="p-4 bg-[#121214] border border-[#27272A] rounded-lg">
-          <zen-code-block language="html" [code]="htmlSnippet"></zen-code-block>
+          <zen-code-block [snippets]="htmlSnippets" />
         </div>
       </div>
 
@@ -128,11 +128,6 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   `
 })
 export class ZenImageCropDoc {
-  readonly htmlSnippet = `<zen-image-crop
-  label="تصویر کاور پست"
-  aspect-ratio="1:1"
-  required>
-</zen-image-crop>`;
   croppedValue = signal('');
 
   onChange(e: Event) {
@@ -145,4 +140,41 @@ export class ZenImageCropDoc {
     const el = document.getElementById('playground-imagecrop') as (HTMLElement & { reset?: () => void }) | null;
     el?.reset?.();
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-image-crop
+  label="تصویر کاور پست"
+  aspect-ratio="1:1"
+  required>
+</zen-image-crop>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenImageCrop } from '@zenith/ui-react';
+
+export function ImageCropExample() {
+  return (
+    <ZenImageCrop label="تصویر کاور پست" aspect-ratio="1:1" required />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-image-crop
+  label="تصویر کاور پست"
+  aspect-ratio="1:1"
+  required>
+</zen-image-crop>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-image-crop
+  label="تصویر کاور پست"
+  aspect-ratio="1:1"
+  required>
+</zen-image-crop>`,
+    },
+  };
 }

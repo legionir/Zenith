@@ -222,7 +222,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
       <div class="space-y-4 shadow-inner">
         <h2 class="text-lg font-semibold text-slate-100">نحوه استفاده در کدهای HTML</h2>
         
-        <zen-code-block language="html" [code]="htmlSnippet"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <zen-doc-notes
@@ -234,22 +234,6 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   `
 })
 export class ZenStatCardDoc {
-  readonly htmlSnippet = `<!-- نمونه ساده -->
-<zen-stat-card
-  label="کاربران آنلاین"
-  value="۱۲٫۴۵۰ نفر">
-</zen-stat-card>
-
-<!-- نمونه کامل همراه با آیکون و نوسان صعودی -->
-<zen-stat-card
-  label="نرخ کلیک بنر"
-  value="۴٫۸۲٪"
-  change="+۰٫۷٪"
-  change-type="increase"
-  icon="mouse"
-  icon-color="indigo"
-  trend-label="نسبت به هفته پیش">
-</zen-stat-card>`;
   // Playground state signals
   readonly playLabel = signal<string>('فروش کل روزانه');
   readonly playValue = signal<string>('۴,۸۵۰,۰۰۰ ریال');
@@ -306,4 +290,79 @@ export class ZenStatCardDoc {
     const input = event.target as HTMLInputElement;
     this.playTrendLabel.set(input.value);
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- نمونه ساده -->
+<zen-stat-card
+  label="کاربران آنلاین"
+  value="۱۲٫۴۵۰ نفر">
+</zen-stat-card>
+
+<!-- نمونه کامل همراه با آیکون و نوسان صعودی -->
+<zen-stat-card
+  label="نرخ کلیک بنر"
+  value="۴٫۸۲٪"
+  change="+۰٫۷٪"
+  change-type="increase"
+  icon="mouse"
+  icon-color="indigo"
+  trend-label="نسبت به هفته پیش">
+</zen-stat-card>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenStatCard } from '@zenith/ui-react';
+
+export function StatCardExample() {
+  return (
+    <>
+      {/*  نمونه ساده  */}
+      <ZenStatCard label="کاربران آنلاین" value="۱۲٫۴۵۰ نفر" />
+      {/*  نمونه کامل همراه با آیکون و نوسان صعودی  */}
+      <ZenStatCard label="نرخ کلیک بنر" value="۴٫۸۲٪" change="+۰٫۷٪" change-type="increase" icon="mouse" icon-color="indigo" trend-label="نسبت به هفته پیش" />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- نمونه ساده -->
+<zen-stat-card
+  label="کاربران آنلاین"
+  value="۱۲٫۴۵۰ نفر">
+</zen-stat-card>
+
+<!-- نمونه کامل همراه با آیکون و نوسان صعودی -->
+<zen-stat-card
+  label="نرخ کلیک بنر"
+  value="۴٫۸۲٪"
+  change="+۰٫۷٪"
+  change-type="increase"
+  icon="mouse"
+  icon-color="indigo"
+  trend-label="نسبت به هفته پیش">
+</zen-stat-card>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- نمونه ساده -->
+<zen-stat-card
+  label="کاربران آنلاین"
+  value="۱۲٫۴۵۰ نفر">
+</zen-stat-card>
+
+<!-- نمونه کامل همراه با آیکون و نوسان صعودی -->
+<zen-stat-card
+  label="نرخ کلیک بنر"
+  value="۴٫۸۲٪"
+  change="+۰٫۷٪"
+  change-type="increase"
+  icon="mouse"
+  icon-color="indigo"
+  trend-label="نسبت به هفته پیش">
+</zen-stat-card>`,
+    },
+  };
 }

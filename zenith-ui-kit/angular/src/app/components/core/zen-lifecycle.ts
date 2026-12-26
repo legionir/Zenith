@@ -20,7 +20,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="lifecycleSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="lifecycleSnippets" />
 
         <div class="bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 rounded-xl p-4 text-sm text-indigo-800 dark:text-indigo-300 mt-6">
           <strong class="font-medium text-indigo-900 dark:text-indigo-200">الگوی پیاده‌سازی:</strong> با بازگرداندن تابع Cleanup از <code dir="ltr">onMount</code> یا ثبت آن در <code dir="ltr">onDestroy</code>، هیچ شنونده‌ای پس از حذف المان در حافظه باقی نمی‌ماند.
@@ -36,7 +36,18 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenLifecycleDoc {
-  readonly lifecycleSnippet = `import { ZenLifecycle } from '@zenith/index';
+
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'onMount(callback)', kind: 'Method', type: 'void', defaultValue: '-', description: 'ثبت هوک اتصال و دریافت تابع اختیاری cleanup به عنوان خروجی' },
+    { name: 'onDestroy(cleanup)', kind: 'Method', type: 'void', defaultValue: '-', description: 'ثبت مستقیم تابع پاکسازی برای اجرا هنگام نابودی چرخه حیات' },
+    { name: 'mount()', kind: 'Method', type: 'void', defaultValue: '-', description: 'اجرای هوک‌های ثبت‌شده و جمع‌آوری توابع cleanup' },
+    { name: 'destroy()', kind: 'Method', type: 'void', defaultValue: '-', description: 'اجرای تمام توابع پاکسازی و آزادسازی کامل منابع' }
+  ];
+
+  readonly lifecycleSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenLifecycle } from '@zenith/index';
 
 const lifecycle = new ZenLifecycle();
 
@@ -47,13 +58,53 @@ lifecycle.onMount(() => {
 
 lifecycle.mount();
 // در زمان خروج:
-lifecycle.destroy();`;
+lifecycle.destroy();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenLifecycle } from '@zenith/index';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'onMount(callback)', kind: 'Method', type: 'void', defaultValue: '-', description: 'ثبت هوک اتصال و دریافت تابع اختیاری cleanup به عنوان خروجی' },
-    { name: 'onDestroy(cleanup)', kind: 'Method', type: 'void', defaultValue: '-', description: 'ثبت مستقیم تابع پاکسازی برای اجرا هنگام نابودی چرخه حیات' },
-    { name: 'mount()', kind: 'Method', type: 'void', defaultValue: '-', description: 'اجرای هوک‌های ثبت‌شده و جمع‌آوری توابع cleanup' },
-    { name: 'destroy()', kind: 'Method', type: 'void', defaultValue: '-', description: 'اجرای تمام توابع پاکسازی و آزادسازی کامل منابع' }
-  ];
+const lifecycle = new ZenLifecycle();
+
+lifecycle.onMount(() => {
+  const timer = setInterval(() => console.log('tick'), 1000);
+  return () => clearInterval(timer);
+});
+
+lifecycle.mount();
+// در زمان خروج:
+lifecycle.destroy();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenLifecycle } from '@zenith/index';
+
+const lifecycle = new ZenLifecycle();
+
+lifecycle.onMount(() => {
+  const timer = setInterval(() => console.log('tick'), 1000);
+  return () => clearInterval(timer);
+});
+
+lifecycle.mount();
+// در زمان خروج:
+lifecycle.destroy();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenLifecycle } from '@zenith/index';
+
+const lifecycle = new ZenLifecycle();
+
+lifecycle.onMount(() => {
+  const timer = setInterval(() => console.log('tick'), 1000);
+  return () => clearInterval(timer);
+});
+
+lifecycle.mount();
+// در زمان خروج:
+lifecycle.destroy();`,
+    },
+  };
 }
 export default ZenLifecycleDoc;

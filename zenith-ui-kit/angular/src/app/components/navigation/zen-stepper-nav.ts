@@ -126,7 +126,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">مثال استفاده اعلانی همراه با زیرگروه‌ها (HTML)</h2>
-        <zen-code-block language="html" [code]="htmlSnippet"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <zen-doc-notes
@@ -138,11 +138,6 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   `
 })
 export class ZenStepperNavDoc {
-  readonly htmlSnippet = `<zen-stepper-nav current="2">
-  <zen-step label="ثبت سفارش" description="گام اول"></zen-step>
-  <zen-step label="پرداخت وجه" description="گام دوم"></zen-step>
-  <zen-step label="تحویل" description="گام آخر"></zen-step>
-</zen-stepper-nav>`;
   currentStep = signal(1);
 
   nextStep() {
@@ -152,4 +147,45 @@ export class ZenStepperNavDoc {
   prevStep() {
     this.currentStep.update(val => Math.max(val - 1, 1));
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-stepper-nav current="2">
+  <zen-step label="ثبت سفارش" description="گام اول"></zen-step>
+  <zen-step label="پرداخت وجه" description="گام دوم"></zen-step>
+  <zen-step label="تحویل" description="گام آخر"></zen-step>
+</zen-stepper-nav>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenStep, ZenStepperNav } from '@zenith/ui-react';
+
+export function StepperNavExample() {
+  return (
+    <ZenStepperNav current="2">
+      <ZenStep label="ثبت سفارش" description="گام اول" />
+      <ZenStep label="پرداخت وجه" description="گام دوم" />
+      <ZenStep label="تحویل" description="گام آخر" />
+    </ZenStepperNav>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-stepper-nav current="2">
+  <zen-step label="ثبت سفارش" description="گام اول"></zen-step>
+  <zen-step label="پرداخت وجه" description="گام دوم"></zen-step>
+  <zen-step label="تحویل" description="گام آخر"></zen-step>
+</zen-stepper-nav>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-stepper-nav current="2">
+  <zen-step label="ثبت سفارش" description="گام اول"></zen-step>
+  <zen-step label="پرداخت وجه" description="گام دوم"></zen-step>
+  <zen-step label="تحویل" description="گام آخر"></zen-step>
+</zen-stepper-nav>`,
+    },
+  };
 }

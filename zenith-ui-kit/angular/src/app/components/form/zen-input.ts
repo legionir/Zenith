@@ -169,9 +169,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">نمونه شیوه استفاده در الگوها (HTML)</h2>
-        <zen-code-block language="html">
-          &lt;zen-input label="آدرس ایمیل" type="email" placeholder="you@domain.com" required&gt;&lt;/zen-input&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenInputSnippets" />
       </div>
     </div>
   `
@@ -193,4 +191,29 @@ export class ZenInputDoc {
     const el = document.getElementById('validation-test-input') as (HTMLElement & { reset?: () => void }) | null;
     el?.reset?.();
   }
+
+  readonly zenInputSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-input label="آدرس ایمیل" type="email" placeholder="you@domain.com" required></zen-input>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenInput } from '@zenith/ui-react';
+
+export function InputExample() {
+  return (
+    <ZenInput label="آدرس ایمیل" type="email" placeholder="you@domain.com" required />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-input label="آدرس ایمیل" type="email" placeholder="you@domain.com" required></zen-input>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-input label="آدرس ایمیل" type="email" placeholder="you@domain.com" required></zen-input>`,
+    },
+  };
 }

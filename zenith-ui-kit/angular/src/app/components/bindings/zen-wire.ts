@@ -20,8 +20,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="htmlSnippet" language="html"></zen-code-block>
-        <zen-code-block [code]="tsSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
+        <zen-code-block [snippets]="tsSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -33,9 +33,39 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenWireDoc {
-  readonly htmlSnippet = `<button type="button" zen-on-click="submitForm">تایید نهایی</button>`;
 
-  readonly tsSnippet = `import { ZenWire } from '@zenith/index';
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'ZenWire.wireEvents(root, context)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'اتصال صفات zen-on-* زیرمجموعه root به متدهای context با پاکسازی امن' },
+    { name: 'zen-on-{event}', kind: 'Attribute', type: 'string', defaultValue: '-', description: 'نام متد در context که هنگام رخداد رویداد اجرا می‌شود' }
+  ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<button type="button" zen-on-click="submitForm">تایید نهایی</button>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `export function WireExample() {
+  return (
+    <button type="button" zen-on-click="submitForm">تایید نهایی</button>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<button type="button" zen-on-click="submitForm">تایید نهایی</button>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<button type="button" zen-on-click="submitForm">تایید نهایی</button>`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenWire } from '@zenith/index';
 
 const context = {
   submitForm: (e: Event) => {
@@ -45,11 +75,50 @@ const context = {
 };
 
 const cleanup = ZenWire.wireEvents(document.body, context);
-// cleanup();`;
+// cleanup();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenWire } from '@zenith/index';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'ZenWire.wireEvents(root, context)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'اتصال صفات zen-on-* زیرمجموعه root به متدهای context با پاکسازی امن' },
-    { name: 'zen-on-{event}', kind: 'Attribute', type: 'string', defaultValue: '-', description: 'نام متد در context که هنگام رخداد رویداد اجرا می‌شود' }
-  ];
+const context = {
+  submitForm: (e: Event) => {
+    e.preventDefault();
+    console.log('Form Submitted!');
+  }
+};
+
+const cleanup = ZenWire.wireEvents(document.body, context);
+// cleanup();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenWire } from '@zenith/index';
+
+const context = {
+  submitForm: (e: Event) => {
+    e.preventDefault();
+    console.log('Form Submitted!');
+  }
+};
+
+const cleanup = ZenWire.wireEvents(document.body, context);
+// cleanup();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenWire } from '@zenith/index';
+
+const context = {
+  submitForm: (e: Event) => {
+    e.preventDefault();
+    console.log('Form Submitted!');
+  }
+};
+
+const cleanup = ZenWire.wireEvents(document.body, context);
+// cleanup();`,
+    },
+  };
 }
 export default ZenWireDoc;

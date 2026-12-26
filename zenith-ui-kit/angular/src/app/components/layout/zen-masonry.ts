@@ -41,7 +41,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -57,15 +57,50 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenMasonryDoc {
   readonly columns = signal('3');
 
-  readonly htmlExample = `<zen-masonry columns="3" gap="1.5rem">
-  <div style="height: 100px">تصویر</div>
-  <div style="height: 250px">متن طولانی</div>
-  <div style="height: 150px">کارت محصول</div>
-</zen-masonry>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'columns', kind: 'Attribute', type: 'number (string)', defaultValue: "'3'", description: 'تعداد ستون‌های شبکه آجری.' },
     { name: 'gap', kind: 'Attribute', type: 'CSS length', defaultValue: "'1rem'", description: 'فاصله افقی بین ستون‌ها و حاشیه پایینی هر کارت.' },
     { name: 'updateChildren()', kind: 'Method', type: '() => void', defaultValue: '-', description: 'بروزرسانی چیدمان و فاصله فرزندان پس از افزودن داینامیک المان‌ها.' },
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-masonry columns="3" gap="1.5rem">
+  <div style="height: 100px">تصویر</div>
+  <div style="height: 250px">متن طولانی</div>
+  <div style="height: 150px">کارت محصول</div>
+</zen-masonry>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenMasonry } from '@zenith/ui-react';
+
+export function MasonryExample() {
+  return (
+    <ZenMasonry columns="3" gap="1.5rem">
+      <div style={{ height: '100px' }}>تصویر</div>
+      <div style={{ height: '250px' }}>متن طولانی</div>
+      <div style={{ height: '150px' }}>کارت محصول</div>
+    </ZenMasonry>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-masonry columns="3" gap="1.5rem">
+  <div style="height: 100px">تصویر</div>
+  <div style="height: 250px">متن طولانی</div>
+  <div style="height: 150px">کارت محصول</div>
+</zen-masonry>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-masonry columns="3" gap="1.5rem">
+  <div style="height: 100px">تصویر</div>
+  <div style="height: 250px">متن طولانی</div>
+  <div style="height: 150px">کارت محصول</div>
+</zen-masonry>`,
+    },
+  };
 }

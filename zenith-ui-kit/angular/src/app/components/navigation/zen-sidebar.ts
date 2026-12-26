@@ -160,21 +160,76 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">مثال استفاده اعلانی همرا با لایه‌های دکمه (HTML)</h2>
-        <zen-code-block language="html">
-          &lt;!-- دکمه بازکننده بدون نیاز به کدهای کنترلر --&gt;<br>
-          &lt;zen-button zen-action="modal-open" zen-target="#main-sidebar" icon="menu"&gt;منو&lt;/zen-button&gt;<br>
-          <br>
-          &lt;!-- سایدبار مربوطه --&gt;<br>
-          &lt;zen-sidebar id="main-sidebar" position="right" width="280px"&gt;<br>
-          &nbsp;&nbsp;&lt;div class="p-4"&gt;<br>
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;p class="font-bold text-white"&gt;پنل مدیریت حساب کاربری&lt;/p&gt;<br>
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- دکمه بستن از داخل کادر --&gt;<br>
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;button zen-action="modal-close" zen-target="#main-sidebar"&gt;بستن&lt;/button&gt;<br>
-          &nbsp;&nbsp;&lt;/div&gt;<br>
-          &lt;/zen-sidebar&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenSidebarSnippets" />
       </div>
     </div>
   `
 })
-export class ZenSidebarDoc {}
+export class ZenSidebarDoc {
+
+  readonly zenSidebarSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- دکمه بازکننده بدون نیاز به کدهای کنترلر -->
+<zen-button zen-action="modal-open" zen-target="#main-sidebar" icon="menu">منو</zen-button>
+
+<!-- سایدبار مربوطه -->
+<zen-sidebar id="main-sidebar" position="right" width="280px">
+  <div class="p-4">
+    <p class="font-bold text-white">پنل مدیریت حساب کاربری</p>
+    <!-- دکمه بستن از داخل کادر -->
+    <button zen-action="modal-close" zen-target="#main-sidebar">بستن</button>
+  </div>
+</zen-sidebar>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenButton, ZenSidebar } from '@zenith/ui-react';
+
+export function SidebarExample() {
+  return (
+    <>
+      {/*  دکمه بازکننده بدون نیاز به کدهای کنترلر  */}
+      <ZenButton zen-action="modal-open" zen-target="#main-sidebar" icon="menu">منو</ZenButton>
+      {/*  سایدبار مربوطه  */}
+      <ZenSidebar id="main-sidebar" position="right" width="280px">
+        <div className="p-4">
+          <p className="font-bold text-white">پنل مدیریت حساب کاربری</p>
+          {/*  دکمه بستن از داخل کادر  */}
+          <button zen-action="modal-close" zen-target="#main-sidebar">بستن</button>
+        </div>
+      </ZenSidebar>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- دکمه بازکننده بدون نیاز به کدهای کنترلر -->
+<zen-button zen-action="modal-open" zen-target="#main-sidebar" icon="menu">منو</zen-button>
+
+<!-- سایدبار مربوطه -->
+<zen-sidebar id="main-sidebar" position="right" width="280px">
+  <div class="p-4">
+    <p class="font-bold text-white">پنل مدیریت حساب کاربری</p>
+    <!-- دکمه بستن از داخل کادر -->
+    <button zen-action="modal-close" zen-target="#main-sidebar">بستن</button>
+  </div>
+</zen-sidebar>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- دکمه بازکننده بدون نیاز به کدهای کنترلر -->
+<zen-button zen-action="modal-open" zen-target="#main-sidebar" icon="menu">منو</zen-button>
+
+<!-- سایدبار مربوطه -->
+<zen-sidebar id="main-sidebar" position="right" width="280px">
+  <div class="p-4">
+    <p class="font-bold text-white">پنل مدیریت حساب کاربری</p>
+    <!-- دکمه بستن از داخل کادر -->
+    <button zen-action="modal-close" zen-target="#main-sidebar">بستن</button>
+  </div>
+</zen-sidebar>`,
+    },
+  };
+}

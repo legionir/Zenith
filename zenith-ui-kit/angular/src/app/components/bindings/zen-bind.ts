@@ -20,8 +20,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="htmlSnippet" language="html"></zen-code-block>
-        <zen-code-block [code]="tsSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
+        <zen-code-block [snippets]="tsSnippets" />
 
         <div class="bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 rounded-xl p-4 text-sm text-indigo-800 dark:text-indigo-300 mt-6">
           <strong class="font-medium text-indigo-900 dark:text-indigo-200">ایمنی XSS:</strong> مقادیر متنی از طریق <code dir="ltr">textContent</code> روی DOM اعمال می‌شوند تا تزریق HTML ناخواسته رخ ندهد.
@@ -37,20 +37,80 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenBindDoc {
-  readonly htmlSnippet = `<h1>کاربر: <span zen-bind="userName"></span></h1>`;
 
-  readonly tsSnippet = `import { atom, ZenBind } from '@zenith/index';
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'ZenBind.apply(root, bindings)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'اتصال المان‌های [zen-bind] زیرمجموعه root به اتم‌های وضعیت و بازگرداندن تابع cleanup' },
+    { name: 'zen-bind', kind: 'Attribute', type: 'string', defaultValue: '-', description: 'نام کلید اتم متناظر در آبجکت bindings' }
+  ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<h1>کاربر: <span zen-bind="userName"></span></h1>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `export function BindExample() {
+  return (
+    <h1>کاربر: <span zen-bind="userName"></span></h1>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<h1>کاربر: <span zen-bind="userName"></span></h1>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<h1>کاربر: <span zen-bind="userName"></span></h1>`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { atom, ZenBind } from '@zenith/index';
 
 const userName = atom('علی');
 const dispose = ZenBind.apply(document.body, { userName });
 
 userName.set('زهرا');
 // در زمان پاکسازی:
-dispose();`;
+dispose();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { atom, ZenBind } from '@zenith/index';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'ZenBind.apply(root, bindings)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'اتصال المان‌های [zen-bind] زیرمجموعه root به اتم‌های وضعیت و بازگرداندن تابع cleanup' },
-    { name: 'zen-bind', kind: 'Attribute', type: 'string', defaultValue: '-', description: 'نام کلید اتم متناظر در آبجکت bindings' }
-  ];
+const userName = atom('علی');
+const dispose = ZenBind.apply(document.body, { userName });
+
+userName.set('زهرا');
+// در زمان پاکسازی:
+dispose();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { atom, ZenBind } from '@zenith/index';
+
+const userName = atom('علی');
+const dispose = ZenBind.apply(document.body, { userName });
+
+userName.set('زهرا');
+// در زمان پاکسازی:
+dispose();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { atom, ZenBind } from '@zenith/index';
+
+const userName = atom('علی');
+const dispose = ZenBind.apply(document.body, { userName });
+
+userName.set('زهرا');
+// در زمان پاکسازی:
+dispose();`,
+    },
+  };
 }
 export default ZenBindDoc;

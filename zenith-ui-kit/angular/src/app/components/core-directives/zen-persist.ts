@@ -20,8 +20,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">مثال کاربردی</h3>
-        <zen-code-block [code]="htmlSnippet" language="html"></zen-code-block>
-        <zen-code-block [code]="tsSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
+        <zen-code-block [snippets]="tsSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -33,17 +33,70 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenPersistDoc {
-  readonly htmlSnippet = `<label for="draft-email">ایمیل پیش‌نویس</label>
-<input id="draft-email" type="email" zen-persist="draft-email" placeholder="ایمیل شما" />`;
-
-  readonly tsSnippet = `import { ZenPersist } from '@zenith/index';
-
-const dispose = ZenPersist.apply(document.body);
-// dispose();`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-persist', kind: 'Attribute', type: 'string', defaultValue: '-', description: 'کلید یکتای ذخیره‌سازی مقدار فیلد در localStorage مرورگر' },
     { name: 'ZenPersist.apply(root)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'بازیابی مقادیر ذخیره‌شده و اتصال شنونده ذخیره خودکار روی فرم' }
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<label for="draft-email">ایمیل پیش‌نویس</label>
+<input id="draft-email" type="email" zen-persist="draft-email" placeholder="ایمیل شما" />`,
+    },
+    react: {
+      language: 'tsx',
+      code: `export function PersistExample() {
+  return (
+    <>
+      <label htmlFor="draft-email">ایمیل پیش‌نویس</label>
+      <input id="draft-email" type="email" zen-persist="draft-email" placeholder="ایمیل شما" />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<label for="draft-email">ایمیل پیش‌نویس</label>
+<input id="draft-email" type="email" zen-persist="draft-email" placeholder="ایمیل شما" />`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<label for="draft-email">ایمیل پیش‌نویس</label>
+<input id="draft-email" type="email" zen-persist="draft-email" placeholder="ایمیل شما" />`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenPersist } from '@zenith/index';
+
+const dispose = ZenPersist.apply(document.body);
+// dispose();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenPersist } from '@zenith/index';
+
+const dispose = ZenPersist.apply(document.body);
+// dispose();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenPersist } from '@zenith/index';
+
+const dispose = ZenPersist.apply(document.body);
+// dispose();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenPersist } from '@zenith/index';
+
+const dispose = ZenPersist.apply(document.body);
+// dispose();`,
+    },
+  };
 }
 export default ZenPersistDoc;

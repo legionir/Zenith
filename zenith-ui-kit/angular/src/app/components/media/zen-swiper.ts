@@ -90,12 +90,12 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <!-- Docs Code -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کده نمونه اسلایدر بنر هوشمند</h3>
-        <zen-code-block language="html" [code]="sliderExample"></zen-code-block>
+        <zen-code-block [snippets]="sliderSnippets" />
       </div>
 
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کارت سوایپر واکنش‌گرا چند ستونه</h3>
-        <zen-code-block language="html" [code]="carouselExample"></zen-code-block>
+        <zen-code-block [snippets]="carouselSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -165,19 +165,64 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
   `
 })
 export class ZenSwiperDoc {
-  sliderExample = `
-<zen-swiper pagination navigation autoplay="5000" loop>
+
+  readonly sliderSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-swiper pagination navigation autoplay="5000" loop>
   <zen-swiper-item>
     <img src="banner1.jpg" alt="پیشنهاد اول" class="w-full h-full object-cover" />
   </zen-swiper-item>
   <zen-swiper-item>
     <img src="banner2.jpg" alt="پیشنهاد دوم" class="w-full h-full object-cover" />
   </zen-swiper-item>
-</zen-swiper>
-`;
+</zen-swiper>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenSwiper, ZenSwiperItem } from '@zenith/ui-react';
 
-  carouselExample = `
-<zen-swiper slides-per-view="1" slides-per-view-md="2" slides-per-view-lg="3" gap="16" navigation>
+export function SwiperExample() {
+  return (
+    <ZenSwiper pagination navigation autoplay="5000" loop>
+      <ZenSwiperItem>
+        <img src="banner1.jpg" alt="پیشنهاد اول" className="w-full h-full object-cover" />
+      </ZenSwiperItem>
+      <ZenSwiperItem>
+        <img src="banner2.jpg" alt="پیشنهاد دوم" className="w-full h-full object-cover" />
+      </ZenSwiperItem>
+    </ZenSwiper>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-swiper pagination navigation autoplay="5000" loop>
+  <zen-swiper-item>
+    <img src="banner1.jpg" alt="پیشنهاد اول" class="w-full h-full object-cover" />
+  </zen-swiper-item>
+  <zen-swiper-item>
+    <img src="banner2.jpg" alt="پیشنهاد دوم" class="w-full h-full object-cover" />
+  </zen-swiper-item>
+</zen-swiper>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-swiper pagination navigation autoplay="5000" loop>
+  <zen-swiper-item>
+    <img src="banner1.jpg" alt="پیشنهاد اول" class="w-full h-full object-cover" />
+  </zen-swiper-item>
+  <zen-swiper-item>
+    <img src="banner2.jpg" alt="پیشنهاد دوم" class="w-full h-full object-cover" />
+  </zen-swiper-item>
+</zen-swiper>`,
+    },
+  };
+
+  readonly carouselSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-swiper slides-per-view="1" slides-per-view-md="2" slides-per-view-lg="3" gap="16" navigation>
   <zen-swiper-item>
     <div class="border rounded-xl p-4">
       <!-- محتوای کارت اول -->
@@ -188,6 +233,58 @@ export class ZenSwiperDoc {
       <!-- محتوای کارت دوم -->
     </div>
   </zen-swiper-item>
-</zen-swiper>
-`;
+</zen-swiper>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenSwiper, ZenSwiperItem } from '@zenith/ui-react';
+
+export function SwiperExample2() {
+  return (
+    <ZenSwiper slides-per-view="1" slides-per-view-md="2" slides-per-view-lg="3" gap="16" navigation>
+      <ZenSwiperItem>
+        <div className="border rounded-xl p-4">
+          {/*  محتوای کارت اول  */}
+        </div>
+      </ZenSwiperItem>
+      <ZenSwiperItem>
+        <div className="border rounded-xl p-4">
+          {/*  محتوای کارت دوم  */}
+        </div>
+      </ZenSwiperItem>
+    </ZenSwiper>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-swiper slides-per-view="1" slides-per-view-md="2" slides-per-view-lg="3" gap="16" navigation>
+  <zen-swiper-item>
+    <div class="border rounded-xl p-4">
+      <!-- محتوای کارت اول -->
+    </div>
+  </zen-swiper-item>
+  <zen-swiper-item>
+    <div class="border rounded-xl p-4">
+      <!-- محتوای کارت دوم -->
+    </div>
+  </zen-swiper-item>
+</zen-swiper>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-swiper slides-per-view="1" slides-per-view-md="2" slides-per-view-lg="3" gap="16" navigation>
+  <zen-swiper-item>
+    <div class="border rounded-xl p-4">
+      <!-- محتوای کارت اول -->
+    </div>
+  </zen-swiper-item>
+  <zen-swiper-item>
+    <div class="border rounded-xl p-4">
+      <!-- محتوای کارت دوم -->
+    </div>
+  </zen-swiper-item>
+</zen-swiper>`,
+    },
+  };
 }

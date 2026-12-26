@@ -19,8 +19,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           با اعمال دایرکتیو <code class="font-mono text-indigo-600 dark:text-indigo-400" dir="ltr">zen-copy-protect</code> روی المان‌ها، از رویدادهای <code dir="ltr">copy</code>، <code dir="ltr">cut</code> و کلیک‌راست در بخش‌های حساس جلوگیری می‌شود.
         </p>
 
-        <zen-code-block [code]="htmlSnippet" language="html"></zen-code-block>
-        <zen-code-block [code]="tsSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
+        <zen-code-block [snippets]="tsSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -32,16 +32,64 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenCopyProtectDoc {
-  readonly htmlSnippet = `<div zen-copy-protect>محتوای محافظت‌شده</div>`;
-
-  readonly tsSnippet = `import { ZenCopyProtect } from '@zenith/index';
-
-const dispose = ZenCopyProtect.apply(document.body);
-// dispose();`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-copy-protect', kind: 'Attribute', type: 'boolean', defaultValue: 'false', description: 'غیرفعال‌سازی انتخاب متن، کپی و کلیک‌راست روی محدوده مشخص‌شده' },
     { name: 'ZenCopyProtect.apply(root)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'اتصال شنونده‌های محافظت کپی با بازگرداندن تابع cleanup' }
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-copy-protect>محتوای محافظت‌شده</div>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `export function CopyProtectExample() {
+  return (
+    <div zen-copy-protect="">محتوای محافظت‌شده</div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<div zen-copy-protect>محتوای محافظت‌شده</div>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-copy-protect>محتوای محافظت‌شده</div>`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenCopyProtect } from '@zenith/index';
+
+const dispose = ZenCopyProtect.apply(document.body);
+// dispose();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenCopyProtect } from '@zenith/index';
+
+const dispose = ZenCopyProtect.apply(document.body);
+// dispose();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenCopyProtect } from '@zenith/index';
+
+const dispose = ZenCopyProtect.apply(document.body);
+// dispose();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenCopyProtect } from '@zenith/index';
+
+const dispose = ZenCopyProtect.apply(document.body);
+// dispose();`,
+    },
+  };
 }
 export default ZenCopyProtectDoc;

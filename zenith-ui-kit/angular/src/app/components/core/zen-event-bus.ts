@@ -27,7 +27,7 @@ import { zenEventBus } from '@zenith/core/zen-event-bus';
 
       <div class="space-y-3">
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200">نمونه کد عملیاتی</h3>
-        <zen-code-block [code]="snippet" language="typescript" />
+        <zen-code-block [snippets]="snippets" />
       </div>
 
       <zen-doc-notes
@@ -49,15 +49,6 @@ export class ZenEventBusDoc implements OnDestroy {
     { name: 'zenEventBus.off(event, listener)', kind: 'Method', type: 'void', defaultValue: '—', description: 'حذف دستی یک شنونده از کانال رویداد' },
   ];
 
-  readonly snippet = `import { zenEventBus } from '@zenith/core/zen-event-bus';
-
-const unsubscribe = zenEventBus.on('USER_LOGIN', (userData) => {
-  console.log('User logged in!', userData);
-});
-
-zenEventBus.emit('USER_LOGIN', { id: 1, name: 'Reza' });
-unsubscribe();`;
-
   emitSample(): void {
     zenEventBus.emit('DOC_PING', { seq: Math.floor(Math.random() * 100) });
   }
@@ -65,4 +56,51 @@ unsubscribe();`;
   ngOnDestroy(): void {
     this.unsub();
   }
+
+  readonly snippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { zenEventBus } from '@zenith/core/zen-event-bus';
+
+const unsubscribe = zenEventBus.on('USER_LOGIN', (userData) => {
+  console.log('User logged in!', userData);
+});
+
+zenEventBus.emit('USER_LOGIN', { id: 1, name: 'Reza' });
+unsubscribe();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { zenEventBus } from '@zenith/core/zen-event-bus';
+
+const unsubscribe = zenEventBus.on('USER_LOGIN', (userData) => {
+  console.log('User logged in!', userData);
+});
+
+zenEventBus.emit('USER_LOGIN', { id: 1, name: 'Reza' });
+unsubscribe();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { zenEventBus } from '@zenith/core/zen-event-bus';
+
+const unsubscribe = zenEventBus.on('USER_LOGIN', (userData) => {
+  console.log('User logged in!', userData);
+});
+
+zenEventBus.emit('USER_LOGIN', { id: 1, name: 'Reza' });
+unsubscribe();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { zenEventBus } from '@zenith/core/zen-event-bus';
+
+const unsubscribe = zenEventBus.on('USER_LOGIN', (userData) => {
+  console.log('User logged in!', userData);
+});
+
+zenEventBus.emit('USER_LOGIN', { id: 1, name: 'Reza' });
+unsubscribe();`,
+    },
+  };
 }

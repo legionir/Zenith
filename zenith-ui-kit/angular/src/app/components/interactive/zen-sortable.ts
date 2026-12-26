@@ -34,7 +34,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال کاربردی</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -50,18 +50,6 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenSortableDoc {
   readonly items = signal(['آیتم اول', 'آیتم دوم', 'آیتم سوم']);
 
-  readonly htmlExample = `<ul zen-sortable zen-on-sort="handleSort">
-  <li>آیتم ۱</li>
-  <li>آیتم ۲</li>
-</ul>
-
-<script type="module">
-  import { ZenSortable } from '@zenith/ui-elements/directives/zen-sortable';
-  ZenSortable.apply(document.body, {
-    handleSort: ({ items }) => console.log('ترتیب جدید:', items.length),
-  });
-</script>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-sortable', kind: 'Attribute', type: 'boolean attribute', defaultValue: "''", description: 'لیست والد که فرزندان مستقیم آن قابل جابجایی می‌شوند.' },
     { name: 'zen-on-sort', kind: 'Attribute', type: 'string (method key)', defaultValue: 'undefined', description: 'نام متد context جهت دریافت { list, items } پس از رهاسازی.' },
@@ -72,4 +60,85 @@ export class ZenSortableDoc {
   reverse(): void {
     this.items.set([...this.items()].reverse());
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<ul zen-sortable zen-on-sort="handleSort">
+  <li>آیتم ۱</li>
+  <li>آیتم ۲</li>
+</ul>
+
+<script type="module">
+  import { ZenSortable } from '@zenith/ui-elements/directives/zen-sortable';
+  ZenSortable.apply(document.body, {
+    handleSort: ({ items }) => console.log('ترتیب جدید:', items.length),
+  });
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenSortable } from '@zenith/ui-elements/directives/zen-sortable';
+
+export function SortableExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenSortable.apply(rootRef.current, {
+    handleSort: ({ items }) => console.log('ترتیب جدید:', items.length),
+  });
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <ul zen-sortable="" zen-on-sort="handleSort">
+        <li>آیتم ۱</li>
+        <li>آیتم ۲</li>
+      </ul>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenSortable } from '@zenith/ui-elements/directives/zen-sortable';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenSortable.apply(root.value, {
+    handleSort: ({ items }) => console.log('ترتیب جدید:', items.length),
+  });
+});
+</script>
+
+<template>
+  <div ref="root">
+    <ul zen-sortable zen-on-sort="handleSort">
+      <li>آیتم ۱</li>
+      <li>آیتم ۲</li>
+    </ul>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<ul zen-sortable zen-on-sort="handleSort">
+  <li>آیتم ۱</li>
+  <li>آیتم ۲</li>
+</ul>
+
+<script type="module">
+  import { ZenSortable } from '@zenith/ui-elements/directives/zen-sortable';
+  ZenSortable.apply(document.body, {
+    handleSort: ({ items }) => console.log('ترتیب جدید:', items.length),
+  });
+</script>`,
+    },
+  };
 }

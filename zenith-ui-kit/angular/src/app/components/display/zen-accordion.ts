@@ -166,20 +166,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <div class="space-y-4 shadow-inner">
         <h2 class="text-lg font-semibold text-slate-100">نحوه به کارگیری در HTML</h2>
         
-        <zen-code-block language="html">
-&lt;!-- آکاردئون با امکان باز ماندن همزمان چند مورد --&gt;
-&lt;zen-accordion allow-multiple&gt;
-  
-  &lt;zen-accordion-item id="row1" title="معرفی اجمالی پروژه" open&gt;
-    متن درونی و زیر عنوان اصلی آکاردئون در این موقعیت رند می‌شود...
-  &lt;/zen-accordion-item&gt;
-
-  &lt;zen-accordion-item id="row2" title="تعهدات و قوانین عضویت"&gt;
-    تمامی اطلاعات مربوط به قوانین به صورت کشویی پنهان شده‌اند.
-  &lt;/zen-accordion-item&gt;
-
-&lt;/zen-accordion&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenAccordionSnippets" />
       </div>
     </div>
   `
@@ -209,4 +196,68 @@ export class ZenAccordionDoc {
   toggleOpenFirst() {
     this.playOpenFirst.update(v => !v);
   }
+
+  readonly zenAccordionSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- آکاردئون با امکان باز ماندن همزمان چند مورد -->
+<zen-accordion allow-multiple>
+
+  <zen-accordion-item id="row1" title="معرفی اجمالی پروژه" open>
+    متن درونی و زیر عنوان اصلی آکاردئون در این موقعیت رند می‌شود...
+  </zen-accordion-item>
+
+  <zen-accordion-item id="row2" title="تعهدات و قوانین عضویت">
+    تمامی اطلاعات مربوط به قوانین به صورت کشویی پنهان شده‌اند.
+  </zen-accordion-item>
+
+</zen-accordion>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenAccordion, ZenAccordionItem } from '@zenith/ui-react';
+
+export function AccordionExample() {
+  return (
+    <>
+      {/*  آکاردئون با امکان باز ماندن همزمان چند مورد  */}
+      <ZenAccordion allow-multiple>
+        <ZenAccordionItem id="row1" title="معرفی اجمالی پروژه" open>متن درونی و زیر عنوان اصلی آکاردئون در این موقعیت رند می‌شود...</ZenAccordionItem>
+        <ZenAccordionItem id="row2" title="تعهدات و قوانین عضویت">تمامی اطلاعات مربوط به قوانین به صورت کشویی پنهان شده‌اند.</ZenAccordionItem>
+      </ZenAccordion>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- آکاردئون با امکان باز ماندن همزمان چند مورد -->
+<zen-accordion allow-multiple>
+
+  <zen-accordion-item id="row1" title="معرفی اجمالی پروژه" open>
+    متن درونی و زیر عنوان اصلی آکاردئون در این موقعیت رند می‌شود...
+  </zen-accordion-item>
+
+  <zen-accordion-item id="row2" title="تعهدات و قوانین عضویت">
+    تمامی اطلاعات مربوط به قوانین به صورت کشویی پنهان شده‌اند.
+  </zen-accordion-item>
+
+</zen-accordion>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- آکاردئون با امکان باز ماندن همزمان چند مورد -->
+<zen-accordion allow-multiple>
+
+  <zen-accordion-item id="row1" title="معرفی اجمالی پروژه" open>
+    متن درونی و زیر عنوان اصلی آکاردئون در این موقعیت رند می‌شود...
+  </zen-accordion-item>
+
+  <zen-accordion-item id="row2" title="تعهدات و قوانین عضویت">
+    تمامی اطلاعات مربوط به قوانین به صورت کشویی پنهان شده‌اند.
+  </zen-accordion-item>
+
+</zen-accordion>`,
+    },
+  };
 }

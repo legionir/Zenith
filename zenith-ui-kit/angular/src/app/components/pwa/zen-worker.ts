@@ -216,7 +216,7 @@ interface PeriodicSchedule {
       <!-- Live Demo Code documentation -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">الگوی مصرف کاربردی در کامپوننت‌های فرانت‌اند</h3>
-        <zen-code-block language="typescript" [code]="workerTsCode"></zen-code-block>
+        <zen-code-block [snippets]="workerTsSnippets" />
       </div>
 
     </div>
@@ -230,34 +230,6 @@ export class ZenWorkerDoc implements OnInit {
 
   syncTasks: SyncTask[] = [];
   periodicSchedules: PeriodicSchedule[] = [];
-
-  workerTsCode = `
-import { ZenWorker } from '@zenith/pwa';
-
-// ۱. عضویت در رادارهای پوش نوتیفیکیشن
-async function enableNotifications() {
-  try {
-    const subscription = await ZenWorker.subscribePush('YOUR_VAPID_PUBLIC_KEY');
-    // ارسال شناسه کلید و اشتراک فیزیکی اختصاصی به سرور بک‌اند
-    await http.post('/api/push/subscribe', subscription);
-    console.log('عضویت موفقیت‌آمیز در پوش نوتیفیکیشن صورت گرفت.');
-  } catch (error) {
-    console.error('موانع مرورگر وجود دارد یا پرمیشن رد شد', error);
-  }
-}
-
-// ۲. رجیستر تسک آفلاین جهت همگام‌سازی بمحض آنلاین شدن
-async function requestSyncMessages() {
-  await ZenWorker.registerSync('sync-messages');
-}
-
-// ۳. رجیستر تسک دوره‌ای در سیستم‌عامل سیستم
-async function requestPeriodicSync() {
-  await ZenWorker.registerPeriodicSync('sync-feed', {
-    minInterval: 6 * 60 * 60 * 1000 // هر ۶ ساعت یک‌بار
-  });
-}
-`;
 
   ngOnInit() {
     this.addLog('SYS', 'سیستم هماهنگ‌ساز پس‌زمینه ZenWorker آماده به کار شد.');
@@ -406,4 +378,119 @@ async function requestPeriodicSync() {
       this.addLog('PERIODIC', `عملیات دوره‌ای پس‌زمینه با هندلر موفق دیتایی به اتمام رسید.`);
     }
   }
+
+  readonly workerTsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenWorker } from '@zenith/pwa';
+
+// ۱. عضویت در رادارهای پوش نوتیفیکیشن
+async function enableNotifications() {
+  try {
+    const subscription = await ZenWorker.subscribePush('YOUR_VAPID_PUBLIC_KEY');
+    // ارسال شناسه کلید و اشتراک فیزیکی اختصاصی به سرور بک‌اند
+    await http.post('/api/push/subscribe', subscription);
+    console.log('عضویت موفقیت‌آمیز در پوش نوتیفیکیشن صورت گرفت.');
+  } catch (error) {
+    console.error('موانع مرورگر وجود دارد یا پرمیشن رد شد', error);
+  }
+}
+
+// ۲. رجیستر تسک آفلاین جهت همگام‌سازی بمحض آنلاین شدن
+async function requestSyncMessages() {
+  await ZenWorker.registerSync('sync-messages');
+}
+
+// ۳. رجیستر تسک دوره‌ای در سیستم‌عامل سیستم
+async function requestPeriodicSync() {
+  await ZenWorker.registerPeriodicSync('sync-feed', {
+    minInterval: 6 * 60 * 60 * 1000 // هر ۶ ساعت یک‌بار
+  });
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenWorker } from '@zenith/pwa';
+
+// ۱. عضویت در رادارهای پوش نوتیفیکیشن
+async function enableNotifications() {
+  try {
+    const subscription = await ZenWorker.subscribePush('YOUR_VAPID_PUBLIC_KEY');
+    // ارسال شناسه کلید و اشتراک فیزیکی اختصاصی به سرور بک‌اند
+    await http.post('/api/push/subscribe', subscription);
+    console.log('عضویت موفقیت‌آمیز در پوش نوتیفیکیشن صورت گرفت.');
+  } catch (error) {
+    console.error('موانع مرورگر وجود دارد یا پرمیشن رد شد', error);
+  }
+}
+
+// ۲. رجیستر تسک آفلاین جهت همگام‌سازی بمحض آنلاین شدن
+async function requestSyncMessages() {
+  await ZenWorker.registerSync('sync-messages');
+}
+
+// ۳. رجیستر تسک دوره‌ای در سیستم‌عامل سیستم
+async function requestPeriodicSync() {
+  await ZenWorker.registerPeriodicSync('sync-feed', {
+    minInterval: 6 * 60 * 60 * 1000 // هر ۶ ساعت یک‌بار
+  });
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenWorker } from '@zenith/pwa';
+
+// ۱. عضویت در رادارهای پوش نوتیفیکیشن
+async function enableNotifications() {
+  try {
+    const subscription = await ZenWorker.subscribePush('YOUR_VAPID_PUBLIC_KEY');
+    // ارسال شناسه کلید و اشتراک فیزیکی اختصاصی به سرور بک‌اند
+    await http.post('/api/push/subscribe', subscription);
+    console.log('عضویت موفقیت‌آمیز در پوش نوتیفیکیشن صورت گرفت.');
+  } catch (error) {
+    console.error('موانع مرورگر وجود دارد یا پرمیشن رد شد', error);
+  }
+}
+
+// ۲. رجیستر تسک آفلاین جهت همگام‌سازی بمحض آنلاین شدن
+async function requestSyncMessages() {
+  await ZenWorker.registerSync('sync-messages');
+}
+
+// ۳. رجیستر تسک دوره‌ای در سیستم‌عامل سیستم
+async function requestPeriodicSync() {
+  await ZenWorker.registerPeriodicSync('sync-feed', {
+    minInterval: 6 * 60 * 60 * 1000 // هر ۶ ساعت یک‌بار
+  });
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenWorker } from '@zenith/pwa';
+
+// ۱. عضویت در رادارهای پوش نوتیفیکیشن
+async function enableNotifications() {
+  try {
+    const subscription = await ZenWorker.subscribePush('YOUR_VAPID_PUBLIC_KEY');
+    // ارسال شناسه کلید و اشتراک فیزیکی اختصاصی به سرور بک‌اند
+    await http.post('/api/push/subscribe', subscription);
+    console.log('عضویت موفقیت‌آمیز در پوش نوتیفیکیشن صورت گرفت.');
+  } catch (error) {
+    console.error('موانع مرورگر وجود دارد یا پرمیشن رد شد', error);
+  }
+}
+
+// ۲. رجیستر تسک آفلاین جهت همگام‌سازی بمحض آنلاین شدن
+async function requestSyncMessages() {
+  await ZenWorker.registerSync('sync-messages');
+}
+
+// ۳. رجیستر تسک دوره‌ای در سیستم‌عامل سیستم
+async function requestPeriodicSync() {
+  await ZenWorker.registerPeriodicSync('sync-feed', {
+    minInterval: 6 * 60 * 60 * 1000 // هر ۶ ساعت یک‌بار
+  });
+}`,
+    },
+  };
 }

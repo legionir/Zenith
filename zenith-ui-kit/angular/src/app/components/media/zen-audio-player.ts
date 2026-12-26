@@ -49,7 +49,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <!-- Docs Code - HTML -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کارت اعلامی پخش فایل صوتی (HTML)</h3>
-        <zen-code-block language="html" [code]="htmlExample"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -104,8 +104,11 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
   `
 })
 export class ZenAudioPlayerDoc {
-  htmlExample = `
-<!-- یک نمونه پادکستر حرفه‌ای به همراه امواج و شتابدهنده سرعت -->
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- یک نمونه پادکستر حرفه‌ای به همراه امواج و شتابدهنده سرعت -->
 <zen-audio-player
   src="https://example.com/podcasts/episode-12.mp3"
   title="بررسی ساختار Zoneless در فریمورک جدید"
@@ -113,6 +116,44 @@ export class ZenAudioPlayerDoc {
   cover="https://example.com/assets/covers/12.jpg"
   waveform
   speed-selector>
-</zen-audio-player>
-`;
+</zen-audio-player>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenAudioPlayer } from '@zenith/ui-react';
+
+export function AudioPlayerExample() {
+  return (
+    <>
+      {/*  یک نمونه پادکستر حرفه‌ای به همراه امواج و شتابدهنده سرعت  */}
+      <ZenAudioPlayer src="https://example.com/podcasts/episode-12.mp3" title="بررسی ساختار Zoneless در فریمورک جدید" artist="آکادمی آموزش فرانت زنیث" cover="https://example.com/assets/covers/12.jpg" waveform speed-selector />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- یک نمونه پادکستر حرفه‌ای به همراه امواج و شتابدهنده سرعت -->
+<zen-audio-player
+  src="https://example.com/podcasts/episode-12.mp3"
+  title="بررسی ساختار Zoneless در فریمورک جدید"
+  artist="آکادمی آموزش فرانت زنیث"
+  cover="https://example.com/assets/covers/12.jpg"
+  waveform
+  speed-selector>
+</zen-audio-player>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- یک نمونه پادکستر حرفه‌ای به همراه امواج و شتابدهنده سرعت -->
+<zen-audio-player
+  src="https://example.com/podcasts/episode-12.mp3"
+  title="بررسی ساختار Zoneless در فریمورک جدید"
+  artist="آکادمی آموزش فرانت زنیث"
+  cover="https://example.com/assets/covers/12.jpg"
+  waveform
+  speed-selector>
+</zen-audio-player>`,
+    },
+  };
 }

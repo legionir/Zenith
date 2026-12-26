@@ -20,8 +20,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         </p>
 
         <h3 class="text-lg font-medium text-slate-900 dark:text-slate-200 mt-6 mb-3">مثال کاربردی</h3>
-        <zen-code-block [code]="htmlSnippet" language="html"></zen-code-block>
-        <zen-code-block [code]="tsSnippet" language="typescript"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
+        <zen-code-block [snippets]="tsSnippets" />
 
         <zen-doc-api-table [rows]="apiRows" />
         <zen-doc-notes
@@ -33,17 +33,70 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   `
 })
 export class ZenRulesDoc {
-  readonly htmlSnippet = `<label for="email-rule">ایمیل کاری</label>
-<input id="email-rule" type="email" zen-rules="required | email | min:5" />`;
-
-  readonly tsSnippet = `import { ZenRules } from '@zenith/index';
-
-const dispose = ZenRules.apply(document.body);
-// dispose();`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-rules', kind: 'Attribute', type: 'string', defaultValue: '-', description: 'لیست قوانین جداشده با | مانند required، email، min:n و max:n' },
     { name: 'ZenRules.apply(root)', kind: 'Method', type: '() => void', defaultValue: '-', description: 'اتصال شنونده‌های اعتبارسنجی روی ورودی‌های زیرمجموعه root' }
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<label for="email-rule">ایمیل کاری</label>
+<input id="email-rule" type="email" zen-rules="required | email | min:5" />`,
+    },
+    react: {
+      language: 'tsx',
+      code: `export function RulesExample() {
+  return (
+    <>
+      <label htmlFor="email-rule">ایمیل کاری</label>
+      <input id="email-rule" type="email" zen-rules="required | email | min:5" />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<label for="email-rule">ایمیل کاری</label>
+<input id="email-rule" type="email" zen-rules="required | email | min:5" />`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<label for="email-rule">ایمیل کاری</label>
+<input id="email-rule" type="email" zen-rules="required | email | min:5" />`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenRules } from '@zenith/index';
+
+const dispose = ZenRules.apply(document.body);
+// dispose();`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenRules } from '@zenith/index';
+
+const dispose = ZenRules.apply(document.body);
+// dispose();`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenRules } from '@zenith/index';
+
+const dispose = ZenRules.apply(document.body);
+// dispose();`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenRules } from '@zenith/index';
+
+const dispose = ZenRules.apply(document.body);
+// dispose();`,
+    },
+  };
 }
 export default ZenRulesDoc;

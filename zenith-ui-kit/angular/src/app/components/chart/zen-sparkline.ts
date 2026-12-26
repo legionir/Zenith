@@ -77,12 +77,12 @@ interface ZenSparklineElement extends HTMLElement {
       <!-- Docs Code - HTML -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی لایه ساختار مینی-نمودار (HTML)</h3>
-        <zen-code-block language="html" [code]="htmlExample"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <div class="prose prose-invert prose-slate max-w-none mt-6 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">تزریق داده آرایه‌ای عددی (JS/TS)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -138,29 +138,6 @@ interface ZenSparklineElement extends HTMLElement {
   `
 })
 export class ZenSparklineDoc implements AfterViewInit {
-  htmlExample = `
-<!-- مینی نمودار خطی تاشوی منطقه -->
-<zen-sparkline
-  id="ads-stat"
-  type="area"
-  color="#10b981"
-  height="40"
-  animate>
-</zen-sparkline>
-`;
-
-  tsExample = `
-interface ZenSparklineElement extends HTMLElement {
-  data: number[];
-}
-
-const spark = document.getElementById('ads-stat') as ZenSparklineElement | null;
-
-// تزریق سری عددی
-if (spark) {
-  spark.data = [120, 145, 132, 168, 155, 190, 175, 220];
-}
-`;
 
   ngAfterViewInit() {
     if (typeof document === 'undefined') return;
@@ -182,4 +159,108 @@ if (spark) {
       sparkBar.data = [5, 8, 12, 18, 11, 6, 9, 14, 19, 15, 22, 17];
     }
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- مینی نمودار خطی تاشوی منطقه -->
+<zen-sparkline
+  id="ads-stat"
+  type="area"
+  color="#10b981"
+  height="40"
+  animate>
+</zen-sparkline>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenSparkline } from '@zenith/ui-react';
+
+export function SparklineExample() {
+  return (
+    <>
+      {/*  مینی نمودار خطی تاشوی منطقه  */}
+      <ZenSparkline id="ads-stat" type="area" color="#10b981" height="40" animate />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- مینی نمودار خطی تاشوی منطقه -->
+<zen-sparkline
+  id="ads-stat"
+  type="area"
+  color="#10b981"
+  height="40"
+  animate>
+</zen-sparkline>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- مینی نمودار خطی تاشوی منطقه -->
+<zen-sparkline
+  id="ads-stat"
+  type="area"
+  color="#10b981"
+  height="40"
+  animate>
+</zen-sparkline>`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `interface ZenSparklineElement extends HTMLElement {
+  data: number[];
+}
+
+const spark = document.getElementById('ads-stat') as ZenSparklineElement | null;
+
+// تزریق سری عددی
+if (spark) {
+  spark.data = [120, 145, 132, 168, 155, 190, 175, 220];
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `interface ZenSparklineElement extends HTMLElement {
+  data: number[];
+}
+
+const spark = document.getElementById('ads-stat') as ZenSparklineElement | null;
+
+// تزریق سری عددی
+if (spark) {
+  spark.data = [120, 145, 132, 168, 155, 190, 175, 220];
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `interface ZenSparklineElement extends HTMLElement {
+  data: number[];
+}
+
+const spark = document.getElementById('ads-stat') as ZenSparklineElement | null;
+
+// تزریق سری عددی
+if (spark) {
+  spark.data = [120, 145, 132, 168, 155, 190, 175, 220];
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `interface ZenSparklineElement extends HTMLElement {
+  data: number[];
+}
+
+const spark = document.getElementById('ads-stat') as ZenSparklineElement | null;
+
+// تزریق سری عددی
+if (spark) {
+  spark.data = [120, 145, 132, 168, 155, 190, 175, 220];
+}`,
+    },
+  };
 }

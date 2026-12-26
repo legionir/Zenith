@@ -156,7 +156,7 @@ interface SimulatedDevice {
       <!-- Live Demo Code documentation -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی نحوه کار با سنسور ضربان قلب بلوتوث (TS)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -226,41 +226,6 @@ export class ZenBluetoothDoc implements OnDestroy {
     // Default select first simulated device
     this.selectedSimDevice = this.simulatedDevices[0];
   }
-
-  tsExample = `
-import { ZenBluetooth } from '@zenith/services';
-
-async function connectToHeartRateMonitor() {
-  try {
-    // ۱. درخواست جفت‌سازی با فیلتر گذاری روی سرویس مورد نظر
-    const device = await ZenBluetooth.requestDevice({
-      filters: [{ services: ['heart_rate'] }]
-    });
-    console.log('دستگاه پیدا شد:', device.name);
-
-    // ۲. اتصال به سرور تراشه (GATT Server)
-    const server = await device.connect();
-
-    // ۳. دریافت سرویس ضربان متصل
-    const service = await server.getPrimaryService('heart_rate');
-
-    // ۴. دریافت مشخصه ضربان سنج لحظه‌ای
-    const characteristic = await service.getCharacteristic('heart_rate_measurement');
-
-    // ۵. آغاز دریافت بسته‌های تغییرات و رویدادهای بیدرنگ
-    await characteristic.startNotifications();
-    characteristic.addEventListener('characteristicvaluechanged', (event) => {
-      // دریافت فید زنده دیتای باینری
-      const value = event.target.value;
-      const bpm = value.getUint8(1); // دکد ضربان قلب طبق استاندارد
-      console.log('میزان ضربان قلب جاری:', bpm);
-    });
-
-  } catch (err) {
-    console.error('خطای جفت‌سازی بلوتوث:', err);
-  }
-}
-`;
 
   addLog(text: string, type: 'info' | 'success' | 'warn' | 'error' = 'info') {
     const now = new Date();
@@ -392,4 +357,147 @@ async function connectToHeartRateMonitor() {
   ngOnDestroy() {
     this.disconnectDevice();
   }
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenBluetooth } from '@zenith/services';
+
+async function connectToHeartRateMonitor() {
+  try {
+    // ۱. درخواست جفت‌سازی با فیلتر گذاری روی سرویس مورد نظر
+    const device = await ZenBluetooth.requestDevice({
+      filters: [{ services: ['heart_rate'] }]
+    });
+    console.log('دستگاه پیدا شد:', device.name);
+
+    // ۲. اتصال به سرور تراشه (GATT Server)
+    const server = await device.connect();
+
+    // ۳. دریافت سرویس ضربان متصل
+    const service = await server.getPrimaryService('heart_rate');
+
+    // ۴. دریافت مشخصه ضربان سنج لحظه‌ای
+    const characteristic = await service.getCharacteristic('heart_rate_measurement');
+
+    // ۵. آغاز دریافت بسته‌های تغییرات و رویدادهای بیدرنگ
+    await characteristic.startNotifications();
+    characteristic.addEventListener('characteristicvaluechanged', (event) => {
+      // دریافت فید زنده دیتای باینری
+      const value = event.target.value;
+      const bpm = value.getUint8(1); // دکد ضربان قلب طبق استاندارد
+      console.log('میزان ضربان قلب جاری:', bpm);
+    });
+
+  } catch (err) {
+    console.error('خطای جفت‌سازی بلوتوث:', err);
+  }
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenBluetooth } from '@zenith/services';
+
+async function connectToHeartRateMonitor() {
+  try {
+    // ۱. درخواست جفت‌سازی با فیلتر گذاری روی سرویس مورد نظر
+    const device = await ZenBluetooth.requestDevice({
+      filters: [{ services: ['heart_rate'] }]
+    });
+    console.log('دستگاه پیدا شد:', device.name);
+
+    // ۲. اتصال به سرور تراشه (GATT Server)
+    const server = await device.connect();
+
+    // ۳. دریافت سرویس ضربان متصل
+    const service = await server.getPrimaryService('heart_rate');
+
+    // ۴. دریافت مشخصه ضربان سنج لحظه‌ای
+    const characteristic = await service.getCharacteristic('heart_rate_measurement');
+
+    // ۵. آغاز دریافت بسته‌های تغییرات و رویدادهای بیدرنگ
+    await characteristic.startNotifications();
+    characteristic.addEventListener('characteristicvaluechanged', (event) => {
+      // دریافت فید زنده دیتای باینری
+      const value = event.target.value;
+      const bpm = value.getUint8(1); // دکد ضربان قلب طبق استاندارد
+      console.log('میزان ضربان قلب جاری:', bpm);
+    });
+
+  } catch (err) {
+    console.error('خطای جفت‌سازی بلوتوث:', err);
+  }
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenBluetooth } from '@zenith/services';
+
+async function connectToHeartRateMonitor() {
+  try {
+    // ۱. درخواست جفت‌سازی با فیلتر گذاری روی سرویس مورد نظر
+    const device = await ZenBluetooth.requestDevice({
+      filters: [{ services: ['heart_rate'] }]
+    });
+    console.log('دستگاه پیدا شد:', device.name);
+
+    // ۲. اتصال به سرور تراشه (GATT Server)
+    const server = await device.connect();
+
+    // ۳. دریافت سرویس ضربان متصل
+    const service = await server.getPrimaryService('heart_rate');
+
+    // ۴. دریافت مشخصه ضربان سنج لحظه‌ای
+    const characteristic = await service.getCharacteristic('heart_rate_measurement');
+
+    // ۵. آغاز دریافت بسته‌های تغییرات و رویدادهای بیدرنگ
+    await characteristic.startNotifications();
+    characteristic.addEventListener('characteristicvaluechanged', (event) => {
+      // دریافت فید زنده دیتای باینری
+      const value = event.target.value;
+      const bpm = value.getUint8(1); // دکد ضربان قلب طبق استاندارد
+      console.log('میزان ضربان قلب جاری:', bpm);
+    });
+
+  } catch (err) {
+    console.error('خطای جفت‌سازی بلوتوث:', err);
+  }
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenBluetooth } from '@zenith/services';
+
+async function connectToHeartRateMonitor() {
+  try {
+    // ۱. درخواست جفت‌سازی با فیلتر گذاری روی سرویس مورد نظر
+    const device = await ZenBluetooth.requestDevice({
+      filters: [{ services: ['heart_rate'] }]
+    });
+    console.log('دستگاه پیدا شد:', device.name);
+
+    // ۲. اتصال به سرور تراشه (GATT Server)
+    const server = await device.connect();
+
+    // ۳. دریافت سرویس ضربان متصل
+    const service = await server.getPrimaryService('heart_rate');
+
+    // ۴. دریافت مشخصه ضربان سنج لحظه‌ای
+    const characteristic = await service.getCharacteristic('heart_rate_measurement');
+
+    // ۵. آغاز دریافت بسته‌های تغییرات و رویدادهای بیدرنگ
+    await characteristic.startNotifications();
+    characteristic.addEventListener('characteristicvaluechanged', (event) => {
+      // دریافت فید زنده دیتای باینری
+      const value = event.target.value;
+      const bpm = value.getUint8(1); // دکد ضربان قلب طبق استاندارد
+      console.log('میزان ضربان قلب جاری:', bpm);
+    });
+
+  } catch (err) {
+    console.error('خطای جفت‌سازی بلوتوث:', err);
+  }
+}`,
+    },
+  };
 }

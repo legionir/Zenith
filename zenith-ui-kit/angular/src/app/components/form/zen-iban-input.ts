@@ -143,9 +143,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">مثال استفاده اعلانی ساده (HTML)</h2>
-        <zen-code-block language="html">
-          &lt;zen-iban-input label="شماره شبا حساب" value="980120000000001234567890" required&gt;&lt;/zen-iban-input&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenIbanInputSnippets" />
       </div>
     </div>
   `
@@ -174,4 +172,29 @@ export class ZenIbanInputDoc {
     const el = document.getElementById('playground-iban') as (HTMLElement & { reset?: () => void }) | null;
     el?.reset?.();
   }
+
+  readonly zenIbanInputSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-iban-input label="شماره شبا حساب" value="980120000000001234567890" required></zen-iban-input>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenIbanInput } from '@zenith/ui-react';
+
+export function IbanInputExample() {
+  return (
+    <ZenIbanInput label="شماره شبا حساب" value="980120000000001234567890" required />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-iban-input label="شماره شبا حساب" value="980120000000001234567890" required></zen-iban-input>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-iban-input label="شماره شبا حساب" value="980120000000001234567890" required></zen-iban-input>`,
+    },
+  };
 }

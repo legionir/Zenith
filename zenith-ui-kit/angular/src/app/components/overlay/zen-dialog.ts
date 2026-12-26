@@ -52,12 +52,12 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
       <!-- Code documentation -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه روش اعلامی (Declarative)</h3>
-        <zen-code-block language="html" [code]="declarativeCodeExample"></zen-code-block>
+        <zen-code-block [snippets]="declarativeCodeSnippets" />
       </div>
 
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه روش برنامه‌ریزی شده (Programmatic)</h3>
-        <zen-code-block language="typescript" [code]="programmaticCodeExample"></zen-code-block>
+        <zen-code-block [snippets]="programmaticCodeSnippets" />
       </div>
       <zen-doc-api-table [rows]="apiRows" />
 
@@ -78,43 +78,6 @@ export class ZenDialogDoc {
     { name: 'zen-dialog-open / zen-dialog-close', kind: 'Event', type: 'CustomEvent', defaultValue: '-', description: 'هنگام باز و بسته شدن دیالوگ صادر می‌شود.' },
     { name: 'UIManager.confirm(options)', kind: 'API', type: '(opts) => Promise<boolean>', defaultValue: '-', description: 'نمایش دیالوگ تاییدیه پویا بدون نیاز به تعریف تگ در HTML.' },
   ];
-  declarativeCodeExample = `
-<zen-dialog id="confirm-delete" title="حذف سند">
-  <p class="text-slate-600 dark:text-slate-350">آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.</p>
-  <div slot="footer">
-    <zen-button variant="ghost" zen-action="modal-close">انصراف</zen-button>
-    <zen-button variant="destructive" zen-action="emit" zen-event="confirm-delete">
-      بله، حذف کن
-    </zen-button>
-  </div>
-</zen-dialog>
-
-<script>
-// باز کردن
-document.getElementById('confirm-delete').show();
-
-// بستن
-document.getElementById('confirm-delete').close();
-</script>
-`;
-
-  programmaticCodeExample = `
-import { UIManager } from '@zenith/components';
-
-UIManager.confirm({
-  title: 'حذف سند',
-  message: 'آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.',
-  confirmText: 'حذف',
-  cancelText: 'انصراف',
-  type: 'danger'
-}).then(confirmed => {
-  if (confirmed) {
-    console.log('سند با موفقیت حذف شد.');
-  } else {
-    console.log('عملیات لغو شد.');
-  }
-});
-`;
 
   openDialog() {
     const dialog = document.getElementById('demo-doc-dialog') as unknown as { show: () => void };
@@ -140,4 +103,180 @@ UIManager.confirm({
       });
     }
   }
+
+  readonly declarativeCodeSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-dialog id="confirm-delete" title="حذف سند">
+  <p class="text-slate-600 dark:text-slate-350">آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.</p>
+  <div slot="footer">
+    <zen-button variant="ghost" zen-action="modal-close">انصراف</zen-button>
+    <zen-button variant="destructive" zen-action="emit" zen-event="confirm-delete">
+      بله، حذف کن
+    </zen-button>
+  </div>
+</zen-dialog>
+
+<script type="module">
+  const dialog = document.getElementById('confirm-delete');
+
+  // باز کردن
+  dialog.show();
+
+  // بستن
+  dialog.close();
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useRef } from 'react';
+import { ZenButton, ZenDialog } from '@zenith/ui-react';
+
+type DialogElement = HTMLElement & { show(): void; close(): void };
+
+export function ConfirmDeleteDialog() {
+  const dialogRef = useRef<DialogElement>(null);
+
+  return (
+    <>
+      <ZenButton variant="primary" onClick={() => dialogRef.current?.show()}>
+        حذف سند
+      </ZenButton>
+      <ZenDialog ref={dialogRef} id="confirm-delete" title="حذف سند">
+        <p className="text-slate-600 dark:text-slate-350">
+          آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.
+        </p>
+        <div slot="footer">
+          <ZenButton variant="ghost" zen-action="modal-close">
+            انصراف
+          </ZenButton>
+          <ZenButton variant="destructive" zen-action="emit" zen-event="confirm-delete">
+            بله، حذف کن
+          </ZenButton>
+        </div>
+      </ZenDialog>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { ref } from 'vue';
+
+type DialogElement = HTMLElement & { show(): void; close(): void };
+const dialog = ref<DialogElement | null>(null);
+</script>
+
+<template>
+  <zen-button variant="primary" @click="dialog?.show()">حذف سند</zen-button>
+  <zen-dialog ref="dialog" id="confirm-delete" title="حذف سند">
+    <p class="text-slate-600 dark:text-slate-350">آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.</p>
+    <div slot="footer">
+      <zen-button variant="ghost" zen-action="modal-close">انصراف</zen-button>
+      <zen-button variant="destructive" zen-action="emit" zen-event="confirm-delete">
+        بله، حذف کن
+      </zen-button>
+    </div>
+  </zen-dialog>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-dialog id="confirm-delete" title="حذف سند">
+  <p class="text-slate-600 dark:text-slate-350">آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.</p>
+  <div slot="footer">
+    <zen-button variant="ghost" zen-action="modal-close">انصراف</zen-button>
+    <zen-button variant="destructive" zen-action="emit" zen-event="confirm-delete">
+      بله، حذف کن
+    </zen-button>
+  </div>
+</zen-dialog>
+
+<script type="module">
+  const dialog = document.getElementById('confirm-delete');
+
+  // باز کردن
+  dialog.show();
+
+  // بستن
+  dialog.close();
+</script>`,
+    },
+  };
+
+  readonly programmaticCodeSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { UIManager } from '@zenith/components';
+
+UIManager.confirm({
+  title: 'حذف سند',
+  message: 'آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.',
+  confirmText: 'حذف',
+  cancelText: 'انصراف',
+  type: 'danger'
+}).then(confirmed => {
+  if (confirmed) {
+    console.log('سند با موفقیت حذف شد.');
+  } else {
+    console.log('عملیات لغو شد.');
+  }
+});`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { UIManager } from '@zenith/components';
+
+UIManager.confirm({
+  title: 'حذف سند',
+  message: 'آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.',
+  confirmText: 'حذف',
+  cancelText: 'انصراف',
+  type: 'danger'
+}).then(confirmed => {
+  if (confirmed) {
+    console.log('سند با موفقیت حذف شد.');
+  } else {
+    console.log('عملیات لغو شد.');
+  }
+});`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { UIManager } from '@zenith/components';
+
+UIManager.confirm({
+  title: 'حذف سند',
+  message: 'آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.',
+  confirmText: 'حذف',
+  cancelText: 'انصراف',
+  type: 'danger'
+}).then(confirmed => {
+  if (confirmed) {
+    console.log('سند با موفقیت حذف شد.');
+  } else {
+    console.log('عملیات لغو شد.');
+  }
+});`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { UIManager } from '@zenith/components';
+
+UIManager.confirm({
+  title: 'حذف سند',
+  message: 'آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.',
+  confirmText: 'حذف',
+  cancelText: 'انصراف',
+  type: 'danger'
+}).then(confirmed => {
+  if (confirmed) {
+    console.log('سند با موفقیت حذف شد.');
+  } else {
+    console.log('عملیات لغو شد.');
+  }
+});`,
+    },
+  };
 }

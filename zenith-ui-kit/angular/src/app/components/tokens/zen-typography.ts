@@ -81,7 +81,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           <mat-icon class="text-sm text-indigo-500 dark:text-indigo-400">code</mat-icon>
           پیکربندی استایل ریشه توکن‌های تایپوگرافی
         </h3>
-        <zen-code-block [code]="snippet" language="css"></zen-code-block>
+        <zen-code-block [snippets]="snippets" />
       </div>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -125,7 +125,10 @@ export class ZenTypographyDoc {
     { name: '--zen-leading-tight..loose', kind: 'CSS Token', type: 'number', defaultValue: '1.25..1.75', description: 'ضریب ارتفاع خط برای خوانایی فارسی' }
   ];
 
-  readonly snippet = `:root {
+  readonly snippets = {
+    angular: {
+      language: 'css',
+      code: `:root {
   --zen-font-sans:  'Vazirmatn', 'Inter', system-ui, sans-serif;
   --zen-font-mono:  'JetBrains Mono', 'Fira Code', monospace;
 
@@ -146,6 +149,83 @@ export class ZenTypographyDoc {
   --zen-leading-tight:  1.25;
   --zen-leading-normal: 1.5;
   --zen-leading-loose:  1.75;
-}`;
+}`,
+    },
+    react: {
+      language: 'css',
+      code: `:root {
+  --zen-font-sans:  'Vazirmatn', 'Inter', system-ui, sans-serif;
+  --zen-font-mono:  'JetBrains Mono', 'Fira Code', monospace;
+
+  --zen-text-xs:   0.75rem;   /* 12px */
+  --zen-text-sm:   0.875rem;  /* 14px */
+  --zen-text-base: 1rem;      /* 16px */
+  --zen-text-lg:   1.125rem;  /* 18px */
+  --zen-text-xl:   1.25rem;   /* 20px */
+  --zen-text-2xl:  1.5rem;    /* 24px */
+  --zen-text-3xl:  1.875rem;  /* 30px */
+  --zen-text-4xl:  2.25rem;   /* 36px */
+
+  --zen-font-normal:    400;
+  --zen-font-medium:    500;
+  --zen-font-semibold:  600;
+  --zen-font-bold:      700;
+
+  --zen-leading-tight:  1.25;
+  --zen-leading-normal: 1.5;
+  --zen-leading-loose:  1.75;
+}`,
+    },
+    vue: {
+      language: 'css',
+      code: `:root {
+  --zen-font-sans:  'Vazirmatn', 'Inter', system-ui, sans-serif;
+  --zen-font-mono:  'JetBrains Mono', 'Fira Code', monospace;
+
+  --zen-text-xs:   0.75rem;   /* 12px */
+  --zen-text-sm:   0.875rem;  /* 14px */
+  --zen-text-base: 1rem;      /* 16px */
+  --zen-text-lg:   1.125rem;  /* 18px */
+  --zen-text-xl:   1.25rem;   /* 20px */
+  --zen-text-2xl:  1.5rem;    /* 24px */
+  --zen-text-3xl:  1.875rem;  /* 30px */
+  --zen-text-4xl:  2.25rem;   /* 36px */
+
+  --zen-font-normal:    400;
+  --zen-font-medium:    500;
+  --zen-font-semibold:  600;
+  --zen-font-bold:      700;
+
+  --zen-leading-tight:  1.25;
+  --zen-leading-normal: 1.5;
+  --zen-leading-loose:  1.75;
+}`,
+    },
+    vanilla: {
+      language: 'css',
+      code: `:root {
+  --zen-font-sans:  'Vazirmatn', 'Inter', system-ui, sans-serif;
+  --zen-font-mono:  'JetBrains Mono', 'Fira Code', monospace;
+
+  --zen-text-xs:   0.75rem;   /* 12px */
+  --zen-text-sm:   0.875rem;  /* 14px */
+  --zen-text-base: 1rem;      /* 16px */
+  --zen-text-lg:   1.125rem;  /* 18px */
+  --zen-text-xl:   1.25rem;   /* 20px */
+  --zen-text-2xl:  1.5rem;    /* 24px */
+  --zen-text-3xl:  1.875rem;  /* 30px */
+  --zen-text-4xl:  2.25rem;   /* 36px */
+
+  --zen-font-normal:    400;
+  --zen-font-medium:    500;
+  --zen-font-semibold:  600;
+  --zen-font-bold:      700;
+
+  --zen-leading-tight:  1.25;
+  --zen-leading-normal: 1.5;
+  --zen-leading-loose:  1.75;
+}`,
+    },
+  };
 }
 export default ZenTypographyDoc;

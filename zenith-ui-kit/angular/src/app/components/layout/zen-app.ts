@@ -36,7 +36,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -52,17 +52,64 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenAppDoc {
   readonly rtlMode = signal(true);
 
-  readonly htmlExample = `<zen-app theme="dark" rtl="true">
-  <router-outlet></router-outlet>
-</zen-app>
-
-<script type="module">
-  import { ZenApp } from '@zenith/components';
-</script>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'theme', kind: 'Attribute', type: "'light' | 'dark' | 'system'", defaultValue: "'dark'", description: 'تنظیم تم فعال برنامه و افزودن کلاس متناظر.' },
     { name: 'rtl', kind: 'Attribute', type: "'true' | 'false'", defaultValue: "'true'", description: 'تعیین جهت‌دهی راست‌به‌چپ برای متون فارسی و عربی.' },
     { name: 'default slot', kind: 'Slot', type: 'HTML', defaultValue: '-', description: 'محتوای اصلی اپلیکیشن یا خروجی روتر.' },
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: \`
+    <zen-app theme="dark" rtl="true">
+      <router-outlet></router-outlet>
+    </zen-app>
+  \`,
+})
+export class AppComponent {}`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { Outlet } from 'react-router-dom';
+import { ZenApp } from '@zenith/ui-react';
+
+export function RootLayout() {
+  return (
+    <ZenApp theme="dark" rtl="true">
+      <Outlet />
+    </ZenApp>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+// ZenVueAdapter.install(app) در main.ts ثبت تگ‌ها را انجام می‌دهد.
+</script>
+
+<template>
+  <zen-app theme="dark" rtl="true">
+    <router-view></router-view>
+  </zen-app>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-app theme="dark" rtl="true">
+  <main id="app"></main>
+</zen-app>
+
+<script type="module">
+  import { registerComponents } from '@zenith/ui-elements/components';
+  registerComponents();
+</script>`,
+    },
+  };
 }

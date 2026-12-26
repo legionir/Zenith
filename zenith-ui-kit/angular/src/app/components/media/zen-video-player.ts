@@ -34,7 +34,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <!-- Docs Code - HTML -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کارت اعلامی پخش ویدیو (HTML)</h3>
-        <zen-code-block language="html" [code]="htmlExample"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -94,8 +94,11 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
   `
 })
 export class ZenVideoPlayerDoc {
-  htmlExample = `
-<!-- پخش‌کننده ویدیویی لوکس با زیرنویس و تنظیمات سرعت پخش و تصویر در تصویر -->
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- پخش‌کننده ویدیویی لوکس با زیرنویس و تنظیمات سرعت پخش و تصویر در تصویر -->
 <zen-video-player
   src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
   poster="https://picsum.photos/seed/myvideo/800/450"
@@ -104,6 +107,46 @@ export class ZenVideoPlayerDoc {
   speed-selector
   pip
   fullscreen>
-</zen-video-player>
-`;
+</zen-video-player>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenVideoPlayer } from '@zenith/ui-react';
+
+export function VideoPlayerExample() {
+  return (
+    <>
+      {/*  پخش‌کننده ویدیویی لوکس با زیرنویس و تنظیمات سرعت پخش و تصویر در تصویر  */}
+      <ZenVideoPlayer src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" poster="https://picsum.photos/seed/myvideo/800/450" subtitles="/subtitles/fa.vtt" quality-selector speed-selector pip fullscreen />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- پخش‌کننده ویدیویی لوکس با زیرنویس و تنظیمات سرعت پخش و تصویر در تصویر -->
+<zen-video-player
+  src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+  poster="https://picsum.photos/seed/myvideo/800/450"
+  subtitles="/subtitles/fa.vtt"
+  quality-selector
+  speed-selector
+  pip
+  fullscreen>
+</zen-video-player>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- پخش‌کننده ویدیویی لوکس با زیرنویس و تنظیمات سرعت پخش و تصویر در تصویر -->
+<zen-video-player
+  src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+  poster="https://picsum.photos/seed/myvideo/800/450"
+  subtitles="/subtitles/fa.vtt"
+  quality-selector
+  speed-selector
+  pip
+  fullscreen>
+</zen-video-player>`,
+    },
+  };
 }

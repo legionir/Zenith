@@ -72,12 +72,12 @@ interface ZenChartElement extends HTMLElement {
       <!-- Docs Code - HTML -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی نمودار (HTML)</h3>
-        <zen-code-block language="html" [code]="htmlExample"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <div class="prose prose-invert prose-slate max-w-none mt-6 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">تزریق داده و پیکربندی قالب‌ها (TS/JS)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -137,45 +137,6 @@ interface ZenChartElement extends HTMLElement {
   `
 })
 export class ZenChartDoc implements AfterViewInit {
-  htmlExample = `
-<!-- لایه توکار گرافیک خطی -->
-<zen-chart
-  id="revenue-chart"
-  type="line"
-  height="300"
-  animate
-  rtl>
-</zen-chart>
-`;
-
-  tsExample = `
-interface ZenChartElement extends HTMLElement {
-  data: { labels: string[]; datasets: Array<{ label: string; data: number[]; color?: string }> };
-  options: { yAxis?: { format?: (v: number) => string }; tooltip?: { format?: (v: number) => string } };
-}
-
-const chart = document.getElementById('revenue-chart') as ZenChartElement | null;
-
-if (chart) {
-  // ساختار داده ورودی
-  chart.data = {
-    labels: ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور'],
-    datasets: [
-      {
-        label: 'پیش‌بینی عملکرد',
-        data: [4200000, 5100000, 4800000, 6200000, 5900000, 7100000],
-        color: '#6366f1'
-      }
-    ]
-  };
-
-  // قالب‌بندی اعداد و راهنما
-  chart.options = {
-    yAxis: { format: (v: number) => \`\${(v/1000000).toFixed(1)}M\` },
-    tooltip: { format: (v: number) => \`\${v.toLocaleString('fa-IR')} تومان\` }
-  };
-}
-`;
 
   ngAfterViewInit() {
     if (typeof document === 'undefined') return;
@@ -246,4 +207,172 @@ if (chart) {
       };
     }
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- لایه توکار گرافیک خطی -->
+<zen-chart
+  id="revenue-chart"
+  type="line"
+  height="300"
+  animate
+  rtl>
+</zen-chart>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenChart } from '@zenith/ui-react';
+
+export function ChartExample() {
+  return (
+    <>
+      {/*  لایه توکار گرافیک خطی  */}
+      <ZenChart id="revenue-chart" type="line" height="300" animate rtl />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- لایه توکار گرافیک خطی -->
+<zen-chart
+  id="revenue-chart"
+  type="line"
+  height="300"
+  animate
+  rtl>
+</zen-chart>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- لایه توکار گرافیک خطی -->
+<zen-chart
+  id="revenue-chart"
+  type="line"
+  height="300"
+  animate
+  rtl>
+</zen-chart>`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `interface ZenChartElement extends HTMLElement {
+  data: { labels: string[]; datasets: Array<{ label: string; data: number[]; color?: string }> };
+  options: { yAxis?: { format?: (v: number) => string }; tooltip?: { format?: (v: number) => string } };
+}
+
+const chart = document.getElementById('revenue-chart') as ZenChartElement | null;
+
+if (chart) {
+  // ساختار داده ورودی
+  chart.data = {
+    labels: ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور'],
+    datasets: [
+      {
+        label: 'پیش‌بینی عملکرد',
+        data: [4200000, 5100000, 4800000, 6200000, 5900000, 7100000],
+        color: '#6366f1'
+      }
+    ]
+  };
+
+  // قالب‌بندی اعداد و راهنما
+  chart.options = {
+    yAxis: { format: (v: number) => \`\${(v/1000000).toFixed(1)}M\` },
+    tooltip: { format: (v: number) => \`\${v.toLocaleString('fa-IR')} تومان\` }
+  };
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `interface ZenChartElement extends HTMLElement {
+  data: { labels: string[]; datasets: Array<{ label: string; data: number[]; color?: string }> };
+  options: { yAxis?: { format?: (v: number) => string }; tooltip?: { format?: (v: number) => string } };
+}
+
+const chart = document.getElementById('revenue-chart') as ZenChartElement | null;
+
+if (chart) {
+  // ساختار داده ورودی
+  chart.data = {
+    labels: ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور'],
+    datasets: [
+      {
+        label: 'پیش‌بینی عملکرد',
+        data: [4200000, 5100000, 4800000, 6200000, 5900000, 7100000],
+        color: '#6366f1'
+      }
+    ]
+  };
+
+  // قالب‌بندی اعداد و راهنما
+  chart.options = {
+    yAxis: { format: (v: number) => \`\${(v/1000000).toFixed(1)}M\` },
+    tooltip: { format: (v: number) => \`\${v.toLocaleString('fa-IR')} تومان\` }
+  };
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `interface ZenChartElement extends HTMLElement {
+  data: { labels: string[]; datasets: Array<{ label: string; data: number[]; color?: string }> };
+  options: { yAxis?: { format?: (v: number) => string }; tooltip?: { format?: (v: number) => string } };
+}
+
+const chart = document.getElementById('revenue-chart') as ZenChartElement | null;
+
+if (chart) {
+  // ساختار داده ورودی
+  chart.data = {
+    labels: ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور'],
+    datasets: [
+      {
+        label: 'پیش‌بینی عملکرد',
+        data: [4200000, 5100000, 4800000, 6200000, 5900000, 7100000],
+        color: '#6366f1'
+      }
+    ]
+  };
+
+  // قالب‌بندی اعداد و راهنما
+  chart.options = {
+    yAxis: { format: (v: number) => \`\${(v/1000000).toFixed(1)}M\` },
+    tooltip: { format: (v: number) => \`\${v.toLocaleString('fa-IR')} تومان\` }
+  };
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `interface ZenChartElement extends HTMLElement {
+  data: { labels: string[]; datasets: Array<{ label: string; data: number[]; color?: string }> };
+  options: { yAxis?: { format?: (v: number) => string }; tooltip?: { format?: (v: number) => string } };
+}
+
+const chart = document.getElementById('revenue-chart') as ZenChartElement | null;
+
+if (chart) {
+  // ساختار داده ورودی
+  chart.data = {
+    labels: ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور'],
+    datasets: [
+      {
+        label: 'پیش‌بینی عملکرد',
+        data: [4200000, 5100000, 4800000, 6200000, 5900000, 7100000],
+        color: '#6366f1'
+      }
+    ]
+  };
+
+  // قالب‌بندی اعداد و راهنما
+  chart.options = {
+    yAxis: { format: (v: number) => \`\${(v/1000000).toFixed(1)}M\` },
+    tooltip: { format: (v: number) => \`\${v.toLocaleString('fa-IR')} تومان\` }
+  };
+}`,
+    },
+  };
 }

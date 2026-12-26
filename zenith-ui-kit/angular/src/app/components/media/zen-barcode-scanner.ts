@@ -35,12 +35,12 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <!-- Docs Code - HTML -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی دوربین اسکنر (HTML)</h3>
-        <zen-code-block language="html" [code]="htmlExample"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <div class="prose prose-invert prose-slate max-w-none mt-6 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">ایونت خواندن موفق بارکد (TS)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -90,27 +90,6 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
   `
 })
 export class ZenBarcodeScannerDoc implements AfterViewInit {
-  htmlExample = `
-<zen-barcode-scanner
-  id="qr-scanner"
-  formats='["qr_code","ean_13","code_128"]'
-  camera="environment"
-  beep
-  overlay>
-</zen-barcode-scanner>
-`;
-
-  tsExample = `
-document.getElementById('qr-scanner')!
-  .addEventListener('zen-scan', (e: CustomEvent) => {
-    
-    // مقدار خام خوانده شده از بارکد
-    console.log('بارکد:', e.detail.value);
-    
-    // نوع فرمت شناسایی شده (مثلا QR یا EAN_13)
-    console.log('فرمت:', e.detail.format);
-});
-`;
 
   ngAfterViewInit() {
     if (typeof document === 'undefined') return;
@@ -131,4 +110,98 @@ document.getElementById('qr-scanner')!
       }) as EventListener);
     }
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-barcode-scanner
+  id="qr-scanner"
+  formats='["qr_code","ean_13","code_128"]'
+  camera="environment"
+  beep
+  overlay>
+</zen-barcode-scanner>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenBarcodeScanner } from '@zenith/ui-react';
+
+export function BarcodeScannerExample() {
+  return (
+    <ZenBarcodeScanner id="qr-scanner" formats={["qr_code","ean_13","code_128"]} camera="environment" beep overlay />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-barcode-scanner
+  id="qr-scanner"
+  formats='["qr_code","ean_13","code_128"]'
+  camera="environment"
+  beep
+  overlay>
+</zen-barcode-scanner>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-barcode-scanner
+  id="qr-scanner"
+  formats='["qr_code","ean_13","code_128"]'
+  camera="environment"
+  beep
+  overlay>
+</zen-barcode-scanner>`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `document.getElementById('qr-scanner')!
+  .addEventListener('zen-scan', (e: CustomEvent) => {
+    
+    // مقدار خام خوانده شده از بارکد
+    console.log('بارکد:', e.detail.value);
+    
+    // نوع فرمت شناسایی شده (مثلا QR یا EAN_13)
+    console.log('فرمت:', e.detail.format);
+});`,
+    },
+    react: {
+      language: 'typescript',
+      code: `document.getElementById('qr-scanner')!
+  .addEventListener('zen-scan', (e: CustomEvent) => {
+    
+    // مقدار خام خوانده شده از بارکد
+    console.log('بارکد:', e.detail.value);
+    
+    // نوع فرمت شناسایی شده (مثلا QR یا EAN_13)
+    console.log('فرمت:', e.detail.format);
+});`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `document.getElementById('qr-scanner')!
+  .addEventListener('zen-scan', (e: CustomEvent) => {
+    
+    // مقدار خام خوانده شده از بارکد
+    console.log('بارکد:', e.detail.value);
+    
+    // نوع فرمت شناسایی شده (مثلا QR یا EAN_13)
+    console.log('فرمت:', e.detail.format);
+});`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `document.getElementById('qr-scanner')!
+  .addEventListener('zen-scan', (e: CustomEvent) => {
+    
+    // مقدار خام خوانده شده از بارکد
+    console.log('بارکد:', e.detail.value);
+    
+    // نوع فرمت شناسایی شده (مثلا QR یا EAN_13)
+    console.log('فرمت:', e.detail.format);
+});`,
+    },
+  };
 }

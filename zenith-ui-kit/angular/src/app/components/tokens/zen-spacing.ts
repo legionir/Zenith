@@ -49,7 +49,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           <mat-icon class="text-sm text-indigo-500 dark:text-indigo-400">code</mat-icon>
           تنظیمات توکن در فایل استایل پایه
         </h3>
-        <zen-code-block [code]="snippet" language="css"></zen-code-block>
+        <zen-code-block [snippets]="snippets" />
       </div>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -82,7 +82,10 @@ export class ZenSpacingDoc {
     description: `واحد فاصله‌گذاری استاندارد معادل ${sp.px} پیکسل`
   }));
 
-  readonly snippet = `:root {
+  readonly snippets = {
+    angular: {
+      language: 'css',
+      code: `:root {
   --zen-space-1:  0.25rem;  /*  4px */
   --zen-space-2:  0.5rem;   /*  8px */
   --zen-space-3:  0.75rem;  /* 12px */
@@ -93,6 +96,53 @@ export class ZenSpacingDoc {
   --zen-space-10: 2.5rem;   /* 40px */
   --zen-space-12: 3rem;     /* 48px */
   --zen-space-16: 4rem;     /* 64px */
-}`;
+}`,
+    },
+    react: {
+      language: 'css',
+      code: `:root {
+  --zen-space-1:  0.25rem;  /*  4px */
+  --zen-space-2:  0.5rem;   /*  8px */
+  --zen-space-3:  0.75rem;  /* 12px */
+  --zen-space-4:  1rem;     /* 16px */
+  --zen-space-5:  1.25rem;  /* 20px */
+  --zen-space-6:  1.5rem;   /* 24px */
+  --zen-space-8:  2rem;     /* 32px */
+  --zen-space-10: 2.5rem;   /* 40px */
+  --zen-space-12: 3rem;     /* 48px */
+  --zen-space-16: 4rem;     /* 64px */
+}`,
+    },
+    vue: {
+      language: 'css',
+      code: `:root {
+  --zen-space-1:  0.25rem;  /*  4px */
+  --zen-space-2:  0.5rem;   /*  8px */
+  --zen-space-3:  0.75rem;  /* 12px */
+  --zen-space-4:  1rem;     /* 16px */
+  --zen-space-5:  1.25rem;  /* 20px */
+  --zen-space-6:  1.5rem;   /* 24px */
+  --zen-space-8:  2rem;     /* 32px */
+  --zen-space-10: 2.5rem;   /* 40px */
+  --zen-space-12: 3rem;     /* 48px */
+  --zen-space-16: 4rem;     /* 64px */
+}`,
+    },
+    vanilla: {
+      language: 'css',
+      code: `:root {
+  --zen-space-1:  0.25rem;  /*  4px */
+  --zen-space-2:  0.5rem;   /*  8px */
+  --zen-space-3:  0.75rem;  /* 12px */
+  --zen-space-4:  1rem;     /* 16px */
+  --zen-space-5:  1.25rem;  /* 20px */
+  --zen-space-6:  1.5rem;   /* 24px */
+  --zen-space-8:  2rem;     /* 32px */
+  --zen-space-10: 2.5rem;   /* 40px */
+  --zen-space-12: 3rem;     /* 48px */
+  --zen-space-16: 4rem;     /* 64px */
+}`,
+    },
+  };
 }
 export default ZenSpacingDoc;

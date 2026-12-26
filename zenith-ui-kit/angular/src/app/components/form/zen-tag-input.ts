@@ -126,8 +126,8 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
       <!-- Code Examples -->
       <section class="space-y-4">
         <h2 class="text-lg font-semibold text-slate-100">نمونه کد HTML و Angular Standalone</h2>
-        <zen-code-block [code]="htmlSnippet" language="html" />
-        <zen-code-block [code]="tsSnippet" language="typescript" />
+        <zen-code-block [snippets]="htmlSnippets" />
+        <zen-code-block [snippets]="tsSnippets" />
       </section>
 
       <zen-doc-notes
@@ -141,37 +141,6 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 export class ZenTagInputDoc implements AfterViewInit {
   tagsValue = signal('طراحی,کدنویسی,هاب,پشتیبانی');
   tagsCount = signal(4);
-
-  readonly htmlSnippet = `<zen-tag-input
-  label="مهارت‌ها"
-  placeholder="برچسب بنویسید و Enter بزنید..."
-  max-tags="5"
-  required
-  value="Angular,TypeScript">
-</zen-tag-input>`;
-
-  readonly tsSnippet = `import { Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
-
-@Component({
-  selector: 'app-tags-form',
-  standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: \`
-    <zen-tag-input
-      [attr.value]="tags()"
-      max-tags="5"
-      (change)="onTagsChange($event)">
-    </zen-tag-input>
-  \`,
-})
-export class TagsFormComponent {
-  readonly tags = signal('UI,RTL');
-
-  onTagsChange(event: Event): void {
-    const detail = (event as CustomEvent<{ value?: string }>).detail;
-    this.tags.set(detail?.value ?? '');
-  }
-}`;
 
   ngAfterViewInit() {
     this.updateTagsCount();
@@ -195,4 +164,127 @@ export class TagsFormComponent {
     const el = document.getElementById('playground-taginput') as (HTMLElement & { reset?: () => void }) | null;
     el?.reset?.();
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-tag-input
+  label="مهارت‌ها"
+  placeholder="برچسب بنویسید و Enter بزنید..."
+  max-tags="5"
+  required
+  value="Angular,TypeScript">
+</zen-tag-input>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenTagInput } from '@zenith/ui-react';
+
+export function TagInputExample() {
+  return (
+    <ZenTagInput label="مهارت‌ها" placeholder="برچسب بنویسید و Enter بزنید..." max-tags="5" required value="Angular,TypeScript" />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-tag-input
+  label="مهارت‌ها"
+  placeholder="برچسب بنویسید و Enter بزنید..."
+  max-tags="5"
+  required
+  value="Angular,TypeScript">
+</zen-tag-input>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-tag-input
+  label="مهارت‌ها"
+  placeholder="برچسب بنویسید و Enter بزنید..."
+  max-tags="5"
+  required
+  value="Angular,TypeScript">
+</zen-tag-input>`,
+    },
+  };
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-tags-form',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: \`
+    <zen-tag-input
+      [attr.value]="tags()"
+      max-tags="5"
+      (change)="onTagsChange($event)">
+    </zen-tag-input>
+  \`,
+})
+export class TagsFormComponent {
+  readonly tags = signal('UI,RTL');
+
+  onTagsChange(event: Event): void {
+    const detail = (event as CustomEvent<{ value?: string }>).detail;
+    this.tags.set(detail?.value ?? '');
+  }
+}`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useState } from 'react';
+import { ZenTagInput } from '@zenith/ui-react';
+
+export function TagsFormExample() {
+  const [tags, setTags] = useState('UI,RTL');
+
+  return (
+    <ZenTagInput
+      value={tags}
+      maxTags="5"
+      onChange={(event) => {
+        const detail = (event as CustomEvent<{ value?: string }>).detail;
+        setTags(detail?.value ?? '');
+      }}
+    />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { ref } from 'vue';
+
+const tags = ref('UI,RTL');
+
+function onTagsChange(event: Event) {
+  const detail = (event as CustomEvent<{ value?: string }>).detail;
+  tags.value = detail?.value ?? '';
+}
+</script>
+
+<template>
+  <zen-tag-input
+    :value="tags"
+    max-tags="5"
+    @change="onTagsChange">
+  </zen-tag-input>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-tag-input id="tags-input" value="UI,RTL" max-tags="5"></zen-tag-input>
+
+<script type="module">
+  const input = document.getElementById('tags-input');
+  input.addEventListener('change', (event) => {
+    console.log('value:', event.detail?.value);
+  });
+</script>`,
+    },
+  };
 }

@@ -32,7 +32,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -48,18 +48,76 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenMarqueeDoc {
   readonly paused = signal(false);
 
-  readonly htmlExample = `<div zen-marquee="12s" data-zen-direction="normal">
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'zen-marquee', kind: 'Attribute', type: 'CSS duration', defaultValue: "'20s'", description: 'مدت زمان یک چرخه کامل حرکت افقی (مثلاً 10s یا 20s).' },
+    { name: 'data-zen-direction', kind: 'Attribute', type: "'normal' | 'reverse' | 'alternate'", defaultValue: "'normal'", description: 'جهت حرکت انیمیشن CSS.' },
+    { name: 'ZenMarquee.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'راه‌اندازی نوار متحرک روی المان‌های [zen-marquee] داخل root.' },
+  ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-marquee="12s" data-zen-direction="normal">
   اطلاعیه جدید نسخه ۲.۴ منتشر شد • پشتیبانی کامل از RTL
 </div>
 
 <script type="module">
   import { ZenMarquee } from '@zenith/ui-elements/directives/zen-marquee';
   ZenMarquee.apply(document.body);
-</script>`;
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenMarquee } from '@zenith/ui-elements/directives/zen-marquee';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'zen-marquee', kind: 'Attribute', type: 'CSS duration', defaultValue: "'20s'", description: 'مدت زمان یک چرخه کامل حرکت افقی (مثلاً 10s یا 20s).' },
-    { name: 'data-zen-direction', kind: 'Attribute', type: "'normal' | 'reverse' | 'alternate'", defaultValue: "'normal'", description: 'جهت حرکت انیمیشن CSS.' },
-    { name: 'ZenMarquee.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'راه‌اندازی نوار متحرک روی المان‌های [zen-marquee] داخل root.' },
-  ];
+export function MarqueeExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenMarquee.apply(rootRef.current);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <div zen-marquee="12s" data-zen-direction="normal">اطلاعیه جدید نسخه ۲.۴ منتشر شد • پشتیبانی کامل از RTL</div>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenMarquee } from '@zenith/ui-elements/directives/zen-marquee';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenMarquee.apply(root.value);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <div zen-marquee="12s" data-zen-direction="normal">
+      اطلاعیه جدید نسخه ۲.۴ منتشر شد • پشتیبانی کامل از RTL
+    </div>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-marquee="12s" data-zen-direction="normal">
+  اطلاعیه جدید نسخه ۲.۴ منتشر شد • پشتیبانی کامل از RTL
+</div>
+
+<script type="module">
+  import { ZenMarquee } from '@zenith/ui-elements/directives/zen-marquee';
+  ZenMarquee.apply(document.body);
+</script>`,
+    },
+  };
 }

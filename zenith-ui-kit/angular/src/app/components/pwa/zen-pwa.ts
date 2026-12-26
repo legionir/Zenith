@@ -157,7 +157,7 @@ import { Zen, ZenNotificationManager } from '@zenith/core';
       <!-- Live Demo Code documentation -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی نحوه کار با ZenPWA (TS)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
     </div>
@@ -185,40 +185,6 @@ export class ZenPWADoc implements OnDestroy {
       this.showUpdateModal = true;
     });
   }
-
-  tsExample = `
-import { ZenPWA } from '@zenith/pwa';
-import { Zen } from '@zenith/core';
-
-// ۱. راه‌اندازی و ثبت سرویس‌ورکر
-async function bootstrapPWA() {
-  const success = await ZenPWA.init('/sw.js');
-  if (success) {
-    console.log('سرویس‌ورکر با موفقیت رجیستر و کنترل شد.');
-  }
-}
-
-// ۲. مانیتور بنر نصب دستیار
-ZenPWA.onInstallAvailable(() => {
-  // نمایش بنر نصب سفارشی به کاربر جهت افزایش تعامل
-  showMyCustomInstallButton();
-});
-
-// ۳. عملکرد دکمه کلیک نصب کاربر
-async function clickInstallHandler() {
-  const outcome = await ZenPWA.promptInstall();
-  console.log('نتیجه نصب:', outcome); // 'accepted' | 'dismissed'
-}
-
-// ۴. فرآیند پایش به‌روزرسانی نسخه جدید به صورت بیدرنگ
-Zen.on('zen:pwa:update', () => {
-  // اطلاع‌رسانی دلنشین به کاربر
-  const confirmed = confirm('نسخه جدید بارگذاری شد. اعمال شود؟');
-  if (confirmed) {
-    ZenPWA.applyUpdate();
-  }
-});
-`;
 
   addLog(text: string, type: 'info' | 'success' = 'success') {
     const now = new Date();
@@ -282,4 +248,143 @@ Zen.on('zen:pwa:update', () => {
       this.unsubscribeUpdate();
     }
   }
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenPWA } from '@zenith/pwa';
+import { Zen } from '@zenith/core';
+
+// ۱. راه‌اندازی و ثبت سرویس‌ورکر
+async function bootstrapPWA() {
+  const success = await ZenPWA.init('/sw.js');
+  if (success) {
+    console.log('سرویس‌ورکر با موفقیت رجیستر و کنترل شد.');
+  }
+}
+
+// ۲. مانیتور بنر نصب دستیار
+ZenPWA.onInstallAvailable(() => {
+  // نمایش بنر نصب سفارشی به کاربر جهت افزایش تعامل
+  showMyCustomInstallButton();
+});
+
+// ۳. عملکرد دکمه کلیک نصب کاربر
+async function clickInstallHandler() {
+  const outcome = await ZenPWA.promptInstall();
+  console.log('نتیجه نصب:', outcome); // 'accepted' | 'dismissed'
+}
+
+// ۴. فرآیند پایش به‌روزرسانی نسخه جدید به صورت بیدرنگ
+Zen.on('zen:pwa:update', () => {
+  // اطلاع‌رسانی دلنشین به کاربر
+  const confirmed = confirm('نسخه جدید بارگذاری شد. اعمال شود؟');
+  if (confirmed) {
+    ZenPWA.applyUpdate();
+  }
+});`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenPWA } from '@zenith/pwa';
+import { Zen } from '@zenith/core';
+
+// ۱. راه‌اندازی و ثبت سرویس‌ورکر
+async function bootstrapPWA() {
+  const success = await ZenPWA.init('/sw.js');
+  if (success) {
+    console.log('سرویس‌ورکر با موفقیت رجیستر و کنترل شد.');
+  }
+}
+
+// ۲. مانیتور بنر نصب دستیار
+ZenPWA.onInstallAvailable(() => {
+  // نمایش بنر نصب سفارشی به کاربر جهت افزایش تعامل
+  showMyCustomInstallButton();
+});
+
+// ۳. عملکرد دکمه کلیک نصب کاربر
+async function clickInstallHandler() {
+  const outcome = await ZenPWA.promptInstall();
+  console.log('نتیجه نصب:', outcome); // 'accepted' | 'dismissed'
+}
+
+// ۴. فرآیند پایش به‌روزرسانی نسخه جدید به صورت بیدرنگ
+Zen.on('zen:pwa:update', () => {
+  // اطلاع‌رسانی دلنشین به کاربر
+  const confirmed = confirm('نسخه جدید بارگذاری شد. اعمال شود؟');
+  if (confirmed) {
+    ZenPWA.applyUpdate();
+  }
+});`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenPWA } from '@zenith/pwa';
+import { Zen } from '@zenith/core';
+
+// ۱. راه‌اندازی و ثبت سرویس‌ورکر
+async function bootstrapPWA() {
+  const success = await ZenPWA.init('/sw.js');
+  if (success) {
+    console.log('سرویس‌ورکر با موفقیت رجیستر و کنترل شد.');
+  }
+}
+
+// ۲. مانیتور بنر نصب دستیار
+ZenPWA.onInstallAvailable(() => {
+  // نمایش بنر نصب سفارشی به کاربر جهت افزایش تعامل
+  showMyCustomInstallButton();
+});
+
+// ۳. عملکرد دکمه کلیک نصب کاربر
+async function clickInstallHandler() {
+  const outcome = await ZenPWA.promptInstall();
+  console.log('نتیجه نصب:', outcome); // 'accepted' | 'dismissed'
+}
+
+// ۴. فرآیند پایش به‌روزرسانی نسخه جدید به صورت بیدرنگ
+Zen.on('zen:pwa:update', () => {
+  // اطلاع‌رسانی دلنشین به کاربر
+  const confirmed = confirm('نسخه جدید بارگذاری شد. اعمال شود؟');
+  if (confirmed) {
+    ZenPWA.applyUpdate();
+  }
+});`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenPWA } from '@zenith/pwa';
+import { Zen } from '@zenith/core';
+
+// ۱. راه‌اندازی و ثبت سرویس‌ورکر
+async function bootstrapPWA() {
+  const success = await ZenPWA.init('/sw.js');
+  if (success) {
+    console.log('سرویس‌ورکر با موفقیت رجیستر و کنترل شد.');
+  }
+}
+
+// ۲. مانیتور بنر نصب دستیار
+ZenPWA.onInstallAvailable(() => {
+  // نمایش بنر نصب سفارشی به کاربر جهت افزایش تعامل
+  showMyCustomInstallButton();
+});
+
+// ۳. عملکرد دکمه کلیک نصب کاربر
+async function clickInstallHandler() {
+  const outcome = await ZenPWA.promptInstall();
+  console.log('نتیجه نصب:', outcome); // 'accepted' | 'dismissed'
+}
+
+// ۴. فرآیند پایش به‌روزرسانی نسخه جدید به صورت بیدرنگ
+Zen.on('zen:pwa:update', () => {
+  // اطلاع‌رسانی دلنشین به کاربر
+  const confirmed = confirm('نسخه جدید بارگذاری شد. اعمال شود؟');
+  if (confirmed) {
+    ZenPWA.applyUpdate();
+  }
+});`,
+    },
+  };
 }

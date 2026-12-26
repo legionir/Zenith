@@ -38,7 +38,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -54,13 +54,42 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenScrollAreaDoc {
   readonly hideBar = signal(false);
 
-  readonly htmlExample = `<zen-scroll-area height="300px" hide-scrollbar>
-  <div>محتوای طولانی...</div>
-</zen-scroll-area>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'height', kind: 'Attribute', type: 'CSS length', defaultValue: "'100%'", description: 'ارتفاع ناحیه قابل اسکرول.' },
     { name: 'width', kind: 'Attribute', type: 'CSS length', defaultValue: "'100%'", description: 'عرض ناحیه قابل اسکرول.' },
     { name: 'hide-scrollbar', kind: 'Attribute', type: 'boolean attribute', defaultValue: 'false', description: 'مخفی‌سازی ظاهری اسکرول‌بار بدون از کار انداختن اسکرول.' },
   ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-scroll-area height="300px" hide-scrollbar>
+  <div>محتوای طولانی...</div>
+</zen-scroll-area>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenScrollArea } from '@zenith/ui-react';
+
+export function ScrollAreaExample() {
+  return (
+    <ZenScrollArea height="300px" hide-scrollbar>
+      <div>محتوای طولانی...</div>
+    </ZenScrollArea>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-scroll-area height="300px" hide-scrollbar>
+  <div>محتوای طولانی...</div>
+</zen-scroll-area>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-scroll-area height="300px" hide-scrollbar>
+  <div>محتوای طولانی...</div>
+</zen-scroll-area>`,
+    },
+  };
 }

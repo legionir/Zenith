@@ -141,7 +141,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
       <div class="my-8 space-y-4">
         <h2 class="text-lg font-semibold text-slate-100 mb-2">طرز استفاده درون کامپوننت ها</h2>
         <div class="p-4 bg-[#121214] border border-[#27272A] rounded-lg">
-          <zen-code-block language="html" [code]="htmlSnippet"></zen-code-block>
+          <zen-code-block [snippets]="htmlSnippets" />
         </div>
       </div>
 
@@ -154,12 +154,6 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   `
 })
 export class ZenCodeEditorDoc {
-  readonly htmlSnippet = `<zen-code-editor
-  label="پیکربندی گیت هاب وب هوک"
-  language="json"
-  height="220px"
-  required>
-</zen-code-editor>`;
   codeValue = signal('');
 
   onChange(e: Event) {
@@ -191,4 +185,44 @@ export class ZenCodeEditorDoc {
     const el = document.getElementById('playground-codeeditor') as (HTMLElement & { reset?: () => void }) | null;
     el?.reset?.();
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-code-editor
+  label="پیکربندی گیت هاب وب هوک"
+  language="json"
+  height="220px"
+  required>
+</zen-code-editor>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenCodeEditor } from '@zenith/ui-react';
+
+export function CodeEditorExample() {
+  return (
+    <ZenCodeEditor label="پیکربندی گیت هاب وب هوک" language="json" height="220px" required />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-code-editor
+  label="پیکربندی گیت هاب وب هوک"
+  language="json"
+  height="220px"
+  required>
+</zen-code-editor>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-code-editor
+  label="پیکربندی گیت هاب وب هوک"
+  language="json"
+  height="220px"
+  required>
+</zen-code-editor>`,
+    },
+  };
 }

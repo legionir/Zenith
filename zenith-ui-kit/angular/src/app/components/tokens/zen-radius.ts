@@ -47,7 +47,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           <mat-icon class="text-sm text-indigo-500 dark:text-indigo-400">code</mat-icon>
           تنظیمات توکن در فایل استایل پایه
         </h3>
-        <zen-code-block [code]="snippet" language="css"></zen-code-block>
+        <zen-code-block [snippets]="snippets" />
       </div>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -77,13 +77,51 @@ export class ZenRadiusDoc {
     { name: '--zen-radius-full', kind: 'CSS Token', type: 'length', defaultValue: '9999px', description: 'انحنای کامل دایره‌ای و کپسولی' }
   ];
 
-  readonly snippet = `:root {
+  readonly snippets = {
+    angular: {
+      language: 'css',
+      code: `:root {
   --zen-radius-sm:   0.25rem;  /* 4px */
   --zen-radius-md:   0.5rem;   /* 8px */
   --zen-radius-lg:   0.75rem;  /* 12px */
   --zen-radius-xl:   1rem;     /* 16px */
   --zen-radius-2xl:  1.5rem;   /* 24px */
   --zen-radius-full: 9999px;
-}`;
+}`,
+    },
+    react: {
+      language: 'css',
+      code: `:root {
+  --zen-radius-sm:   0.25rem;  /* 4px */
+  --zen-radius-md:   0.5rem;   /* 8px */
+  --zen-radius-lg:   0.75rem;  /* 12px */
+  --zen-radius-xl:   1rem;     /* 16px */
+  --zen-radius-2xl:  1.5rem;   /* 24px */
+  --zen-radius-full: 9999px;
+}`,
+    },
+    vue: {
+      language: 'css',
+      code: `:root {
+  --zen-radius-sm:   0.25rem;  /* 4px */
+  --zen-radius-md:   0.5rem;   /* 8px */
+  --zen-radius-lg:   0.75rem;  /* 12px */
+  --zen-radius-xl:   1rem;     /* 16px */
+  --zen-radius-2xl:  1.5rem;   /* 24px */
+  --zen-radius-full: 9999px;
+}`,
+    },
+    vanilla: {
+      language: 'css',
+      code: `:root {
+  --zen-radius-sm:   0.25rem;  /* 4px */
+  --zen-radius-md:   0.5rem;   /* 8px */
+  --zen-radius-lg:   0.75rem;  /* 12px */
+  --zen-radius-xl:   1rem;     /* 16px */
+  --zen-radius-2xl:  1.5rem;   /* 24px */
+  --zen-radius-full: 9999px;
+}`,
+    },
+  };
 }
 export default ZenRadiusDoc;

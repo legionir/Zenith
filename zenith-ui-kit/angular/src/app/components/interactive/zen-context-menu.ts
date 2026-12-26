@@ -31,7 +31,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال کاربردی</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -47,16 +47,6 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenContextMenuDoc {
   readonly lastCoords = signal('هنوز راست‌کلیک انجام نشده است');
 
-  readonly htmlExample = `<div zen-context-menu="openMenu">راست‌کلیک کنید</div>
-
-<script type="module">
-  import { ZenContextMenu } from '@zenith/ui-elements/directives/zen-context-menu';
-  const ctx = {
-    openMenu: ({ x, y }) => console.log('Right-clicked at:', x, y),
-  };
-  ZenContextMenu.apply(document.body, ctx);
-</script>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-context-menu', kind: 'Attribute', type: 'string (method key)', defaultValue: "''", description: 'نام متد درون آبجکت context که هنگام contextmenu فراخوانی می‌شود.' },
     { name: 'ZenContextMenu.apply(root, context)', kind: 'Method', type: '(root: HTMLElement, context: Record<string, unknown>) => void', defaultValue: '-', description: 'اتصال رویداد contextmenu و ارسال { originalEvent, x, y } به متد هدف.' },
@@ -66,4 +56,77 @@ export class ZenContextMenuDoc {
     event.preventDefault();
     this.lastCoords.set(`x=${event.clientX}, y=${event.clientY}`);
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<div zen-context-menu="openMenu">راست‌کلیک کنید</div>
+
+<script type="module">
+  import { ZenContextMenu } from '@zenith/ui-elements/directives/zen-context-menu';
+  const ctx = {
+    openMenu: ({ x, y }) => console.log('Right-clicked at:', x, y),
+  };
+  ZenContextMenu.apply(document.body, ctx);
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenContextMenu } from '@zenith/ui-elements/directives/zen-context-menu';
+
+export function ContextMenuExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    const ctx = {
+        openMenu: ({ x, y }) => console.log('Right-clicked at:', x, y),
+      };
+    ZenContextMenu.apply(rootRef.current, ctx);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <div zen-context-menu="openMenu">راست‌کلیک کنید</div>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenContextMenu } from '@zenith/ui-elements/directives/zen-context-menu';
+
+const root = ref<HTMLElement | null>(null);
+const ctx = {
+    openMenu: ({ x, y }) => console.log('Right-clicked at:', x, y),
+  };
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenContextMenu.apply(root.value, ctx);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <div zen-context-menu="openMenu">راست‌کلیک کنید</div>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<div zen-context-menu="openMenu">راست‌کلیک کنید</div>
+
+<script type="module">
+  import { ZenContextMenu } from '@zenith/ui-elements/directives/zen-context-menu';
+  const ctx = {
+    openMenu: ({ x, y }) => console.log('Right-clicked at:', x, y),
+  };
+  ZenContextMenu.apply(document.body, ctx);
+</script>`,
+    },
+  };
 }

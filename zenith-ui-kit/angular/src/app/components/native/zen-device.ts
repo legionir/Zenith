@@ -181,7 +181,7 @@ import { ZenDevice } from '@zenith/services';
       <!-- Live Demo Code documentation -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی ردگیر و پایش وضعیت دستگاه (TS)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
     </div>
@@ -208,41 +208,6 @@ export class ZenDeviceDoc implements OnInit, OnDestroy {
   private resizeListener: (() => void) | null = null;
   private onlineListener: (() => void) | null = null;
   private offlineListener: (() => void) | null = null;
-
-  tsExample = `
-import { ZenDevice } from '@zenith/services';
-
-// ۱. خواندن خواص ثابت دستگاه جاری
-console.log('Online status:', ZenDevice.isOnline);
-console.log('Mobile iOS?', ZenDevice.isIOS);
-console.log('Responsive direction:', ZenDevice.orientation);
-
-// ۲. پرس‌وجو از موقعیت مکانی بومی GPS
-async function retrieveCoords() {
-  try {
-    const coords = await ZenDevice.getLocation({ accuracy: 'high' });
-    console.log('GPS Coords:', coords.latitude, coords.longitude);
-  } catch (err) {
-    console.error('موقعیت دریافت نشد.', err);
-  }
-}
-
-// ۳. بیدار ساز امن نمایشگر (Wake Lock)
-async function lockScreenWake() {
-  await ZenDevice.requestWakeLock();
-  // جهت غیرفعال‌سازی:
-  // await ZenDevice.releaseWakeLock();
-}
-
-// ۴. پایشگر حرکت لرزشی و تکان دادن فیزیکی گوشی به همراه شتاب‌سنج
-const device = new ZenDevice();
-device.startShakeDetection({
-  threshold: 25,
-  onShake: () => {
-    console.log('دستگاه تکان داده شد!');
-  }
-});
-`;
 
   ngOnInit() {
     this.refreshStaticStates();
@@ -353,4 +318,147 @@ device.startShakeDetection({
       ZenDevice.releaseWakeLock();
     }
   }
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenDevice } from '@zenith/services';
+
+// ۱. خواندن خواص ثابت دستگاه جاری
+console.log('Online status:', ZenDevice.isOnline);
+console.log('Mobile iOS?', ZenDevice.isIOS);
+console.log('Responsive direction:', ZenDevice.orientation);
+
+// ۲. پرس‌وجو از موقعیت مکانی بومی GPS
+async function retrieveCoords() {
+  try {
+    const coords = await ZenDevice.getLocation({ accuracy: 'high' });
+    console.log('GPS Coords:', coords.latitude, coords.longitude);
+  } catch (err) {
+    console.error('موقعیت دریافت نشد.', err);
+  }
+}
+
+// ۳. بیدار ساز امن نمایشگر (Wake Lock)
+async function lockScreenWake() {
+  await ZenDevice.requestWakeLock();
+  // جهت غیرفعال‌سازی:
+  // await ZenDevice.releaseWakeLock();
+}
+
+// ۴. پایشگر حرکت لرزشی و تکان دادن فیزیکی گوشی به همراه شتاب‌سنج
+const device = new ZenDevice();
+device.startShakeDetection({
+  threshold: 25,
+  onShake: () => {
+    console.log('دستگاه تکان داده شد!');
+  }
+});`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenDevice } from '@zenith/services';
+
+// ۱. خواندن خواص ثابت دستگاه جاری
+console.log('Online status:', ZenDevice.isOnline);
+console.log('Mobile iOS?', ZenDevice.isIOS);
+console.log('Responsive direction:', ZenDevice.orientation);
+
+// ۲. پرس‌وجو از موقعیت مکانی بومی GPS
+async function retrieveCoords() {
+  try {
+    const coords = await ZenDevice.getLocation({ accuracy: 'high' });
+    console.log('GPS Coords:', coords.latitude, coords.longitude);
+  } catch (err) {
+    console.error('موقعیت دریافت نشد.', err);
+  }
+}
+
+// ۳. بیدار ساز امن نمایشگر (Wake Lock)
+async function lockScreenWake() {
+  await ZenDevice.requestWakeLock();
+  // جهت غیرفعال‌سازی:
+  // await ZenDevice.releaseWakeLock();
+}
+
+// ۴. پایشگر حرکت لرزشی و تکان دادن فیزیکی گوشی به همراه شتاب‌سنج
+const device = new ZenDevice();
+device.startShakeDetection({
+  threshold: 25,
+  onShake: () => {
+    console.log('دستگاه تکان داده شد!');
+  }
+});`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenDevice } from '@zenith/services';
+
+// ۱. خواندن خواص ثابت دستگاه جاری
+console.log('Online status:', ZenDevice.isOnline);
+console.log('Mobile iOS?', ZenDevice.isIOS);
+console.log('Responsive direction:', ZenDevice.orientation);
+
+// ۲. پرس‌وجو از موقعیت مکانی بومی GPS
+async function retrieveCoords() {
+  try {
+    const coords = await ZenDevice.getLocation({ accuracy: 'high' });
+    console.log('GPS Coords:', coords.latitude, coords.longitude);
+  } catch (err) {
+    console.error('موقعیت دریافت نشد.', err);
+  }
+}
+
+// ۳. بیدار ساز امن نمایشگر (Wake Lock)
+async function lockScreenWake() {
+  await ZenDevice.requestWakeLock();
+  // جهت غیرفعال‌سازی:
+  // await ZenDevice.releaseWakeLock();
+}
+
+// ۴. پایشگر حرکت لرزشی و تکان دادن فیزیکی گوشی به همراه شتاب‌سنج
+const device = new ZenDevice();
+device.startShakeDetection({
+  threshold: 25,
+  onShake: () => {
+    console.log('دستگاه تکان داده شد!');
+  }
+});`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenDevice } from '@zenith/services';
+
+// ۱. خواندن خواص ثابت دستگاه جاری
+console.log('Online status:', ZenDevice.isOnline);
+console.log('Mobile iOS?', ZenDevice.isIOS);
+console.log('Responsive direction:', ZenDevice.orientation);
+
+// ۲. پرس‌وجو از موقعیت مکانی بومی GPS
+async function retrieveCoords() {
+  try {
+    const coords = await ZenDevice.getLocation({ accuracy: 'high' });
+    console.log('GPS Coords:', coords.latitude, coords.longitude);
+  } catch (err) {
+    console.error('موقعیت دریافت نشد.', err);
+  }
+}
+
+// ۳. بیدار ساز امن نمایشگر (Wake Lock)
+async function lockScreenWake() {
+  await ZenDevice.requestWakeLock();
+  // جهت غیرفعال‌سازی:
+  // await ZenDevice.releaseWakeLock();
+}
+
+// ۴. پایشگر حرکت لرزشی و تکان دادن فیزیکی گوشی به همراه شتاب‌سنج
+const device = new ZenDevice();
+device.startShakeDetection({
+  threshold: 25,
+  onShake: () => {
+    console.log('دستگاه تکان داده شد!');
+  }
+});`,
+    },
+  };
 }

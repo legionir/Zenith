@@ -208,7 +208,7 @@ interface DisplayRecord {
       <!-- Live Demo Code documentation -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی نحوه کار با سنسور NFC (TS)</h3>
-        <zen-code-block language="typescript" [code]="tsExample"></zen-code-block>
+        <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -241,42 +241,6 @@ export class ZenNFCDoc implements OnDestroy {
   constructor() {
     this.isNFCSupported = isPlatformBrowser(this.platformId) && ZenNFC.isSupported();
   }
-
-  tsExample = `
-import { ZenNFC } from '@zenith/services';
-
-// ۱. بررسی قابلیت ارتباط میدان‌نزدیک (NFC) سخت‌افزاری
-if (ZenNFC.isSupported()) {
-  console.log('دستگاه جاری مجهز به ماژول NFC می‌باشد.');
-}
-
-// ۲. راه‌اندازی و پایش همیشگی تگ‌ها (NFC Scanning)
-async function startNFCScanner() {
-  try {
-    const tag = await ZenNFC.read();
-    console.log('تگ فیزیکی به دستگاه متصل شد!');
-    
-    for (const record of tag.records) {
-      console.log('نوع رکورد:', record.type);
-      console.log('محتوای داده:', record.data);
-    }
-  } catch (err) {
-    console.error('خطای دریافت یا اسکن تگ:', err);
-  }
-}
-
-// ۳. نوشتن مستقیم فید جدید روی تگ (NFC Writing)
-async function programTag() {
-  try {
-    await ZenNFC.write([
-      { type: 'url', data: 'https://zenith.dev/target-product-id' }
-    ]);
-    console.log('اطلاعات با موفقیت روی چیپست تگ فیزیکی رایت شد.');
-  } catch (err) {
-    console.error('موقعیت تگ اشتباه است یا دسترسی مسدود شد.', err);
-  }
-}
-`;
 
   addLog(text: string) {
     const now = new Date();
@@ -365,4 +329,151 @@ async function programTag() {
   ngOnDestroy() {
     this.isScanning = false;
   }
+
+  readonly tsSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { ZenNFC } from '@zenith/services';
+
+// ۱. بررسی قابلیت ارتباط میدان‌نزدیک (NFC) سخت‌افزاری
+if (ZenNFC.isSupported()) {
+  console.log('دستگاه جاری مجهز به ماژول NFC می‌باشد.');
+}
+
+// ۲. راه‌اندازی و پایش همیشگی تگ‌ها (NFC Scanning)
+async function startNFCScanner() {
+  try {
+    const tag = await ZenNFC.read();
+    console.log('تگ فیزیکی به دستگاه متصل شد!');
+    
+    for (const record of tag.records) {
+      console.log('نوع رکورد:', record.type);
+      console.log('محتوای داده:', record.data);
+    }
+  } catch (err) {
+    console.error('خطای دریافت یا اسکن تگ:', err);
+  }
+}
+
+// ۳. نوشتن مستقیم فید جدید روی تگ (NFC Writing)
+async function programTag() {
+  try {
+    await ZenNFC.write([
+      { type: 'url', data: 'https://zenith.dev/target-product-id' }
+    ]);
+    console.log('اطلاعات با موفقیت روی چیپست تگ فیزیکی رایت شد.');
+  } catch (err) {
+    console.error('موقعیت تگ اشتباه است یا دسترسی مسدود شد.', err);
+  }
+}`,
+    },
+    react: {
+      language: 'typescript',
+      code: `import { ZenNFC } from '@zenith/services';
+
+// ۱. بررسی قابلیت ارتباط میدان‌نزدیک (NFC) سخت‌افزاری
+if (ZenNFC.isSupported()) {
+  console.log('دستگاه جاری مجهز به ماژول NFC می‌باشد.');
+}
+
+// ۲. راه‌اندازی و پایش همیشگی تگ‌ها (NFC Scanning)
+async function startNFCScanner() {
+  try {
+    const tag = await ZenNFC.read();
+    console.log('تگ فیزیکی به دستگاه متصل شد!');
+    
+    for (const record of tag.records) {
+      console.log('نوع رکورد:', record.type);
+      console.log('محتوای داده:', record.data);
+    }
+  } catch (err) {
+    console.error('خطای دریافت یا اسکن تگ:', err);
+  }
+}
+
+// ۳. نوشتن مستقیم فید جدید روی تگ (NFC Writing)
+async function programTag() {
+  try {
+    await ZenNFC.write([
+      { type: 'url', data: 'https://zenith.dev/target-product-id' }
+    ]);
+    console.log('اطلاعات با موفقیت روی چیپست تگ فیزیکی رایت شد.');
+  } catch (err) {
+    console.error('موقعیت تگ اشتباه است یا دسترسی مسدود شد.', err);
+  }
+}`,
+    },
+    vue: {
+      language: 'typescript',
+      code: `import { ZenNFC } from '@zenith/services';
+
+// ۱. بررسی قابلیت ارتباط میدان‌نزدیک (NFC) سخت‌افزاری
+if (ZenNFC.isSupported()) {
+  console.log('دستگاه جاری مجهز به ماژول NFC می‌باشد.');
+}
+
+// ۲. راه‌اندازی و پایش همیشگی تگ‌ها (NFC Scanning)
+async function startNFCScanner() {
+  try {
+    const tag = await ZenNFC.read();
+    console.log('تگ فیزیکی به دستگاه متصل شد!');
+    
+    for (const record of tag.records) {
+      console.log('نوع رکورد:', record.type);
+      console.log('محتوای داده:', record.data);
+    }
+  } catch (err) {
+    console.error('خطای دریافت یا اسکن تگ:', err);
+  }
+}
+
+// ۳. نوشتن مستقیم فید جدید روی تگ (NFC Writing)
+async function programTag() {
+  try {
+    await ZenNFC.write([
+      { type: 'url', data: 'https://zenith.dev/target-product-id' }
+    ]);
+    console.log('اطلاعات با موفقیت روی چیپست تگ فیزیکی رایت شد.');
+  } catch (err) {
+    console.error('موقعیت تگ اشتباه است یا دسترسی مسدود شد.', err);
+  }
+}`,
+    },
+    vanilla: {
+      language: 'typescript',
+      code: `import { ZenNFC } from '@zenith/services';
+
+// ۱. بررسی قابلیت ارتباط میدان‌نزدیک (NFC) سخت‌افزاری
+if (ZenNFC.isSupported()) {
+  console.log('دستگاه جاری مجهز به ماژول NFC می‌باشد.');
+}
+
+// ۲. راه‌اندازی و پایش همیشگی تگ‌ها (NFC Scanning)
+async function startNFCScanner() {
+  try {
+    const tag = await ZenNFC.read();
+    console.log('تگ فیزیکی به دستگاه متصل شد!');
+    
+    for (const record of tag.records) {
+      console.log('نوع رکورد:', record.type);
+      console.log('محتوای داده:', record.data);
+    }
+  } catch (err) {
+    console.error('خطای دریافت یا اسکن تگ:', err);
+  }
+}
+
+// ۳. نوشتن مستقیم فید جدید روی تگ (NFC Writing)
+async function programTag() {
+  try {
+    await ZenNFC.write([
+      { type: 'url', data: 'https://zenith.dev/target-product-id' }
+    ]);
+    console.log('اطلاعات با موفقیت روی چیپست تگ فیزیکی رایت شد.');
+  } catch (err) {
+    console.error('موقعیت تگ اشتباه است یا دسترسی مسدود شد.', err);
+  }
+}`,
+    },
+  };
 }

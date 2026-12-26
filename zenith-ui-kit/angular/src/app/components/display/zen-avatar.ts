@@ -240,28 +240,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <div class="space-y-4 shadow-inner">
         <h2 class="text-lg font-semibold text-slate-100">نمونه کد استفاده شده (HTML Integration)</h2>
         
-        <zen-code-block language="html">
-&lt;!-- تصویر ساده پروفایل با سایز متوسط --&gt;
-&lt;zen-avatar 
-  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=256&amp;q=80"
-  name="زهرا اسدی"&gt;
-&lt;/zen-avatar&gt;
-
-&lt;!-- آواتار مربعی با حروف اختصاری اتوماتیک و وضعیت آنلاین بودن --&gt;
-&lt;zen-avatar 
-  name="آرش کشاورز" 
-  shape="square" 
-  size="lg" 
-  status="online"&gt;
-&lt;/zen-avatar&gt;
-
-&lt;!-- آواتار بزرگ بدون تصویر با رنگ پس‌زمینه زرد گندمی --&gt;
-&lt;zen-avatar 
-  name="سپهر راد" 
-  size="xl" 
-  fallback-color="bg-amber-600/30 text-amber-200 border border-amber-500/30"&gt;
-&lt;/zen-avatar&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenAvatarSnippets" />
       </div>
     </div>
   `
@@ -334,4 +313,93 @@ export class ZenAvatarDoc {
     const select = event.target as HTMLSelectElement;
     this.playStatus.set(select.value);
   }
+
+  readonly zenAvatarSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- تصویر ساده پروفایل با سایز متوسط -->
+<zen-avatar
+  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&q=80"
+  name="زهرا اسدی">
+</zen-avatar>
+
+<!-- آواتار مربعی با حروف اختصاری اتوماتیک و وضعیت آنلاین بودن -->
+<zen-avatar
+  name="آرش کشاورز"
+  shape="square"
+  size="lg"
+  status="online">
+</zen-avatar>
+
+<!-- آواتار بزرگ بدون تصویر با رنگ پس‌زمینه زرد گندمی -->
+<zen-avatar
+  name="سپهر راد"
+  size="xl"
+  fallback-color="bg-amber-600/30 text-amber-200 border border-amber-500/30">
+</zen-avatar>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenAvatar } from '@zenith/ui-react';
+
+export function AvatarExample() {
+  return (
+    <>
+      {/*  تصویر ساده پروفایل با سایز متوسط  */}
+      <ZenAvatar src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&q=80" name="زهرا اسدی" />
+      {/*  آواتار مربعی با حروف اختصاری اتوماتیک و وضعیت آنلاین بودن  */}
+      <ZenAvatar name="آرش کشاورز" shape="square" size="lg" status="online" />
+      {/*  آواتار بزرگ بدون تصویر با رنگ پس‌زمینه زرد گندمی  */}
+      <ZenAvatar name="سپهر راد" size="xl" fallback-color="bg-amber-600/30 text-amber-200 border border-amber-500/30" />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- تصویر ساده پروفایل با سایز متوسط -->
+<zen-avatar
+  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&q=80"
+  name="زهرا اسدی">
+</zen-avatar>
+
+<!-- آواتار مربعی با حروف اختصاری اتوماتیک و وضعیت آنلاین بودن -->
+<zen-avatar
+  name="آرش کشاورز"
+  shape="square"
+  size="lg"
+  status="online">
+</zen-avatar>
+
+<!-- آواتار بزرگ بدون تصویر با رنگ پس‌زمینه زرد گندمی -->
+<zen-avatar
+  name="سپهر راد"
+  size="xl"
+  fallback-color="bg-amber-600/30 text-amber-200 border border-amber-500/30">
+</zen-avatar>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- تصویر ساده پروفایل با سایز متوسط -->
+<zen-avatar
+  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&q=80"
+  name="زهرا اسدی">
+</zen-avatar>
+
+<!-- آواتار مربعی با حروف اختصاری اتوماتیک و وضعیت آنلاین بودن -->
+<zen-avatar
+  name="آرش کشاورز"
+  shape="square"
+  size="lg"
+  status="online">
+</zen-avatar>
+
+<!-- آواتار بزرگ بدون تصویر با رنگ پس‌زمینه زرد گندمی -->
+<zen-avatar
+  name="سپهر راد"
+  size="xl"
+  fallback-color="bg-amber-600/30 text-amber-200 border border-amber-500/30">
+</zen-avatar>`,
+    },
+  };
 }

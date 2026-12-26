@@ -83,7 +83,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 
       <div class="prose prose-invert prose-slate max-w-none">
         <h2 class="text-lg font-semibold text-slate-100 mb-4">مثال استفاده اعلانی همراه با زیرگروه‌ها (HTML)</h2>
-        <zen-code-block language="html" [code]="htmlSnippet"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <zen-doc-notes
@@ -95,10 +95,49 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   `
 })
 export class ZenBottomNavDoc {
-  readonly htmlSnippet = `<zen-bottom-nav>
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-bottom-nav>
   <zen-bottom-nav-item icon="home" label="خانه" href="/" active></zen-bottom-nav-item>
   <zen-bottom-nav-item icon="shopping_bag" label="فروشگاه" href="/shop"></zen-bottom-nav-item>
   <zen-bottom-nav-item icon="favorite" label="علاقه‌مندی" href="/wishlist" badge="3"></zen-bottom-nav-item>
   <zen-bottom-nav-item icon="person" label="پروفایل" href="/profile"></zen-bottom-nav-item>
-</zen-bottom-nav>`;
+</zen-bottom-nav>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenBottomNav, ZenBottomNavItem } from '@zenith/ui-react';
+
+export function BottomNavExample() {
+  return (
+    <ZenBottomNav>
+      <ZenBottomNavItem icon="home" label="خانه" href="/" active />
+      <ZenBottomNavItem icon="shopping_bag" label="فروشگاه" href="/shop" />
+      <ZenBottomNavItem icon="favorite" label="علاقه‌مندی" href="/wishlist" badge="3" />
+      <ZenBottomNavItem icon="person" label="پروفایل" href="/profile" />
+    </ZenBottomNav>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<zen-bottom-nav>
+  <zen-bottom-nav-item icon="home" label="خانه" href="/" active></zen-bottom-nav-item>
+  <zen-bottom-nav-item icon="shopping_bag" label="فروشگاه" href="/shop"></zen-bottom-nav-item>
+  <zen-bottom-nav-item icon="favorite" label="علاقه‌مندی" href="/wishlist" badge="3"></zen-bottom-nav-item>
+  <zen-bottom-nav-item icon="person" label="پروفایل" href="/profile"></zen-bottom-nav-item>
+</zen-bottom-nav>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-bottom-nav>
+  <zen-bottom-nav-item icon="home" label="خانه" href="/" active></zen-bottom-nav-item>
+  <zen-bottom-nav-item icon="shopping_bag" label="فروشگاه" href="/shop"></zen-bottom-nav-item>
+  <zen-bottom-nav-item icon="favorite" label="علاقه‌مندی" href="/wishlist" badge="3"></zen-bottom-nav-item>
+  <zen-bottom-nav-item icon="person" label="پروفایل" href="/profile"></zen-bottom-nav-item>
+</zen-bottom-nav>`,
+    },
+  };
 }

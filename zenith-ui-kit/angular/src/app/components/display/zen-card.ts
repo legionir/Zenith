@@ -75,29 +75,106 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <div class="space-y-4 shadow-inner">
         <h2 class="text-lg font-semibold text-slate-100">نحوه استفاده درون کد</h2>
         
-        <zen-code-block language="html">
-&lt;!-- نمونه کارت کامل با تمامی اسلات‌ها --&gt;
-&lt;zen-card&gt;
-  &lt;div slot="header"&gt;
-    &lt;span&gt;عنوان کارت جدید&lt;/span&gt;
-  &lt;/div&gt;
-  
-  &lt;div slot="content"&gt;
-    &lt;p&gt;محتوای داخلی کارت در اینجا قرار می‌گیرد.&lt;/p&gt;
-  &lt;/div&gt;
-  
-  &lt;div slot="footer"&gt;
-    &lt;button&gt;عملیات&lt;/button&gt;
-  &lt;/div&gt;
-&lt;/zen-card&gt;
-
-&lt;!-- نمونه کارت ساده بدون هدر/فوتر --&gt;
-&lt;zen-card&gt;
-  &lt;p&gt;محتوای متنی معمولی بدون اسلات بندی&lt;/p&gt;
-&lt;/zen-card&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenCardSnippets" />
       </div>
     </div>
   `
 })
-export class ZenCardDoc {}
+export class ZenCardDoc {
+
+  readonly zenCardSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- نمونه کارت کامل با تمامی اسلات‌ها -->
+<zen-card>
+  <div slot="header">
+    <span>عنوان کارت جدید</span>
+  </div>
+
+  <div slot="content">
+    <p>محتوای داخلی کارت در اینجا قرار می‌گیرد.</p>
+  </div>
+
+  <div slot="footer">
+    <button>عملیات</button>
+  </div>
+</zen-card>
+
+<!-- نمونه کارت ساده بدون هدر/فوتر -->
+<zen-card>
+  <p>محتوای متنی معمولی بدون اسلات بندی</p>
+</zen-card>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenCard } from '@zenith/ui-react';
+
+export function CardExample() {
+  return (
+    <>
+      {/*  نمونه کارت کامل با تمامی اسلات‌ها  */}
+      <ZenCard>
+        <div slot="header">
+          <span>عنوان کارت جدید</span>
+        </div>
+        <div slot="content">
+          <p>محتوای داخلی کارت در اینجا قرار می‌گیرد.</p>
+        </div>
+        <div slot="footer">
+          <button>عملیات</button>
+        </div>
+      </ZenCard>
+      {/*  نمونه کارت ساده بدون هدر/فوتر  */}
+      <ZenCard>
+        <p>محتوای متنی معمولی بدون اسلات بندی</p>
+      </ZenCard>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- نمونه کارت کامل با تمامی اسلات‌ها -->
+<zen-card>
+  <div slot="header">
+    <span>عنوان کارت جدید</span>
+  </div>
+
+  <div slot="content">
+    <p>محتوای داخلی کارت در اینجا قرار می‌گیرد.</p>
+  </div>
+
+  <div slot="footer">
+    <button>عملیات</button>
+  </div>
+</zen-card>
+
+<!-- نمونه کارت ساده بدون هدر/فوتر -->
+<zen-card>
+  <p>محتوای متنی معمولی بدون اسلات بندی</p>
+</zen-card>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- نمونه کارت کامل با تمامی اسلات‌ها -->
+<zen-card>
+  <div slot="header">
+    <span>عنوان کارت جدید</span>
+  </div>
+
+  <div slot="content">
+    <p>محتوای داخلی کارت در اینجا قرار می‌گیرد.</p>
+  </div>
+
+  <div slot="footer">
+    <button>عملیات</button>
+  </div>
+</zen-card>
+
+<!-- نمونه کارت ساده بدون هدر/فوتر -->
+<zen-card>
+  <p>محتوای متنی معمولی بدون اسلات بندی</p>
+</zen-card>`,
+    },
+  };
+}

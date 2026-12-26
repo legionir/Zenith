@@ -47,7 +47,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -63,17 +63,75 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenTruncateDoc {
   readonly lines = signal(2);
 
-  readonly htmlExample = `<p zen-truncate="2">
+  readonly apiRows: readonly ZenDocApiRow[] = [
+    { name: 'zen-truncate', kind: 'Attribute', type: 'number (string)', defaultValue: "'1'", description: 'تعداد خطوط مجاز پیش از کوتاه شدن متن.' },
+    { name: 'ZenTruncate.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'اعمال استایل‌های Line Clamp به تمام المان‌های [zen-truncate] درون root.' },
+  ];
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<p zen-truncate="2">
   متن بسیار طولانی که پس از دو خط با سه‌نقطه کوتاه می‌شود.
 </p>
 
 <script type="module">
   import { ZenTruncate } from '@zenith/ui-elements/directives/zen-truncate';
   ZenTruncate.apply(document.body);
-</script>`;
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenTruncate } from '@zenith/ui-elements/directives/zen-truncate';
 
-  readonly apiRows: readonly ZenDocApiRow[] = [
-    { name: 'zen-truncate', kind: 'Attribute', type: 'number (string)', defaultValue: "'1'", description: 'تعداد خطوط مجاز پیش از کوتاه شدن متن.' },
-    { name: 'ZenTruncate.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'اعمال استایل‌های Line Clamp به تمام المان‌های [zen-truncate] درون root.' },
-  ];
+export function TruncateExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenTruncate.apply(rootRef.current);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <p zen-truncate="2">متن بسیار طولانی که پس از دو خط با سه‌نقطه کوتاه می‌شود.</p>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenTruncate } from '@zenith/ui-elements/directives/zen-truncate';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenTruncate.apply(root.value);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <p zen-truncate="2">
+      متن بسیار طولانی که پس از دو خط با سه‌نقطه کوتاه می‌شود.
+    </p>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<p zen-truncate="2">
+  متن بسیار طولانی که پس از دو خط با سه‌نقطه کوتاه می‌شود.
+</p>
+
+<script type="module">
+  import { ZenTruncate } from '@zenith/ui-elements/directives/zen-truncate';
+  ZenTruncate.apply(document.body);
+</script>`,
+    },
+  };
 }

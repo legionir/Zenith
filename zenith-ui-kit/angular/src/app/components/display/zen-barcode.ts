@@ -161,16 +161,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <div class="space-y-4 shadow-inner">
         <h2 class="text-lg font-semibold text-slate-100">نحوه به کارگیری در HTML</h2>
         
-        <zen-code-block language="html">
-&lt;!-- به کارگیری بارکد محصول بر روی برچسب خرید --&gt;
-&lt;zen-barcode
-  value="6260195430030"
-  format="EAN13"
-  display-value="true"
-  width="2"
-  height="80"&gt;
-&lt;/zen-barcode&gt;
-        </zen-code-block>
+        <zen-code-block [snippets]="zenBarcodeSnippets" />
       </div>
     </div>
   `
@@ -226,4 +217,53 @@ export class ZenBarcodeDoc {
   toggleDisplayValue() {
     this.playDisplayValue.update(v => !v);
   }
+
+  readonly zenBarcodeSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- به کارگیری بارکد محصول بر روی برچسب خرید -->
+<zen-barcode
+  value="6260195430030"
+  format="EAN13"
+  display-value="true"
+  width="2"
+  height="80">
+</zen-barcode>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenBarcode } from '@zenith/ui-react';
+
+export function BarcodeExample() {
+  return (
+    <>
+      {/*  به کارگیری بارکد محصول بر روی برچسب خرید  */}
+      <ZenBarcode value="6260195430030" format="EAN13" display-value="true" width="2" height="80" />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- به کارگیری بارکد محصول بر روی برچسب خرید -->
+<zen-barcode
+  value="6260195430030"
+  format="EAN13"
+  display-value="true"
+  width="2"
+  height="80">
+</zen-barcode>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- به کارگیری بارکد محصول بر روی برچسب خرید -->
+<zen-barcode
+  value="6260195430030"
+  format="EAN13"
+  display-value="true"
+  width="2"
+  height="80">
+</zen-barcode>`,
+    },
+  };
 }

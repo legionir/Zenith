@@ -36,7 +36,7 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       <!-- Docs Code - HTML -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کارت اعلامی جاسازی واتر مارک PDF (HTML)</h3>
-        <zen-code-block language="html" [code]="htmlExample"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <!-- Attributes Table -->
@@ -116,8 +116,11 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
   `
 })
 export class ZenPdfViewerDoc {
-  htmlExample = `
-<!-- نمایشگر پی‌دی‌اف فوق‌العاده امن همراه با تولبار، زوم، پرینت و واترمارک سازمانی محرمانه متنی یا لوگویی -->
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<!-- نمایشگر پی‌دی‌اف فوق‌العاده امن همراه با تولبار، زوم، پرینت و واترمارک سازمانی محرمانه متنی یا لوگویی -->
 <zen-pdf-viewer
   src="/assets/documents/confidential-contract.pdf"
   height="750px"
@@ -129,6 +132,52 @@ export class ZenPdfViewerDoc {
   zen-watermark
   zen-watermark-text="قرارداد غیرقابل انتشار — زنیث ۲۰۲۶"
   zen-watermark-repeat="true">
-</zen-pdf-viewer>
-`;
+</zen-pdf-viewer>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenPdfViewer } from '@zenith/ui-react';
+
+export function PdfViewerExample() {
+  return (
+    <>
+      {/*  نمایشگر پی‌دی‌اف فوق‌العاده امن همراه با تولبار، زوم، پرینت و واترمارک سازمانی محرمانه متنی یا لوگویی  */}
+      <ZenPdfViewer src="/assets/documents/confidential-contract.pdf" height="750px" toolbar search zoom download print zen-watermark zen-watermark-text="قرارداد غیرقابل انتشار — زنیث ۲۰۲۶" zen-watermark-repeat="true" />
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<!-- نمایشگر پی‌دی‌اف فوق‌العاده امن همراه با تولبار، زوم، پرینت و واترمارک سازمانی محرمانه متنی یا لوگویی -->
+<zen-pdf-viewer
+  src="/assets/documents/confidential-contract.pdf"
+  height="750px"
+  toolbar
+  search
+  zoom
+  download
+  print
+  zen-watermark
+  zen-watermark-text="قرارداد غیرقابل انتشار — زنیث ۲۰۲۶"
+  zen-watermark-repeat="true">
+</zen-pdf-viewer>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<!-- نمایشگر پی‌دی‌اف فوق‌العاده امن همراه با تولبار، زوم، پرینت و واترمارک سازمانی محرمانه متنی یا لوگویی -->
+<zen-pdf-viewer
+  src="/assets/documents/confidential-contract.pdf"
+  height="750px"
+  toolbar
+  search
+  zoom
+  download
+  print
+  zen-watermark
+  zen-watermark-text="قرارداد غیرقابل انتشار — زنیث ۲۰۲۶"
+  zen-watermark-repeat="true">
+</zen-pdf-viewer>`,
+    },
+  };
 }

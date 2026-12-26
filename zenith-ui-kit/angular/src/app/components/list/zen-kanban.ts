@@ -45,7 +45,7 @@ export interface ZenKanbanElement extends HTMLElement {
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="codeExample"></zen-code-block>
+        <zen-code-block [snippets]="codeSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -61,23 +61,6 @@ export interface ZenKanbanElement extends HTMLElement {
 export class ZenKanbanDoc implements AfterViewInit {
   private readonly platformId = inject(PLATFORM_ID);
   readonly lastMove = signal('منتظر جابجایی کارت');
-
-  readonly codeExample = `<zen-kanban id="project-board" drag-enabled></zen-kanban>
-
-<script type="module">
-  const kanban = document.getElementById('project-board');
-  kanban.columns = [
-    { id: 'todo', title: 'باید انجام شود', color: 'gray' },
-    { id: 'doing', title: 'در حال انجام', color: 'blue' },
-    { id: 'done', title: 'انجام شد', color: 'green' }
-  ];
-  kanban.cards = [
-    { id: '1', title: 'طراحی صفحه اصلی', column: 'done', assignee: 'علی', priority: 'high' }
-  ];
-  kanban.addEventListener('zen-card-move', (e) => {
-    console.log(e.detail.cardId, e.detail.fromColumn, e.detail.toColumn);
-  });
-</script>`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'drag-enabled', kind: 'Attribute', type: 'boolean attribute', defaultValue: 'false', description: 'فعال‌سازی جابجایی کشیدنی کارت‌ها بین ستون‌ها.' },
@@ -114,4 +97,126 @@ export class ZenKanbanDoc implements AfterViewInit {
       }
     }, 100);
   }
+
+  readonly codeSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, afterNextRender, viewChild } from '@angular/core';
+
+interface ZenKanbanElement extends HTMLElement {
+  columns: Array<{ id: string; title: string; color?: string }>;
+  cards: Array<{ id: string; title: string; column: string; assignee?: string; priority?: string }>;
+}
+
+@Component({
+  selector: 'app-kanban-board',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: \`<zen-kanban #board id="project-board" drag-enabled></zen-kanban>\`,
+})
+export class KanbanBoardComponent {
+  private readonly board = viewChild.required<ElementRef<ZenKanbanElement>>('board');
+
+  constructor() {
+    afterNextRender(() => {
+      const el = this.board().nativeElement;
+      el.columns = [
+        { id: 'todo', title: 'باید انجام شود', color: 'gray' },
+        { id: 'doing', title: 'در حال انجام', color: 'blue' },
+        { id: 'done', title: 'انجام شد', color: 'green' }
+      ];
+      el.cards = [
+        { id: '1', title: 'طراحی صفحه اصلی', column: 'done', assignee: 'علی', priority: 'high' }
+      ];
+      el.addEventListener('zen-card-move', (event) => {
+        const detail = (event as CustomEvent<{ cardId: string; fromColumn: string; toColumn: string }>).detail;
+        console.log(detail.cardId, detail.fromColumn, detail.toColumn);
+      });
+    });
+  }
+}`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { ZenKanban } from '@zenith/ui-react';
+
+const columns = [
+  { id: 'todo', title: 'باید انجام شود', color: 'gray' },
+  { id: 'doing', title: 'در حال انجام', color: 'blue' },
+  { id: 'done', title: 'انجام شد', color: 'green' }
+];
+
+const cards = [
+  { id: '1', title: 'طراحی صفحه اصلی', column: 'done', assignee: 'علی', priority: 'high' }
+];
+
+export function KanbanBoardExample() {
+  return (
+    <ZenKanban
+      id="project-board"
+      dragEnabled
+      columns={columns}
+      cards={cards}
+      onZenCardMove={(event) => {
+        const detail = (event as CustomEvent<{ cardId: string; fromColumn: string; toColumn: string }>).detail;
+        console.log(detail.cardId, detail.fromColumn, detail.toColumn);
+      }}
+    />
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+
+interface ZenKanbanElement extends HTMLElement {
+  columns: Array<{ id: string; title: string; color?: string }>;
+  cards: Array<{ id: string; title: string; column: string; assignee?: string; priority?: string }>;
+}
+
+const board = ref<ZenKanbanElement | null>(null);
+
+onMounted(() => {
+  if (!board.value) return;
+  board.value.columns = [
+    { id: 'todo', title: 'باید انجام شود', color: 'gray' },
+    { id: 'doing', title: 'در حال انجام', color: 'blue' },
+    { id: 'done', title: 'انجام شد', color: 'green' }
+  ];
+  board.value.cards = [
+    { id: '1', title: 'طراحی صفحه اصلی', column: 'done', assignee: 'علی', priority: 'high' }
+  ];
+});
+
+function onCardMove(event: Event) {
+  const detail = (event as CustomEvent<{ cardId: string; fromColumn: string; toColumn: string }>).detail;
+  console.log(detail.cardId, detail.fromColumn, detail.toColumn);
+}
+</script>
+
+<template>
+  <zen-kanban ref="board" id="project-board" drag-enabled @zen-card-move="onCardMove"></zen-kanban>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-kanban id="project-board" drag-enabled></zen-kanban>
+
+<script type="module">
+  const kanban = document.getElementById('project-board');
+  kanban.columns = [
+    { id: 'todo', title: 'باید انجام شود', color: 'gray' },
+    { id: 'doing', title: 'در حال انجام', color: 'blue' },
+    { id: 'done', title: 'انجام شد', color: 'green' }
+  ];
+  kanban.cards = [
+    { id: '1', title: 'طراحی صفحه اصلی', column: 'done', assignee: 'علی', priority: 'high' }
+  ];
+  kanban.addEventListener('zen-card-move', (e) => {
+    console.log(e.detail.cardId, e.detail.fromColumn, e.detail.toColumn);
+  });
+</script>`,
+    },
+  };
 }

@@ -29,7 +29,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="codeExample"></zen-code-block>
+        <zen-code-block [snippets]="codeSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -48,20 +48,6 @@ export class ZenInfiniteScrollDoc implements AfterViewInit {
   readonly maxPages = 4;
   private page = 0;
   private loading = false;
-
-  readonly codeExample = `<zen-list id="products-list"></zen-list>
-<zen-infinite-scroll id="products-scroll" threshold="20%">
-  <div slot="loading">در حال لود...</div>
-</zen-infinite-scroll>
-
-<script type="module">
-  const scroller = document.getElementById('products-scroll');
-  scroller.addEventListener('zen-infinite', async () => {
-    const hasMore = await fetchNextPage();
-    if (!hasMore) scroller.complete();
-    else scroller.reset();
-  });
-</script>`;
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'threshold', kind: 'Attribute', type: 'string (CSS length/%)', defaultValue: "'10%'", description: 'حاشیه rootMargin پیش از رسیدن به انتهای کانتینر جهت آغاز لود.' },
@@ -105,4 +91,124 @@ export class ZenInfiniteScrollDoc implements AfterViewInit {
       loadMore();
     }
   }
+
+  readonly codeSnippets = {
+    angular: {
+      language: 'typescript',
+      code: `import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, afterNextRender, viewChild } from '@angular/core';
+
+interface ZenInfiniteScrollElement extends HTMLElement {
+  complete(): void;
+  reset(): void;
+}
+
+@Component({
+  selector: 'app-products-list',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: \`
+    <zen-list id="products-list"></zen-list>
+    <zen-infinite-scroll #scroller id="products-scroll" threshold="20%">
+      <div slot="loading">در حال لود...</div>
+    </zen-infinite-scroll>
+  \`,
+})
+export class ProductsListComponent {
+  private readonly scroller = viewChild.required<ElementRef<ZenInfiniteScrollElement>>('scroller');
+
+  constructor() {
+    afterNextRender(() => {
+      const el = this.scroller().nativeElement;
+      el.addEventListener('zen-infinite', async () => {
+        const hasMore = await fetchNextPage();
+        if (!hasMore) el.complete();
+        else el.reset();
+      });
+    });
+  }
+}`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenInfiniteScroll, ZenList } from '@zenith/ui-react';
+
+interface ZenInfiniteScrollElement extends HTMLElement {
+  complete(): void;
+  reset(): void;
+}
+
+export function ProductsListExample() {
+  const scrollerRef = useRef<ZenInfiniteScrollElement>(null);
+
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+
+    const onInfinite = async () => {
+      const hasMore = await fetchNextPage();
+      if (!hasMore) scroller.complete();
+      else scroller.reset();
+    };
+    scroller.addEventListener('zen-infinite', onInfinite);
+    return () => scroller.removeEventListener('zen-infinite', onInfinite);
+  }, []);
+
+  return (
+    <>
+      <ZenList id="products-list" />
+      <ZenInfiniteScroll ref={scrollerRef} id="products-scroll" threshold="20%">
+        <div slot="loading">در حال لود...</div>
+      </ZenInfiniteScroll>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue';
+
+interface ZenInfiniteScrollElement extends HTMLElement {
+  complete(): void;
+  reset(): void;
+}
+
+const scroller = ref<ZenInfiniteScrollElement | null>(null);
+
+async function onInfinite() {
+  if (!scroller.value) return;
+  const hasMore = await fetchNextPage();
+  if (!hasMore) scroller.value.complete();
+  else scroller.value.reset();
+}
+
+onMounted(() => scroller.value?.addEventListener('zen-infinite', onInfinite));
+onUnmounted(() => scroller.value?.removeEventListener('zen-infinite', onInfinite));
+</script>
+
+<template>
+  <zen-list id="products-list"></zen-list>
+  <zen-infinite-scroll ref="scroller" id="products-scroll" threshold="20%">
+    <div slot="loading">در حال لود...</div>
+  </zen-infinite-scroll>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-list id="products-list"></zen-list>
+<zen-infinite-scroll id="products-scroll" threshold="20%">
+  <div slot="loading">در حال لود...</div>
+</zen-infinite-scroll>
+
+<script type="module">
+  const scroller = document.getElementById('products-scroll');
+  scroller.addEventListener('zen-infinite', async () => {
+    const hasMore = await fetchNextPage();
+    if (!hasMore) scroller.complete();
+    else scroller.reset();
+  });
+</script>`,
+    },
+  };
 }

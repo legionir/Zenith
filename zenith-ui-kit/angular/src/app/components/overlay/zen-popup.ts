@@ -59,7 +59,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
       <!-- Docs Code -->
       <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
         <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه تگ اچ‌تی‌ام‌ال</h3>
-        <zen-code-block language="html" [code]="htmlExample"></zen-code-block>
+        <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <!-- API Attributes -->
@@ -101,30 +101,6 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 export class ZenPopupDoc {
   copiedCode = '';
 
-  htmlExample = `
-<zen-popup id="promo-popup" close-on-backdrop width="360px">
-  <div class="p-6 text-center">
-    <span class="material-icons text-indigo-500 text-4xl">gift</span>
-    <h2 class="text-xl font-bold mt-3">کد تخفیف ویژه!</h2>
-    <p class="text-slate-400 mt-2 text-sm">با کد <strong>ZEN20</strong> ۲۰٪ تخفیف بگیرید</p>
-    
-    <button class="mt-4 w-full py-2 bg-indigo-600 text-white rounded-xl"
-            zen-action="copy" data-text="ZEN20">
-      کپی کد تخفیف
-    </button>
-    <button zen-action="modal-close" class="mt-2 text-sm text-slate-500">نه ممنون</button>
-  </div>
-</zen-popup>
-
-<script>
-// نمایش پاپ آپ
-document.getElementById('promo-popup').show();
-
-// بستن پاپ آپ
-document.getElementById('promo-popup').close();
-</script>
-`;
-
   openPopup() {
     const popup = document.getElementById('doc-promo-popup') as unknown as { show: () => void };
     if (popup) {
@@ -141,4 +117,123 @@ document.getElementById('promo-popup').close();
       }, 3500);
     }
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<zen-popup id="promo-popup" close-on-backdrop width="360px">
+  <div class="p-6 text-center">
+    <span class="material-icons text-indigo-500 text-4xl">gift</span>
+    <h2 class="text-xl font-bold mt-3">کد تخفیف ویژه!</h2>
+    <p class="text-slate-400 mt-2 text-sm">با کد <strong>ZEN20</strong> ۲۰٪ تخفیف بگیرید</p>
+
+    <button class="mt-4 w-full py-2 bg-indigo-600 text-white rounded-xl"
+            zen-action="copy" data-text="ZEN20">
+      کپی کد تخفیف
+    </button>
+    <button zen-action="modal-close" class="mt-2 text-sm text-slate-500">نه ممنون</button>
+  </div>
+</zen-popup>
+
+<script type="module">
+  const popup = document.getElementById('promo-popup');
+
+  // نمایش
+  popup.show();
+
+  // بستن
+  popup.close();
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useRef } from 'react';
+import { ZenButton, ZenPopup } from '@zenith/ui-react';
+
+type PopupElement = HTMLElement & { show(): void; close(): void };
+
+export function PromoPopupExample() {
+  const popupRef = useRef<PopupElement>(null);
+
+  return (
+    <>
+      <ZenButton variant="primary" onClick={() => popupRef.current?.show()}>
+        نمایش کد تخفیف
+      </ZenButton>
+      <ZenPopup ref={popupRef} id="promo-popup" close-on-backdrop width="360px">
+        <div className="p-6 text-center">
+          <span className="material-icons text-indigo-500 text-4xl">gift</span>
+          <h2 className="text-xl font-bold mt-3">کد تخفیف ویژه!</h2>
+          <p className="text-slate-400 mt-2 text-sm">
+            با کد <strong>ZEN20</strong> ۲۰٪ تخفیف بگیرید
+          </p>
+
+          <button
+            className="mt-4 w-full py-2 bg-indigo-600 text-white rounded-xl"
+            zen-action="copy"
+            data-text="ZEN20"
+          >
+            کپی کد تخفیف
+          </button>
+          <button zen-action="modal-close" className="mt-2 text-sm text-slate-500">
+            نه ممنون
+          </button>
+        </div>
+      </ZenPopup>
+    </>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { ref } from 'vue';
+
+type PopupElement = HTMLElement & { show(): void; close(): void };
+const popup = ref<PopupElement | null>(null);
+</script>
+
+<template>
+  <zen-button variant="primary" @click="popup?.show()">نمایش کد تخفیف</zen-button>
+  <zen-popup ref="popup" id="promo-popup" close-on-backdrop width="360px">
+    <div class="p-6 text-center">
+      <span class="material-icons text-indigo-500 text-4xl">gift</span>
+      <h2 class="text-xl font-bold mt-3">کد تخفیف ویژه!</h2>
+      <p class="text-slate-400 mt-2 text-sm">با کد <strong>ZEN20</strong> ۲۰٪ تخفیف بگیرید</p>
+
+      <button class="mt-4 w-full py-2 bg-indigo-600 text-white rounded-xl" zen-action="copy" data-text="ZEN20">
+        کپی کد تخفیف
+      </button>
+      <button zen-action="modal-close" class="mt-2 text-sm text-slate-500">نه ممنون</button>
+    </div>
+  </zen-popup>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<zen-popup id="promo-popup" close-on-backdrop width="360px">
+  <div class="p-6 text-center">
+    <span class="material-icons text-indigo-500 text-4xl">gift</span>
+    <h2 class="text-xl font-bold mt-3">کد تخفیف ویژه!</h2>
+    <p class="text-slate-400 mt-2 text-sm">با کد <strong>ZEN20</strong> ۲۰٪ تخفیف بگیرید</p>
+
+    <button class="mt-4 w-full py-2 bg-indigo-600 text-white rounded-xl"
+            zen-action="copy" data-text="ZEN20">
+      کپی کد تخفیف
+    </button>
+    <button zen-action="modal-close" class="mt-2 text-sm text-slate-500">نه ممنون</button>
+  </div>
+</zen-popup>
+
+<script type="module">
+  const popup = document.getElementById('promo-popup');
+
+  // نمایش
+  popup.show();
+
+  // بستن
+  popup.close();
+</script>`,
+    },
+  };
 }

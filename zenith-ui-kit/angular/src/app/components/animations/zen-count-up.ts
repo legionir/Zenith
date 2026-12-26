@@ -33,7 +33,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">مثال استفاده</h2>
-        <zen-code-block language="html" [code]="htmlExample" />
+        <zen-code-block [snippets]="htmlSnippets" />
       </section>
 
       <zen-doc-api-table [rows]="apiRows" />
@@ -49,13 +49,6 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 export class ZenCountUpDoc {
   readonly currentCount = signal(1250);
 
-  readonly htmlExample = `<span zen-count-up="1500" data-zen-duration="2000">0</span>
-
-<script type="module">
-  import { ZenCountUp } from '@zenith/ui-elements/directives/zen-count-up';
-  ZenCountUp.apply(document.body);
-</script>`;
-
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-count-up', kind: 'Attribute', type: 'string (integer)', defaultValue: "'0'", description: 'عدد مقصد که شمارش باید به آن برسد.' },
     { name: 'data-zen-duration', kind: 'Attribute', type: 'string (ms)', defaultValue: "'2000'", description: 'مدت زمان کامل شدن شمارش به میلی‌ثانیه.' },
@@ -65,4 +58,65 @@ export class ZenCountUpDoc {
   run(target: number): void {
     this.currentCount.set(target);
   }
+
+  readonly htmlSnippets = {
+    angular: {
+      language: 'html',
+      code: `<span zen-count-up="1500" data-zen-duration="2000">0</span>
+
+<script type="module">
+  import { ZenCountUp } from '@zenith/ui-elements/directives/zen-count-up';
+  ZenCountUp.apply(document.body);
+</script>`,
+    },
+    react: {
+      language: 'tsx',
+      code: `import { useEffect, useRef } from 'react';
+import { ZenCountUp } from '@zenith/ui-elements/directives/zen-count-up';
+
+export function CountUpExample() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    ZenCountUp.apply(rootRef.current);
+  }, []);
+
+  return (
+    <div ref={rootRef}>
+      <span zen-count-up="1500" data-zen-duration="2000">0</span>
+    </div>
+  );
+}`,
+    },
+    vue: {
+      language: 'vue',
+      code: `<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { ZenCountUp } from '@zenith/ui-elements/directives/zen-count-up';
+
+const root = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (!root.value) return;
+  ZenCountUp.apply(root.value);
+});
+</script>
+
+<template>
+  <div ref="root">
+    <span zen-count-up="1500" data-zen-duration="2000">0</span>
+  </div>
+</template>`,
+    },
+    vanilla: {
+      language: 'html',
+      code: `<span zen-count-up="1500" data-zen-duration="2000">0</span>
+
+<script type="module">
+  import { ZenCountUp } from '@zenith/ui-elements/directives/zen-count-up';
+  ZenCountUp.apply(document.body);
+</script>`,
+    },
+  };
 }
