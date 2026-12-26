@@ -4,7 +4,11 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "strict": true,
     "noImplicitOverride": true,
     "skipLibCheck": true,
@@ -12,9 +16,6 @@
     "noEmit": true,
     "baseUrl": ".",
     "paths": {
-      "@portal-docs/*": [
-        "src/portal/docs/*"
-      ],
       "@zenith-core/*": [
         "../../zenith-core/packages/*/dist/index"
       ],

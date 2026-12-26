@@ -25,11 +25,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -p tsconfig.json",
-    "dev": "vite",
-    "start": "vite",
     "build": "tsup --config tsup.config.ts",
-    "build:portal": "vite build",
-    "preview": "vite preview",
     "prepublishOnly": "npm run typecheck && npm run build"
   },
   "peerDependencies": {
@@ -78,14 +74,6 @@
     }
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.7.0",
-    "@tailwindcss/postcss": "^4.1.12",
-    "vite": "^6.4.6",
-    "tailwindcss": "^4.1.12",
-    "postcss": "^8.5.3",
-    "prismjs": "^1.30.0",
-    "jsbarcode": "^3.12.3",
-    "qrcode": "^1.5.4",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

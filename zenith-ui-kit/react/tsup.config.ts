@@ -1,8 +1,8 @@
 import { defineConfig } from 'tsup';
 
 /**
- * Library build for @zenith/ui-react (the Vite portal in src/portal and the
- * clinic demo in src/demos stay out of the published bundle).
+ * Library build for @zenith/ui-react (framework adapter, tags, hooks,
+ * provider and wrapper components on the shared @zenith/ui-elements core).
  *
  * - Only the kit entry (adapter/tags/hooks/provider/components) is built.
  * - react/react-dom and all @zenith/* packages stay external (peers).

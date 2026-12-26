@@ -4,7 +4,7 @@
 
 - `@zenith/ui-react`: `0.1.0`
 - `peerDependencies`: `@zenith/ui-elements@0.1.0`، پکیج‌های `zenith-core@^2.0.0-rc.1` و `react@>=18.0.0`
-- این کیت داخل مونوریپو به‌صورت **source-consumed** مصرف می‌شود (aliasهای workspace)، ولی برای npm خروجی library واقعی دارد (`dist-lib/` با `tsup`، فقط entry کیت — پورتال و demoها داخل بسته نیستند).
+- این کیت داخل مونوریپو به‌صورت **source-consumed** مصرف می‌شود (aliasهای workspace)، ولی برای npm خروجی library واقعی دارد (`dist-lib/` با `tsup`، فقط entry کیت). مستندات همهٔ حالت‌ها از جمله React در پورتال مستندات Angular ارائه می‌شود.
 
 ## شروع سریع
 
@@ -113,20 +113,8 @@ const ZenButton = ZenReactAdapter.createWrapper('zen-button', React);
 cd ../zenith-ui-kit && npm ci          # یک‌بار؛ workspace ریشه
 npm run typecheck:react                 # tsc -p react/tsconfig.json
 npm run test:react                      # vitest run (jsdom)
-npm run dev:react                       # پورتال React + دموها (Vite، پورت 5173)
-npm run build:portal:react              # build استاتیک پورتال (vite build)
 ```
 
-## پورتال و دموهای React
+## مستندات React
 
-اپ Vite جدا زیر `src/portal/` و `src/demos/` (داخل همین کیت، بدون تغییر در `angular/`):
-
-| مسیر | چیست |
-| :--- | :--- |
-| `src/portal/PortalApp.tsx` | پورتال: خانه (آمار + همهٔ تگ‌ها) و کاتالوگ زنده با جستجو/دسته‌بندی (نمونه‌های `CATALOG` از `src/portal/catalog.ts`) |
-| `src/portal/main.tsx` | entry — `<ZenithProvider>` + `<PortalApp>` |
-| `src/demos/clinic-desk/ClinicDeskDemo.tsx` | پورت React دمؤ `angular/demos/clinic-desk` (همان mock backend و قوانین کسب‌وکار؛ signals/DOM دستی → state) |
-| `src/demos/clinic-desk/mock-api.ts` | mock REST درون‌مرورگری `@zenith/mock` (دکترها، نوبت‌ها، اعتبارسنجی، stats) |
-| `src/demos/shared/dom.ts` | helperهای مشترک دموها (`api`، `esc`، `isoDate`، `faNumber`) — معادل `angular/demos/shared/dom.js` |
-
-اجرا: `npm run dev:react` از ریشهٔ workspace و باز کردن `http://127.0.0.1:5173/` — تب «دمو: سامانهٔ کلینیک» دمو را نشان می‌دهد. aliasهای `vite.config.ts` دقیقاً مثل `vitest.config.ts` هستند (`../shared/src` + `../../zenith-core/packages/*/dist`).
+پورتال React حذف شده است و تنها منبع مستندات زنیث، پورتال مستندات Angular است. در هر بلوک کد این پورتال، تب‌های Angular، React، Vue و Web Components نمونهٔ معادل همان بخش را نمایش می‌دهند.

@@ -55,9 +55,6 @@ jobs:
         run: |
           npm run typecheck:react
           npm run test:react
-      - name: Build React portal
-        working-directory: zenith-ui-kit
-        run: npm run build:portal:react
       - name: Build portal
         working-directory: zenith-ui-kit
         run: npm run build
