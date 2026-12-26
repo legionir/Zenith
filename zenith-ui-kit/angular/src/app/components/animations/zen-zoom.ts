@@ -70,14 +70,14 @@ export class ZenZoomDoc {
       code: `<img src="banner.webp" alt="بنر محصول" zen-zoom="1.1" />
 
 <script type="module">
-  import { ZenZoom } from '@zenith/ui-elements/directives/zen-zoom';
+  import { ZenZoom } from '@zenith/ui-elements';
   ZenZoom.apply(document.body);
 </script>`,
     },
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenZoom } from '@zenith/ui-elements/directives/zen-zoom';
+import { ZenZoom } from '@zenith/ui-elements';
 
 export function ZoomExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -98,7 +98,7 @@ export function ZoomExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenZoom } from '@zenith/ui-elements/directives/zen-zoom';
+import { ZenZoom } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -119,7 +119,7 @@ onMounted(() => {
       code: `<img src="banner.webp" alt="بنر محصول" zen-zoom="1.1" />
 
 <script type="module">
-  import { ZenZoom } from '@zenith/ui-elements/directives/zen-zoom';
+  import { ZenZoom } from '@zenith/ui-elements';
   ZenZoom.apply(document.body);
 </script>`,
     },

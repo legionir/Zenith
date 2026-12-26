@@ -13,15 +13,15 @@ interface ZenChartElement extends HTMLElement {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <div class="space-y-6 text-right" dir="rtl">
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2">نمودارهای پیشرفته (Chart)</h1>
-        <p class="text-slate-400">یک کامپوننت نمودار سبک، قدرتمند و صفر وابستگی با استفاده از گرافیک‌های برداری SVG. پشتیبانی از سه حالت خطی (Line)، ستونی/میله‌ای (Bar) و دایره‌ای/دوناتی (Pie/Donut) با سیستم‌های هوشمند تعاملی فارسی‌سازی‌شده.</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">نمودارهای پیشرفته (Chart)</h1>
+        <p class="text-slate-600 dark:text-slate-400">یک کامپوننت نمودار سبک، قدرتمند و صفر وابستگی با استفاده از گرافیک‌های برداری SVG. پشتیبانی از سه حالت خطی (Line)، ستونی/میله‌ای (Bar) و دایره‌ای/دوناتی (Pie/Donut) با سیستم‌های هوشمند تعاملی فارسی‌سازی‌شده.</p>
       </div>
 
       <!-- Live Demo: Line Chart -->
       <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6">
-        <h3 class="text-base font-semibold text-slate-200 mb-2 text-right">۱. نمودار خطی (Interactive Line Chart)</h3>
-        <p class="text-xs text-slate-400 mb-6 text-right">دارای شبکه راهنما، پشتیبانی از چند سری داده به صورت همزمان، خطوط مماس پاسخگو به هاور و کارت راهنمای هوشمند شناور.</p>
+        <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-2 text-right">۱. نمودار خطی (Interactive Line Chart)</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 mb-6 text-right">دارای شبکه راهنما، پشتیبانی از چند سری داده به صورت همزمان، خطوط مماس پاسخگو به هاور و کارت راهنمای هوشمند شناور.</p>
         
         <div class="w-full">
           <zen-chart 
@@ -37,8 +37,8 @@ interface ZenChartElement extends HTMLElement {
       <!-- Live Demo: Bar Chart -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
         <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6">
-          <h3 class="text-base font-semibold text-slate-200 mb-2 text-right">۲. نمودار ستونی انباشته (Stacked Bar Chart)</h3>
-          <p class="text-xs text-slate-400 mb-6 text-right">داده‌ها به صورت تجمیعی و لایه‌به‌لایه روی هم انباشته می‌شوند.</p>
+          <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-2 text-right">۲. نمودار ستونی انباشته (Stacked Bar Chart)</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mb-6 text-right">داده‌ها به صورت تجمیعی و لایه‌به‌لایه روی هم انباشته می‌شوند.</p>
           
           <div>
             <zen-chart 
@@ -53,8 +53,8 @@ interface ZenChartElement extends HTMLElement {
         </div>
 
         <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6">
-          <h3 class="text-base font-semibold text-slate-200 mb-2 text-right">۳. نمودار عقربه‌ای دونات (Pie / Donut Chart)</h3>
-          <p class="text-xs text-slate-400 mb-6 text-right">تقسیم‌بندی‌های دایره‌ای با امکان تنظیم ضخامت داخلی و هاله اطلاعات شناور.</p>
+          <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-2 text-right">۳. نمودار عقربه‌ای دونات (Pie / Donut Chart)</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mb-6 text-right">تقسیم‌بندی‌های دایره‌ای با امکان تنظیم ضخامت داخلی و هاله اطلاعات شناور.</p>
           
           <div>
             <zen-chart 
@@ -70,62 +70,62 @@ interface ZenChartElement extends HTMLElement {
       </div>
 
       <!-- Docs Code - HTML -->
-      <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
-        <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی نمودار (HTML)</h3>
+      <div class="prose dark:prose-invert prose-slate max-w-none mt-8 text-left">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 text-right mb-2 font-sans">پیاده‌سازی نمودار (HTML)</h3>
         <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
-      <div class="prose prose-invert prose-slate max-w-none mt-6 text-left">
-        <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">تزریق داده و پیکربندی قالب‌ها (TS/JS)</h3>
+      <div class="prose dark:prose-invert prose-slate max-w-none mt-6 text-left">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 text-right mb-2 font-sans">تزریق داده و پیکربندی قالب‌ها (TS/JS)</h3>
         <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <!-- Attributes Table -->
       <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 mt-6">
-        <h3 class="text-base font-semibold text-slate-250 mb-3 text-right">ویژگی‌ها و صفت‌ها (Attributes)</h3>
+        <h3 class="text-base font-semibold text-slate-700 dark:text-slate-300 mb-3 text-right">ویژگی‌ها و صفت‌ها (Attributes)</h3>
         
         <div class="overflow-x-auto text-sm" dir="rtl">
           <table class="w-full text-right border-collapse">
             <thead>
-              <tr class="border-b border-slate-200 dark:border-[#27272A] text-slate-400 text-xs">
+              <tr class="border-b border-slate-200 dark:border-[#27272A] text-slate-600 dark:text-slate-400 text-xs">
                 <th class="pb-2 font-semibold">صفت</th>
                 <th class="pb-2 font-semibold">توضیحات</th>
                 <th class="pb-2 font-semibold">مقدار پیش‌فرض</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-200 dark:divide-[#27272A] text-slate-300">
+            <tbody class="divide-y divide-slate-200 dark:divide-[#27272A] text-slate-700 dark:text-slate-300">
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">type</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">type</td>
                 <td class="py-2.5">نوع نمودار نمایشی: "line" | "bar" | "pie"</td>
                 <td class="py-2.5 text-xs">"line"</td>
               </tr>
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">height</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">height</td>
                 <td class="py-2.5">ارتفاع پیکسل‌های کادر نمودار بر اساس مقدار عددی خام.</td>
                 <td class="py-2.5 text-xs">"300"</td>
               </tr>
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">rtl</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">rtl</td>
                 <td class="py-2.5">زنجیره معکوس‌سازی ترتیب محور X بر مبنای جهت فارسی و عربی.</td>
                 <td class="py-2.5 text-xs">غیر فعال</td>
               </tr>
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">theme</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">theme</td>
                 <td class="py-2.5">پوسته رنگی متون و خطوط جدول: "auto" | "light" | "dark"</td>
                 <td class="py-2.5 text-xs">"auto"</td>
               </tr>
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">animate</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">animate</td>
                 <td class="py-2.5">فعال‌سازی افکت‌های انیمیشن رسم خط یا ساخت ستون‌ها در تاشوی اولیه.</td>
                 <td class="py-2.5 text-xs">غیر فعال</td>
               </tr>
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">stacked</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">stacked</td>
                 <td class="py-2.5">در نمودار میله‌ای بار، ستون‌ها را به جای هم‌ردیف روی همدیگر سوار می‌کند.</td>
                 <td class="py-2.5 text-xs">غیر فعال</td>
               </tr>
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">donut</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">donut</td>
                 <td class="py-2.5">آیا لایه وسط دایره پاکسازی شود و ظاهر توری دوناتی به خود بگیرد.</td>
                 <td class="py-2.5 text-xs">غیر فعال</td>
               </tr>

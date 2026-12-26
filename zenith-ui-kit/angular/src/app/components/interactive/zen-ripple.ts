@@ -62,14 +62,14 @@ export class ZenRippleDoc {
 </button>
 
 <script type="module">
-  import { ZenRipple } from '@zenith/ui-elements/directives/zen-ripple';
+  import { ZenRipple } from '@zenith/ui-elements';
   ZenRipple.apply(document.body);
 </script>`,
     },
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenRipple } from '@zenith/ui-elements/directives/zen-ripple';
+import { ZenRipple } from '@zenith/ui-elements';
 
 export function RippleExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -90,7 +90,7 @@ export function RippleExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenRipple } from '@zenith/ui-elements/directives/zen-ripple';
+import { ZenRipple } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -115,7 +115,7 @@ onMounted(() => {
 </button>
 
 <script type="module">
-  import { ZenRipple } from '@zenith/ui-elements/directives/zen-ripple';
+  import { ZenRipple } from '@zenith/ui-elements';
   ZenRipple.apply(document.body);
 </script>`,
     },

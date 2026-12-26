@@ -60,7 +60,7 @@ export class ZenLongPressDoc {
 </div>
 
 <script type="module">
-  import { ZenLongPress } from '@zenith/ui-elements/directives/zen-long-press';
+  import { ZenLongPress } from '@zenith/ui-elements';
   const cleanup = ZenLongPress.apply(document.body, {
     showMenu: () => console.log('Long press detected!'),
   });
@@ -69,7 +69,7 @@ export class ZenLongPressDoc {
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenLongPress } from '@zenith/ui-elements/directives/zen-long-press';
+import { ZenLongPress } from '@zenith/ui-elements';
 
 export function LongPressExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -93,7 +93,7 @@ export function LongPressExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
-import { ZenLongPress } from '@zenith/ui-elements/directives/zen-long-press';
+import { ZenLongPress } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 let cleanup: (() => void) | undefined;
@@ -123,7 +123,7 @@ onUnmounted(() => cleanup?.());
 </div>
 
 <script type="module">
-  import { ZenLongPress } from '@zenith/ui-elements/directives/zen-long-press';
+  import { ZenLongPress } from '@zenith/ui-elements';
   const cleanup = ZenLongPress.apply(document.body, {
     showMenu: () => console.log('Long press detected!'),
   });

@@ -63,7 +63,7 @@ export class ZenContextMenuDoc {
       code: `<div zen-context-menu="openMenu">راست‌کلیک کنید</div>
 
 <script type="module">
-  import { ZenContextMenu } from '@zenith/ui-elements/directives/zen-context-menu';
+  import { ZenContextMenu } from '@zenith/ui-elements';
   const ctx = {
     openMenu: ({ x, y }) => console.log('Right-clicked at:', x, y),
   };
@@ -73,7 +73,7 @@ export class ZenContextMenuDoc {
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenContextMenu } from '@zenith/ui-elements/directives/zen-context-menu';
+import { ZenContextMenu } from '@zenith/ui-elements';
 
 export function ContextMenuExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -97,7 +97,7 @@ export function ContextMenuExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenContextMenu } from '@zenith/ui-elements/directives/zen-context-menu';
+import { ZenContextMenu } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 const ctx = {
@@ -121,7 +121,7 @@ onMounted(() => {
       code: `<div zen-context-menu="openMenu">راست‌کلیک کنید</div>
 
 <script type="module">
-  import { ZenContextMenu } from '@zenith/ui-elements/directives/zen-context-menu';
+  import { ZenContextMenu } from '@zenith/ui-elements';
   const ctx = {
     openMenu: ({ x, y }) => console.log('Right-clicked at:', x, y),
   };

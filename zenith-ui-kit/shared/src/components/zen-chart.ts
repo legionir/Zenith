@@ -457,7 +457,7 @@ export class ZenChart extends ZenBaseElement {
             });
 
             this._tooltipEl.innerHTML = `
-              <div class="font-semibold font-sans border-b border-slate-800 pb-1 mb-1.5 text-slate-350" dir="rtl">${labelStr}</div>
+              <div class="font-semibold font-sans border-b border-slate-800 pb-1 mb-1.5 text-slate-300" dir="rtl">${labelStr}</div>
               <div class="space-y-0.5">${listHTML}</div>
             `;
 
@@ -521,7 +521,7 @@ export class ZenChart extends ZenBaseElement {
             });
 
             this._tooltipEl.innerHTML = `
-              <div class="font-semibold font-sans border-b border-slate-800 pb-1 mb-1.5 text-slate-350" dir="rtl">${labelStr}</div>
+              <div class="font-semibold font-sans border-b border-slate-800 pb-1 mb-1.5 text-slate-300" dir="rtl">${labelStr}</div>
               <div class="space-y-0.5">${listHTML}</div>
             `;
 
@@ -656,7 +656,7 @@ export class ZenChart extends ZenBaseElement {
         this._tooltipEl.innerHTML = `
           <div class="flex items-center gap-1.5 font-sans" dir="rtl">
             <span class="w-2 h-2 rounded-full" style="background-color: ${escapeHtml(slice.color)}"></span>
-            <span class="text-slate-350">${escapeHtml(slice.label)}</span>
+            <span class="text-slate-300">${escapeHtml(slice.label)}</span>
           </div>
           <div class="font-mono font-semibold text-slate-100 text-right mt-1" dir="rtl">
             <span>${escapeHtml(valueStr)}</span>

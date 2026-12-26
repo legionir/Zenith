@@ -18,9 +18,9 @@ interface DisplayRecord {
   template: `
     <div class="space-y-6 text-right" dir="rtl" id="zen-nfc-doc-container">
       <!-- Header -->
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2">ارتباط تگ سخت‌افزاری (ZenNFC)</h1>
-        <p class="text-slate-400">یک واسط یکپارچه و بهینه‌شده جهت تعامل فوری با تراشه‌ها و تگ‌های فیزیکی NFC به‌صورت دوطرفه (خواندن فرکانس رادیویی و نوشتن مستقیم داده). با پشتیبانی کامل از استانداردهای نوع متن، آدرس وب (URL)، و بسته‌های هوشمند JSON.</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">ارتباط تگ سخت‌افزاری (ZenNFC)</h1>
+        <p class="text-slate-600 dark:text-slate-400">یک واسط یکپارچه و بهینه‌شده جهت تعامل فوری با تراشه‌ها و تگ‌های فیزیکی NFC به‌صورت دوطرفه (خواندن فرکانس رادیویی و نوشتن مستقیم داده). با پشتیبانی کامل از استانداردهای نوع متن، آدرس وب (URL)، و بسته‌های هوشمند JSON.</p>
       </div>
 
       <!-- Playground Grid -->
@@ -30,23 +30,23 @@ interface DisplayRecord {
         <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="text-xs uppercase tracking-wider text-indigo-400 font-bold font-sans">اسکنر رادیویی تگ</span>
+              <span class="text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-bold font-sans">اسکنر رادیویی تگ</span>
               <div class="flex items-center gap-1.5 text-xs">
                 @if (isNFCSupported) {
                   <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span class="text-emerald-400 font-sans">سخت‌افزار مجهز</span>
+                  <span class="text-emerald-600 dark:text-emerald-400 font-sans">سخت‌افزار مجهز</span>
                 } @else {
                   <span class="inline-block w-2 h-2 rounded-full bg-amber-500"></span>
-                  <span class="text-amber-400 font-sans">حالت شبیه‌ساز فعال</span>
+                  <span class="text-amber-600 dark:text-amber-400 font-sans">حالت شبیه‌ساز فعال</span>
                 }
               </div>
             </div>
 
-            <h3 class="text-base font-semibold text-slate-200 mb-2">۱. پایش تعاملی و ردگیری تراشه (NFC Scanner)</h3>
-            <p class="text-xs text-slate-400 mb-6 font-sans">برنامه را در حالت گوش‌به‌زنگ قرار داده و تگ NFC خود را به پنل پشتی دستگاه نزدیک کنید تا داده‌های آن فوراً استخراج شوند.</p>
+            <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-2">۱. پایش تعاملی و ردگیری تراشه (NFC Scanner)</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mb-6 font-sans">برنامه را در حالت گوش‌به‌زنگ قرار داده و تگ NFC خود را به پنل پشتی دستگاه نزدیک کنید تا داده‌های آن فوراً استخراج شوند.</p>
 
             <!-- Holographic Radar Display -->
-            <div class="relative py-12 bg-slate-950 border border-slate-800/80 rounded-2xl flex flex-col items-center justify-center overflow-hidden mb-4 shadow-inner">
+            <div class="relative py-12 bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl flex flex-col items-center justify-center overflow-hidden mb-4 shadow-inner">
               
               <!-- Scanning effect -->
               @if (isScanning) {
@@ -62,7 +62,7 @@ interface DisplayRecord {
                 [class.animate-pulse]="isScanning"
                 [class.border-indigo-500]="isScanning"
                 [class.text-indigo-400]="isScanning"
-                class="relative w-20 h-20 rounded-2xl border border-slate-800 flex items-center justify-center bg-slate-900/60 z-10 transition-colors duration-300 shadow-md">
+                class="relative w-20 h-20 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-center bg-slate-50/60 dark:bg-slate-900/60 z-10 transition-colors duration-300 shadow-md">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
                   <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/>
@@ -73,10 +73,10 @@ interface DisplayRecord {
               <!-- Status text -->
               <div class="mt-4 text-center z-10 font-sans">
                 @if (isScanning) {
-                  <span class="text-xs text-indigo-400 font-bold block animate-pulse">در حال اسکن فرکانس رادیویی تگ...</span>
+                  <span class="text-xs text-indigo-600 dark:text-indigo-400 font-bold block animate-pulse">در حال اسکن فرکانس رادیویی تگ...</span>
                   <span class="text-[10px] text-slate-500 mt-1 block">تگ فیزیکی را نزدیک تراشه دریافت‌کننده موبایل بگیرید</span>
                 } @else {
-                  <span class="text-xs text-slate-400 block font-bold">اسکنر خاموش است</span>
+                  <span class="text-xs text-slate-600 dark:text-slate-400 block font-bold">اسکنر خاموش است</span>
                   <span class="text-[10px] text-slate-500 mt-1 block">آماده دریافت فرمان پایش مداوم فرکانس</span>
                 }
               </div>
@@ -84,11 +84,11 @@ interface DisplayRecord {
 
             <!-- Terminal Output / Read Logs -->
             @if (logs.length > 0) {
-              <div class="mt-4 bg-slate-950/70 border border-slate-800/80 rounded-xl p-3.5 font-mono text-[11px] text-slate-300 space-y-2 max-h-40 overflow-y-auto text-left" dir="ltr">
+              <div class="mt-4 bg-slate-50/70 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800/80 rounded-xl p-3.5 font-mono text-[11px] text-slate-700 dark:text-slate-300 space-y-2 max-h-40 overflow-y-auto text-left" dir="ltr">
                 @for (log of logs; track log) {
                   <div class="flex gap-2">
-                    <span class="text-indigo-400 font-bold">[{{ log.time }}]</span>
-                    <span class="text-slate-200">{{ log.text }}</span>
+                    <span class="text-indigo-600 dark:text-indigo-400 font-bold">[{{ log.time }}]</span>
+                    <span class="text-slate-800 dark:text-slate-200">{{ log.text }}</span>
                   </div>
                 }
               </div>
@@ -96,16 +96,16 @@ interface DisplayRecord {
 
             <!-- Decoded records block -->
             @if (decodedRecords.length > 0) {
-              <div class="mt-4 border border-emerald-950/20 bg-emerald-950/10 rounded-xl p-4 animate-fadeIn">
-                <h4 class="text-xs font-semibold text-emerald-400 mb-2 font-sans flex items-center gap-1.5">
+              <div class="mt-4 border border-emerald-950/20 bg-emerald-50/10 dark:bg-emerald-950/10 rounded-xl p-4 animate-fadeIn">
+                <h4 class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-2 font-sans flex items-center gap-1.5">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                   رکورد‌های استخراج شده از تگ:
                 </h4>
-                <div class="space-y-2 text-sm text-slate-200">
+                <div class="space-y-2 text-sm text-slate-800 dark:text-slate-200">
                   @for (rec of decodedRecords; track rec) {
-                    <div class="p-2.5 bg-slate-950/60 rounded-lg border border-slate-800 flex justify-between items-center font-sans">
-                      <span class="text-xs text-indigo-400 font-mono font-bold">{{ rec.type }}</span>
-                      <span class="text-xs font-bold text-slate-350 select-all font-mono">{{ rec.data }}</span>
+                    <div class="p-2.5 bg-slate-50/60 dark:bg-slate-950/60 rounded-lg border border-slate-200 dark:border-slate-800 flex justify-between items-center font-sans">
+                      <span class="text-xs text-indigo-600 dark:text-indigo-400 font-mono font-bold">{{ rec.type }}</span>
+                      <span class="text-xs font-bold text-slate-600 dark:text-slate-400 select-all font-mono">{{ rec.data }}</span>
                     </div>
                   }
                 </div>
@@ -126,7 +126,7 @@ interface DisplayRecord {
               <button
                 type="button"
                 (click)="stopNFCScan()"
-                class="flex-1 flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 py-2.5 px-4 rounded-xl text-xs font-semibold transition-all active:scale-95 font-sans">
+                class="flex-1 flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-800 dark:text-slate-200 py-2.5 px-4 rounded-xl text-xs font-semibold transition-all active:scale-95 font-sans">
                 خاموش کردن اسکنر
               </button>
             }
@@ -135,7 +135,7 @@ interface DisplayRecord {
               <button
                 type="button"
                 (click)="simulateNFCTagScan()"
-                class="bg-amber-600/10 hover:bg-amber-600/20 border border-amber-500/30 text-amber-300 py-2.5 px-4 rounded-xl text-xs font-bold transition-all active:scale-95 font-sans">
+                class="bg-amber-600/10 hover:bg-amber-600/20 border border-amber-500/30 text-amber-700 dark:text-amber-300 py-2.5 px-4 rounded-xl text-xs font-bold transition-all active:scale-95 font-sans">
                 شبیه‌سازی دریافت تگ
               </button>
             }
@@ -145,14 +145,14 @@ interface DisplayRecord {
         <!-- NFC Writer Column -->
         <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <span class="text-xs uppercase tracking-wider text-rose-400 font-bold font-sans">نویسنده هوشمند فرکانسی</span>
-            <h3 class="text-base font-semibold text-slate-200 mb-2 mt-4 text-right">۲. بارگذاری داده جدید روی تگ (NFC Writer)</h3>
-            <p class="text-xs text-slate-400 mb-6 font-sans">یک رکورد سفارشی انتخاب و پیکربندی کنید، سپس با تایید دکمه، داده را برای ذخیره به تراشه NFC ارسال کنید.</p>
+            <span class="text-xs uppercase tracking-wider text-rose-600 dark:text-rose-400 font-bold font-sans">نویسنده هوشمند فرکانسی</span>
+            <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-2 mt-4 text-right">۲. بارگذاری داده جدید روی تگ (NFC Writer)</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mb-6 font-sans">یک رکورد سفارشی انتخاب و پیکربندی کنید، سپس با تایید دکمه، داده را برای ذخیره به تراشه NFC ارسال کنید.</p>
 
             <!-- Input controller -->
             <div class="space-y-4 font-sans text-right">
               <div>
-                <span class="block text-xs font-bold text-slate-400 mb-1.5">نوع داده مورد نظر جهت ریختن در تگ:</span>
+                <span class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">نوع داده مورد نظر جهت ریختن در تگ:</span>
                 <div class="grid grid-cols-2 gap-2">
                   <button
                     type="button"
@@ -160,7 +160,7 @@ interface DisplayRecord {
                     [class.border-indigo-500]="selectedRecordType === 'url'"
                     [class.bg-indigo-600/10]="selectedRecordType === 'url'"
                     [class.text-indigo-400]="selectedRecordType === 'url'"
-                    class="py-2.5 border border-slate-800 hover:border-slate-700 text-slate-300 text-xs rounded-xl font-semibold transition-all">
+                    class="py-2.5 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-700 dark:text-slate-300 text-xs rounded-xl font-semibold transition-all">
                     آدرس وب (URL)
                   </button>
                   <button
@@ -169,20 +169,20 @@ interface DisplayRecord {
                     [class.border-indigo-500]="selectedRecordType === 'text'"
                     [class.bg-indigo-600/10]="selectedRecordType === 'text'"
                     [class.text-indigo-400]="selectedRecordType === 'text'"
-                    class="py-2.5 border border-slate-800 hover:border-slate-700 text-slate-300 text-xs rounded-xl font-semibold transition-all">
+                    class="py-2.5 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-700 dark:text-slate-300 text-xs rounded-xl font-semibold transition-all">
                     متن آزاد (Plain text)
                   </button>
                 </div>
               </div>
 
               <div>
-                <span class="block text-xs font-bold text-slate-400 mb-1.5">مقدار داده فیلد:</span>
+                <span class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">مقدار داده فیلد:</span>
                 <input 
                   type="text" 
                   [value]="recordPayload" 
                   (input)="updatePayload($event)" 
                   [placeholder]="selectedRecordType === 'url' ? 'https://example.com/id' : 'مثال: شناسه کاربری شماره ۲۴'"
-                  class="w-full text-left bg-slate-950 border border-slate-800 focus:border-indigo-500/50 rounded-xl px-4 py-2.5 text-xs text-slate-100 placeholder-slate-600 outline-none transition-colors font-mono"
+                  class="w-full text-left bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500/50 rounded-xl px-4 py-2.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-600 outline-none transition-colors font-mono"
                   dir="ltr" />
               </div>
             </div>
@@ -206,8 +206,8 @@ interface DisplayRecord {
       </div>
 
       <!-- Live Demo Code documentation -->
-      <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
-        <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی نحوه کار با سنسور NFC (TS)</h3>
+      <div class="prose dark:prose-invert prose-slate max-w-none mt-8 text-left">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 text-right mb-2 font-sans">پیاده‌سازی نحوه کار با سنسور NFC (TS)</h3>
         <zen-code-block [snippets]="tsSnippets" />
       </div>
 

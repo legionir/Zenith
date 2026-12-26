@@ -58,7 +58,7 @@ export class ZenDropDoc {
       code: `<div zen-drop="dropItem" class="kanban-column">ستون هدف</div>
 
 <script type="module">
-  import { ZenDrop } from '@zenith/ui-elements/directives/zen-drop';
+  import { ZenDrop } from '@zenith/ui-elements';
   const ctx = {
     dropItem: ({ droppedData }) => console.log('Received ID:', droppedData),
   };
@@ -68,7 +68,7 @@ export class ZenDropDoc {
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenDrop } from '@zenith/ui-elements/directives/zen-drop';
+import { ZenDrop } from '@zenith/ui-elements';
 
 export function DropExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -92,7 +92,7 @@ export function DropExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenDrop } from '@zenith/ui-elements/directives/zen-drop';
+import { ZenDrop } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 const ctx = {
@@ -116,7 +116,7 @@ onMounted(() => {
       code: `<div zen-drop="dropItem" class="kanban-column">ستون هدف</div>
 
 <script type="module">
-  import { ZenDrop } from '@zenith/ui-elements/directives/zen-drop';
+  import { ZenDrop } from '@zenith/ui-elements';
   const ctx = {
     dropItem: ({ droppedData }) => console.log('Received ID:', droppedData),
   };

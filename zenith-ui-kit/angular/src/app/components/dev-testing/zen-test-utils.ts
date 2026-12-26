@@ -17,9 +17,9 @@ interface TestResult {
   template: `
     <div class="space-y-6 text-right" dir="rtl">
       <!-- Header -->
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2 font-sans font-medium">ابزارهای تست (ZenTestUtils)</h1>
-        <p class="text-slate-400 font-sans">تسهیل نوشتن واحدهای آزمون و سناریوهای تستی برای اعتبارسنجی DOM، دسترسی‌پذیری عالی (A11y) و وضعیت سیگنال‌ها.</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2 font-sans font-medium">ابزارهای تست (ZenTestUtils)</h1>
+        <p class="text-slate-600 dark:text-slate-400 font-sans">تسهیل نوشتن واحدهای آزمون و سناریوهای تستی برای اعتبارسنجی DOM، دسترسی‌پذیری عالی (A11y) و وضعیت سیگنال‌ها.</p>
       </div>
 
       <!-- Main Layout -->
@@ -28,7 +28,7 @@ interface TestResult {
         <!-- Live Run Playground -->
         <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 space-y-6">
           <div class="flex items-center justify-between border-b border-slate-200/10 dark:border-[#27272A]/40 pb-3">
-            <h3 class="text-sm font-bold text-emerald-400 flex items-center gap-1.5">
+            <h3 class="text-sm font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
               <mat-icon class="text-sm">flaky</mat-icon>
               آزمون‌گر زنده مرورگر (In-Browser Test Runner)
             </h3>
@@ -40,14 +40,14 @@ interface TestResult {
             </button>
           </div>
 
-          <p class="text-xs text-slate-400 leading-relaxed">
-            کلیک روی دکمه فوق، کدهایی را به کمک متد <code class="text-pink-400 font-mono text-[11px]">ZenTestUtils.render()</code> رندر کرده و ادعاهای تستی را ارزیابی می‌کند:
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            کلیک روی دکمه فوق، کدهایی را به کمک متد <code class="text-pink-600 dark:text-pink-400 font-mono text-[11px]">ZenTestUtils.render()</code> رندر کرده و ادعاهای تستی را ارزیابی می‌کند:
           </p>
 
           <!-- Suite Results List -->
           <div class="space-y-3">
             @if (results().length === 0) {
-              <div class="text-center py-8 border border-dashed border-slate-800 rounded-xl text-slate-500 text-xs">
+              <div class="text-center py-8 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl text-slate-500 text-xs">
                 جهت ممیزی و ارزیابی ادعاهای تست، دکمه بالا را کلیک کنید.
               </div>
             } @else {
@@ -59,10 +59,10 @@ interface TestResult {
                     {{ res.success ? 'check_circle' : 'cancel' }}
                   </mat-icon>
                   <div class="space-y-1 flex-1">
-                    <p class="font-bold text-slate-200">{{ res.title }}</p>
-                    <p class="text-[11px] text-slate-400">نتیجه ادعا: {{ res.success ? 'عبور موفقیت‌آمیز (PASSED)' : 'شکست ادعا (FAILED)' }}</p>
+                    <p class="font-bold text-slate-800 dark:text-slate-200">{{ res.title }}</p>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-400">نتیجه ادعا: {{ res.success ? 'عبور موفقیت‌آمیز (PASSED)' : 'شکست ادعا (FAILED)' }}</p>
                     @if (res.error) {
-                      <pre class="bg-black/40 p-2 rounded text-[10px] text-rose-400 font-mono text-left overflow-x-auto mt-1" dir="ltr">{{ res.error }}</pre>
+                      <pre class="bg-black/40 p-2 rounded text-[10px] text-rose-600 dark:text-rose-400 font-mono text-left overflow-x-auto mt-1" dir="ltr">{{ res.error }}</pre>
                     }
                   </div>
                 </div>
@@ -74,12 +74,12 @@ interface TestResult {
         <!-- Documentation Details -->
         <div class="space-y-6">
           <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6">
-            <h3 class="text-sm font-bold text-slate-200 mb-4 flex items-center gap-1.5 border-b border-slate-200/10 dark:border-[#27272A]/40 pb-3">
-              <mat-icon class="text-sm text-indigo-400">code</mat-icon>
+            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-4 flex items-center gap-1.5 border-b border-slate-200/10 dark:border-[#27272A]/40 pb-3">
+              <mat-icon class="text-sm text-indigo-600 dark:text-indigo-400">code</mat-icon>
               مثال استفاده از ابزار تست Zenith
             </h3>
 
-            <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
               نمونه‌ای از نوشتن آزمون‌های واحد سبک برای دکمه‌ها و فرم‌ها بدون نیاز به راه‌اندازی‌های سنگین:
             </p>
 
@@ -87,17 +87,17 @@ interface TestResult {
           </div>
 
           <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6">
-            <h3 class="text-sm font-bold text-slate-200 mb-4 flex items-center gap-1.5 border-b border-slate-200/10 dark:border-[#27272A]/40 pb-3">
-              <mat-icon class="text-sm text-indigo-400">verified</mat-icon>
+            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-4 flex items-center gap-1.5 border-b border-slate-200/10 dark:border-[#27272A]/40 pb-3">
+              <mat-icon class="text-sm text-indigo-600 dark:text-indigo-400">verified</mat-icon>
               لیست کامل متدهای ادعا (Assertions)
             </h3>
 
-            <ul class="text-xs text-slate-400 space-y-2 leading-relaxed">
-              <li><code class="text-pink-400 font-mono">ZenTestUtils.render(html)</code>: رندرگیری ایمن در سند مجاز مجازی.</li>
-              <li><code class="text-pink-400 font-mono">ZenTestUtils.click(element)</code>: شبیه‌سازی کلیک واقعی با پشتیبانی کامل از Event propagation.</li>
-              <li><code class="text-pink-400 font-mono">ZenTestUtils.fill(element, val)</code>: تکمیل فیلدهای ورودی و تحریک رویدادهای input/change.</li>
-              <li><code class="text-pink-400 font-mono">ZenTestUtils.toBeAccessible(element)</code>: ادعای تضمین عدم وجود ارورهای دسترسی کدهای کاربر.</li>
-              <li><code class="text-pink-400 font-mono">ZenTestUtils.hasFiredEvent(el, name)</code>: رصد دریافت پیام یا ثبت رویداد مشخص.</li>
+            <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-2 leading-relaxed">
+              <li><code class="text-pink-600 dark:text-pink-400 font-mono">ZenTestUtils.render(html)</code>: رندرگیری ایمن در سند مجاز مجازی.</li>
+              <li><code class="text-pink-600 dark:text-pink-400 font-mono">ZenTestUtils.click(element)</code>: شبیه‌سازی کلیک واقعی با پشتیبانی کامل از Event propagation.</li>
+              <li><code class="text-pink-600 dark:text-pink-400 font-mono">ZenTestUtils.fill(element, val)</code>: تکمیل فیلدهای ورودی و تحریک رویدادهای input/change.</li>
+              <li><code class="text-pink-600 dark:text-pink-400 font-mono">ZenTestUtils.toBeAccessible(element)</code>: ادعای تضمین عدم وجود ارورهای دسترسی کدهای کاربر.</li>
+              <li><code class="text-pink-600 dark:text-pink-400 font-mono">ZenTestUtils.hasFiredEvent(el, name)</code>: رصد دریافت پیام یا ثبت رویداد مشخص.</li>
             </ul>
           </div>
         </div>

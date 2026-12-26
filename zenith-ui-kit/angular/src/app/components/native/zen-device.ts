@@ -8,9 +8,9 @@ import { ZenDevice } from '@zenith/services';
   imports: [ZenCodeBlock],
   template: `
     <div class="space-y-6 text-right" dir="rtl" id="zen-device-doc-container">
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2">اطلاعات دستگاه و سنسورها (ZenDevice)</h1>
-        <p class="text-slate-400">یک واسط کاربردی پیشرفته جهت ردگیری اطلاعات حیاتی سیستم‌عاملی و سخت‌افزاری کاربر؛ مانند ارائه‌ موقعیت جغرافیایی زنده، ردیاب وضعیت باتری، سرعت و نرخ ترافیک شبکه، سیستم بیدار نگهداشتن نمایشگر (Screen Wake Lock)، و ردیاب شتاب‌سنج تکان‌دادن فیزیکی دستگاه (Shake Detection).</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">اطلاعات دستگاه و سنسورها (ZenDevice)</h1>
+        <p class="text-slate-600 dark:text-slate-400">یک واسط کاربردی پیشرفته جهت ردگیری اطلاعات حیاتی سیستم‌عاملی و سخت‌افزاری کاربر؛ مانند ارائه‌ موقعیت جغرافیایی زنده، ردیاب وضعیت باتری، سرعت و نرخ ترافیک شبکه، سیستم بیدار نگهداشتن نمایشگر (Screen Wake Lock)، و ردیاب شتاب‌سنج تکان‌دادن فیزیکی دستگاه (Shake Detection).</p>
       </div>
 
       <!-- Live Dashboard Grid -->
@@ -19,40 +19,40 @@ import { ZenDevice } from '@zenith/services';
         <!-- Info Cards -->
         <div class="lg:col-span-2 space-y-6">
           <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6">
-            <h3 class="text-base font-semibold text-slate-200 mb-4 text-right">۱. مشخصات عمومی دستگاه جاری (Static Attributes)</h3>
+            <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-4 text-right">۱. مشخصات عمومی دستگاه جاری (Static Attributes)</h3>
             
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm font-sans" dir="rtl">
-              <div class="flex items-center justify-between p-3.5 bg-slate-950/40 rounded-xl border border-slate-800">
-                <span class="text-slate-400 font-sans">وضعیت اتصال به اینترنت:</span>
+              <div class="flex items-center justify-between p-3.5 bg-slate-50/40 dark:bg-slate-950/40 rounded-xl border border-slate-200 dark:border-slate-800">
+                <span class="text-slate-600 dark:text-slate-400 font-sans">وضعیت اتصال به اینترنت:</span>
                 <span class="font-bold flex items-center gap-1.5" [class.text-emerald-400]="isOnline" [class.text-rose-400]="!isOnline">
                   <span class="w-1.5 h-1.5 rounded-full" [class.bg-emerald-400]="isOnline" [class.bg-rose-400]="!isOnline"></span>
                   {{ isOnline ? 'متصل به شبکه' : 'آفلاین' }}
                 </span>
               </div>
 
-              <div class="flex items-center justify-between p-3.5 bg-slate-950/40 rounded-xl border border-slate-800">
-                <span class="text-slate-400 font-sans">جهت‌گیری نمایشگر:</span>
-                <span class="font-bold text-slate-200 font-sans">
+              <div class="flex items-center justify-between p-3.5 bg-slate-50/40 dark:bg-slate-950/40 rounded-xl border border-slate-200 dark:border-slate-800">
+                <span class="text-slate-600 dark:text-slate-400 font-sans">جهت‌گیری نمایشگر:</span>
+                <span class="font-bold text-slate-800 dark:text-slate-200 font-sans">
                   {{ orientation === 'portrait' ? 'عمودی (Portrait)' : 'افقی (Landscape)' }}
                 </span>
               </div>
 
-              <div class="flex items-center justify-between p-3.5 bg-slate-950/40 rounded-xl border border-slate-800">
-                <span class="text-slate-400 font-sans">سیستم‌عامل iOS:</span>
+              <div class="flex items-center justify-between p-3.5 bg-slate-50/40 dark:bg-slate-950/40 rounded-xl border border-slate-200 dark:border-slate-800">
+                <span class="text-slate-600 dark:text-slate-400 font-sans">سیستم‌عامل iOS:</span>
                 <span class="font-bold font-sans" [class.text-indigo-400]="isIOS" [class.text-slate-500]="!isIOS">
                   {{ isIOS ? 'بله' : 'خیر' }}
                 </span>
               </div>
 
-              <div class="flex items-center justify-between p-3.5 bg-slate-950/40 rounded-xl border border-slate-800">
-                <span class="text-slate-400 font-sans">سیستم‌عامل Android:</span>
+              <div class="flex items-center justify-between p-3.5 bg-slate-50/40 dark:bg-slate-950/40 rounded-xl border border-slate-200 dark:border-slate-800">
+                <span class="text-slate-600 dark:text-slate-400 font-sans">سیستم‌عامل Android:</span>
                 <span class="font-bold font-sans" [class.text-indigo-400]="isAndroid" [class.text-slate-500]="!isAndroid">
                   {{ isAndroid ? 'بله' : 'خیر' }}
                 </span>
               </div>
 
-              <div class="flex items-center justify-between p-3.5 bg-slate-950/40 rounded-xl border border-slate-800 sm:col-span-2">
-                <span class="text-slate-400 font-sans">نرم‌افزار به‌صورت PWA نصب شده؟</span>
+              <div class="flex items-center justify-between p-3.5 bg-slate-50/40 dark:bg-slate-950/40 rounded-xl border border-slate-200 dark:border-slate-800 sm:col-span-2">
+                <span class="text-slate-600 dark:text-slate-400 font-sans">نرم‌افزار به‌صورت PWA نصب شده؟</span>
                 <span class="font-bold font-sans" [class.text-emerald-400]="isPWA" [class.text-slate-400]="!isPWA">
                   {{ isPWA ? 'بله (Standalone)' : 'خیر (Browser Mode)' }}
                 </span>
@@ -65,15 +65,15 @@ import { ZenDevice } from '@zenith/services';
 
             <!-- Battery & Network -->
             <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 space-y-4">
-              <h3 class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2">سنسورهای سیستمی (Dynamic Inputs)</h3>
+              <h3 class="text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400 font-bold mb-2">سنسورهای سیستمی (Dynamic Inputs)</h3>
               
               <!-- Battery -->
               <div class="space-y-1">
-                <div class="flex justify-between text-xs text-slate-300 font-sans">
+                <div class="flex justify-between text-xs text-slate-700 dark:text-slate-300 font-sans">
                   <span>شارژ باتری دستگاه:</span>
                   <span class="font-mono font-bold">{{ batteryLevel || 'درحال خواندن...' }}</span>
                 </div>
-                <div class="w-full h-2 bg-slate-900 border border-slate-800 rounded-full overflow-hidden">
+                <div class="w-full h-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full overflow-hidden">
                   <div class="h-full bg-emerald-500 transition-all duration-500" [style.width]="batteryLevel"></div>
                 </div>
                 <div class="text-[10px] text-slate-500 leading-none">
@@ -82,26 +82,26 @@ import { ZenDevice } from '@zenith/services';
               </div>
 
               <!-- Network Speed -->
-              <div class="border-t border-[#27272A]/50 pt-3 space-y-1">
-                <div class="flex justify-between text-xs text-slate-300 font-sans">
+              <div class="border-t border-slate-200/50 dark:border-[#27272A]/50 pt-3 space-y-1">
+                <div class="flex justify-between text-xs text-slate-700 dark:text-slate-300 font-sans">
                   <span>نوع شبکه ارتباطی:</span>
-                  <span class="font-mono text-indigo-400 uppercase font-bold">{{ networkType }}</span>
+                  <span class="font-mono text-indigo-600 dark:text-indigo-400 uppercase font-bold">{{ networkType }}</span>
                 </div>
-                <div class="flex justify-between text-xs text-slate-300 font-sans">
+                <div class="flex justify-between text-xs text-slate-700 dark:text-slate-300 font-sans">
                   <span>تخمین پهنای باند دانلینک:</span>
-                  <span class="font-mono text-slate-200">{{ networkDownlink }} Mbps</span>
+                  <span class="font-mono text-slate-800 dark:text-slate-200">{{ networkDownlink }} Mbps</span>
                 </div>
               </div>
 
               <!-- Geolocation request -->
-              <div class="border-t border-[#27272A]/50 pt-3">
+              <div class="border-t border-slate-200/50 dark:border-[#27272A]/50 pt-3">
                 <button 
                   (click)="fetchLocation()" 
-                  class="w-full flex items-center justify-center gap-2 bg-indigo-600/10 hover:bg-indigo-600/20 border border-indigo-500/20 text-indigo-400 hover:text-indigo-300 py-1.5 rounded-xl font-medium text-xs transition-colors">
+                  class="w-full flex items-center justify-center gap-2 bg-indigo-600/10 hover:bg-indigo-600/20 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 py-1.5 rounded-xl font-medium text-xs transition-colors">
                   📍 به‌روزرسانی موقعیت GPS
                 </button>
                 @if (latLongString) {
-                  <div class="text-left font-mono text-[10px] text-slate-400 mt-2 text-center" dir="ltr">
+                  <div class="text-left font-mono text-[10px] text-slate-600 dark:text-slate-400 mt-2 text-center" dir="ltr">
                     {{ latLongString }}
                   </div>
                 }
@@ -111,15 +111,15 @@ import { ZenDevice } from '@zenith/services';
             <!-- Wake Lock -->
             <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 flex flex-col justify-between">
               <div>
-                <h3 class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2">جلوگیری از خاموشی صفحه (Wake Lock)</h3>
-                <p class="text-xs text-slate-400 leading-relaxed font-sans mb-4">برای زمان‌های مطالعه، اجرای ویدیو یا صفحات نقشه تعاملی که مایلید مانع قفل شدن و خاموشی خودکار صفحه نمایش شوید.</p>
+                <h3 class="text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400 font-bold mb-2">جلوگیری از خاموشی صفحه (Wake Lock)</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-sans mb-4">برای زمان‌های مطالعه، اجرای ویدیو یا صفحات نقشه تعاملی که مایلید مانع قفل شدن و خاموشی خودکار صفحه نمایش شوید.</p>
               </div>
 
               <div class="space-y-2">
                 @if (!wakeLocked) {
                   <button 
                     (click)="enableWakeLock()" 
-                    class="w-full bg-slate-900 border border-slate-800 hover:border-indigo-500/30 text-indigo-400 py-2.5 rounded-xl font-medium text-xs transition-colors">
+                    class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 py-2.5 rounded-xl font-medium text-xs transition-colors">
                     فعال کردن Wake Lock
                   </button>
                 } @else {
@@ -141,12 +141,12 @@ import { ZenDevice } from '@zenith/services';
         <!-- Shake Detector / Motion visualizer -->
         <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 flex flex-col justify-between text-center relative overflow-hidden">
           <div>
-            <h3 class="text-sm font-semibold text-slate-200 text-right mb-1">۲. سنسور تشخیص تکان دستگاه (Shake Detection)</h3>
-            <p class="text-xs text-slate-400 mb-6 text-right">با شبیه‌سازی تکان فیزیکی توسط دکمه زیر یا تکان دادن موبایل خود، رویداد را بسنجید.</p>
+            <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-200 text-right mb-1">۲. سنسور تشخیص تکان دستگاه (Shake Detection)</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mb-6 text-right">با شبیه‌سازی تکان فیزیکی توسط دکمه زیر یا تکان دادن موبایل خود، رویداد را بسنجید.</p>
             
             <div 
               [class.animate-shake]="shaking" 
-              class="w-28 h-28 mx-auto bg-slate-950 border border-slate-800 rounded-2xl flex flex-col items-center justify-center relative transition-transform shadow-inner mt-4">
+              class="w-28 h-28 mx-auto bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col items-center justify-center relative transition-transform shadow-inner mt-4">
               
               <!-- Sonar glowing circles on shake -->
               @if (shakeCount > 0) {
@@ -167,10 +167,10 @@ import { ZenDevice } from '@zenith/services';
           <div class="space-y-3 mt-6">
             <button 
               (click)="simulateShake()" 
-              class="w-full bg-amber-600/10 hover:bg-amber-600/25 border border-amber-500/30 text-amber-300 py-2.5 rounded-xl font-bold text-xs transition-colors active:scale-95">
+              class="w-full bg-amber-600/10 hover:bg-amber-600/25 border border-amber-500/30 text-amber-700 dark:text-amber-300 py-2.5 rounded-xl font-bold text-xs transition-colors active:scale-95">
               شبیه‌سازی تکان فیزیکی (Simulate)
             </button>
-            <p class="text-[10px] text-slate-400 font-sans leading-normal">
+            <p class="text-[10px] text-slate-600 dark:text-slate-400 font-sans leading-normal">
               {{ isShakeMonitoring ? 'در حال پایش سنسور شتاب‌سنج...' : 'سنسور شتاب‌سنج متصل نیست' }}
             </p>
           </div>
@@ -179,8 +179,8 @@ import { ZenDevice } from '@zenith/services';
       </div>
 
       <!-- Live Demo Code documentation -->
-      <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
-        <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی ردگیر و پایش وضعیت دستگاه (TS)</h3>
+      <div class="prose dark:prose-invert prose-slate max-w-none mt-8 text-left">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 text-right mb-2 font-sans">پیاده‌سازی ردگیر و پایش وضعیت دستگاه (TS)</h3>
         <zen-code-block [snippets]="tsSnippets" />
       </div>
 

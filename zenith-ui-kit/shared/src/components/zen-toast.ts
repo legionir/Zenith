@@ -156,7 +156,7 @@ export class ZenToast extends ZenBaseElement {
         bg: 'bg-white dark:bg-[#09090B]',
         border: 'border-emerald-500/30 dark:border-emerald-500/20',
         icon: 'check_circle',
-        text: 'text-emerald-650 dark:text-emerald-400',
+        text: 'text-emerald-600 dark:text-emerald-400',
         progress: 'bg-emerald-500'
       },
       error: {

@@ -21,9 +21,9 @@ interface SimulatedDevice {
   template: `
     <div class="space-y-6 text-right" dir="rtl" id="zen-bluetooth-doc-container">
       <!-- Header -->
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2">ارتباط بلوتوث کم‌مصرف (ZenBluetooth)</h1>
-        <p class="text-slate-400">یک انتزاع سبک و هوشمند جهت ارتباط مستقیم با ماژول‌های سخت‌افزاری Bluetooth Low Energy (BLE)؛ پایش بیدرنگ سنسورها مانند ضربان قلب صوتی، دماسنج، تراز فیزیکی و محرک‌های سخت‌افزاری با واسط برنامه‌نویسی زنجیره‌ای بسیار روان.</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">ارتباط بلوتوث کم‌مصرف (ZenBluetooth)</h1>
+        <p class="text-slate-600 dark:text-slate-400">یک انتزاع سبک و هوشمند جهت ارتباط مستقیم با ماژول‌های سخت‌افزاری Bluetooth Low Energy (BLE)؛ پایش بیدرنگ سنسورها مانند ضربان قلب صوتی، دماسنج، تراز فیزیکی و محرک‌های سخت‌افزاری با واسط برنامه‌نویسی زنجیره‌ای بسیار روان.</p>
       </div>
 
       <!-- Main Interaction Board -->
@@ -33,20 +33,20 @@ interface SimulatedDevice {
         <div class="lg:col-span-2 bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="text-xs uppercase tracking-wider text-indigo-400 font-bold font-sans">کنسول دیباگ بلوتوث</span>
+              <span class="text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-bold font-sans">کنسول دیباگ بلوتوث</span>
               <div class="flex items-center gap-1.5 text-xs">
                 @if (isBluetoothSupported) {
                   <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span class="text-emerald-400 font-sans">ماژول مجهز</span>
+                  <span class="text-emerald-600 dark:text-emerald-400 font-sans">ماژول مجهز</span>
                 } @else {
                   <span class="inline-block w-2 h-2 rounded-full bg-amber-500"></span>
-                  <span class="text-amber-400 font-sans">شبیه‌ساز هوشمند</span>
+                  <span class="text-amber-600 dark:text-amber-400 font-sans">شبیه‌ساز هوشمند</span>
                 }
               </div>
             </div>
 
             <!-- Terminal output -->
-            <div class="bg-slate-950 border border-slate-800/80 rounded-2xl p-4 font-mono text-xs text-slate-300 min-h-64 max-h-80 overflow-y-auto text-left" dir="ltr" #terminalContainer>
+            <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 font-mono text-xs text-slate-700 dark:text-slate-300 min-h-64 max-h-80 overflow-y-auto text-left" dir="ltr" #terminalContainer>
               <div class="text-emerald-500 font-bold mb-2"> Zenith Bluetooth OS Terminal (v2.1) </div>
               @if (consoleLogs.length === 0) {
                 <div class="text-slate-600 italic">سیستم آماده جستجوی امواج بی‌سیم پیرامون...</div>
@@ -55,7 +55,7 @@ interface SimulatedDevice {
                 <div class="flex items-start gap-1 pb-1.5 leading-relaxed">
                   <span class="text-slate-500 shrink-0">[{{ log.time }}]</span>
                   <span [class]="getLogColor(log.type)" class="font-sans block shrink-0 font-bold">[{{ log.type.toUpperCase() }}]</span>
-                  <span class="text-slate-200 break-all pl-1">{{ log.text }}</span>
+                  <span class="text-slate-800 dark:text-slate-200 break-all pl-1">{{ log.text }}</span>
                 </div>
               }
             </div>
@@ -71,13 +71,13 @@ interface SimulatedDevice {
             @if (isConnected) {
               <button 
                 (click)="disconnectDevice()" 
-                class="bg-rose-950/40 hover:bg-rose-950/60 text-rose-400 border border-rose-800/30 py-2.5 px-4 rounded-xl text-xs font-semibold transition-all active:scale-95 font-sans">
+                class="bg-rose-50/40 dark:bg-rose-950/40 hover:bg-rose-50/60 dark:hover:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-800/30 py-2.5 px-4 rounded-xl text-xs font-semibold transition-all active:scale-95 font-sans">
                 قطع اتصال
               </button>
             }
             <button 
               (click)="clearConsole()" 
-              class="border border-slate-800 hover:bg-slate-900 text-slate-400 py-2.5 px-3 rounded-xl text-xs font-sans transition-colors">
+              class="border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 text-slate-600 dark:text-slate-400 py-2.5 px-3 rounded-xl text-xs font-sans transition-colors">
               پاک‌سازی کنسول
             </button>
           </div>
@@ -86,24 +86,24 @@ interface SimulatedDevice {
         <!-- Simulated peripheral panels -->
         <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <h3 class="text-sm font-semibold text-slate-200 mb-1">دستیار پیکربندی و سیگنالینگ</h3>
-            <p class="text-xs text-slate-400 mb-6 font-sans">فیلترهای شناسایی کلاینت بلوتوث را تنظیم و ارتباط را ارزیابی کنید.</p>
+            <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1">دستیار پیکربندی و سیگنالینگ</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mb-6 font-sans">فیلترهای شناسایی کلاینت بلوتوث را تنظیم و ارتباط را ارزیابی کنید.</p>
 
             <div class="space-y-4 text-right font-sans">
               <div>
-                <span class="block text-xs font-bold text-slate-400 mb-1.5">فیلتر نام سرویس فیزیکی (Standard GATT):</span>
+                <span class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">فیلتر نام سرویس فیزیکی (Standard GATT):</span>
                 <input 
                   type="text" 
                   [value]="filterService" 
                   (input)="updateFilterService($event)"
                   placeholder="مثال: heart_rate" 
-                  class="w-full text-left bg-slate-950 border border-slate-800 focus:border-indigo-500/50 rounded-xl px-4 py-2.5 text-xs text-slate-100 placeholder-slate-600 outline-none transition-colors font-mono"
+                  class="w-full text-left bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500/50 rounded-xl px-4 py-2.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-600 outline-none transition-colors font-mono"
                   dir="ltr" />
               </div>
 
               <!-- Available simulated peripherals -->
-              <div class="pt-2 border-t border-[#27272A]/50">
-                <span class="block text-xs font-bold text-slate-400 mb-2">دستگاه‌های فرضی پیرامون (Simulated Targets):</span>
+              <div class="pt-2 border-t border-slate-200/50 dark:border-[#27272A]/50">
+                <span class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-2">دستگاه‌های فرضی پیرامون (Simulated Targets):</span>
                 <div class="space-y-1.5">
                   @for (dev of simulatedDevices; track dev.id) {
                     <button 
@@ -111,12 +111,12 @@ interface SimulatedDevice {
                       (click)="selectSimulatedDevice(dev)"
                       [class.border-indigo-500]="selectedSimDevice?.id === dev.id"
                       [class.bg-slate-950]="selectedSimDevice?.id === dev.id"
-                      class="w-full flex items-center justify-between p-2.5 border border-slate-900 rounded-xl hover:border-slate-800 cursor-pointer transition-colors text-xs font-sans text-right outline-none">
+                      class="w-full flex items-center justify-between p-2.5 border border-slate-200 dark:border-slate-900 rounded-xl hover:border-slate-200 dark:hover:border-slate-800 cursor-pointer transition-colors text-xs font-sans text-right outline-none">
                       <div class="text-right">
-                        <div class="font-bold text-slate-300">{{ dev.name }}</div>
+                        <div class="font-bold text-slate-700 dark:text-slate-300">{{ dev.name }}</div>
                         <div class="text-[10px] text-slate-500 font-mono">{{ dev.id }}</div>
                       </div>
-                      <div class="text-left font-mono text-[10px] text-indigo-400 shrink-0">
+                      <div class="text-left font-mono text-[10px] text-indigo-600 dark:text-indigo-400 shrink-0">
                         {{ dev.services[0] }}
                       </div>
                     </button>
@@ -128,13 +128,13 @@ interface SimulatedDevice {
 
           <!-- Heart rate activity tracker -->
           @if (isListeningNotifications) {
-            <div class="mt-4 border-t border-[#27272A]/50 pt-4 animate-fadeIn">
+            <div class="mt-4 border-t border-slate-200/50 dark:border-[#27272A]/50 pt-4 animate-fadeIn">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-300">ضربان قلب زنده سنسور:</span>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">ضربان قلب زنده سنسور:</span>
                 <span class="text-rose-500 font-mono font-bold animate-ping font-sans">❤️</span>
               </div>
               <div class="flex items-baseline gap-1 mt-2 justify-center">
-                <span class="text-3xl font-mono font-bold text-slate-150">{{ simulatedHeartRate }}</span>
+                <span class="text-3xl font-mono font-bold text-slate-800 dark:text-slate-200">{{ simulatedHeartRate }}</span>
                 <span class="text-xs text-slate-500 font-sans font-bold">BPM</span>
               </div>
               
@@ -154,42 +154,42 @@ interface SimulatedDevice {
       </div>
 
       <!-- Live Demo Code documentation -->
-      <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
-        <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی نحوه کار با سنسور ضربان قلب بلوتوث (TS)</h3>
+      <div class="prose dark:prose-invert prose-slate max-w-none mt-8 text-left">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 text-right mb-2 font-sans">پیاده‌سازی نحوه کار با سنسور ضربان قلب بلوتوث (TS)</h3>
         <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <!-- Attributes Table -->
       <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6">
-        <h3 class="text-base font-semibold text-slate-200 mb-4 text-right">متدها و کلاس‌های سودمند ZenBluetooth</h3>
+        <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-4 text-right">متدها و کلاس‌های سودمند ZenBluetooth</h3>
         
         <div class="overflow-x-auto text-sm" dir="rtl">
           <table class="w-full text-right border-collapse">
             <thead>
-              <tr class="border-b border-slate-200 dark:border-[#27272A] text-slate-400 text-xs">
+              <tr class="border-b border-slate-200 dark:border-[#27272A] text-slate-600 dark:text-slate-400 text-xs">
                 <th class="pb-2 font-semibold">ساختار انتزاع</th>
                 <th class="pb-2 font-semibold">عنوان رفتاری</th>
                 <th class="pb-2 font-semibold">ورودی‌ها و خروجی</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-200 dark:divide-[#27272A] text-slate-300 font-sans">
+            <tbody class="divide-y divide-slate-200 dark:divide-[#27272A] text-slate-700 dark:text-slate-300 font-sans">
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">ZenBluetooth.requestDevice(options)</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">ZenBluetooth.requestDevice(options)</td>
                 <td class="py-2.5">باز کردن پنجره مرورگر جهت انتخاب دستگاه و جفت‌سازی سخت‌افزار بی‌سیم بر اساس فیلترهای مشخص.</td>
                 <td class="py-2.5 font-mono text-xs">Promise&lt;ZenBluetoothDevice&gt;</td>
               </tr>
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">device.connect()</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">device.connect()</td>
                 <td class="py-2.5">برقراری اتصال مستقیم GATT به سنسور و استخراج سرور ارائه‌دهنده سرویس‌های ریموت.</td>
                 <td class="py-2.5 font-mono text-xs">Promise&lt;ZenBluetoothServer&gt;</td>
               </tr>
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">server.getPrimaryService(uuid)</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">server.getPrimaryService(uuid)</td>
                 <td class="py-2.5">بارگذاری و هندل یکی از سرویس‌های اصلی موجود روی سخت‌افزار بیرونی مانند سرویس ضربان قلب.</td>
                 <td class="py-2.5 font-mono text-xs">Promise&lt;ZenBluetoothService&gt;</td>
               </tr>
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">service.getCharacteristic(uuid)</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">service.getCharacteristic(uuid)</td>
                 <td class="py-2.5">بازیابی مشخصه داده‌ای خاص جهت خواندن، نوشتن یا اشتراک رویدادهای زنده سنسورها.</td>
                 <td class="py-2.5 font-mono text-xs">Promise&lt;ZenBluetoothCharacteristic&gt;</td>
               </tr>

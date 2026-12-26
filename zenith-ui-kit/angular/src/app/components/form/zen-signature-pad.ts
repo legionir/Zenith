@@ -11,22 +11,22 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-6">
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2">&lt;zen-signature-pad&gt;</h1>
-        <p class="text-slate-400">فیلد امضای دیجیتال لمسی تعاملی (HTML5 Interactive Canvas Signature Pad) سازگار با صفحات لمسی و دسکتاپ، خروجی آنلاین فرمت تصویر پایه Base64، مدیریت پهنا و رنگ قلم امضا، به همرا کالیبراسیون رزولوشن بر مبنای ResizeObserver جهت چلوگیری از کشیدگی تصاویر</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">&lt;zen-signature-pad&gt;</h1>
+        <p class="text-slate-600 dark:text-slate-400">فیلد امضای دیجیتال لمسی تعاملی (HTML5 Interactive Canvas Signature Pad) سازگار با صفحات لمسی و دسکتاپ، خروجی آنلاین فرمت تصویر پایه Base64، مدیریت پهنا و رنگ قلم امضا، به همرا کالیبراسیون رزولوشن بر مبنای ResizeObserver جهت چلوگیری از کشیدگی تصاویر</p>
       </div>
 
       <!-- Live Interactive Demo -->
-      <div class="rounded-xl border border-[#27272A] bg-[#121214] overflow-hidden">
-        <div class="px-4 py-3 border-b border-[#27272A] bg-[#18181B] flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-400">امضای دیجیتال پیوست اسناد مالیاتی یا قرارداد تسویه</span>
+      <div class="rounded-xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214] overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">امضای دیجیتال پیوست اسناد مالیاتی یا قرارداد تسویه</span>
           <span class="text-xs text-slate-500 font-mono">Interactive Vector Signature Canvas</span>
         </div>
-        <div class="p-6 bg-[#09090b] grid grid-cols-1 md:grid-cols-2 gap-8 items-center justify-center">
+        <div class="p-6 bg-white dark:bg-[#09090b] grid grid-cols-1 md:grid-cols-2 gap-8 items-center justify-center">
           
           <!-- Playground Input Panel -->
-          <div class="w-full max-w-sm border border-[#27272A] bg-[#121214] rounded-lg p-5 space-y-4">
-            <h3 class="text-xs font-semibold text-slate-400 mb-2">امضا‌کننده مجاز حقوقی</h3>
+          <div class="w-full max-w-sm border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214] rounded-lg p-5 space-y-4">
+            <h3 class="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-2">امضا‌کننده مجاز حقوقی</h3>
             
             <zen-signature-pad 
               id="playground-signature"
@@ -42,29 +42,29 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
               <button
                 type="button"
                 (click)="toggleColor()"
-                class="px-3 py-1.5 rounded text-xs transition-colors cursor-pointer select-none border border-[#27272A] text-slate-300 hover:text-white">
+                class="px-3 py-1.5 rounded text-xs transition-colors cursor-pointer select-none border border-slate-200 dark:border-[#27272A] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
                 تغییر رنگ قلم: <span class="font-bold" [style.color]="brushColor()">{{ brushColor() === '#6366f1' ? 'یاسی' : 'سبز' }}</span>
               </button>
               <button
                 type="button"
                 (click)="resetPlayground()"
-                class="px-3 py-1.5 border border-[#27272A] text-slate-500 hover:text-slate-200 rounded text-xs transition-colors cursor-pointer select-none">
+                class="px-3 py-1.5 border border-slate-200 dark:border-[#27272A] text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 rounded text-xs transition-colors cursor-pointer select-none">
                 پاکسازی بوم
               </button>
             </div>
           </div>
 
           <!-- Output Log Panel -->
-          <div class="w-full max-w-sm bg-[#121214]/60 border border-[#27272A] rounded-lg p-5 min-h-[170px] flex flex-col justify-between space-y-4">
+          <div class="w-full max-w-sm bg-white/60 dark:bg-[#121214]/60 border border-slate-200 dark:border-[#27272A] rounded-lg p-5 min-h-[170px] flex flex-col justify-between space-y-4">
             <div>
-              <h4 class="text-xs font-semibold text-slate-400 flex items-center justify-between select-none mb-3">
+              <h4 class="text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center justify-between select-none mb-3">
                 <span>نمای پیش‌نمایش تصویر خروجی (PNG Base64 Output)</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-indigo-950 text-indigo-400 font-mono">Image Preview</span>
+                <span class="px-2 py-0.5 rounded text-[10px] bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-mono">Image Preview</span>
               </h4>
 
-              <div class="bg-[#09090B] border border-[#27272A] rounded p-4 font-mono text-xs flex flex-col items-center justify-center min-h-[140px] relative">
+              <div class="bg-white dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] rounded p-4 font-mono text-xs flex flex-col items-center justify-center min-h-[140px] relative">
                 @if (signatureValue()) {
-                  <img [src]="signatureValue()" alt="امضای دیجیتال" class="max-w-full max-h-[110px] object-contain border border-[#27272A] rounded bg-[#18181b]/40 p-2" referrerpolicy="no-referrer" />
+                  <img [src]="signatureValue()" alt="امضای دیجیتال" class="max-w-full max-h-[110px] object-contain border border-slate-200 dark:border-[#27272A] rounded bg-slate-50/40 dark:bg-[#18181b]/40 p-2" referrerpolicy="no-referrer" />
                   <p class="text-[9px] text-slate-500 font-mono mt-2 truncate w-full text-center">{{ signatureValue().substring(0, 45) }}...</p>
                 } @else {
                   <span class="text-slate-600 text-center text-xs">روی کادر مقابل با ماوس یا انگشت امضا درج کنید تا پیش‌نمایش آنی صادر شود.</span>
@@ -78,10 +78,10 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 
       <!-- Attributes Table -->
       <div class="my-8">
-        <h2 class="text-lg font-semibold text-slate-100 mb-4 font-sans">ویژگی‌های المان امضا (zen-signature-pad Attributes)</h2>
-        <div class="overflow-x-auto rounded-lg border border-[#27272A] bg-[#121214]">
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4 font-sans">ویژگی‌های المان امضا (zen-signature-pad Attributes)</h2>
+        <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214]">
           <table class="w-full text-right text-sm">
-            <thead class="bg-[#18181B] text-slate-300 border-b border-[#27272A]">
+            <thead class="bg-slate-50 dark:bg-[#18181B] text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-[#27272A]">
               <tr>
                 <th class="p-3">ویژگی</th>
                 <th class="p-3">نوع کاراکتر</th>
@@ -89,7 +89,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
                 <th class="p-3 max-w-[300px]">توضیح</th>
               </tr>
             </thead>
-            <tbody class="text-slate-400 divide-y divide-[#27272A]">
+            <tbody class="text-slate-600 dark:text-slate-400 divide-y divide-slate-200 dark:divide-[#27272A]">
               <tr>
                 <td class="p-3 font-mono text-[#F43F5E] select-all">label</td>
                 <td class="p-3">string</td>
@@ -121,8 +121,8 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 
       <!-- Usage Instructions -->
       <div class="my-8 space-y-4">
-        <h2 class="text-lg font-semibold text-slate-100 mb-2">نمونه کد تعاملی به کارگیری مستقیم</h2>
-        <div class="p-4 bg-[#121214] border border-[#27272A] rounded-lg">
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">نمونه کد تعاملی به کارگیری مستقیم</h2>
+        <div class="p-4 bg-white dark:bg-[#121214] border border-slate-200 dark:border-[#27272A] rounded-lg">
           <zen-code-block [snippets]="htmlSnippets" />
         </div>
       </div>

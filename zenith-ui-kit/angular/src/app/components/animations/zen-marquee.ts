@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, signal, viewChild } from '@angular/core';
+import { ZenMarquee } from '@zenith/directives/zen-marquee';
 import { ZenCodeBlock } from '../shared/zen-code-block';
 import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-helpers';
 
@@ -20,13 +21,15 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <section class="rounded-2xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214] p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-semibold text-slate-900 dark:text-slate-100">پیش‌نمایش وضعیت</h2>
-          <button type="button" (click)="paused.set(!paused())" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white">
+          <h2 class="text-base font-semibold text-slate-900 dark:text-slate-100">پیش‌نمایش تعاملی</h2>
+          <button type="button" (click)="togglePause()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white">
             {{ paused() ? 'ادامه حرکت' : 'توقف موقت' }}
           </button>
         </div>
-        <div class="overflow-hidden rounded-xl border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] px-4 py-3 text-xs text-slate-700 dark:text-slate-300">
-          وضعیت فعلی نوار اعلان: {{ paused() ? 'متوقف شده (Paused)' : 'در حال حرکت افقی (Running)' }}
+        <div #previewRoot class="overflow-hidden rounded-xl border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] px-4 py-3 text-xs text-slate-700 dark:text-slate-300">
+          <div #marqueeBar zen-marquee="14s" data-zen-direction="normal">
+            <span class="px-6 shrink-0">اطلاعیه جدید نسخهٔ ۲.۴ منتشر شد • پشتیبانی کامل از RTL • هستهٔ مشترک &#64;zenith/ui-elements • اطلاعیه جدید نسخهٔ ۲.۴ منتشر شد • پشتیبانی کامل از RTL</span>
+          </div>
         </div>
       </section>
 
@@ -45,14 +48,29 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
     </div>
   `,
 })
-export class ZenMarqueeDoc {
+export class ZenMarqueeDoc implements AfterViewInit {
   readonly paused = signal(false);
+  private readonly previewRoot = viewChild.required<ElementRef<HTMLElement>>('previewRoot');
+  private readonly marqueeBar = viewChild.required<ElementRef<HTMLElement>>('marqueeBar');
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-marquee', kind: 'Attribute', type: 'CSS duration', defaultValue: "'20s'", description: 'مدت زمان یک چرخه کامل حرکت افقی (مثلاً 10s یا 20s).' },
     { name: 'data-zen-direction', kind: 'Attribute', type: "'normal' | 'reverse' | 'alternate'", defaultValue: "'normal'", description: 'جهت حرکت انیمیشن CSS.' },
     { name: 'ZenMarquee.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'راه‌اندازی نوار متحرک روی المان‌های [zen-marquee] داخل root.' },
   ];
+
+  ngAfterViewInit(): void {
+    if (typeof window === 'undefined') return;
+    ZenMarquee.apply(this.previewRoot().nativeElement);
+  }
+
+  togglePause(): void {
+    this.paused.update((v) => !v);
+    const inner = this.marqueeBar().nativeElement.firstElementChild as HTMLElement | null;
+    if (inner) {
+      inner.style.animationPlayState = this.paused() ? 'paused' : 'running';
+    }
+  }
 
   readonly htmlSnippets = {
     angular: {
@@ -62,14 +80,14 @@ export class ZenMarqueeDoc {
 </div>
 
 <script type="module">
-  import { ZenMarquee } from '@zenith/ui-elements/directives/zen-marquee';
+  import { ZenMarquee } from '@zenith/ui-elements';
   ZenMarquee.apply(document.body);
 </script>`,
     },
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenMarquee } from '@zenith/ui-elements/directives/zen-marquee';
+import { ZenMarquee } from '@zenith/ui-elements';
 
 export function MarqueeExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -90,7 +108,7 @@ export function MarqueeExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenMarquee } from '@zenith/ui-elements/directives/zen-marquee';
+import { ZenMarquee } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -115,7 +133,7 @@ onMounted(() => {
 </div>
 
 <script type="module">
-  import { ZenMarquee } from '@zenith/ui-elements/directives/zen-marquee';
+  import { ZenMarquee } from '@zenith/ui-elements';
   ZenMarquee.apply(document.body);
 </script>`,
     },

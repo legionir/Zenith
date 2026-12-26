@@ -27,9 +27,20 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
             Safe Area: {{ safeArea() ? 'فعال' : 'غیرفعال' }}
           </button>
         </div>
-        <zen-page padding="1.25rem" [attr.safe-area]="safeArea() ? '' : null" class="block rounded-xl border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B]">
-          <p class="text-xs text-slate-700 dark:text-slate-300">محتوای داخل کامپوننت zen-page با حاشیه امن {{ safeArea() ? 'فعال' : 'عادی' }}.</p>
-        </zen-page>
+        <div
+          class="rounded-xl border border-dashed border-slate-300 dark:border-[#3f3f46] p-1 transition-all"
+          [style.--zen-safe-top]="safeArea() ? '28px' : '0px'"
+          [style.--zen-safe-bottom]="safeArea() ? '32px' : '0px'"
+          [style.--zen-safe-left]="safeArea() ? '16px' : '0px'"
+          [style.--zen-safe-right]="safeArea() ? '16px' : '0px'"
+        >
+          <zen-page padding="1.25rem" [attr.safe-area]="safeArea() ? '' : null" class="block rounded-lg border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B]">
+            <p class="text-xs text-slate-700 dark:text-slate-300">محتوای داخل کامپوننت zen-page با حاشیه امن {{ safeArea() ? 'فعال' : 'عادی' }}.</p>
+          </zen-page>
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+          در پیش‌نمایش، مقادیر Safe Area شبیه‌سازی شده‌اند (۲۸px بالا، ۳۲px پایین، ۱۶px چپ و راست) و به فاصلهٔ <code class="font-mono" dir="ltr">padding</code> اضافه می‌شوند.
+        </p>
       </section>
 
       <section class="space-y-3">

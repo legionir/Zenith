@@ -65,14 +65,14 @@ export class ZenResizableDoc {
 </div>
 
 <script type="module">
-  import { ZenResizable } from '@zenith/ui-elements/directives/zen-resizable';
+  import { ZenResizable } from '@zenith/ui-elements';
   ZenResizable.apply(document.body);
 </script>`,
     },
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenResizable } from '@zenith/ui-elements/directives/zen-resizable';
+import { ZenResizable } from '@zenith/ui-elements';
 
 export function ResizableExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -93,7 +93,7 @@ export function ResizableExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenResizable } from '@zenith/ui-elements/directives/zen-resizable';
+import { ZenResizable } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -118,7 +118,7 @@ onMounted(() => {
 </div>
 
 <script type="module">
-  import { ZenResizable } from '@zenith/ui-elements/directives/zen-resizable';
+  import { ZenResizable } from '@zenith/ui-elements';
   ZenResizable.apply(document.body);
 </script>`,
     },

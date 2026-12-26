@@ -80,14 +80,14 @@ export class ZenWatermarkDoc {
 </div>
 
 <script type="module">
-  import { ZenWatermark } from '@zenith/ui-elements/directives/zen-watermark';
+  import { ZenWatermark } from '@zenith/ui-elements';
   ZenWatermark.apply(document.body);
 </script>`,
     },
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenWatermark } from '@zenith/ui-elements/directives/zen-watermark';
+import { ZenWatermark } from '@zenith/ui-elements';
 
 export function WatermarkExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -108,7 +108,7 @@ export function WatermarkExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenWatermark } from '@zenith/ui-elements/directives/zen-watermark';
+import { ZenWatermark } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -133,7 +133,7 @@ onMounted(() => {
 </div>
 
 <script type="module">
-  import { ZenWatermark } from '@zenith/ui-elements/directives/zen-watermark';
+  import { ZenWatermark } from '@zenith/ui-elements';
   ZenWatermark.apply(document.body);
 </script>`,
     },

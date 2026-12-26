@@ -52,7 +52,7 @@ export class ZenChip extends ZenBaseElement {
     
     const colorMap: Record<string, string> = {
       default: 'bg-[#18181B] hover:bg-[#202024] text-slate-300 border-[#27272A] active:scale-[0.98]',
-      primary: 'bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-450 border-indigo-500/20 active:scale-[0.98]',
+      primary: 'bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border-indigo-500/20 active:scale-[0.98]',
       success: 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border-emerald-500/20 active:scale-[0.98]',
       warning: 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border-amber-500/20 active:scale-[0.98]',
       destructive: 'bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border-rose-500/20 active:scale-[0.98]',
@@ -60,12 +60,12 @@ export class ZenChip extends ZenBaseElement {
     };
 
     const selectedColorMap: Record<string, string> = {
-      default: 'bg-slate-300 text-zinc-950 border-slate-350 hover:bg-white',
+      default: 'bg-slate-300 text-zinc-950 border-slate-400 hover:bg-white',
       primary: 'bg-indigo-600 text-white border-indigo-500 hover:bg-indigo-500',
       success: 'bg-emerald-600 text-white border-emerald-500 hover:bg-emerald-500',
       warning: 'bg-amber-600 text-white border-amber-500 hover:bg-amber-500',
       destructive: 'bg-rose-600 text-white border-rose-500 hover:bg-rose-500',
-      info: 'bg-sky-650 text-white border-sky-500 hover:bg-sky-500'
+      info: 'bg-sky-600 text-white border-sky-500 hover:bg-sky-500'
     };
 
     const stateClass = isSelected 

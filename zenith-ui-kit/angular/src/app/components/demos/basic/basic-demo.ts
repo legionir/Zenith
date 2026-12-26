@@ -36,16 +36,16 @@ import { ZenAppear } from '@zenith/directives/zen-appear';
     }
   `],
   template: `
-    <div class="space-y-8 max-w-7xl mx-auto p-4 md:p-8 text-slate-300 select-none pb-16">
+    <div class="space-y-8 max-w-7xl mx-auto p-4 md:p-8 text-slate-700 dark:text-slate-300 select-none pb-16">
       
       <!-- Top Header Display (ZenAppear effect) -->
-      <div zen-appear="zen-fade-in" class="border-b border-[#27272A] pb-6 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div zen-appear="zen-fade-in" class="border-b border-slate-200 dark:border-[#27272A] pb-6 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 class="text-3xl font-bold tracking-tight text-white mb-2">دموی جامع امکانات پایه‌ای زنیث</h1>
-          <p class="text-slate-400">یک پیش‌نمایش تعاملی کاملاً بومی از سیستم مدیریت حالت واکنشی، بایندینگ اعلانی، دایرکتیوهای هسته و رویدادهای زنیث</p>
+          <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">دموی جامع امکانات پایه‌ای زنیث</h1>
+          <p class="text-slate-600 dark:text-slate-400">یک پیش‌نمایش تعاملی کاملاً بومی از سیستم مدیریت حالت واکنشی، بایندینگ اعلانی، دایرکتیوهای هسته و رویدادهای زنیث</p>
         </div>
         <div class="flex items-center gap-3 shrink-0">
-          <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs rounded-full flex items-center gap-1.5">
+          <span class="px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs rounded-full flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
             هسته زنیث فعال است
           </span>
@@ -58,39 +58,39 @@ import { ZenAppear } from '@zenith/directives/zen-appear';
         <!-- SECTION 1: Atom & Selector (State Management) -->
         <zen-card>
           <div slot="header" class="flex items-center gap-3">
-            <span class="material-icons text-indigo-400">donut_large</span>
+            <span class="material-icons text-indigo-600 dark:text-indigo-400">donut_large</span>
             <span>۱. مدیریت حالت واکنشی (Atom & Selector)</span>
           </div>
           <div slot="content" class="space-y-6">
-            <p class="text-sm text-slate-400 leading-relaxed">
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
               در لایه مدیریت حالت زنیث، هر <code>ZenAtom</code> یک اتم داده کوچک و مستقل است. 
               با استفاده از <code>ZenSelector</code> می‌توان حالت‌های مشتق‌شده را به شکل خودکار و بهینه‌سازی شده محاسبه نمود.
             </p>
 
             <!-- Counter Visual Box -->
-            <div class="bg-[#09090B] p-6 rounded-xl border border-[#27272A] flex flex-col items-center justify-center gap-4">
+            <div class="bg-white dark:bg-[#09090B] p-6 rounded-xl border border-slate-200 dark:border-[#27272A] flex flex-col items-center justify-center gap-4">
               <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500">مقدار اتم (تغییر از طریق کلیک یا دکمه‌های زیر)</span>
               
               <!-- Bind countVal utilizing ZenBind -->
-              <div class="text-6xl font-mono font-bold text-indigo-400" zen-bind="countVal">0</div>
+              <div class="text-6xl font-mono font-bold text-indigo-600 dark:text-indigo-400" zen-bind="countVal">0</div>
               
               <!-- Declarative events using ZenWire (zen-on-click) -->
               <div class="flex items-center gap-3 mt-1">
-                <button class="px-4 py-2 bg-zinc-800 text-slate-200 hover:bg-zinc-700 rounded transition-all focus:outline-none" zen-ripple zen-on-click="decrement">- کاهش</button>
-                <button class="px-4 py-2 bg-zinc-800 text-slate-200 hover:bg-zinc-700 rounded transition-all focus:outline-none" zen-ripple zen-on-click="reset">ریست</button>
+                <button class="px-4 py-2 bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-slate-200 hover:bg-zinc-700 rounded transition-all focus:outline-none" zen-ripple zen-on-click="decrement">- کاهش</button>
+                <button class="px-4 py-2 bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-slate-200 hover:bg-zinc-700 rounded transition-all focus:outline-none" zen-ripple zen-on-click="reset">ریست</button>
                 <button class="px-4 py-2 bg-indigo-600 text-white hover:bg-indigo-500 rounded transition-all focus:outline-none" zen-ripple zen-on-click="increment">+ افزایش</button>
               </div>
             </div>
 
             <!-- Derived Selector Display -->
             <div class="grid grid-cols-2 gap-4 text-xs">
-              <div class="bg-zinc-900 border border-zinc-800/80 rounded-xl p-4 flex flex-col gap-1">
+              <div class="bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800/80 rounded-xl p-4 flex flex-col gap-1">
                 <span class="text-slate-500">مقدار دوبرابر (Selector):</span>
-                <span class="text-rose-400 text-xl font-mono font-bold" zen-bind="doubleVal">0</span>
+                <span class="text-rose-600 dark:text-rose-400 text-xl font-mono font-bold" zen-bind="doubleVal">0</span>
               </div>
-              <div class="bg-zinc-900 border border-zinc-800/80 rounded-xl p-4 flex flex-col gap-1">
+              <div class="bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800/80 rounded-xl p-4 flex flex-col gap-1">
                 <span class="text-slate-500">وضعیت زوج/فرد (Selector):</span>
-                <span class="text-emerald-400 text-xl font-bold" zen-bind="evenOddVal">زوج</span>
+                <span class="text-emerald-600 dark:text-emerald-400 text-xl font-bold" zen-bind="evenOddVal">زوج</span>
               </div>
             </div>
           </div>
@@ -99,11 +99,11 @@ import { ZenAppear } from '@zenith/directives/zen-appear';
         <!-- SECTION 2: ZenStore (Centralized Structured Object State) -->
         <zen-card>
           <div slot="header" class="flex items-center gap-3">
-            <span class="material-icons text-purple-400">admin_panel_settings</span>
+            <span class="material-icons text-purple-600 dark:text-purple-400">admin_panel_settings</span>
             <span>۲. استور شیئی ساختاریافته (ZenStore)</span>
           </div>
           <div slot="content" class="space-y-6">
-            <p class="text-sm text-slate-400 leading-relaxed">
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
               برای مدیریت حالات غیر ابتدایی و ساختارمند فرم، <code>ZenStore</code> بهترین گزینه است. این استور به‌روزرسانی‌های جزئی (Partial) را پشتیبانی نموده و بازخوردهای رندر بیهوده را کاهش می‌دهد.
             </p>
 
@@ -113,7 +113,7 @@ import { ZenAppear } from '@zenith/directives/zen-appear';
                 <label for="basic-demo-username" class="text-[10px] uppercase font-bold tracking-wider text-slate-500">تغییر نام کاربر (اتصال دوطرفه به استور)</label>
                 <!-- Wire up to update store on input -->
                 <input id="basic-demo-username" type="text" 
-                       class="w-full border border-[#27272A] bg-[#09090B] rounded px-3 py-2 text-sm text-slate-200 focus:border-indigo-500/50 outline-none" 
+                       class="w-full border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#09090B] rounded px-3 py-2 text-sm text-slate-800 dark:text-slate-200 focus:border-indigo-500/50 outline-none" 
                        zen-bind="storeName" 
                        zen-on-input="handleUsernameInput" 
                        placeholder="نام را تایپ نمایید..." />
@@ -123,34 +123,34 @@ import { ZenAppear } from '@zenith/directives/zen-appear';
               <div class="space-y-2">
                 <span class="block text-[10px] uppercase font-bold tracking-wider text-slate-500">تغییر نقش کاربری</span>
                 <div class="flex gap-2">
-                  <button class="flex-1 bg-zinc-800 hover:bg-zinc-700/80 text-xs text-slate-300 py-2 rounded transition-all cursor-pointer" zen-on-click="setDev">برنامه‌نویس</button>
-                  <button class="flex-1 bg-zinc-800 hover:bg-zinc-700/80 text-xs text-slate-300 py-2 rounded transition-all cursor-pointer" zen-on-click="setDesigner">طراح گرافیک</button>
-                  <button class="flex-1 bg-zinc-800 hover:bg-zinc-700/80 text-xs text-slate-300 py-2 rounded transition-all cursor-pointer" zen-on-click="setManager">مدیر پروژه</button>
+                  <button class="flex-1 bg-slate-100 dark:bg-zinc-800 hover:bg-zinc-700/80 text-xs text-slate-700 dark:text-slate-300 py-2 rounded transition-all cursor-pointer" zen-on-click="setDev">برنامه‌نویس</button>
+                  <button class="flex-1 bg-slate-100 dark:bg-zinc-800 hover:bg-zinc-700/80 text-xs text-slate-700 dark:text-slate-300 py-2 rounded transition-all cursor-pointer" zen-on-click="setDesigner">طراح گرافیک</button>
+                  <button class="flex-1 bg-slate-100 dark:bg-zinc-800 hover:bg-zinc-700/80 text-xs text-slate-700 dark:text-slate-300 py-2 rounded transition-all cursor-pointer" zen-on-click="setManager">مدیر پروژه</button>
                 </div>
               </div>
 
               <!-- Toggle Status button -->
-              <button class="w-full bg-indigo-600/10 hover:bg-indigo-600/20 text-indigo-400 text-xs py-2 rounded border border-indigo-500/20 font-medium transition-all cursor-pointer" 
+              <button class="w-full bg-indigo-600/10 hover:bg-indigo-600/20 text-indigo-600 dark:text-indigo-400 text-xs py-2 rounded border border-indigo-500/20 font-medium transition-all cursor-pointer" 
                       zen-on-click="toggleStatus">
                 تغییر وضعیت کنونی کاربر
               </button>
             </div>
 
             <!-- Display Area showing ZenStore content -->
-            <div class="p-4 bg-[#09090B] border border-[#27272A] rounded-xl">
+            <div class="p-4 bg-white dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] rounded-xl">
               <span class="text-slate-500 text-xs block mb-2">مقادیر واکنش‌گرای واقعی درون استور:</span>
               <div class="grid grid-cols-3 gap-2 font-mono text-xs text-center">
-                <div class="p-2.5 bg-zinc-900 rounded-lg">
+                <div class="p-2.5 bg-slate-50 dark:bg-zinc-900 rounded-lg">
                   <div class="text-slate-500 mb-1">نام:</div>
-                  <strong class="text-slate-200" zen-bind="storeNameDisplay">...</strong>
+                  <strong class="text-slate-800 dark:text-slate-200" zen-bind="storeNameDisplay">...</strong>
                 </div>
-                <div class="p-2.5 bg-zinc-900 rounded-lg">
+                <div class="p-2.5 bg-slate-50 dark:bg-zinc-900 rounded-lg">
                   <div class="text-slate-500 mb-1">نقش:</div>
-                  <strong class="text-slate-200" zen-bind="storeRoleDisplay">...</strong>
+                  <strong class="text-slate-800 dark:text-slate-200" zen-bind="storeRoleDisplay">...</strong>
                 </div>
-                <div class="p-2.5 bg-zinc-900 rounded-lg">
+                <div class="p-2.5 bg-slate-50 dark:bg-zinc-900 rounded-lg">
                   <div class="text-slate-500 mb-1">وضعیت:</div>
-                  <strong class="text-emerald-400" zen-bind="storeStatusDisplay">...</strong>
+                  <strong class="text-emerald-600 dark:text-emerald-400" zen-bind="storeStatusDisplay">...</strong>
                 </div>
               </div>
             </div>
@@ -161,28 +161,28 @@ import { ZenAppear } from '@zenith/directives/zen-appear';
         <zen-card class="col-span-1 lg:col-span-2">
           <div slot="header" class="flex items-center justify-between w-full">
             <div class="flex items-center gap-3">
-              <span class="material-icons text-emerald-400">directions_bus</span>
+              <span class="material-icons text-emerald-600 dark:text-emerald-400">directions_bus</span>
               <span>۳. اتوبوس رویداد سراسری (ZenEventBus)</span>
             </div>
-            <button class="text-xs bg-zinc-800 hover:bg-zinc-700 text-slate-300 px-3 py-1.5 rounded transition-all" (click)="clearLogs()">پاکسازی رویدادها</button>
+            <button class="text-xs bg-slate-100 dark:bg-zinc-800 hover:bg-zinc-700 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded transition-all" (click)="clearLogs()">پاکسازی رویدادها</button>
           </div>
           <div slot="content" class="space-y-4">
-            <p class="text-sm text-slate-400">
+            <p class="text-sm text-slate-600 dark:text-slate-400">
               سیستم اتوبوس رویداد (<code>ZenEventBus</code>) امکان ارتباط از نوع Pub/Sub را بدون چفت‌شدگی (Loose Coupling) فراهم می‌سازد. 
               هر فعالیتی در دموهای بالا انجام دهید، یک رویداد در اتوبوس منتشر کرده و کنسول شبیه‌ساز پایینی آن را مستقیماً شنود و ثبت می‌کند:
             </p>
 
             <!-- Logs Showcase Box -->
-            <div class="bg-[#09090B] p-4 rounded-xl border border-[#27272A] min-h-[140px] max-h-[220px] overflow-y-auto font-mono text-xs space-y-2">
+            <div class="bg-white dark:bg-[#09090B] p-4 rounded-xl border border-slate-200 dark:border-[#27272A] min-h-[140px] max-h-[220px] overflow-y-auto font-mono text-xs space-y-2">
               @if (eventLogs.length === 0) {
                 <div class="text-center text-slate-600 mt-8">هیچ رویدادی تاکنون دریافت نشده است. فعالیتی در دکمه‌ها یا فیلدهای بالا داشته باشید.</div>
               }
               
               @for (log of eventLogs; track log.timestamp) {
-                <div class="flex items-center justify-between border-b border-[#27272A]/50 pb-1.5 text-slate-400">
+                <div class="flex items-center justify-between border-b border-slate-200/50 dark:border-[#27272A]/50 pb-1.5 text-slate-600 dark:text-slate-400">
                   <div class="flex items-center gap-2">
-                    <span class="text-indigo-400 font-bold">&#64; [{{ log.event }}]</span>
-                    <span class="text-slate-200">{{ log.payloadString }}</span>
+                    <span class="text-indigo-600 dark:text-indigo-400 font-bold">&#64; [{{ log.event }}]</span>
+                    <span class="text-slate-800 dark:text-slate-200">{{ log.payloadString }}</span>
                   </div>
                   <span class="text-slate-600 font-light text-[10px]">{{ log.timestamp | date:'HH:mm:ss.SSS' }}</span>
                 </div>
@@ -191,14 +191,14 @@ import { ZenAppear } from '@zenith/directives/zen-appear';
 
             <!-- Trigger Manual event -->
             <div class="flex flex-col sm:flex-row gap-3">
-              <button class="flex-1 bg-zinc-900 hover:bg-zinc-800 border border-[#27272A] text-slate-300 py-2.5 rounded text-xs flex items-center justify-center gap-2 cursor-pointer"
+              <button class="flex-1 bg-slate-50 dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-slate-200 dark:border-[#27272A] text-slate-700 dark:text-slate-300 py-2.5 rounded text-xs flex items-center justify-center gap-2 cursor-pointer"
                       (click)="triggerManualEvent('ALERT_TRIGGERED', 'هشدار دستی از دکمه انگولار!')">
-                <span class="material-icons text-sm text-amber-400">warning</span>
+                <span class="material-icons text-sm text-amber-600 dark:text-amber-400">warning</span>
                 ارسال رویداد دستی ALERT_TRIGGERED
               </button>
-              <button class="flex-1 bg-zinc-900 hover:bg-zinc-800 border border-[#27272A] text-slate-300 py-2.5 rounded text-xs flex items-center justify-center gap-2 cursor-pointer"
+              <button class="flex-1 bg-slate-50 dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-slate-200 dark:border-[#27272A] text-slate-700 dark:text-slate-300 py-2.5 rounded text-xs flex items-center justify-center gap-2 cursor-pointer"
                       (click)="triggerManualEvent('SYS_PING', 'پینگ در ثانیه جاری')">
-                <span class="material-icons text-sm text-sky-400">info</span>
+                <span class="material-icons text-sm text-sky-600 dark:text-sky-400">info</span>
                 ارسال رویداد دستی SYS_PING
               </button>
             </div>
@@ -208,38 +208,38 @@ import { ZenAppear } from '@zenith/directives/zen-appear';
         <!-- SECTION 4: Layout & Visual Effects (Ripple, CountUp, Typewriter) -->
         <zen-card class="col-span-1 lg:col-span-2">
           <div slot="header" class="flex items-center gap-3">
-            <span class="material-icons text-rose-400">auto_awesome</span>
+            <span class="material-icons text-rose-600 dark:text-rose-400">auto_awesome</span>
             <span>۴. جلوه‌های تعاملی و انیمیشنی بومی زنیث</span>
           </div>
           <div slot="content" class="grid grid-cols-1 md:grid-cols-3 gap-6">
             
             <!-- Typewriter box -->
-            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-2">
-              <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">تایپ ماشین‌تحریر (ZenTypewriter)</h4>
+            <div class="bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 space-y-2">
+              <h4 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">تایپ ماشین‌تحریر (ZenTypewriter)</h4>
               <p class="text-xs text-slate-500">متن به آرامی و به صورت زنده کاراکتر به کاراکتر تایپ می‌شود:</p>
-              <div class="bg-[#09090B] p-3 rounded border border-zinc-800/80 min-h-[50px] flex items-center">
-                <div class="text-sm font-semibold text-rose-400" zen-typewriter="کیت رابط کاربری زنیث، همواره سریع، پایدار و پویا" data-zen-speed="100"></div>
+              <div class="bg-white dark:bg-[#09090B] p-3 rounded border border-slate-200/80 dark:border-zinc-800/80 min-h-[50px] flex items-center">
+                <div class="text-sm font-semibold text-rose-600 dark:text-rose-400" zen-typewriter="کیت رابط کاربری زنیث، همواره سریع، پایدار و پویا" data-zen-speed="100"></div>
               </div>
             </div>
 
             <!-- Scroll statistics CountUp -->
-            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-2">
-              <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">شمارنده انیمیشنی (ZenCountUp)</h4>
+            <div class="bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 space-y-2">
+              <h4 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">شمارنده انیمیشنی (ZenCountUp)</h4>
               <p class="text-xs text-slate-500">انتقال انیمیشنی رقم ارسالی به روش بهینه:</p>
-              <div class="bg-[#09090B] p-3 rounded border border-zinc-800/80 flex items-center justify-between">
+              <div class="bg-white dark:bg-[#09090B] p-3 rounded border border-slate-200/80 dark:border-zinc-800/80 flex items-center justify-between">
                 <div>
-                  <div class="text-3xl font-mono font-bold text-emerald-400 inline" zen-count-up="14850" data-zen-duration="2500">0</div>
+                  <div class="text-3xl font-mono font-bold text-emerald-600 dark:text-emerald-400 inline" zen-count-up="14850" data-zen-duration="2500">0</div>
                   <span class="text-[10px] text-slate-500 font-medium mr-1.5">بار دانلود</span>
                 </div>
-                <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 text-[10px] rounded border border-emerald-500/20">زنده</span>
+                <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] rounded border border-emerald-500/20">زنده</span>
               </div>
             </div>
 
             <!-- Custom Gestures Ripple & Touch area -->
-            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-2">
-              <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">بازخورد کلیک موج (ZenRipple)</h4>
+            <div class="bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-5 space-y-2">
+              <h4 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">بازخورد کلیک موج (ZenRipple)</h4>
               <p class="text-xs text-slate-500">بر روی عنصر زیر کلیک کنید تا افکت موجی زیبا را به دفعات تجربه کنید:</p>
-              <div class="p-4 bg-indigo-900/10 border border-indigo-500/20 text-indigo-300 rounded text-center text-xs font-medium cursor-pointer transition-all select-none hover:bg-indigo-900/20 relative overflow-hidden" 
+              <div class="p-4 bg-indigo-900/10 border border-indigo-500/20 text-indigo-700 dark:text-indigo-300 rounded text-center text-xs font-medium cursor-pointer transition-all select-none hover:bg-indigo-900/20 relative overflow-hidden" 
                    zen-ripple>
                 ناحیه بازخورد موج واکنشی زنیث
               </div>
@@ -252,7 +252,7 @@ import { ZenAppear } from '@zenith/directives/zen-appear';
 
       <!-- Code Examples & Architecture Notes -->
       <section class="space-y-4">
-        <h2 class="text-lg font-semibold text-white">کد نمونه استفاده از Atom، Store و Directives</h2>
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-white">کد نمونه استفاده از Atom، Store و Directives</h2>
         <zen-code-block [snippets]="demoTsSnippets" />
         <zen-code-block [snippets]="demoHtmlSnippets" />
       </section>

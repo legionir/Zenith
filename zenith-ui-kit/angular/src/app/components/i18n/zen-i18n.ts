@@ -25,7 +25,7 @@ import { ZenTDirective } from '@zenith/angular';
               <mat-icon class="text-sm">translate</mat-icon>
               پنل تعاملی زبان و ویژگی‌ها
             </h3>
-            <div class="flex items-center bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+            <div class="flex items-center bg-slate-50 dark:bg-slate-900 rounded-lg p-0.5 border border-slate-200 dark:border-slate-800">
               <button
                 type="button"
                 (click)="switchLang('fa')"
@@ -47,7 +47,7 @@ import { ZenTDirective } from '@zenith/angular';
               [value]="userName()"
               (input)="updateName($event)"
               placeholder="مثلاً پویا"
-              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 font-mono text-left"
+              class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500 font-mono text-left"
               dir="ltr"
             />
           </div>
@@ -70,18 +70,18 @@ import { ZenTDirective } from '@zenith/angular';
 
           <div class="space-y-3 pt-4 border-t border-slate-200 dark:border-[#27272A]">
             <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300">خروجی زنده متد ZenI18n.t:</h4>
-            <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-3">
-              <div class="flex justify-between items-center text-xs text-slate-400">
+            <div class="p-4 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
+              <div class="flex justify-between items-center text-xs text-slate-600 dark:text-slate-400">
                 <span>ترجمه ساده (welcome):</span>
-                <span class="text-slate-100 font-medium">{{ textWelcome() }}</span>
+                <span class="text-slate-900 dark:text-slate-100 font-medium">{{ textWelcome() }}</span>
               </div>
-              <div class="flex justify-between items-center text-xs text-slate-400">
+              <div class="flex justify-between items-center text-xs text-slate-600 dark:text-slate-400">
                 <span>جایگذاری نام (user.greeting):</span>
-                <span class="text-indigo-400 font-medium">{{ textGreeting() }}</span>
+                <span class="text-indigo-600 dark:text-indigo-400 font-medium">{{ textGreeting() }}</span>
               </div>
-              <div class="flex justify-between items-center text-xs text-slate-400">
+              <div class="flex justify-between items-center text-xs text-slate-600 dark:text-slate-400">
                 <span>ترجمه جمع (cart.items):</span>
-                <span class="text-emerald-400 font-medium">{{ textCartItems() }}</span>
+                <span class="text-emerald-600 dark:text-emerald-400 font-medium">{{ textCartItems() }}</span>
               </div>
             </div>
           </div>

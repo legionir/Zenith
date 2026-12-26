@@ -71,14 +71,14 @@ export class ZenStickyDoc {
 </header>
 
 <script type="module">
-  import { ZenSticky } from '@zenith/ui-elements/directives/zen-sticky';
+  import { ZenSticky } from '@zenith/ui-elements';
   ZenSticky.apply(document.body);
 </script>`,
     },
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenSticky } from '@zenith/ui-elements/directives/zen-sticky';
+import { ZenSticky } from '@zenith/ui-elements';
 
 export function StickyExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -99,7 +99,7 @@ export function StickyExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenSticky } from '@zenith/ui-elements/directives/zen-sticky';
+import { ZenSticky } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -124,7 +124,7 @@ onMounted(() => {
 </header>
 
 <script type="module">
-  import { ZenSticky } from '@zenith/ui-elements/directives/zen-sticky';
+  import { ZenSticky } from '@zenith/ui-elements';
   ZenSticky.apply(document.body);
 </script>`,
     },

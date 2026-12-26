@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, signal, viewChild } from '@angular/core';
+import { ZenTruncate } from '@zenith/directives/zen-truncate';
 import { ZenCodeBlock } from '../shared/zen-code-block';
 import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-helpers';
 
@@ -18,13 +19,13 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         بقیه متن را به‌صورت خودکار با <code class="font-mono" dir="ltr">text-overflow: ellipsis</code> خلاصه می‌کند.
       </p>
 
-      <section class="rounded-2xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214] p-5 space-y-4">
+      <section #previewRoot class="rounded-2xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214] p-5 space-y-4">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs font-medium text-slate-700 dark:text-slate-300">تعداد خطوط:</span>
           @for (count of [1, 2, 3]; track count) {
             <button
               type="button"
-              (click)="lines.set(count)"
+              (click)="setLines(count)"
               class="px-3 py-1 rounded-lg text-xs border transition-colors"
               [class.bg-indigo-600]="lines() === count"
               [class.text-white]="lines() === count"
@@ -37,9 +38,9 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           }
         </div>
         <p
+          #truncateTarget
+          zen-truncate="2"
           class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed rounded-xl bg-slate-50 dark:bg-[#18181B] p-4 border border-slate-200 dark:border-[#27272A] overflow-hidden"
-          style="display: -webkit-box; -webkit-box-orient: vertical;"
-          [style.-webkit-line-clamp]="lines()"
         >
           این یک متن نمونه نسبتا طولانی است که برای نمایش عملکرد کوتاه‌سازی خودکار چندخطی در کارت‌ها، لیست محصولات، پیش‌نمایش مقالات و جداول داده‌ای بدون بهم ریختن چیدمان راست‌چین و چپ‌چین استفاده می‌شود.
         </p>
@@ -60,13 +61,27 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
     </div>
   `,
 })
-export class ZenTruncateDoc {
+export class ZenTruncateDoc implements AfterViewInit {
   readonly lines = signal(2);
+  private readonly previewRoot = viewChild.required<ElementRef<HTMLElement>>('previewRoot');
+  private readonly target = viewChild.required<ElementRef<HTMLElement>>('truncateTarget');
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-truncate', kind: 'Attribute', type: 'number (string)', defaultValue: "'1'", description: 'تعداد خطوط مجاز پیش از کوتاه شدن متن.' },
     { name: 'ZenTruncate.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'اعمال استایل‌های Line Clamp به تمام المان‌های [zen-truncate] درون root.' },
   ];
+
+  ngAfterViewInit(): void {
+    this.setLines(2);
+  }
+
+  setLines(count: number): void {
+    if (typeof window === 'undefined') return;
+    this.lines.set(count);
+    const el = this.target().nativeElement;
+    el.setAttribute('zen-truncate', String(count));
+    ZenTruncate.apply(this.previewRoot().nativeElement);
+  }
 
   readonly htmlSnippets = {
     angular: {
@@ -76,14 +91,14 @@ export class ZenTruncateDoc {
 </p>
 
 <script type="module">
-  import { ZenTruncate } from '@zenith/ui-elements/directives/zen-truncate';
+  import { ZenTruncate } from '@zenith/ui-elements';
   ZenTruncate.apply(document.body);
 </script>`,
     },
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenTruncate } from '@zenith/ui-elements/directives/zen-truncate';
+import { ZenTruncate } from '@zenith/ui-elements';
 
 export function TruncateExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -104,7 +119,7 @@ export function TruncateExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenTruncate } from '@zenith/ui-elements/directives/zen-truncate';
+import { ZenTruncate } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -129,7 +144,7 @@ onMounted(() => {
 </p>
 
 <script type="module">
-  import { ZenTruncate } from '@zenith/ui-elements/directives/zen-truncate';
+  import { ZenTruncate } from '@zenith/ui-elements';
   ZenTruncate.apply(document.body);
 </script>`,
     },

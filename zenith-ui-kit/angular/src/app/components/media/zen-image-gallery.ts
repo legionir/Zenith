@@ -8,14 +8,14 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <div class="space-y-6 text-right" dir="rtl">
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2">گالری تصاویر (Image Gallery)</h1>
-        <p class="text-slate-400">یک آلبوم و گالری تصاویر مدرن و تعاملی با کنترل تعداد ستون‌های پاسخ‌گو در نمایشگرها، پشتیبانی از لایت‌باکس تمام صفحه، زوم لمسی/موس، ناوبری کیبورد و دانلود عکس.</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">گالری تصاویر (Image Gallery)</h1>
+        <p class="text-slate-600 dark:text-slate-400">یک آلبوم و گالری تصاویر مدرن و تعاملی با کنترل تعداد ستون‌های پاسخ‌گو در نمایشگرها، پشتیبانی از لایت‌باکس تمام صفحه، زوم لمسی/موس، ناوبری کیبورد و دانلود عکس.</p>
       </div>
 
       <!-- Live Demo Playground -->
       <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6">
-        <h3 class="text-base font-semibold text-slate-200 mb-2 text-right">پیش‌نمایش تعاملی گالری زنیث</h3>
+        <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-2 text-right">پیش‌نمایش تعاملی گالری زنیث</h3>
         <p class="text-xs text-slate-500 mb-6 text-right">روی هریک از عکس‌ها کلیک کنید تا لایت باکس باز شده و امکان پیمایش، زوم و دانلود را امتحان نمایید.</p>
 
         <!-- Static declaration configured dynamically below -->
@@ -29,48 +29,48 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       </div>
 
       <!-- Docs Code - HTML -->
-      <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
-        <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه اعلامی (HTML)</h3>
+      <div class="prose dark:prose-invert prose-slate max-w-none mt-8 text-left">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 text-right mb-2 font-sans">کد نمونه اعلامی (HTML)</h3>
         <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <!-- Docs Code - TS -->
-      <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
-        <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه برنامه‌نویسی (TypeScript)</h3>
+      <div class="prose dark:prose-invert prose-slate max-w-none mt-8 text-left">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 text-right mb-2 font-sans">کد نمونه برنامه‌نویسی (TypeScript)</h3>
         <zen-code-block [snippets]="tsSnippets" />
       </div>
 
       <!-- Attributes Table -->
       <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 mt-6">
-        <h3 class="text-base font-semibold text-slate-250 mb-3 text-right">ویژگی‌ها و صفت‌ها (Attributes)</h3>
+        <h3 class="text-base font-semibold text-slate-700 dark:text-slate-300 mb-3 text-right">ویژگی‌ها و صفت‌ها (Attributes)</h3>
         
         <div class="overflow-x-auto text-sm" dir="rtl">
           <table class="w-full text-right border-collapse">
             <thead>
-              <tr class="border-b border-slate-200 dark:border-[#27272A] text-slate-400 text-xs">
+              <tr class="border-b border-slate-200 dark:border-[#27272A] text-slate-600 dark:text-slate-400 text-xs">
                 <th class="pb-2 font-semibold">صفت</th>
                 <th class="pb-2 font-semibold">توضیحات</th>
                 <th class="pb-2 font-semibold">مقدار پیش‌فرض</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-200 dark:divide-[#27272A] text-slate-300">
+            <tbody class="divide-y divide-slate-200 dark:divide-[#27272A] text-slate-700 dark:text-slate-300">
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">columns</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">columns</td>
                 <td class="py-2.5">تعداد ستون‌های گالری در عریض‌ترین حالت (۱ تا ۴ ستون را به صورت پاسخگو سازماندهی می‌کند).</td>
                 <td class="py-2.5 text-xs">3</td>
               </tr>
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">lightbox</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">lightbox</td>
                 <td class="py-2.5">فعال کردن مدال لایت باکس تمام‌صفحه تیره به همراه انیمیشن ورود و زوم مایل هنگام کلیک بر روی عکس‌ها.</td>
                 <td class="py-2.5 text-xs">نبود اثر</td>
               </tr>
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">zoom</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">zoom</td>
                 <td class="py-2.5">در صورت تنظیم، کلیک مجدد روی عکس باز شده در لایت باکس، افکت زوم بزرگنمایی ۱۵۰٪ را روشن می‌کند.</td>
                 <td class="py-2.5 text-xs">نبود اثر</td>
               </tr>
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">download</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">download</td>
                 <td class="py-2.5">اضافه کردن دکمه و کلید دریافت فایل مستقیم تصویر در لایت باکس و هاور کارت‌ها.</td>
                 <td class="py-2.5 text-xs">نبود اثر</td>
               </tr>

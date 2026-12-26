@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, viewChild } from '@angular/core';
+import { ZenTypewriter } from '@zenith/directives/zen-typewriter';
 import { ZenCodeBlock } from '../shared/zen-code-block';
 import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-helpers';
 
@@ -22,8 +23,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           <h2 class="text-base font-semibold text-slate-900 dark:text-slate-100">پیش‌نمایش</h2>
           <button type="button" (click)="restart()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white">تکرار افکت</button>
         </div>
-        <div class="rounded-xl border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] p-4 font-mono text-sm text-slate-900 dark:text-slate-100 min-h-12" dir="ltr">
-          {{ shownText() }}
+        <div #previewRoot class="rounded-xl border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] p-4 font-mono text-sm text-slate-900 dark:text-slate-100 min-h-12" dir="ltr">
+          <div #typeTarget class="min-h-6"></div>
         </div>
       </section>
 
@@ -42,8 +43,9 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
     </div>
   `,
 })
-export class ZenTypewriterDoc {
-  readonly shownText = signal('Welcome to Zenith UI Kit');
+export class ZenTypewriterDoc implements AfterViewInit {
+  private readonly previewRoot = viewChild.required<ElementRef<HTMLElement>>('previewRoot');
+  private readonly typeTarget = viewChild.required<ElementRef<HTMLElement>>('typeTarget');
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-typewriter', kind: 'Attribute', type: 'string', defaultValue: "''", description: 'متن نهایی که کاراکتر به کاراکتر نمایش داده می‌شود.' },
@@ -51,14 +53,17 @@ export class ZenTypewriterDoc {
     { name: 'ZenTypewriter.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'اتصال IntersectionObserver به المان‌های تایپ شونده درون root.' },
   ];
 
+  ngAfterViewInit(): void {
+    this.restart();
+  }
+
   restart(): void {
-    const full = 'Welcome to Zenith UI Kit';
-    this.shownText.set('');
-    if (typeof window !== 'undefined') {
-      window.setTimeout(() => this.shownText.set(full), 150);
-    } else {
-      this.shownText.set(full);
-    }
+    if (typeof window === 'undefined') return;
+    const target = this.typeTarget().nativeElement;
+    target.textContent = '';
+    target.setAttribute('zen-typewriter', 'Welcome to Zenith UI Kit');
+    target.setAttribute('data-zen-speed', '45');
+    ZenTypewriter.apply(this.previewRoot().nativeElement);
   }
 
   readonly htmlSnippets = {
@@ -67,14 +72,14 @@ export class ZenTypewriterDoc {
       code: `<div zen-typewriter="Welcome to Zenith" data-zen-speed="50"></div>
 
 <script type="module">
-  import { ZenTypewriter } from '@zenith/ui-elements/directives/zen-typewriter';
+  import { ZenTypewriter } from '@zenith/ui-elements';
   ZenTypewriter.apply(document.body);
 </script>`,
     },
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenTypewriter } from '@zenith/ui-elements/directives/zen-typewriter';
+import { ZenTypewriter } from '@zenith/ui-elements';
 
 export function TypewriterExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -95,7 +100,7 @@ export function TypewriterExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenTypewriter } from '@zenith/ui-elements/directives/zen-typewriter';
+import { ZenTypewriter } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -116,7 +121,7 @@ onMounted(() => {
       code: `<div zen-typewriter="Welcome to Zenith" data-zen-speed="50"></div>
 
 <script type="module">
-  import { ZenTypewriter } from '@zenith/ui-elements/directives/zen-typewriter';
+  import { ZenTypewriter } from '@zenith/ui-elements';
   ZenTypewriter.apply(document.body);
 </script>`,
     },

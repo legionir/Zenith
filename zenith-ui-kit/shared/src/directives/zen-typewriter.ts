@@ -13,13 +13,15 @@ export class ZenTypewriter {
           const text = el.getAttribute('zen-typewriter') || '';
           const speed = parseInt(el.getAttribute('data-zen-speed') || '50', 10);
           
-          el.innerText = '';
+          el.textContent = '';
           el.removeAttribute('zen-typewriter'); // Prevent re-triggering
-          
+
           let i = 0;
           const type = () => {
             if (i < text.length) {
-              el.innerText += text.charAt(i);
+              // Use textContent, not innerText: innerText collapses a trailing
+              // space, which would swallow every space in the typed text.
+              el.textContent += text.charAt(i);
               i++;
               setTimeout(type, speed);
             }

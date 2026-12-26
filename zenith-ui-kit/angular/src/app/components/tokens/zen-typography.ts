@@ -31,12 +31,12 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           <h3 class="text-sm font-bold text-slate-900 dark:text-slate-200 border-b border-slate-200 dark:border-[#27272A] pb-2">سایز متن‌های استاندارد (Text Sizes)</h3>
           <div class="space-y-3">
             @for (size of textSizes; track size.name) {
-              <div class="p-3 bg-slate-900 border border-slate-800/70 rounded-xl space-y-1.5">
-                <div class="flex justify-between items-center text-[10px] text-slate-400">
-                  <span class="font-mono text-indigo-400 font-semibold" dir="ltr">{{ size.name }}</span>
+              <div class="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800/70 rounded-xl space-y-1.5">
+                <div class="flex justify-between items-center text-[10px] text-slate-600 dark:text-slate-400">
+                  <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold" dir="ltr">{{ size.name }}</span>
                   <span class="font-mono" dir="ltr">{{ size.px }}px / {{ size.rem }}rem</span>
                 </div>
-                <p class="text-slate-100 font-semibold" [style.fontSize]="size.rem + 'rem'">
+                <p class="text-slate-900 dark:text-slate-100 font-semibold" [style.fontSize]="size.rem + 'rem'">
                   سامانه نرم‌افزاری زنیث
                 </p>
               </div>
@@ -49,9 +49,9 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
             <h3 class="text-sm font-bold text-slate-900 dark:text-slate-200 border-b border-slate-200 dark:border-[#27272A] pb-2">ضخامت کلمات (Font Weights)</h3>
             <div class="grid grid-cols-2 gap-3">
               @for (w of fontWeights; track w.name) {
-                <div class="p-3 bg-slate-900 border border-slate-800/60 rounded-xl space-y-1">
-                  <span class="block text-[10px] text-indigo-400 font-mono text-left" dir="ltr">{{ w.name }} ({{ w.weight }})</span>
-                  <p class="text-slate-100 text-xs" [style.fontWeight]="w.weight">{{ w.label }}</p>
+                <div class="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 rounded-xl space-y-1">
+                  <span class="block text-[10px] text-indigo-600 dark:text-indigo-400 font-mono text-left" dir="ltr">{{ w.name }} ({{ w.weight }})</span>
+                  <p class="text-slate-900 dark:text-slate-100 text-xs" [style.fontWeight]="w.weight">{{ w.label }}</p>
                 </div>
               }
             </div>
@@ -61,12 +61,12 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
             <h3 class="text-sm font-bold text-slate-900 dark:text-slate-200 border-b border-slate-200 dark:border-[#27272A] pb-2">ارتفاع و فواصل خطوط (Line Heights)</h3>
             <div class="space-y-3">
               @for (lh of lineHeights; track lh.name) {
-                <div class="p-4 bg-slate-900 border border-slate-800/60 rounded-xl space-y-2">
-                  <div class="flex justify-between items-center text-[10px] text-slate-400">
-                    <span class="font-mono text-indigo-400 font-semibold" dir="ltr">{{ lh.name }}</span>
+                <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 rounded-xl space-y-2">
+                  <div class="flex justify-between items-center text-[10px] text-slate-600 dark:text-slate-400">
+                    <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold" dir="ltr">{{ lh.name }}</span>
                     <span>ضریب ارتفاع: {{ lh.val }}</span>
                   </div>
-                  <p class="text-xs text-slate-300 text-right" [style.lineHeight]="lh.val">
+                  <p class="text-xs text-slate-700 dark:text-slate-300 text-right" [style.lineHeight]="lh.val">
                     نمونه متن خوانای فارسی برای نمایش ارتفاع خطوط در کارت‌ها و پاراگراف‌های مستندات.
                   </p>
                 </div>

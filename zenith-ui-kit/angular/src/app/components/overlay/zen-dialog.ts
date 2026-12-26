@@ -10,17 +10,17 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-6 text-right" dir="rtl">
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2">دیالوگ و مدال (Dialog / Modal)</h1>
-        <p class="text-slate-400">یک کادر محاوره‌ای غنی با قابلیت‌های کاملاً بومی، پشتیبانی از تم‌های روشن/تیره و مدیریت برنامه‌ریزی شده</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">دیالوگ و مدال (Dialog / Modal)</h1>
+        <p class="text-slate-600 dark:text-slate-400">یک کادر محاوره‌ای غنی با قابلیت‌های کاملاً بومی، پشتیبانی از تم‌های روشن/تیره و مدیریت برنامه‌ریزی شده</p>
       </div>
 
       <!-- Interactive Playground section -->
       <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6">
-        <h3 class="text-base font-semibold text-slate-200 mb-4 text-right">پیش‌نمایش‌های تعاملی</h3>
+        <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-4 text-right">پیش‌نمایش‌های تعاملی</h3>
         
         <div class="flex flex-wrap gap-3">
-          <button type="button" (click)="openDialog()" class="px-4 py-2 text-sm font-medium bg-[#27272A] hover:bg-[#3F3F46] text-slate-100 border border-[#3F3F46] rounded-xl transition-all shadow-sm">
+          <button type="button" (click)="openDialog()" class="px-4 py-2 text-sm font-medium bg-slate-200 dark:bg-[#27272A] hover:bg-slate-200 dark:hover:bg-[#3F3F46] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#3F3F46] rounded-xl transition-all shadow-sm">
             باز کردن دیالوگ اعلامی (Declarative)
           </button>
 
@@ -39,7 +39,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         <div class="space-y-3 py-1">
           <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">شما کادر محاوره‌ای Zenith را با موفقیت فعال کردید. برای پر کردن اطلاعات خود می‌توانید از فیلدهای فرم استفاده کنید.</p>
           <div class="space-y-2">
-            <label class="block text-xs font-medium text-slate-400" for="new-username-input">نام کاربری جدید</label>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400" for="new-username-input">نام کاربری جدید</label>
             <input id="new-username-input" type="text" placeholder="مثال: amir_alavi" class="w-full px-3 py-1.5 text-sm bg-slate-50 dark:bg-[#18181B] border border-slate-200 dark:border-[#27272A] rounded-lg text-slate-900 dark:text-slate-100 outline-none focus:border-indigo-500 transition-colors" />
           </div>
         </div>
@@ -50,13 +50,13 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
       </zen-dialog>
 
       <!-- Code documentation -->
-      <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
-        <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه روش اعلامی (Declarative)</h3>
+      <div class="prose dark:prose-invert prose-slate max-w-none mt-8 text-left">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 text-right mb-2 font-sans">کد نمونه روش اعلامی (Declarative)</h3>
         <zen-code-block [snippets]="declarativeCodeSnippets" />
       </div>
 
-      <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
-        <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه روش برنامه‌ریزی شده (Programmatic)</h3>
+      <div class="prose dark:prose-invert prose-slate max-w-none mt-8 text-left">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 text-right mb-2 font-sans">کد نمونه روش برنامه‌ریزی شده (Programmatic)</h3>
         <zen-code-block [snippets]="programmaticCodeSnippets" />
       </div>
       <zen-doc-api-table [rows]="apiRows" />
@@ -108,7 +108,7 @@ export class ZenDialogDoc {
     angular: {
       language: 'html',
       code: `<zen-dialog id="confirm-delete" title="حذف سند">
-  <p class="text-slate-600 dark:text-slate-350">آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.</p>
+  <p class="text-slate-600 dark:text-slate-400">آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.</p>
   <div slot="footer">
     <zen-button variant="ghost" zen-action="modal-close">انصراف</zen-button>
     <zen-button variant="destructive" zen-action="emit" zen-event="confirm-delete">
@@ -143,7 +143,7 @@ export function ConfirmDeleteDialog() {
         حذف سند
       </ZenButton>
       <ZenDialog ref={dialogRef} id="confirm-delete" title="حذف سند">
-        <p className="text-slate-600 dark:text-slate-350">
+        <p className="text-slate-600 dark:text-slate-400">
           آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.
         </p>
         <div slot="footer">
@@ -171,7 +171,7 @@ const dialog = ref<DialogElement | null>(null);
 <template>
   <zen-button variant="primary" @click="dialog?.show()">حذف سند</zen-button>
   <zen-dialog ref="dialog" id="confirm-delete" title="حذف سند">
-    <p class="text-slate-600 dark:text-slate-350">آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.</p>
+    <p class="text-slate-600 dark:text-slate-400">آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.</p>
     <div slot="footer">
       <zen-button variant="ghost" zen-action="modal-close">انصراف</zen-button>
       <zen-button variant="destructive" zen-action="emit" zen-event="confirm-delete">
@@ -184,7 +184,7 @@ const dialog = ref<DialogElement | null>(null);
     vanilla: {
       language: 'html',
       code: `<zen-dialog id="confirm-delete" title="حذف سند">
-  <p class="text-slate-600 dark:text-slate-350">آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.</p>
+  <p class="text-slate-600 dark:text-slate-400">آیا از حذف این سند اطمینان دارید؟ این عملیات برگشت‌پذیر نیست.</p>
   <div slot="footer">
     <zen-button variant="ghost" zen-action="modal-close">انصراف</zen-button>
     <zen-button variant="destructive" zen-action="emit" zen-event="confirm-delete">

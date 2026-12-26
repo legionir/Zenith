@@ -23,9 +23,9 @@ interface PeriodicSchedule {
   template: `
     <div class="space-y-6 text-right" dir="rtl" id="zen-worker-doc-container">
       <!-- Header -->
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2 font-sans">مدیریت هماهنگ تسک‌های پس‌زمینه (ZenWorker)</h1>
-        <p class="text-slate-400 font-sans">کنترل پس‌زمینه و نوتیفیکیشن‌های ارسالی با کتابخانه قدرتمند ZenWorker. مدیریت یکپارچه Push Notifications، بازیابی اتصال موقت شبکه و اجرای مأموریت‌های دوره‌ای محاسباتی (Periodic Background Sync).</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2 font-sans">مدیریت هماهنگ تسک‌های پس‌زمینه (ZenWorker)</h1>
+        <p class="text-slate-600 dark:text-slate-400 font-sans">کنترل پس‌زمینه و نوتیفیکیشن‌های ارسالی با کتابخانه قدرتمند ZenWorker. مدیریت یکپارچه Push Notifications، بازیابی اتصال موقت شبکه و اجرای مأموریت‌های دوره‌ای محاسباتی (Periodic Background Sync).</p>
       </div>
 
       <!-- Main Section Grid -->
@@ -38,7 +38,7 @@ interface PeriodicSchedule {
             <!-- Section 1: Push Notification -->
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold text-indigo-400 flex items-center gap-1.5">
+                <h3 class="text-sm font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
                   <mat-icon class="text-sm">notifications_active</mat-icon>
                   الف) سیستم نوتیفیکیشن‌های فشاری (Push)
                 </h3>
@@ -46,7 +46,7 @@ interface PeriodicSchedule {
                   {{ isPushSubscribed ? 'فعال / Subscribed' : 'غیرفعال / Unsubscribed' }}
                 </span>
               </div>
-              <p class="text-xs text-slate-400 leading-normal font-sans">
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-normal font-sans">
                 کلید عمومی VAPID را ثبت کرده و اشتراک توکن مرورگر را دریافت نمایید.
               </p>
               
@@ -55,7 +55,7 @@ interface PeriodicSchedule {
                   type="text" 
                   #vapidKeyInput
                   value="BEl62v_mZ6BGSBv-Y97X5t_M6w... (VAPID Key)"
-                  class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-300 font-mono"
+                  class="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-slate-300 font-mono"
                 />
                 <button 
                   (click)="subscribePush(vapidKeyInput.value)" 
@@ -67,10 +67,10 @@ interface PeriodicSchedule {
 
               <!-- Push Subscription details model -->
               @if (pushSubscriptionJson) {
-                <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800/80 space-y-1.5 font-mono text-[10px] text-emerald-400 overflow-x-auto text-left" dir="ltr">
-                  <div class="flex justify-between items-center text-[9px] text-slate-500 mb-1 border-b border-slate-900 pb-1" dir="rtl">
-                    <span class="text-emerald-400 font-bold">توکن اشتراک با موفقیت صادر گشت:</span>
-                    <button (click)="pushSubscriptionJson = null" class="text-slate-400 hover:text-white">بستن</button>
+                <div class="p-3 bg-slate-50/60 dark:bg-slate-950/60 rounded-xl border border-slate-200/80 dark:border-slate-800/80 space-y-1.5 font-mono text-[10px] text-emerald-600 dark:text-emerald-400 overflow-x-auto text-left" dir="ltr">
+                  <div class="flex justify-between items-center text-[9px] text-slate-500 mb-1 border-b border-slate-200 dark:border-slate-900 pb-1" dir="rtl">
+                    <span class="text-emerald-600 dark:text-emerald-400 font-bold">توکن اشتراک با موفقیت صادر گشت:</span>
+                    <button (click)="pushSubscriptionJson = null" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">بستن</button>
                   </div>
                   {{ pushSubscriptionJson }}
                 </div>
@@ -80,7 +80,7 @@ interface PeriodicSchedule {
             <!-- Section 2: Background Sync -->
             <div class="space-y-3 pt-4 border-t border-slate-200/10 dark:border-[#27272A]/40">
               <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold text-indigo-400 flex items-center gap-1.5">
+                <h3 class="text-sm font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
                   <mat-icon class="text-sm">sync</mat-icon>
                   ب) فرآیند همگام‌سازی پیش‌زمینه (Background Sync)
                 </h3>
@@ -91,7 +91,7 @@ interface PeriodicSchedule {
                   {{ isOnline ? '🟢 آنلاین' : '🔴 آفلاین (معلق‌ساز تسک‌ها)' }}
                 </button>
               </div>
-              <p class="text-xs text-slate-400 leading-normal font-sans">
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-normal font-sans">
                 نام تسک را وارد کنید. اگر آفلاین باشید، اجرای آن تا زمان بازیابی اینترنت به حالت تعلیق در می‌آید و بمحض اتصال خودبخود لود می‌گردد.
               </p>
 
@@ -100,7 +100,7 @@ interface PeriodicSchedule {
                   type="text" 
                   #syncTagInput
                   placeholder="e.g. sync-messages"
-                  class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 font-mono"
+                  class="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200 font-mono"
                 />
                 <button 
                   (click)="registerSync(syncTagInput.value); syncTagInput.value = ''" 
@@ -113,8 +113,8 @@ interface PeriodicSchedule {
               <!-- List of Sync items -->
               <div class="space-y-1.5 max-h-36 overflow-y-auto">
                 @for (task of syncTasks; track task.id) {
-                  <div class="p-2.5 bg-slate-900/60 border border-slate-850 rounded-xl flex items-center justify-between text-xs font-sans">
-                    <span class="font-mono text-slate-300 font-bold">{{ task.tag }}</span>
+                  <div class="p-2.5 bg-slate-50/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between text-xs font-sans">
+                    <span class="font-mono text-slate-700 dark:text-slate-300 font-bold">{{ task.tag }}</span>
                     <div class="flex items-center gap-2">
                       <span class="text-[9px] text-slate-500 font-mono">{{ task.registeredAt }}</span>
                       <span class="px-2 py-0.5 rounded text-[10px] font-bold font-sans"
@@ -129,11 +129,11 @@ interface PeriodicSchedule {
 
             <!-- Section 3: Periodic Sync -->
             <div class="space-y-3 pt-4 border-t border-slate-200/10 dark:border-[#27272A]/40 font-sans">
-              <h3 class="text-sm font-bold text-indigo-400 flex items-center gap-1.5">
+              <h3 class="text-sm font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
                 <mat-icon class="text-sm">update</mat-icon>
                 ج) پایش دوره‌ای پیش‌زمینه (Periodic Sync)
               </h3>
-              <p class="text-xs text-slate-400 leading-normal">
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-normal">
                 تسکی را تنظیم کنید که در پس‌زمینه سیستم‌عامل در فاصله‌های مشخص تکرار شود (مانند دریافت خبرنامه جدید هر ۶ ساعت).
               </p>
 
@@ -142,11 +142,11 @@ interface PeriodicSchedule {
                   type="text" 
                   #periodicTagInput
                   value="sync-feed"
-                  class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-300 font-mono"
+                  class="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-slate-300 font-mono"
                 />
                 <select 
                   #intervalSelect
-                  class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-300">
+                  class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-slate-300">
                   <option value="6">هر ۲ ساعت</option>
                   <option value="6" selected>هر ۶ ساعت</option>
                   <option value="12">هر ۱۲ ساعت</option>
@@ -163,16 +163,16 @@ interface PeriodicSchedule {
               <!-- List of Periodic items -->
               <div class="space-y-1.5">
                 @for (item of periodicSchedules; track item.tag) {
-                  <div class="p-2.5 bg-slate-900/60 border border-slate-850 rounded-xl flex items-center justify-between text-xs">
+                  <div class="p-2.5 bg-slate-50/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between text-xs">
                     <div class="text-right">
-                      <span class="font-mono text-slate-300 font-bold block">{{ item.tag }}</span>
+                      <span class="font-mono text-slate-700 dark:text-slate-300 font-bold block">{{ item.tag }}</span>
                       <span class="text-[10px] text-slate-500">تکرار هر {{ item.intervalHours }} ساعت</span>
                     </div>
                     <div class="flex items-center gap-3">
-                      <button (click)="triggerPeriodicSyncManual(item.tag)" class="text-indigo-400 hover:text-indigo-300 bg-indigo-500/10 px-2 py-1 rounded text-[10px] b-1 transition-all" title="اجرای دستی فورس">
+                      <button (click)="triggerPeriodicSyncManual(item.tag)" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 bg-indigo-500/10 px-2 py-1 rounded text-[10px] b-1 transition-all" title="اجرای دستی فورس">
                         اجرای دستی
                       </button>
-                      <span class="text-[10px] text-slate-400 font-mono">آخرین اجرا: {{ item.lastExecution }}</span>
+                      <span class="text-[10px] text-slate-600 dark:text-slate-400 font-mono">آخرین اجرا: {{ item.lastExecution }}</span>
                     </div>
                   </div>
                 }
@@ -185,20 +185,20 @@ interface PeriodicSchedule {
         <!-- Terminal Output -->
         <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <span class="text-xs uppercase tracking-wider text-slate-400 font-bold font-sans">دیباگر پس‌زمینه (ZenWorker Logs)</span>
-            <h3 class="text-base font-semibold text-slate-200 font-sans mt-4">رصد رویدادهای پشت صحنه</h3>
-            <p class="text-xs text-slate-400 font-sans mb-3">
+            <span class="text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400 font-bold font-sans">دیباگر پس‌زمینه (ZenWorker Logs)</span>
+            <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 font-sans mt-4">رصد رویدادهای پشت صحنه</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 font-sans mb-3">
               عملیات دریافت اعلان‌ها، لود پس‌زمینه موقت و زمان‌بندی‌های ثبت شده سیستم‌عامل را در این ترمینال پایش کنید.
             </p>
 
-            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 font-mono text-[11px] text-slate-300 space-y-2 h-100 max-h-100 overflow-y-auto text-left" dir="ltr">
+            <div class="bg-slate-50/80 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-4 font-mono text-[11px] text-slate-700 dark:text-slate-300 space-y-2 h-100 max-h-100 overflow-y-auto text-left" dir="ltr">
               @if (terminalLogs.length === 0) {
                 <span class="text-slate-600 block italic">Waiting for ZenWorker background ticks inside terminal...</span>
               } @else {
                 @for (log of terminalLogs; track log) {
                   <div>
                     <span [class]="getLogColorClass(log.tag)">[{{ log.time }}] [{{ log.tag }}]</span>
-                    <span class="text-slate-300"> {{ log.message }}</span>
+                    <span class="text-slate-700 dark:text-slate-300"> {{ log.message }}</span>
                   </div>
                 }
               }
@@ -207,15 +207,15 @@ interface PeriodicSchedule {
 
           <div class="pt-6 font-sans text-xs text-right text-slate-500 leading-normal gap-1 flex items-center justify-end" dir="rtl">
             <mat-icon class="text-slate-500 text-xs flex items-center justify-center h-3 w-3">info</mat-icon>
-            <span>این شبیه‌ساز رفتار دقیق کلاس <code class="font-mono text-indigo-400">ZenWorker</code> در مرورگرهای مدرن را بازنمایی می‌کند.</span>
+            <span>این شبیه‌ساز رفتار دقیق کلاس <code class="font-mono text-indigo-600 dark:text-indigo-400">ZenWorker</code> در مرورگرهای مدرن را بازنمایی می‌کند.</span>
           </div>
         </div>
 
       </div>
 
       <!-- Live Demo Code documentation -->
-      <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
-        <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">الگوی مصرف کاربردی در کامپوننت‌های فرانت‌اند</h3>
+      <div class="prose dark:prose-invert prose-slate max-w-none mt-8 text-left">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 text-right mb-2 font-sans">الگوی مصرف کاربردی در کامپوننت‌های فرانت‌اند</h3>
         <zen-code-block [snippets]="workerTsSnippets" />
       </div>
 

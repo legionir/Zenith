@@ -80,15 +80,25 @@ export class ZenPage extends ZenBaseElement {
     this.style.position = 'relative';
     this.style.overflowX = 'hidden';
 
-    const padding = this.getAttribute('padding');
+    this.style.padding = '';
+    this.style.paddingTop = '';
+    this.style.paddingRight = '';
+    this.style.paddingBottom = '';
+    this.style.paddingLeft = '';
+
+    const padding = (this.getAttribute('padding') || '').trim();
     if (padding) {
       this.style.padding = padding;
     }
 
     if (this.hasAttribute('safe-area')) {
-      this.style.paddingTop = 'var(--zen-safe-top, env(safe-area-inset-top, 0px))';
-      this.style.paddingBottom =
-        'calc(var(--zen-safe-bottom, env(safe-area-inset-bottom, 0px)) + var(--zen-keyboard-height, 0px))';
+      // Safe-area insets are additive on all four sides (landscape notch on
+      // left/right, status bar on top, home indicator + keyboard on bottom).
+      const base = /^[\d.]+(px|rem|em|%|vh|vw|dvh|svh|lvh|vmin|vmax)$/.test(padding) ? padding : '0px';
+      this.style.paddingTop = `calc(${base} + var(--zen-safe-top, env(safe-area-inset-top, 0px)))`;
+      this.style.paddingRight = `calc(${base} + var(--zen-safe-right, env(safe-area-inset-right, 0px)))`;
+      this.style.paddingBottom = `calc(${base} + var(--zen-safe-bottom, env(safe-area-inset-bottom, 0px)) + var(--zen-keyboard-height, 0px))`;
+      this.style.paddingLeft = `calc(${base} + var(--zen-safe-left, env(safe-area-inset-left, 0px)))`;
     }
   }
 

@@ -48,17 +48,17 @@ export class ZenTimeline extends ZenBaseElement {
         top: 8px;
         bottom: 8px;
         width: 2px;
-        background-color: #27272A;
+        background-color: var(--zen-border, #27272A);
         z-index: 0;
       }
       
       zen-timeline.line-dashed::before {
         background-color: transparent !important;
-        border-left: 2px dashed #27272A;
+        border-left: 2px dashed var(--zen-border, #27272A);
       }
       zen-timeline.line-dotted::before {
         background-color: transparent !important;
-        border-left: 2px dotted #27272A;
+        border-left: 2px dotted var(--zen-border, #27272A);
       }
       zen-timeline.line-none::before {
         display: none;
@@ -121,19 +121,19 @@ export class ZenTimelineItem extends ZenBaseElement {
     const parent = this.closest('zen-timeline');
     const layout = parent ? parent.getAttribute('layout') : 'right';
 
-    let dotColorClass = 'bg-[#09090B] border-[#27272A] text-slate-400';
+    let dotColorClass = 'bg-white dark:bg-[#09090B] border-slate-300 dark:border-[#27272A] text-slate-500 dark:text-slate-400';
     let ringPingHTML = '';
     
     if (customColor) {
       dotColorClass = customColor;
     } else {
       if (status === 'completed') {
-        dotColorClass = 'bg-emerald-500/10 border-emerald-500/40 text-emerald-400';
+        dotColorClass = 'bg-emerald-500/10 border-emerald-500/40 text-emerald-600 dark:text-emerald-400';
       } else if (status === 'active') {
-        dotColorClass = 'bg-indigo-500/10 border-indigo-500 text-indigo-400';
+        dotColorClass = 'bg-indigo-500/10 border-indigo-500 text-indigo-600 dark:text-indigo-400';
         ringPingHTML = '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-500/10 opacity-75 ring-2 ring-indigo-500/30"></span>';
       } else if (status === 'pending') {
-        dotColorClass = 'bg-amber-500/10 border-amber-500/30 text-amber-500';
+        dotColorClass = 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-500';
       }
     }
 
@@ -183,7 +183,7 @@ export class ZenTimelineItem extends ZenBaseElement {
     if (layout !== 'alternate') this._dotEl.classList.add('absolute');
     
     this._dotEl.innerHTML = `
-      <div class="relative flex ${dotSizeClass} rounded-full border-2 border-[#27272A] bg-[#09090B] items-center justify-center transition-all ${dotColorClass}">
+      <div class="relative flex ${dotSizeClass} rounded-full border-2 border-slate-300 dark:border-[#27272A] bg-white dark:bg-[#09090B] items-center justify-center transition-all ${dotColorClass}">
         ${ringPingHTML}
         ${dotIconHTML}
       </div>
@@ -213,10 +213,10 @@ export class ZenTimelineItem extends ZenBaseElement {
        spaceContainer.className = 'space-y-1';
        
        const titleEl = document.createElement('h4');
-       titleEl.className = 'zen-timeline-item-title text-xs font-bold text-slate-100 mb-1';
+       titleEl.className = 'zen-timeline-item-title text-xs font-bold text-slate-800 dark:text-slate-100 mb-1';
        
        const descEl = document.createElement('p');
-       descEl.className = 'zen-timeline-item-desc text-[11px] text-slate-400 leading-relaxed mb-3';
+       descEl.className = 'zen-timeline-item-desc text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed mb-3';
        
        spaceContainer.appendChild(titleEl);
        spaceContainer.appendChild(descEl);

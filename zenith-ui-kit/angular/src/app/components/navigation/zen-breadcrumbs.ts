@@ -10,21 +10,21 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-6">
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2">&lt;zen-breadcrumbs&gt;</h1>
-        <p class="text-slate-400">راهنمای مسیر یا نشانی صفحات (Breadcrumbs) جهت نمایش سلسله مراتب مکان فعلی کاربر در وب‌سایت با ساختار RTL بومی</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">&lt;zen-breadcrumbs&gt;</h1>
+        <p class="text-slate-600 dark:text-slate-400">راهنمای مسیر یا نشانی صفحات (Breadcrumbs) جهت نمایش سلسله مراتب مکان فعلی کاربر در وب‌سایت با ساختار RTL بومی</p>
       </div>
 
       <!-- Live Interactive Demo -->
-      <div class="rounded-xl border border-[#27272A] bg-[#121214] overflow-hidden">
-        <div class="px-4 py-3 border-b border-[#27272A] bg-[#18181B] flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-400">پیش‌نمایش زنده</span>
+      <div class="rounded-xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214] overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">پیش‌نمایش زنده</span>
           <span class="text-xs text-slate-500">موبایل‌محور RTL</span>
         </div>
-        <div class="p-6 bg-[#09090b] flex flex-col gap-6 items-center justify-center">
+        <div class="p-6 bg-white dark:bg-[#09090b] flex flex-col gap-6 items-center justify-center">
           
           <!-- Breadcrumb default (RTL Chevron Left) -->
-          <div class="w-full max-w-md border border-[#27272A] bg-[#121214] rounded-lg p-5 space-y-4">
+          <div class="w-full max-w-md border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214] rounded-lg p-5 space-y-4">
             <h3 class="text-xs font-semibold text-slate-500">حالت پیش‌فرض (جداکننده فلش چپ)</h3>
             
             <zen-breadcrumbs>
@@ -35,7 +35,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
           </div>
 
           <!-- Breadcrumb with Custom Separator (e.g. '/' or 'arrow_back') -->
-          <div class="w-full max-w-md border border-[#27272A] bg-[#121214] rounded-lg p-5 space-y-4">
+          <div class="w-full max-w-md border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214] rounded-lg p-5 space-y-4">
             <h3 class="text-xs font-semibold text-slate-500">جداکننده سفارشی (separator="arrow_left")</h3>
             
             <zen-breadcrumbs separator="arrow_left">
@@ -51,10 +51,10 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 
       <!-- Item API Documentation Table -->
       <div class="my-8">
-        <h2 class="text-lg font-semibold text-slate-100 mb-4">ویژگی‌های المان ریشه (zen-breadcrumbs Attributes)</h2>
-        <div class="overflow-x-auto rounded-lg border border-[#27272A] bg-[#121214]">
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">ویژگی‌های المان ریشه (zen-breadcrumbs Attributes)</h2>
+        <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214]">
           <table class="w-full text-right text-sm">
-            <thead class="bg-[#18181B] text-slate-300 border-b border-[#27272A]">
+            <thead class="bg-slate-50 dark:bg-[#18181B] text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-[#27272A]">
               <tr>
                 <th class="p-3">ویژگی</th>
                 <th class="p-3">نوع داده‌ای</th>
@@ -62,7 +62,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
                 <th class="p-3 max-w-[300px]">توضیح</th>
               </tr>
             </thead>
-            <tbody class="text-slate-400 divide-y divide-[#27272A]">
+            <tbody class="text-slate-600 dark:text-slate-400 divide-y divide-slate-200 dark:divide-[#27272A]">
               <tr>
                 <td class="p-3 font-mono text-[#F43F5E] select-all">separator</td>
                 <td class="p-3">string</td>
@@ -76,17 +76,17 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 
       <!-- Item Attributes Table -->
       <div class="my-8">
-        <h2 class="text-lg font-semibold text-slate-100 mb-4">ویژگی‌های هر آیتم (zen-breadcrumb-item Attributes)</h2>
-        <div class="overflow-x-auto rounded-lg border border-[#27272A] bg-[#121214]">
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">ویژگی‌های هر آیتم (zen-breadcrumb-item Attributes)</h2>
+        <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214]">
           <table class="w-full text-right text-sm">
-            <thead class="bg-[#18181B] text-slate-300 border-b border-[#27272A]">
+            <thead class="bg-slate-50 dark:bg-[#18181B] text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-[#27272A]">
               <tr>
                 <th class="p-3">ویژگی</th>
                 <th class="p-3">نوع داده‌ای</th>
                 <th class="p-3 max-w-[350px]">توضیح</th>
               </tr>
             </thead>
-            <tbody class="text-slate-400 divide-y divide-[#27272A]">
+            <tbody class="text-slate-600 dark:text-slate-400 divide-y divide-slate-200 dark:divide-[#27272A]">
               <tr>
                 <td class="p-3 font-mono text-[#F43F5E] select-all">href</td>
                 <td class="p-3">string</td>
@@ -107,8 +107,8 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
         </div>
       </div>
 
-      <div class="prose prose-invert prose-slate max-w-none">
-        <h2 class="text-lg font-semibold text-slate-100 mb-4">مثال استفاده اعلانی همراه با زیرگروه‌ها (HTML)</h2>
+      <div class="prose dark:prose-invert prose-slate max-w-none">
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">مثال استفاده اعلانی همراه با زیرگروه‌ها (HTML)</h2>
         <zen-code-block [snippets]="htmlSnippets" />
       </div>
 

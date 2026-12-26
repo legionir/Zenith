@@ -27,6 +27,12 @@ export class ZenBottomNav extends ZenBaseElement {
 
 export class ZenBottomNavItem extends ZenBaseElement {
   connectedCallback(): void {
+    // Fill an equal share of the flex nav so the whole tab is a touch target.
+    this.style.display = 'block';
+    this.style.flex = '1 1 0';
+    this.style.minWidth = '0';
+    this.style.height = '100%';
+
     const icon = this.getAttribute('icon') || '';
     const label = this.getAttribute('label') || '';
     const rawHref = this.getAttribute('href') || '#';

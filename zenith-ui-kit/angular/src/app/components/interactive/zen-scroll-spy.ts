@@ -71,14 +71,14 @@ export class ZenScrollSpyDoc {
 <section id="section-about">...</section>
 
 <script type="module">
-  import { ZenScrollSpy } from '@zenith/ui-elements/directives/zen-scroll-spy';
+  import { ZenScrollSpy } from '@zenith/ui-elements';
   ZenScrollSpy.apply(document.body);
 </script>`,
     },
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenScrollSpy } from '@zenith/ui-elements/directives/zen-scroll-spy';
+import { ZenScrollSpy } from '@zenith/ui-elements';
 
 export function ScrollSpyExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -102,7 +102,7 @@ export function ScrollSpyExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenScrollSpy } from '@zenith/ui-elements/directives/zen-scroll-spy';
+import { ZenScrollSpy } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -129,7 +129,7 @@ onMounted(() => {
 <section id="section-about">...</section>
 
 <script type="module">
-  import { ZenScrollSpy } from '@zenith/ui-elements/directives/zen-scroll-spy';
+  import { ZenScrollSpy } from '@zenith/ui-elements';
   ZenScrollSpy.apply(document.body);
 </script>`,
     },

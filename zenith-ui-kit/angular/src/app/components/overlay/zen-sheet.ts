@@ -8,14 +8,14 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <div class="space-y-6 text-right" dir="rtl">
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2">کشوی سقفی و افقی (Bottom Sheet)</h1>
-        <p class="text-slate-400">یک منوی کشویی مدرن با قابلیت تنظیم ارتفاع چندمرحله‌ای (Snap points)، دستگیره کشش و جابجایی پاسخگو</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">کشوی سقفی و افقی (Bottom Sheet)</h1>
+        <p class="text-slate-600 dark:text-slate-400">یک منوی کشویی مدرن با قابلیت تنظیم ارتفاع چندمرحله‌ای (Snap points)، دستگیره کشش و جابجایی پاسخگو</p>
       </div>
 
       <!-- Live interactive Preview -->
       <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6">
-        <h3 class="text-base font-semibold text-slate-200 mb-2 text-right">پیش‌نمایش تعاملی کشو</h3>
+        <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-2 text-right">پیش‌نمایش تعاملی کشو</h3>
         <p class="text-xs text-slate-500 mb-4 text-right">هم زمان با دکمه زیر، کشوی پایین صفحه ظاهر خواهد شد. می‌توانید دستگیره کشو را بکشید یا دابل کلیک کنید تا اندازه آن بین نقاط ایستگاه (Snap Points) تغییر کند.</p>
         
         <div class="flex flex-wrap gap-2">
@@ -30,12 +30,12 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
         <div class="p-6">
           <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-100 dark:border-[#27272A]">
             <h3 class="text-base font-bold text-slate-800 dark:text-slate-100">فیلترهای پیشرفته جستجو</h3>
-            <span class="text-xs text-slate-400 font-sans">تعداد نتایج: ۱۴۲ کالا</span>
+            <span class="text-xs text-slate-600 dark:text-slate-400 font-sans">تعداد نتایج: ۱۴۲ کالا</span>
           </div>
 
           <div class="space-y-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-400 mb-1.5" for="category-select">انتخاب دسته‌بندی اصلی</label>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5" for="category-select">انتخاب دسته‌بندی اصلی</label>
               <select id="category-select" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-[#18181B] border border-slate-200 dark:border-[#27272A] rounded-xl text-slate-800 dark:text-slate-200 focus:border-indigo-500 outline-none">
                 <option>کالاهای دیجیتال و الکترونیک</option>
                 <option>مد و پوشاک اسپورت</option>
@@ -44,10 +44,10 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-400 mb-1.5" for="max-price-input">بازه قیمت مورد نظر (تومان)</label>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5" for="max-price-input">بازه قیمت مورد نظر (تومان)</label>
               <div class="grid grid-cols-2 gap-2 font-sans" dir="ltr">
-                <input id="max-price-input" type="text" placeholder="حداکثر" class="w-full px-3 py-1.5 text-sm bg-slate-50 dark:bg-[#18181B] border border-slate-250 dark:border-[#27272A] rounded-lg text-slate-800 dark:text-slate-200 outline-none" />
-                <input aria-label="حداقل قیمت" type="text" placeholder="حداقل" class="w-full px-3 py-1.5 text-sm bg-slate-50 dark:bg-[#18181B] border border-slate-250 dark:border-[#27272A] rounded-lg text-slate-800 dark:text-slate-200 outline-none" />
+                <input id="max-price-input" type="text" placeholder="حداکثر" class="w-full px-3 py-1.5 text-sm bg-slate-50 dark:bg-[#18181B] border border-slate-300 dark:border-[#27272A] rounded-lg text-slate-800 dark:text-slate-200 outline-none" />
+                <input aria-label="حداقل قیمت" type="text" placeholder="حداقل" class="w-full px-3 py-1.5 text-sm bg-slate-50 dark:bg-[#18181B] border border-slate-300 dark:border-[#27272A] rounded-lg text-slate-800 dark:text-slate-200 outline-none" />
               </div>
             </div>
           </div>
@@ -64,8 +64,8 @@ import { ZenCodeBlock } from '../shared/zen-code-block';
       </zen-sheet>
 
       <!-- Code Documentation -->
-      <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
-        <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه</h3>
+      <div class="prose dark:prose-invert prose-slate max-w-none mt-8 text-left">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 text-right mb-2 font-sans">کد نمونه</h3>
         <zen-code-block [snippets]="codeSnippets" />
       </div>
     </div>

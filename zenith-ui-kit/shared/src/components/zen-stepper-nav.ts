@@ -5,8 +5,14 @@ export class ZenStep extends ZenBaseElement {
   }
 }
 
+interface StepperStepDefinition {
+  label: string;
+  description: string;
+}
+
 export class ZenStepperNav extends ZenBaseElement {
   private isRendered = false;
+  private steps: StepperStepDefinition[] = [];
 
   connectedCallback() {
     if (this.isRendered) return;
@@ -14,6 +20,7 @@ export class ZenStepperNav extends ZenBaseElement {
     this.classList.add('w-full', 'block');
     this.setAttribute('dir', 'rtl');
 
+    this.captureSteps();
     this.render();
     this.isRendered = true;
   }
@@ -28,9 +35,24 @@ export class ZenStepperNav extends ZenBaseElement {
     }
   }
 
+  /**
+   * The first render replaces the light-DOM <zen-step> children with the
+   * generated markup, so keep their definitions for later re-renders
+   * (e.g. when the `current` attribute changes).
+   */
+  private captureSteps() {
+    const nodes = Array.from(this.querySelectorAll('zen-step'));
+    if (!nodes.length) return;
+    this.steps = nodes.map((step) => ({
+      label: step.getAttribute('label') || '',
+      description: step.getAttribute('description') || ''
+    }));
+  }
+
   render() {
     const currentStep = parseInt(this.getAttribute('current') || '1', 10);
-    const steps = Array.from(this.querySelectorAll('zen-step'));
+    if (!this.steps.length) this.captureSteps();
+    const steps = this.steps;
     const isVertical = this.hasAttribute('vertical');
 
     this.innerHTML = '';
@@ -44,18 +66,18 @@ export class ZenStepperNav extends ZenBaseElement {
 
     steps.forEach((step, index) => {
       const stepNum = index + 1;
-      const label = step.getAttribute('label') || '';
-      const description = step.getAttribute('description') || '';
+      const label = step.label;
+      const description = step.description;
       
       const isCompleted = stepNum < currentStep;
       const isActive = stepNum === currentStep;
 
       // Circle style mapping
-      let circleBg = 'bg-[#18181B] border-[#27272A] text-slate-500';
+      let circleBg = 'bg-slate-100 dark:bg-[#18181B] border-slate-300 dark:border-[#27272A] text-slate-500';
       if (isCompleted) {
-        circleBg = 'bg-emerald-500/10 border-emerald-500 text-emerald-400';
+        circleBg = 'bg-emerald-500/10 border-emerald-500 text-emerald-600 dark:text-emerald-400';
       } else if (isActive) {
-        circleBg = 'bg-indigo-600/20 border-indigo-500 text-indigo-400 font-bold';
+        circleBg = 'bg-indigo-600/20 border-indigo-500 text-indigo-600 dark:text-indigo-400 font-bold';
       }
 
       // Progress line
@@ -63,10 +85,10 @@ export class ZenStepperNav extends ZenBaseElement {
       let lineHtml = '';
       if (hasLine) {
         if (isVertical) {
-          const lineBg = isCompleted ? 'bg-emerald-500/65' : 'bg-[#27272A]';
+          const lineBg = isCompleted ? 'bg-emerald-500/65' : 'bg-slate-300 dark:bg-[#27272A]';
           lineHtml = `<div class="absolute right-5 top-10 bottom-[-24px] w-0.5 ${lineBg}"></div>`;
         } else {
-          const lineBg = isCompleted ? 'bg-emerald-500/65' : 'bg-[#27272A]';
+          const lineBg = isCompleted ? 'bg-emerald-500/65' : 'bg-slate-300 dark:bg-[#27272A]';
           lineHtml = `<div class="flex-grow h-0.5 mx-4 ${lineBg}"></div>`;
         }
       }
@@ -84,7 +106,7 @@ export class ZenStepperNav extends ZenBaseElement {
             ${isCompleted ? '<span class="material-icons text-[18px]">check</span>' : `<span>${stepNum}</span>`}
           </div>
           <div>
-            <h4 class="text-xs font-semibold ${isActive ? 'text-indigo-400' : isCompleted ? 'text-slate-200' : 'text-slate-500'} transition-colors">${escapeHtml(label)}</h4>
+            <h4 class="text-xs font-semibold ${isActive ? 'text-indigo-600 dark:text-indigo-400' : isCompleted ? 'text-slate-800 dark:text-slate-200' : 'text-slate-500'} transition-colors">${escapeHtml(label)}</h4>
             ${description ? `<p class="text-[10px] text-slate-500 mt-0.5 leading-tight">${escapeHtml(description)}</p>` : ''}
           </div>
         </div>

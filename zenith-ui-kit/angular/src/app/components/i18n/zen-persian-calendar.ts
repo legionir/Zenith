@@ -31,23 +31,23 @@ import { JalaliDate } from '@zenith/index';
               type="date"
               [value]="selectedGregorian()"
               (change)="onGregorianChange($event)"
-              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 font-mono text-left"
+              class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500 font-mono text-left"
               dir="ltr"
             />
           </div>
 
-          <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-3">
-            <div class="flex justify-between items-center text-xs text-slate-400">
+          <div class="p-4 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="flex justify-between items-center text-xs text-slate-600 dark:text-slate-400">
               <span>تاریخ تبدیل شده (شمسی):</span>
-              <span class="text-emerald-400 font-bold font-mono" dir="ltr">{{ jalaliFormatted() }}</span>
+              <span class="text-emerald-600 dark:text-emerald-400 font-bold font-mono" dir="ltr">{{ jalaliFormatted() }}</span>
             </div>
-            <div class="flex justify-between items-center text-xs text-slate-400">
+            <div class="flex justify-between items-center text-xs text-slate-600 dark:text-slate-400">
               <span>روز / ماه / سال مجزا:</span>
-              <span class="text-indigo-400 font-medium font-mono" dir="ltr">
+              <span class="text-indigo-600 dark:text-indigo-400 font-medium font-mono" dir="ltr">
                 {{ jalaliDate()?.day }} / {{ jalaliDate()?.month }} / {{ jalaliDate()?.year }}
               </span>
             </div>
-            <div class="flex justify-between items-center text-xs text-slate-400">
+            <div class="flex justify-between items-center text-xs text-slate-600 dark:text-slate-400">
               <span>وضعیت تعطیلی / جمعه:</span>
               <span
                 class="px-2 py-0.5 text-[10px] rounded font-bold"
@@ -63,23 +63,23 @@ import { JalaliDate } from '@zenith/index';
               <button
                 type="button"
                 (click)="manipulateDate(7, 'day')"
-                class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl text-xs text-slate-300 transition-all flex flex-col items-center gap-1">
-                <span class="text-[10px] text-slate-400">۷ روز بعد</span>
-                <span class="font-bold font-mono text-indigo-400" dir="ltr">{{ formatOffset(7, 'day') }}</span>
+                class="p-2.5 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-700 dark:text-slate-300 transition-all flex flex-col items-center gap-1">
+                <span class="text-[10px] text-slate-600 dark:text-slate-400">۷ روز بعد</span>
+                <span class="font-bold font-mono text-indigo-600 dark:text-indigo-400" dir="ltr">{{ formatOffset(7, 'day') }}</span>
               </button>
               <button
                 type="button"
                 (click)="manipulateDate(1, 'month')"
-                class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl text-xs text-slate-300 transition-all flex flex-col items-center gap-1">
-                <span class="text-[10px] text-slate-400">۱ ماه بعد</span>
-                <span class="font-bold font-mono text-indigo-400" dir="ltr">{{ formatOffset(1, 'month') }}</span>
+                class="p-2.5 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-700 dark:text-slate-300 transition-all flex flex-col items-center gap-1">
+                <span class="text-[10px] text-slate-600 dark:text-slate-400">۱ ماه بعد</span>
+                <span class="font-bold font-mono text-indigo-600 dark:text-indigo-400" dir="ltr">{{ formatOffset(1, 'month') }}</span>
               </button>
               <button
                 type="button"
                 (click)="manipulateDate(-12, 'month')"
-                class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl text-xs text-slate-300 transition-all flex flex-col items-center gap-1">
-                <span class="text-[10px] text-slate-400">۱ سال قبل</span>
-                <span class="font-bold font-mono text-indigo-400" dir="ltr">{{ formatOffset(-1, 'year') }}</span>
+                class="p-2.5 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-700 dark:text-slate-300 transition-all flex flex-col items-center gap-1">
+                <span class="text-[10px] text-slate-600 dark:text-slate-400">۱ سال قبل</span>
+                <span class="font-bold font-mono text-indigo-600 dark:text-indigo-400" dir="ltr">{{ formatOffset(-1, 'year') }}</span>
               </button>
             </div>
           </div>
@@ -92,7 +92,7 @@ import { JalaliDate } from '@zenith/index';
                 type="text"
                 #customStringInput
                 value="1404/05/20"
-                class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 font-mono text-left"
+                class="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-slate-100 font-mono text-left"
                 dir="ltr"
               />
               <button
@@ -104,9 +104,9 @@ import { JalaliDate } from '@zenith/index';
             </div>
 
             @if (parsedStrResult()) {
-              <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 flex justify-between items-center">
+              <div class="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-700 dark:text-slate-300 flex justify-between items-center">
                 <span>میلادی معادل:</span>
-                <span class="font-mono text-emerald-400 font-semibold" dir="ltr">{{ parsedStrResult() }}</span>
+                <span class="font-mono text-emerald-600 dark:text-emerald-400 font-semibold" dir="ltr">{{ parsedStrResult() }}</span>
               </div>
             }
           </div>

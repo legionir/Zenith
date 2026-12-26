@@ -55,8 +55,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           <li><strong>لایه موبایل و سخت‌افزار:</strong> پوشش استاندارد VisualViewport، BackHandler، NFC و USB با بررسی پشتیبانی واقعی.</li>
         </ul>
 
-        <div class="p-5 bg-slate-900 dark:bg-[#1A1A1D] rounded-xl border border-slate-800 dark:border-[#27272A] font-mono text-xs text-slate-200 leading-relaxed" dir="ltr">
-          <span class="text-indigo-400 block mb-2">// Architecture Topology:</span>
+        <div class="p-5 bg-slate-50 dark:bg-[#1A1A1D] rounded-xl border border-slate-200 dark:border-[#27272A] font-mono text-xs text-slate-800 dark:text-slate-200 leading-relaxed" dir="ltr">
+          <span class="text-indigo-600 dark:text-indigo-400 block mb-2">// Architecture Topology:</span>
           [Angular 21 App / SSR Shell]<br>
           &nbsp;&nbsp;|-- provideZenith() &amp; ZenFormBridge<br>
           &nbsp;&nbsp;|-- [Zenith Directives] (zen-bind, zen-wire, zen-ripple)<br>

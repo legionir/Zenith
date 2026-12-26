@@ -79,14 +79,14 @@ export class ZenParallaxDoc {
       code: `<div zen-parallax="0.5" class="hero-layer">محتوای پس‌زمینه</div>
 
 <script type="module">
-  import { ZenParallax } from '@zenith/ui-elements/directives/zen-parallax';
+  import { ZenParallax } from '@zenith/ui-elements';
   ZenParallax.apply(document.body);
 </script>`,
     },
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenParallax } from '@zenith/ui-elements/directives/zen-parallax';
+import { ZenParallax } from '@zenith/ui-elements';
 
 export function ParallaxExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -107,7 +107,7 @@ export function ParallaxExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenParallax } from '@zenith/ui-elements/directives/zen-parallax';
+import { ZenParallax } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -128,7 +128,7 @@ onMounted(() => {
       code: `<div zen-parallax="0.5" class="hero-layer">محتوای پس‌زمینه</div>
 
 <script type="module">
-  import { ZenParallax } from '@zenith/ui-elements/directives/zen-parallax';
+  import { ZenParallax } from '@zenith/ui-elements';
   ZenParallax.apply(document.body);
 </script>`,
     },

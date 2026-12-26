@@ -59,7 +59,7 @@ export class ZenSwipeDoc {
       code: `<div zen-swipe="handleSwipe">روی این کارت سوایپ کنید</div>
 
 <script type="module">
-  import { ZenSwipe } from '@zenith/ui-elements/directives/zen-swipe';
+  import { ZenSwipe } from '@zenith/ui-elements';
   ZenSwipe.apply(document.body, {
     handleSwipe: ({ direction }) => console.log('Swipe direction:', direction),
   });
@@ -68,7 +68,7 @@ export class ZenSwipeDoc {
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenSwipe } from '@zenith/ui-elements/directives/zen-swipe';
+import { ZenSwipe } from '@zenith/ui-elements';
 
 export function SwipeExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -91,7 +91,7 @@ export function SwipeExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenSwipe } from '@zenith/ui-elements/directives/zen-swipe';
+import { ZenSwipe } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -114,7 +114,7 @@ onMounted(() => {
       code: `<div zen-swipe="handleSwipe">روی این کارت سوایپ کنید</div>
 
 <script type="module">
-  import { ZenSwipe } from '@zenith/ui-elements/directives/zen-swipe';
+  import { ZenSwipe } from '@zenith/ui-elements';
   ZenSwipe.apply(document.body, {
     handleSwipe: ({ direction }) => console.log('Swipe direction:', direction),
   });

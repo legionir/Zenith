@@ -81,14 +81,14 @@ export class ZenAppearDoc {
 </div>
 
 <script type="module">
-  import { ZenAppear } from '@zenith/ui-elements/directives/zen-appear';
+  import { ZenAppear } from '@zenith/ui-elements';
   ZenAppear.apply(document.body);
 </script>`,
     },
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenAppear } from '@zenith/ui-elements/directives/zen-appear';
+import { ZenAppear } from '@zenith/ui-elements';
 
 export function AppearExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -109,7 +109,7 @@ export function AppearExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenAppear } from '@zenith/ui-elements/directives/zen-appear';
+import { ZenAppear } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -134,7 +134,7 @@ onMounted(() => {
 </div>
 
 <script type="module">
-  import { ZenAppear } from '@zenith/ui-elements/directives/zen-appear';
+  import { ZenAppear } from '@zenith/ui-elements';
   ZenAppear.apply(document.body);
 </script>`,
     },

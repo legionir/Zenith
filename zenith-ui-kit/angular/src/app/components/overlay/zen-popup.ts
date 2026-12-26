@@ -10,14 +10,14 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-6 text-right" dir="rtl">
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2">پنجره پاپ‌آپ تعاملی (Interactive Popup)</h1>
-        <p class="text-slate-400">یک پنجره شناور سبک برای نمایش کدهای تخفیف، بنرهای تبلیغاتی، و اعلان‌های سریع با کنترل کامل صفت بک‌دراپ</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">پنجره پاپ‌آپ تعاملی (Interactive Popup)</h1>
+        <p class="text-slate-600 dark:text-slate-400">یک پنجره شناور سبک برای نمایش کدهای تخفیف، بنرهای تبلیغاتی، و اعلان‌های سریع با کنترل کامل صفت بک‌دراپ</p>
       </div>
 
       <!-- Playground -->
       <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6">
-        <h3 class="text-base font-semibold text-slate-200 mb-2 text-right">پیش‌نمایش زنده پاپ‌آپ</h3>
+        <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-2 text-right">پیش‌نمایش زنده پاپ‌آپ</h3>
         <p class="text-xs text-slate-500 mb-4 text-right">با زدن دکمه زیر، پاپ‌آپ کوپن تخفیف نمونه پدیدار می‌شود که صفت بستن با کلیک روی پس‌زمینه (close-on-backdrop) روی آن فعال است.</p>
 
         <div class="flex flex-wrap gap-2">
@@ -45,44 +45,44 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
             کپی کردن کد تخفیف
           </button>
 
-          <button type="button" class="mt-3.5 text-xs text-slate-400 hover:text-slate-350" zen-action="modal-close">نه ممنون، بعداً</button>
+          <button type="button" class="mt-3.5 text-xs text-slate-600 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-400" zen-action="modal-close">نه ممنون، بعداً</button>
         </div>
       </zen-popup>
 
       <!-- Status banner -->
       @if (copiedCode) {
-        <div class="p-3 bg-emerald-500/10 border border-emerald-555/20 text-emerald-400 rounded-xl text-xs font-medium text-center">
+        <div class="p-3 bg-emerald-500/10 border border-emerald-555/20 text-emerald-600 dark:text-emerald-400 rounded-xl text-xs font-medium text-center">
           رویداد کپی دریافت شد! کد تخفیف کپی شده: <strong>{{copiedCode}}</strong>
         </div>
       }
 
       <!-- Docs Code -->
-      <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
-        <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">کد نمونه تگ اچ‌تی‌ام‌ال</h3>
+      <div class="prose dark:prose-invert prose-slate max-w-none mt-8 text-left">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 text-right mb-2 font-sans">کد نمونه تگ اچ‌تی‌ام‌ال</h3>
         <zen-code-block [snippets]="htmlSnippets" />
       </div>
 
       <!-- API Attributes -->
       <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 mt-6">
-        <h3 class="text-base font-semibold text-slate-250 mb-3 text-right">ویژگی‌ها و صفت‌ها (Attributes)</h3>
+        <h3 class="text-base font-semibold text-slate-700 dark:text-slate-300 mb-3 text-right">ویژگی‌ها و صفت‌ها (Attributes)</h3>
         
         <div class="overflow-x-auto text-sm" dir="rtl">
           <table class="w-full text-right border-collapse">
             <thead>
-              <tr class="border-b border-slate-200 dark:border-[#27272A] text-slate-400 text-xs text-right">
+              <tr class="border-b border-slate-200 dark:border-[#27272A] text-slate-600 dark:text-slate-400 text-xs text-right">
                 <th class="pb-2 font-semibold">صفت</th>
                 <th class="pb-2 font-semibold">توضیحات</th>
                 <th class="pb-2 font-semibold">مقدار پیش‌فرض</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-200 dark:divide-[#27272A] text-slate-300">
+            <tbody class="divide-y divide-slate-200 dark:divide-[#27272A] text-slate-700 dark:text-slate-300">
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">close-on-backdrop</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">close-on-backdrop</td>
                 <td class="py-2.5">در صورت تنظیم، کلیک بر روی ناحیه تیره پس‌زمینه باعث بستن پاپ‌آپ می‌شود.</td>
                 <td class="py-2.5 text-xs">false</td>
               </tr>
               <tr>
-                <td class="py-2.5 font-mono text-xs text-indigo-400">width</td>
+                <td class="py-2.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">width</td>
                 <td class="py-2.5">عرض حداکثر پنجره پاپ‌آپ را معین می‌کند (مانند 360px یا 400px).</td>
                 <td class="py-2.5 text-xs">auto</td>
               </tr>

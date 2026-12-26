@@ -24,7 +24,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
           <p class="font-semibold text-sm text-slate-900 dark:text-slate-100">نحوه استفاده در پروژه (Using Variable Tokens)</p>
           <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             شما می‌توانید به سادگی هر یک از متغیرهای زیر را در استایل‌های محلی یا کلاس‌های دلخواه خود فراخوانی کنید:
-            <code class="bg-indigo-950 text-indigo-300 px-1.5 py-0.5 rounded text-[11px] font-mono font-bold block mt-2 text-left" dir="ltr">color: var(--zen-primary-500);</code>
+            <code class="bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 px-1.5 py-0.5 rounded text-[11px] font-mono font-bold block mt-2 text-left" dir="ltr">color: var(--zen-primary-500);</code>
           </p>
         </div>
       </div>
@@ -36,15 +36,15 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
           <div class="space-y-2">
             @for (shade of primaryShades; track shade.name) {
-              <div class="flex items-center gap-3 justify-between p-2 rounded-xl bg-slate-900 border border-slate-800/60">
+              <div class="flex items-center gap-3 justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60">
                 <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-lg shadow-sm border border-white/5" [style.backgroundColor]="shade.hex"></div>
                   <div>
-                    <p class="text-xs font-bold text-slate-200">{{ shade.label }}</p>
-                    <p class="text-[10px] text-slate-400 font-mono text-left" dir="ltr">{{ shade.name }}</p>
+                    <p class="text-xs font-bold text-slate-800 dark:text-slate-200">{{ shade.label }}</p>
+                    <p class="text-[10px] text-slate-600 dark:text-slate-400 font-mono text-left" dir="ltr">{{ shade.name }}</p>
                   </div>
                 </div>
-                <span class="text-[10px] font-mono text-slate-400 font-medium" dir="ltr">{{ shade.hex }}</span>
+                <span class="text-[10px] font-mono text-slate-600 dark:text-slate-400 font-medium" dir="ltr">{{ shade.hex }}</span>
               </div>
             }
           </div>
@@ -57,13 +57,13 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               @for (sem of semanticColors; track sem.name) {
-                <div class="p-3 bg-slate-900 border border-slate-800/70 rounded-xl space-y-2">
+                <div class="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800/70 rounded-xl space-y-2">
                   <div class="flex items-center gap-2">
                     <span class="w-3.5 h-3.5 rounded-full" [style.backgroundColor]="sem.hex"></span>
-                    <span class="text-xs font-bold text-slate-200">{{ sem.label }}</span>
+                    <span class="text-xs font-bold text-slate-800 dark:text-slate-200">{{ sem.label }}</span>
                   </div>
-                  <p class="text-[10px] text-slate-400 font-mono text-left" dir="ltr">{{ sem.name }}</p>
-                  <p class="text-[10px] text-slate-400 leading-relaxed">{{ sem.desc }}</p>
+                  <p class="text-[10px] text-slate-600 dark:text-slate-400 font-mono text-left" dir="ltr">{{ sem.name }}</p>
+                  <p class="text-[10px] text-slate-600 dark:text-slate-400 leading-relaxed">{{ sem.desc }}</p>
                 </div>
               }
             </div>

@@ -8,9 +8,9 @@ import { ZenHaptics } from '@zenith/services';
   imports: [ZenCodeBlock],
   template: `
     <div class="space-y-6 text-right" dir="rtl">
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2">بازخورد بیمس (ZenHaptics)</h1>
-        <p class="text-slate-400">یک سرویس قدرتمند لرزش سخت‌افزاری (Haptic Feedback) جهت ارائه بازخورد لمسی پویا به کاربر در ازای فشرده شدن کلیدها، وقوع خطاها، موفقیت آمیز بودن فرآیندها یا رخدادهای درون بازی. دارای ساختار مکانیزم الگوی پالس صوتی و لرزشی هماهنگ.</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">بازخورد بیمس (ZenHaptics)</h1>
+        <p class="text-slate-600 dark:text-slate-400">یک سرویس قدرتمند لرزش سخت‌افزاری (Haptic Feedback) جهت ارائه بازخورد لمسی پویا به کاربر در ازای فشرده شدن کلیدها، وقوع خطاها، موفقیت آمیز بودن فرآیندها یا رخدادهای درون بازی. دارای ساختار مکانیزم الگوی پالس صوتی و لرزشی هماهنگ.</p>
       </div>
 
       <!-- Live Playground and Visualizer -->
@@ -18,69 +18,69 @@ import { ZenHaptics } from '@zenith/services';
         
         <!-- Action Buttons -->
         <div class="lg:col-span-2 bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6">
-          <h3 class="text-base font-semibold text-slate-200 mb-1">۱. محرک‌های بازخورد لمسی (Haptic Triggers)</h3>
-          <p class="text-xs text-slate-400 mb-6">با فشردن کلیدهای زیر، افکت‌های مختلف موتور لرزش دستگاه همراه خود را تست کنید.</p>
+          <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-1">۱. محرک‌های بازخورد لمسی (Haptic Triggers)</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mb-6">با فشردن کلیدهای زیر، افکت‌های مختلف موتور لرزش دستگاه همراه خود را تست کنید.</p>
           
           <div class="grid grid-cols-2 gap-3">
             <button 
               (click)="triggerHaptic('light')" 
-              class="flex flex-col items-center justify-center p-4 bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl transition-all hover:bg-slate-800/50 group text-right">
-              <span class="text-xs font-bold text-slate-200 group-hover:text-indigo-400">ضربه سبک</span>
+              class="flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 rounded-xl transition-all hover:bg-slate-100/50 dark:hover:bg-slate-800/50 group text-right">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400">ضربه سبک</span>
               <span class="text-[10px] text-slate-500 font-mono mt-1">vibrate('light')</span>
             </button>
 
             <button 
               (click)="triggerHaptic('medium')" 
-              class="flex flex-col items-center justify-center p-4 bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl transition-all hover:bg-slate-800/50 group text-right">
-              <span class="text-xs font-bold text-slate-200 group-hover:text-indigo-400">ضربه متوسط</span>
+              class="flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 rounded-xl transition-all hover:bg-slate-100/50 dark:hover:bg-slate-800/50 group text-right">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400">ضربه متوسط</span>
               <span class="text-[10px] text-slate-500 font-mono mt-1">vibrate('medium')</span>
             </button>
 
             <button 
               (click)="triggerHaptic('heavy')" 
-              class="flex flex-col items-center justify-center p-4 bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl transition-all hover:bg-slate-800/50 group text-right">
-              <span class="text-xs font-bold text-slate-200 group-hover:text-indigo-400">ضربه شدید</span>
+              class="flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 rounded-xl transition-all hover:bg-slate-100/50 dark:hover:bg-slate-800/50 group text-right">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400">ضربه شدید</span>
               <span class="text-[10px] text-slate-500 font-mono mt-1">vibrate('heavy')</span>
             </button>
 
             <button 
               (click)="triggerHaptic('success')" 
-              class="flex flex-col items-center justify-center p-4 bg-slate-900 border border-slate-800 hover:border-emerald-500/40 rounded-xl transition-all hover:bg-slate-800/50 group text-right">
-              <span class="text-xs font-bold text-emerald-400 group-hover:text-emerald-300">الگوی موفقیت</span>
+              class="flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 rounded-xl transition-all hover:bg-slate-100/50 dark:hover:bg-slate-800/50 group text-right">
+              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-300">الگوی موفقیت</span>
               <span class="text-[10px] text-slate-500 font-mono mt-1">vibrate('success')</span>
             </button>
 
             <button 
               (click)="triggerHaptic('warning')" 
-              class="flex flex-col items-center justify-center p-4 bg-slate-900 border border-slate-800 hover:border-amber-500/40 rounded-xl transition-all hover:bg-slate-800/50 group text-right">
-              <span class="text-xs font-bold text-amber-400 group-hover:text-amber-300">الگوی هشدار</span>
+              class="flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500/40 rounded-xl transition-all hover:bg-slate-100/50 dark:hover:bg-slate-800/50 group text-right">
+              <span class="text-xs font-bold text-amber-600 dark:text-amber-400 group-hover:text-amber-700 dark:group-hover:text-amber-300">الگوی هشدار</span>
               <span class="text-[10px] text-slate-500 font-mono mt-1">vibrate('warning')</span>
             </button>
 
             <button 
               (click)="triggerHaptic('error')" 
-              class="flex flex-col items-center justify-center p-4 bg-slate-900 border border-slate-800 hover:border-rose-500/40 rounded-xl transition-all hover:bg-slate-800/50 group text-right">
-              <span class="text-xs font-bold text-rose-400 group-hover:text-rose-300">الگوی رخ دادن خطا</span>
+              class="flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500/40 rounded-xl transition-all hover:bg-slate-100/50 dark:hover:bg-slate-800/50 group text-right">
+              <span class="text-xs font-bold text-rose-600 dark:text-rose-400 group-hover:text-rose-700 dark:group-hover:text-rose-300">الگوی رخ دادن خطا</span>
               <span class="text-[10px] text-slate-500 font-mono mt-1">vibrate('error')</span>
             </button>
           </div>
 
           <button 
             (click)="triggerCustomHaptic()" 
-            class="w-full mt-4 flex items-center justify-center gap-2 bg-indigo-600/10 hover:bg-indigo-600/20 border border-indigo-500/30 text-indigo-300 py-3 rounded-xl font-semibold text-xs transition-all active:scale-98">
-            اجرای لرزش سفارشی متناوب: <span class="font-mono text-[10px] bg-slate-950 px-2 py-0.5 rounded text-indigo-400">[100, 50, 150, 50, 200]</span>
+            class="w-full mt-4 flex items-center justify-center gap-2 bg-indigo-600/10 hover:bg-indigo-600/20 border border-indigo-500/30 text-indigo-700 dark:text-indigo-300 py-3 rounded-xl font-semibold text-xs transition-all active:scale-98">
+            اجرای لرزش سفارشی متناوب: <span class="font-mono text-[10px] bg-slate-50 dark:bg-slate-950 px-2 py-0.5 rounded text-indigo-600 dark:text-indigo-400">[100, 50, 150, 50, 200]</span>
           </button>
         </div>
 
         <!-- Phone Outline Simulator Panel (Visual Feedback) -->
         <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 flex flex-col items-center justify-center relative overflow-hidden">
-          <h4 class="text-sm font-semibold text-slate-200 absolute top-4 right-4">۲. شبیه‌ساز تصویری لمس</h4>
+          <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-200 absolute top-4 right-4">۲. شبیه‌ساز تصویری لمس</h4>
           
           <div 
             [class.animate-shake]="isVibrating"
-            class="w-24 h-44 rounded-[2rem] border-4 border-slate-800 bg-slate-950 relative flex items-center justify-center transition-transform mt-6">
+            class="w-24 h-44 rounded-[2rem] border-4 border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 relative flex items-center justify-center transition-transform mt-6">
             <!-- Screen notch -->
-            <div class="absolute top-2 w-10 h-3 bg-slate-800 rounded-full"></div>
+            <div class="absolute top-2 w-10 h-3 bg-slate-100 dark:bg-slate-800 rounded-full"></div>
             
             <!-- Dynamic sonar rings on vibe -->
             @if (isVibrating) {
@@ -108,8 +108,8 @@ import { ZenHaptics } from '@zenith/services';
       </div>
 
       <!-- Docs Code - API Usage -->
-      <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
-        <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی در پروژه‌های مختلف (TS)</h3>
+      <div class="prose dark:prose-invert prose-slate max-w-none mt-8 text-left">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 text-right mb-2 font-sans">پیاده‌سازی در پروژه‌های مختلف (TS)</h3>
         <zen-code-block [snippets]="tsSnippets" />
       </div>
 

@@ -63,14 +63,14 @@ export class ZenDragDoc {
       code: `<div zen-drag="task-123" class="task-card">کارت وظیفه</div>
 
 <script type="module">
-  import { ZenDrag } from '@zenith/ui-elements/directives/zen-drag';
+  import { ZenDrag } from '@zenith/ui-elements';
   ZenDrag.apply(document.body);
 </script>`,
     },
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenDrag } from '@zenith/ui-elements/directives/zen-drag';
+import { ZenDrag } from '@zenith/ui-elements';
 
 export function DragExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -91,7 +91,7 @@ export function DragExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenDrag } from '@zenith/ui-elements/directives/zen-drag';
+import { ZenDrag } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -112,7 +112,7 @@ onMounted(() => {
       code: `<div zen-drag="task-123" class="task-card">کارت وظیفه</div>
 
 <script type="module">
-  import { ZenDrag } from '@zenith/ui-elements/directives/zen-drag';
+  import { ZenDrag } from '@zenith/ui-elements';
   ZenDrag.apply(document.body);
 </script>`,
     },

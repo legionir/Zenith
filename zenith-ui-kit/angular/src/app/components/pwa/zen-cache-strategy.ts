@@ -17,9 +17,9 @@ interface CacheItem {
   template: `
     <div class="space-y-6 text-right" dir="rtl" id="zen-cache-doc-container">
       <!-- Header -->
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2 font-sans">مکانیزم‌های نوین استراتژی کش (ZenCacheStrategy)</h1>
-        <p class="text-slate-400 font-sans">کنترل پیشرفته حافظه نهان (Caching Strategy) جهت پیاده‌سازی دسترسی فوق‌سریع به محتوا، کاهش نرخ رفت‌وبرگشت شبکه و لود آفلاین منابع با رویکردهایی نظیر استیل-ریولیدیت، کش-فرست و نتورک-فرست همراه با هندلینگ تایم‌اوت هوشمند.</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2 font-sans">مکانیزم‌های نوین استراتژی کش (ZenCacheStrategy)</h1>
+        <p class="text-slate-600 dark:text-slate-400 font-sans">کنترل پیشرفته حافظه نهان (Caching Strategy) جهت پیاده‌سازی دسترسی فوق‌سریع به محتوا، کاهش نرخ رفت‌وبرگشت شبکه و لود آفلاین منابع با رویکردهایی نظیر استیل-ریولیدیت، کش-فرست و نتورک-فرست همراه با هندلینگ تایم‌اوت هوشمند.</p>
       </div>
 
       <!-- Main Section Grid -->
@@ -29,7 +29,7 @@ interface CacheItem {
         <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 flex flex-col justify-between">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <span class="text-xs uppercase tracking-wider text-indigo-400 font-bold font-sans">پنل تست استراتژی‌های کش</span>
+              <span class="text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-bold font-sans">پنل تست استراتژی‌های کش</span>
               <div class="flex items-center gap-2">
                 <button 
                   (click)="toggleNetwork()" 
@@ -48,20 +48,20 @@ interface CacheItem {
               </div>
             </div>
 
-            <h3 class="text-base font-semibold text-slate-200 font-sans">شبیه‌ساز هوش سرور Service Worker</h3>
-            <p class="text-xs text-slate-400 leading-relaxed font-sans">
+            <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 font-sans">شبیه‌ساز هوش سرور Service Worker</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
               یک مسیر (Endpoint) و استراتژی متناسب با آن را برگزینید. سناریو را اجرا کنید و ببینید سرویس‌ورکر Zenith چطور فرآیند کش، نتورک و درگاه‌های انقضا را هندل می‌کند.
             </p>
 
             <!-- Configuration Box -->
-            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 space-y-3 font-sans">
+            <div class="bg-slate-50/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3 font-sans">
               <!-- Endpoint Selector -->
               <div>
-                <span class="block text-xs text-slate-400 mb-1 font-bold">مسیر فرضی درخواست:</span>
+                <span class="block text-xs text-slate-600 dark:text-slate-400 mb-1 font-bold">مسیر فرضی درخواست:</span>
                 <select 
                   #routeSelect
                   (change)="onRouteChanged(routeSelect.value)"
-                  class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 outline-none focus:border-indigo-500 transition-colors">
+                  class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-indigo-500 transition-colors">
                   <option value="/api/products">/api/products — محصول‌ها (Stale-While-Revalidate)</option>
                   <option value="/static/bundle.css">/static/bundle.css — فایل‌های استاتیک (Cache-First)</option>
                   <option value="/api/user-profile">/api/user-profile — حساب کاربری (Network-First معلق)</option>
@@ -71,14 +71,14 @@ interface CacheItem {
               </div>
 
               <!-- Displays Matched Strategy Info -->
-              <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800/80 space-y-2 text-xs">
+              <div class="p-3 bg-slate-50/60 dark:bg-slate-950/60 rounded-xl border border-slate-200/80 dark:border-slate-800/80 space-y-2 text-xs">
                 <div class="flex justify-between">
-                  <span class="text-slate-400">استراتژی مچ شده:</span>
-                  <span class="font-mono text-indigo-400 font-bold uppercase">{{ currentStrategy.name }}</span>
+                  <span class="text-slate-600 dark:text-slate-400">استراتژی مچ شده:</span>
+                  <span class="font-mono text-indigo-600 dark:text-indigo-400 font-bold uppercase">{{ currentStrategy.name }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-slate-400">کش هدف (Cache Name):</span>
-                  <span class="font-mono text-slate-300">{{ currentStrategy.cacheName }}</span>
+                  <span class="text-slate-600 dark:text-slate-400">کش هدف (Cache Name):</span>
+                  <span class="font-mono text-slate-700 dark:text-slate-300">{{ currentStrategy.cacheName }}</span>
                 </div>
                 <p class="text-[10px] text-slate-500 font-sans pr-1">
                   {{ currentStrategy.description }}
@@ -97,12 +97,12 @@ interface CacheItem {
 
             <!-- Virtual Cache Storage -->
             <div class="space-y-2 mt-4 font-sans">
-              <div class="flex justify-between items-center bg-slate-900 p-3 rounded-xl border border-slate-800">
-                <span class="text-xs text-slate-300 font-bold flex items-center gap-1">
-                  <mat-icon class="text-indigo-400 text-sm">folder_special</mat-icon>
+              <div class="flex justify-between items-center bg-slate-50 dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+                <span class="text-xs text-slate-700 dark:text-slate-300 font-bold flex items-center gap-1">
+                  <mat-icon class="text-indigo-600 dark:text-indigo-400 text-sm">folder_special</mat-icon>
                   آیتم‌های ذخیره شده در کش سورس (Simulated Cache)
                 </span>
-                <span class="px-2 py-0.5 bg-indigo-500/20 text-indigo-400 border border-indigo-500/40 rounded text-[11px] font-bold font-mono">
+                <span class="px-2 py-0.5 bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/40 rounded text-[11px] font-bold font-mono">
                   {{ cachedAssets.length }} آیتم
                 </span>
               </div>
@@ -110,19 +110,19 @@ interface CacheItem {
               <!-- List of cached items -->
               <div class="space-y-1.5 max-h-48 overflow-y-auto">
                 @if (cachedAssets.length === 0) {
-                  <div class="text-center py-4 bg-slate-900/40 border border-dashed border-slate-850 rounded-xl text-[11px] text-slate-500">
+                  <div class="text-center py-4 bg-slate-50/40 dark:bg-slate-900/40 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl text-[11px] text-slate-500">
                     هیچ فایلی هنوز کش نشده است. با ارسال درخواست، فایل‌ها در کش ذخیره می‌شوند.
                   </div>
                 } @else {
                   @for (item of cachedAssets; track item.key) {
-                    <div class="p-3 bg-slate-900/60 border border-slate-850 rounded-xl flex items-center justify-between text-xs font-sans">
+                    <div class="p-3 bg-slate-50/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between text-xs font-sans">
                       <div>
-                        <span class="font-bold text-slate-300 block text-right font-mono text-[11px]">{{ item.key }}</span>
+                        <span class="font-bold text-slate-700 dark:text-slate-300 block text-right font-mono text-[11px]">{{ item.key }}</span>
                         <span class="text-[10px] text-slate-500 font-mono block text-right">انقضا: {{ item.strategy }} | ذخیره در: {{ item.cachedAt }}</span>
                       </div>
                       <div class="flex items-center gap-2">
-                        <span class="text-[10px] font-mono text-slate-400">{{ item.size }}</span>
-                        <button (click)="evictCache(item.key)" class="text-rose-400/80 hover:text-rose-400 hover:bg-rose-500/10 p-1 rounded-lg transition-all" title="حذف از حافظه کش">
+                        <span class="text-[10px] font-mono text-slate-600 dark:text-slate-400">{{ item.size }}</span>
+                        <button (click)="evictCache(item.key)" class="text-rose-600/80 dark:text-rose-400/80 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 p-1 rounded-lg transition-all" title="حذف از حافظه کش">
                           <mat-icon class="text-[15px] h-4 w-4">delete_outline</mat-icon>
                         </button>
                       </div>
@@ -138,7 +138,7 @@ interface CacheItem {
             <button 
               (click)="clearCacheStore()"
               [disabled]="cachedAssets.length === 0"
-              class="flex-1 flex items-center justify-center gap-1 bg-rose-950/40 hover:bg-rose-900/50 border border-rose-500/30 text-rose-300 py-2.5 px-4 rounded-xl text-xs font-bold transition-all active:scale-95 disabled:opacity-40">
+              class="flex-1 flex items-center justify-center gap-1 bg-rose-50/40 dark:bg-rose-950/40 hover:bg-rose-900/50 border border-rose-500/30 text-rose-700 dark:text-rose-300 py-2.5 px-4 rounded-xl text-xs font-bold transition-all active:scale-95 disabled:opacity-40">
               <mat-icon class="text-sm">delete_sweep</mat-icon>
               <span>خالی کردن کش شبیه‌ساز</span>
             </button>
@@ -148,20 +148,20 @@ interface CacheItem {
         <!-- Terminal Output -->
         <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <span class="text-xs uppercase tracking-wider text-slate-400 font-bold font-sans">دیباگر رویدادهای کش (SW Logs)</span>
-            <h3 class="text-base font-semibold text-slate-200 font-sans mt-4">رصد مانیتور بیدرنگ Service Worker Fetch Event</h3>
-            <p class="text-xs text-slate-400 font-sans mb-3 font-sans">
+            <span class="text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400 font-bold font-sans">دیباگر رویدادهای کش (SW Logs)</span>
+            <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 font-sans mt-4">رصد مانیتور بیدرنگ Service Worker Fetch Event</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 font-sans mb-3 font-sans">
               دریافت، مچ شدن الگوها و برگرداندن پاسخ‌ها را به کمک دیباگر اختصاصی زیر به دقت ردیابی کنید.
             </p>
 
-            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 font-mono text-[11px] text-slate-300 space-y-2 h-76 max-h-76 overflow-y-auto text-left" dir="ltr">
+            <div class="bg-slate-50/80 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-4 font-mono text-[11px] text-slate-700 dark:text-slate-300 space-y-2 h-76 max-h-76 overflow-y-auto text-left" dir="ltr">
               @if (terminalLogs.length === 0) {
                 <span class="text-slate-600 block italic">Waiting for Fetch Simulation requests in terminal...</span>
               } @else {
                 @for (log of terminalLogs; track log) {
                   <div>
                     <span [class]="getLogColorClass(log.type)">[{{ log.time }}] [{{ log.type }}]</span>
-                    <span class="text-slate-300"> {{ log.message }}</span>
+                    <span class="text-slate-700 dark:text-slate-300"> {{ log.message }}</span>
                   </div>
                 }
               }
@@ -170,15 +170,15 @@ interface CacheItem {
 
           <div class="pt-6 font-sans text-xs text-right text-slate-500 leading-normal gap-1 flex items-center justify-end" dir="rtl">
             <mat-icon class="text-slate-500 text-xs flex items-center justify-center h-3 w-3">info</mat-icon>
-            <span>این شبیه‌ساز رفتار دقیق کلاس <code class="font-mono text-indigo-400">ZenCacheStrategy</code> در Service Worker را بازنمایی می‌کند.</span>
+            <span>این شبیه‌ساز رفتار دقیق کلاس <code class="font-mono text-indigo-600 dark:text-indigo-400">ZenCacheStrategy</code> در Service Worker را بازنمایی می‌کند.</span>
           </div>
         </div>
 
       </div>
 
       <!-- Live Demo Code documentation -->
-      <div class="prose prose-invert prose-slate max-w-none mt-8 text-left">
-        <h3 class="text-lg font-semibold text-slate-200 text-right mb-2 font-sans">پیاده‌سازی در فایل Service Worker (sw.ts)</h3>
+      <div class="prose dark:prose-invert prose-slate max-w-none mt-8 text-left">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 text-right mb-2 font-sans">پیاده‌سازی در فایل Service Worker (sw.ts)</h3>
         <zen-code-block [snippets]="swTsSnippets" />
       </div>
 

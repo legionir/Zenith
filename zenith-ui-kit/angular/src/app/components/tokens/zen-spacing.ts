@@ -31,12 +31,12 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
         <div class="space-y-3">
           @for (sp of spaces; track sp.name) {
-            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-slate-900 border border-slate-800/80 p-3 rounded-xl">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-3 rounded-xl">
               <div class="w-full sm:w-48 shrink-0">
-                <span class="block text-xs font-bold text-slate-200 font-mono" dir="ltr">{{ sp.name }}</span>
-                <span class="text-[10px] text-slate-400">{{ sp.px }}px / {{ sp.rem }}rem</span>
+                <span class="block text-xs font-bold text-slate-800 dark:text-slate-200 font-mono" dir="ltr">{{ sp.name }}</span>
+                <span class="text-[10px] text-slate-600 dark:text-slate-400">{{ sp.px }}px / {{ sp.rem }}rem</span>
               </div>
-              <div class="flex-1 w-full bg-slate-950/90 border border-slate-800/60 p-2 rounded-lg flex items-center">
+              <div class="flex-1 w-full bg-slate-50/90 dark:bg-slate-950/90 border border-slate-200/60 dark:border-slate-800/60 p-2 rounded-lg flex items-center">
                 <div class="h-4 bg-indigo-500 rounded-md transition-all" [style.width]="sp.rem + 'rem'"></div>
               </div>
             </div>

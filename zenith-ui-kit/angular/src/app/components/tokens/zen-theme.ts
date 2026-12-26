@@ -46,15 +46,15 @@ interface BrandPreset {
             کدهای رنگ زیر را تغییر دهید و دکمه اعمال تم را بزنید:
           </p>
 
-          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-4">
+          <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-4">
             <div class="space-y-2">
-              <span class="block text-[11px] text-slate-400">قالب‌های از پیش‌آماده (Presets):</span>
+              <span class="block text-[11px] text-slate-600 dark:text-slate-400">قالب‌های از پیش‌آماده (Presets):</span>
               <div class="flex flex-wrap gap-2">
                 @for (preset of brandPresets; track preset.name) {
                   <button
                     type="button"
                     (click)="applyPreset(preset)"
-                    class="bg-slate-900 hover:bg-slate-800/80 border border-slate-800 text-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+                    class="bg-slate-50 dark:bg-slate-900 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
                     <span class="w-2.5 h-2.5 rounded-full" [style.backgroundColor]="preset.primary500"></span>
                     {{ preset.name }}
                   </button>
@@ -62,11 +62,11 @@ interface BrandPreset {
               </div>
             </div>
 
-            <hr class="border-slate-800" />
+            <hr class="border-slate-200 dark:border-slate-800" />
 
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <label for="color-500-input" class="block text-[10px] text-slate-400 mb-1">رنگ ۵۰۰ اصلی (پایه برند):</label>
+                <label for="color-500-input" class="block text-[10px] text-slate-600 dark:text-slate-400 mb-1">رنگ ۵۰۰ اصلی (پایه برند):</label>
                 <div class="flex gap-1">
                   <input
                     id="color-500-picker"
@@ -81,14 +81,14 @@ interface BrandPreset {
                     type="text"
                     [value]="userPrimary500()"
                     (input)="onTextChange($event, '500')"
-                    class="w-full bg-slate-900 border border-slate-800 rounded px-2 text-xs text-slate-200 text-left font-mono"
+                    class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded px-2 text-xs text-slate-800 dark:text-slate-200 text-left font-mono"
                     dir="ltr"
                   />
                 </div>
               </div>
 
               <div>
-                <label for="color-600-input" class="block text-[10px] text-slate-400 mb-1">رنگ ۶۰۰ اصلی (پررنگ):</label>
+                <label for="color-600-input" class="block text-[10px] text-slate-600 dark:text-slate-400 mb-1">رنگ ۶۰۰ اصلی (پررنگ):</label>
                 <div class="flex gap-1">
                   <input
                     id="color-600-picker"
@@ -103,7 +103,7 @@ interface BrandPreset {
                     type="text"
                     [value]="userPrimary600()"
                     (input)="onTextChange($event, '600')"
-                    class="w-full bg-slate-900 border border-slate-800 rounded px-2 text-xs text-slate-200 text-left font-mono"
+                    class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded px-2 text-xs text-slate-800 dark:text-slate-200 text-left font-mono"
                     dir="ltr"
                   />
                 </div>
@@ -112,7 +112,7 @@ interface BrandPreset {
 
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <label for="surface-input" class="block text-[10px] text-slate-400 mb-1">پس‌زمینه سطح (Surface):</label>
+                <label for="surface-input" class="block text-[10px] text-slate-600 dark:text-slate-400 mb-1">پس‌زمینه سطح (Surface):</label>
                 <div class="flex gap-1">
                   <input
                     id="surface-picker"
@@ -127,19 +127,19 @@ interface BrandPreset {
                     type="text"
                     [value]="userSurface()"
                     (input)="onTextChange($event, 'surface')"
-                    class="w-full bg-slate-900 border border-slate-800 rounded px-2 text-xs text-slate-200 text-left font-mono"
+                    class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded px-2 text-xs text-slate-800 dark:text-slate-200 text-left font-mono"
                     dir="ltr"
                   />
                 </div>
               </div>
 
               <div>
-                <label for="radius-select" class="block text-[10px] text-slate-400 mb-1">شعاع گوشه متوسط (MD):</label>
+                <label for="radius-select" class="block text-[10px] text-slate-600 dark:text-slate-400 mb-1">شعاع گوشه متوسط (MD):</label>
                 <select
                   id="radius-select"
                   [value]="userRadius()"
                   (change)="onRadiusChange($event)"
-                  class="w-full bg-slate-900 border border-slate-800 rounded p-1.5 text-xs text-slate-200 outline-none">
+                  class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded p-1.5 text-xs text-slate-800 dark:text-slate-200 outline-none">
                   <option value="0px">۰ پیکسل (کاملاً تخت و زاویه‌دار)</option>
                   <option value="4px">۴ پیکسل (لوکس تیز)</option>
                   <option value="8px">۸ پیکسل (استاندارد)</option>
@@ -175,7 +175,7 @@ interface BrandPreset {
             <div class="flex gap-2">
               <button
                 type="button"
-                class="text-white text-xs font-bold px-4 py-2 hover:opacity-90 transition-all flex items-center gap-1 shadow-md"
+                class="text-slate-900 dark:text-white text-xs font-bold px-4 py-2 hover:opacity-90 transition-all flex items-center gap-1 shadow-md"
                 style="background-color: var(--zen-primary-500); border-radius: var(--zen-radius-md)">
                 <mat-icon class="text-xs w-auto h-auto leading-none">star</mat-icon>
                 رنگ ۵۰۰
@@ -183,13 +183,13 @@ interface BrandPreset {
 
               <button
                 type="button"
-                class="text-white text-xs font-bold px-4 py-2 hover:opacity-90 transition-all"
+                class="text-slate-900 dark:text-white text-xs font-bold px-4 py-2 hover:opacity-90 transition-all"
                 style="background-color: var(--zen-primary-600); border-radius: var(--zen-radius-md)">
                 رنگ ۶۰۰
               </button>
             </div>
 
-            <div class="text-[10px] text-left font-mono border-t border-slate-700/20 pt-3" style="color: var(--zen-text-subtle)" dir="ltr">
+            <div class="text-[10px] text-left font-mono border-t border-slate-300/20 dark:border-slate-700/20 pt-3" style="color: var(--zen-text-subtle)" dir="ltr">
               Active Variables Connected Successfully
             </div>
           </div>

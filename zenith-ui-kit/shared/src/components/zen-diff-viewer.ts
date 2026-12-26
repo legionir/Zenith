@@ -170,7 +170,7 @@ export class ZenDiffViewer extends ZenBaseElement {
                     leftSign = '-';
                     leftTextClass = 'text-rose-300 bg-rose-950/60 px-1 rounded-sm';
                   } else if (l.type === 'equal') {
-                    leftTextClass = 'text-slate-350';
+                    leftTextClass = 'text-slate-400';
                   }
                 }
 
@@ -183,7 +183,7 @@ export class ZenDiffViewer extends ZenBaseElement {
                     rightSign = '+';
                     rightTextClass = 'text-emerald-300 bg-emerald-950/60 px-1 rounded-sm';
                   } else if (r.type === 'equal') {
-                    rightTextClass = 'text-slate-350';
+                    rightTextClass = 'text-slate-400';
                   }
                 }
 
@@ -233,7 +233,7 @@ export class ZenDiffViewer extends ZenBaseElement {
     } else {
       // Unified Mode
       innerContent = `
-        <div class="bg-[#121214] border-b border-[#27272A] px-4 py-2 text-xs font-sans text-slate-350 flex items-center justify-between" dir="rtl">
+        <div class="bg-[#121214] border-b border-[#27272A] px-4 py-2 text-xs font-sans text-slate-400 flex items-center justify-between" dir="rtl">
           <span>نمای یکپارچه (Unified Diff)</span>
           <div class="flex items-center gap-4 text-[10px]">
             <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-950/50 border border-rose-800"></span>حذف شده</span>
@@ -247,7 +247,7 @@ export class ZenDiffViewer extends ZenBaseElement {
               ${diffs.map(line => {
                 let bg = 'bg-transparent';
                 let sign = ' ';
-                let textClass = 'text-slate-350';
+                let textClass = 'text-slate-400';
                 let oldNoLabel = '';
                 let newNoLabel = '';
 

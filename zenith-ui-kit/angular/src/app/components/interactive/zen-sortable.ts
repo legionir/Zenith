@@ -70,7 +70,7 @@ export class ZenSortableDoc {
 </ul>
 
 <script type="module">
-  import { ZenSortable } from '@zenith/ui-elements/directives/zen-sortable';
+  import { ZenSortable } from '@zenith/ui-elements';
   ZenSortable.apply(document.body, {
     handleSort: ({ items }) => console.log('ترتیب جدید:', items.length),
   });
@@ -79,7 +79,7 @@ export class ZenSortableDoc {
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenSortable } from '@zenith/ui-elements/directives/zen-sortable';
+import { ZenSortable } from '@zenith/ui-elements';
 
 export function SortableExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -105,7 +105,7 @@ export function SortableExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenSortable } from '@zenith/ui-elements/directives/zen-sortable';
+import { ZenSortable } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -134,7 +134,7 @@ onMounted(() => {
 </ul>
 
 <script type="module">
-  import { ZenSortable } from '@zenith/ui-elements/directives/zen-sortable';
+  import { ZenSortable } from '@zenith/ui-elements';
   ZenSortable.apply(document.body, {
     handleSort: ({ items }) => console.log('ترتیب جدید:', items.length),
   });

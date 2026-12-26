@@ -31,7 +31,7 @@ import { ZenA11yChecker, A11yIssue } from '@zenith/index';
               #htmlCodeInput
               rows="6"
               style="font-family: monospace; direction: ltr;"
-              class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-indigo-300 font-mono outline-none focus:border-indigo-500/50 transition-colors"
+              class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-xs text-indigo-700 dark:text-indigo-300 font-mono outline-none focus:border-indigo-500/50 transition-colors"
               placeholder="<!-- کدهای HTML تستر -->"><div>
   <img src="banner.png">
   <button class="icon-only-btn"><span class="material-icons">home</span></button>
@@ -64,23 +64,23 @@ import { ZenA11yChecker, A11yIssue } from '@zenith/index';
               <span class="block text-xs font-semibold text-rose-500 dark:text-rose-400">تعداد {{ issues().length }} مورد خطا شناسایی شد:</span>
               <div class="max-h-[220px] overflow-y-auto space-y-2 pr-1">
                 @for (issue of issues(); track issue.rule + ':' + issue.target) {
-                  <div class="bg-slate-900 border border-slate-800 rounded-lg p-3 space-y-1.5 text-xs text-right">
+                  <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3 space-y-1.5 text-xs text-right">
                     <div class="flex justify-between items-center">
-                      <span class="font-bold text-slate-300">قانون: {{ issue.rule }}</span>
+                      <span class="font-bold text-slate-700 dark:text-slate-300">قانون: {{ issue.rule }}</span>
                       <span
                         [class]="issue.severity === 'critical' ? 'bg-red-500/10 text-red-400' : 'bg-amber-500/10 text-amber-400'"
                         class="px-2 py-0.5 rounded text-[9px] font-bold">
                         {{ issue.severity === 'critical' ? 'بحرانی' : 'متوسط' }}
                       </span>
                     </div>
-                    <p class="text-slate-400 text-[11px] leading-relaxed">{{ issue.message }}</p>
-                    <code class="block text-left text-[10px] text-pink-400 bg-black/40 p-1 rounded font-mono truncate" dir="ltr" [title]="issue.target">{{ issue.target }}</code>
+                    <p class="text-slate-600 dark:text-slate-400 text-[11px] leading-relaxed">{{ issue.message }}</p>
+                    <code class="block text-left text-[10px] text-pink-600 dark:text-pink-400 bg-black/40 p-1 rounded font-mono truncate" dir="ltr" [title]="issue.target">{{ issue.target }}</code>
                   </div>
                 }
               </div>
             </div>
           } @else if (hasChecked()) {
-            <div class="bg-emerald-950/20 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 p-4 rounded-xl text-center text-xs">
+            <div class="bg-emerald-50/20 dark:bg-emerald-950/20 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 p-4 rounded-xl text-center text-xs">
               خروجی تمیز است! کدهای شما هیچ خطای ممیزی دسترسی‌پذیری نداشتند.
             </div>
           }

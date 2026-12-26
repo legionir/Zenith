@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, viewChild } from '@angular/core';
+import { ZenCountUp } from '@zenith/directives/zen-count-up';
 import { ZenCodeBlock } from '../shared/zen-code-block';
 import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-helpers';
 
@@ -26,8 +27,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
             <button type="button" (click)="run(9840)" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-[#27272A] text-slate-700 dark:text-slate-200">شمارش تا 9,840</button>
           </div>
         </div>
-        <div class="rounded-xl border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] p-6 text-center">
-          <span class="text-3xl font-bold font-mono text-indigo-600 dark:text-indigo-400" dir="ltr">{{ currentCount().toLocaleString() }}</span>
+        <div #previewRoot class="rounded-xl border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] p-6 text-center">
+          <span #counter zen-count-up="1250" data-zen-duration="2000" class="text-3xl font-bold font-mono text-indigo-600 dark:text-indigo-400" dir="ltr">0</span>
         </div>
       </section>
 
@@ -46,8 +47,9 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
     </div>
   `,
 })
-export class ZenCountUpDoc {
-  readonly currentCount = signal(1250);
+export class ZenCountUpDoc implements AfterViewInit {
+  private readonly previewRoot = viewChild.required<ElementRef<HTMLElement>>('previewRoot');
+  private readonly counter = viewChild.required<ElementRef<HTMLElement>>('counter');
 
   readonly apiRows: readonly ZenDocApiRow[] = [
     { name: 'zen-count-up', kind: 'Attribute', type: 'string (integer)', defaultValue: "'0'", description: 'عدد مقصد که شمارش باید به آن برسد.' },
@@ -55,8 +57,17 @@ export class ZenCountUpDoc {
     { name: 'ZenCountUp.apply(root)', kind: 'Method', type: '(root: HTMLElement) => void', defaultValue: '-', description: 'راه‌اندازی ناظر نمایش روی تمام المان‌های [zen-count-up] داخل root.' },
   ];
 
+  ngAfterViewInit(): void {
+    this.run(1250);
+  }
+
   run(target: number): void {
-    this.currentCount.set(target);
+    if (typeof window === 'undefined') return;
+    const el = this.counter().nativeElement;
+    el.textContent = '0';
+    el.setAttribute('zen-count-up', String(target));
+    el.setAttribute('data-zen-duration', '2000');
+    ZenCountUp.apply(this.previewRoot().nativeElement);
   }
 
   readonly htmlSnippets = {
@@ -65,14 +76,14 @@ export class ZenCountUpDoc {
       code: `<span zen-count-up="1500" data-zen-duration="2000">0</span>
 
 <script type="module">
-  import { ZenCountUp } from '@zenith/ui-elements/directives/zen-count-up';
+  import { ZenCountUp } from '@zenith/ui-elements';
   ZenCountUp.apply(document.body);
 </script>`,
     },
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenCountUp } from '@zenith/ui-elements/directives/zen-count-up';
+import { ZenCountUp } from '@zenith/ui-elements';
 
 export function CountUpExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -93,7 +104,7 @@ export function CountUpExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenCountUp } from '@zenith/ui-elements/directives/zen-count-up';
+import { ZenCountUp } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -114,7 +125,7 @@ onMounted(() => {
       code: `<span zen-count-up="1500" data-zen-duration="2000">0</span>
 
 <script type="module">
-  import { ZenCountUp } from '@zenith/ui-elements/directives/zen-count-up';
+  import { ZenCountUp } from '@zenith/ui-elements';
   ZenCountUp.apply(document.body);
 </script>`,
     },

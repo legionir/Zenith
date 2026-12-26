@@ -86,7 +86,7 @@ export class ZenAccordionItem extends ZenBaseElement {
       <div class="text-right" dir="rtl">
         <button type="button" aria-expanded="${isOpen}" class="zen-accordion-header w-full flex items-center justify-between py-4 px-5 text-right font-sans font-medium text-slate-200 hover:text-slate-100 hover:bg-[#18181B]/50 transition-all outline-none cursor-pointer">
           <span class="text-xs font-semibold leading-normal">${escapeHtml(title)}</span>
-          <span class="material-icons transition-transform duration-300 text-slate-450 select-none shrink-0 ml-1 ${isOpen ? 'rotate-180 text-indigo-400' : ''}" aria-hidden="true">expand_more</span>
+          <span class="material-icons transition-transform duration-300 text-slate-400 select-none shrink-0 ml-1 ${isOpen ? 'rotate-180 text-indigo-400' : ''}" aria-hidden="true">expand_more</span>
         </button>
         
         <div class="grid transition-all duration-300 ease-in-out" style="grid-template-rows: ${isOpen ? '1fr' : '0fr'}; opacity: ${isOpen ? '1' : '0'};">

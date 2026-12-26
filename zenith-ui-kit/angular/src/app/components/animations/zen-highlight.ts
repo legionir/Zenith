@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, signal, viewChild } from '@angular/core';
+import { ZenHighlight } from '@zenith/directives/zen-highlight';
 import { ZenCodeBlock } from '../shared/zen-code-block';
 import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-helpers';
 
@@ -19,7 +20,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         <code class="font-mono" dir="ltr">&lt;mark&gt;</code> قرار می‌دهد.
       </p>
 
-      <section class="rounded-2xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214] p-5 space-y-4">
+      <section #previewRoot class="rounded-2xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#121214] p-5 space-y-4">
         <div class="flex flex-wrap items-center gap-3">
           <label for="highlight-kw" class="text-xs font-medium text-slate-700 dark:text-slate-300">کلیدواژه:</label>
           <input
@@ -30,11 +31,7 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
             class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#27272A] bg-white dark:bg-[#18181B] text-slate-900 dark:text-slate-100 text-xs"
           />
         </div>
-        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed rounded-xl bg-slate-50 dark:bg-[#18181B] p-4 border border-slate-200 dark:border-[#27272A]">
-          فریمورک @if (keyword().trim() && text.includes(keyword().trim())) {
-            <mark class="bg-amber-300 text-slate-950 rounded px-1">{{ keyword().trim() }}</mark>
-          } برای ساخت رابط‌های کاربری سریع و امن طراحی شده است.
-        </p>
+        <p #highlightTarget zen-highlight="زنیث" data-zen-color="#fbbf24" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed rounded-xl bg-slate-50 dark:bg-[#18181B] p-4 border border-slate-200 dark:border-[#27272A]">فریم‌ورک زنیث برای ساخت رابط‌های کاربری سریع و امن و با کارایی بالا طراحی شده است.</p>
       </section>
 
       <section class="space-y-3">
@@ -52,13 +49,35 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
     </div>
   `,
 })
-export class ZenHighlightDoc {
+export class ZenHighlightDoc implements AfterViewInit {
+  private static readonly SOURCE_TEXT =
+    'فریم‌ورک زنیث برای ساخت رابط‌های کاربری سریع و امن و با کارایی بالا طراحی شده است.';
+
   readonly keyword = signal('زنیث');
-  readonly text = 'زنیث';
+  private readonly previewRoot = viewChild.required<ElementRef<HTMLElement>>('previewRoot');
+  private readonly highlightTarget = viewChild.required<ElementRef<HTMLElement>>('highlightTarget');
+
+  ngAfterViewInit(): void {
+    this.applyHighlight();
+  }
 
   onKeywordInput(event: Event): void {
     const target = event.target as HTMLInputElement | null;
     this.keyword.set(target?.value ?? '');
+    this.applyHighlight();
+  }
+
+  private applyHighlight(): void {
+    if (typeof window === 'undefined') return;
+    const el = this.highlightTarget().nativeElement;
+    const keyword = this.keyword().trim();
+    el.textContent = ZenHighlightDoc.SOURCE_TEXT;
+    if (keyword) {
+      el.setAttribute('zen-highlight', keyword);
+      ZenHighlight.apply(this.previewRoot().nativeElement);
+    } else {
+      el.removeAttribute('zen-highlight');
+    }
   }
 
   readonly apiRows: readonly ZenDocApiRow[] = [
@@ -73,14 +92,14 @@ export class ZenHighlightDoc {
       code: `<div zen-highlight="زنیث" data-zen-color="#fbbf24">فریمورک زنیث بسیار زیباست</div>
 
 <script type="module">
-  import { ZenHighlight } from '@zenith/ui-elements/directives/zen-highlight';
+  import { ZenHighlight } from '@zenith/ui-elements';
   ZenHighlight.apply(document.body);
 </script>`,
     },
     react: {
       language: 'tsx',
       code: `import { useEffect, useRef } from 'react';
-import { ZenHighlight } from '@zenith/ui-elements/directives/zen-highlight';
+import { ZenHighlight } from '@zenith/ui-elements';
 
 export function HighlightExample() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -101,7 +120,7 @@ export function HighlightExample() {
       language: 'vue',
       code: `<script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { ZenHighlight } from '@zenith/ui-elements/directives/zen-highlight';
+import { ZenHighlight } from '@zenith/ui-elements';
 
 const root = ref<HTMLElement | null>(null);
 
@@ -122,7 +141,7 @@ onMounted(() => {
       code: `<div zen-highlight="زنیث" data-zen-color="#fbbf24">فریمورک زنیث بسیار زیباست</div>
 
 <script type="module">
-  import { ZenHighlight } from '@zenith/ui-elements/directives/zen-highlight';
+  import { ZenHighlight } from '@zenith/ui-elements';
   ZenHighlight.apply(document.body);
 </script>`,
     },

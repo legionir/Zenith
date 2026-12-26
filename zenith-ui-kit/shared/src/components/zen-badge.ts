@@ -27,12 +27,12 @@ export class ZenBadge extends ZenBaseElement {
     const isDot = this.hasAttribute('dot');
 
     const colorMap: Record<string, string> = {
-      default: 'bg-[#27272A]/80 text-slate-350 border-slate-700/60',
+      default: 'bg-[#27272A]/80 text-slate-400 border-slate-700/60',
       primary: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
       success: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
       warning: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-      destructive: 'bg-rose-500/10 text-rose-450 border-rose-500/20',
-      info: 'bg-sky-500/10 text-sky-450 border-sky-500/20'
+      destructive: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
+      info: 'bg-sky-500/10 text-sky-400 border-sky-500/20'
     };
 
     const ringColorMap: Record<string, string> = {

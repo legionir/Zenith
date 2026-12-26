@@ -12,17 +12,17 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
   template: `
     <div class="space-y-6 text-right" dir="rtl">
       <!-- Header Section -->
-      <div class="border-b border-[#27272A] pb-4 mb-8">
-        <h1 class="text-2xl font-bold tracking-tight text-slate-100 mb-2">کارت آمار — Stat Card Component</h1>
-        <p class="text-slate-400">یک جزء ایده‌آل و مدرن برای بخش داشبورد، نمایش آمار، ارقام کلیدی، نرخ رشد و شاخص‌های کارکرد (KPI).</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8">
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mb-2">کارت آمار — Stat Card Component</h1>
+        <p class="text-slate-600 dark:text-slate-400">یک جزء ایده‌آل و مدرن برای بخش داشبورد، نمایش آمار، ارقام کلیدی، نرخ رشد و شاخص‌های کارکرد (KPI).</p>
       </div>
 
       <!-- Live Interactive Demo & Playground -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start mb-8">
         <!-- Live Preview Component -->
         <div class="lg:col-span-1 space-y-4">
-          <h2 class="text-sm font-semibold text-slate-350">پیش‌نمایش زنده وب‌کامپوننت</h2>
-          <div class="bg-[#121214]/40 border border-[#27272A] p-6 rounded-xl flex items-center justify-center min-h-[170px] relative overflow-hidden">
+          <h2 class="text-sm font-semibold text-slate-600 dark:text-slate-400">پیش‌نمایش زنده وب‌کامپوننت</h2>
+          <div class="bg-white/40 dark:bg-[#121214]/40 border border-slate-200 dark:border-[#27272A] p-6 rounded-xl flex items-center justify-center min-h-[170px] relative overflow-hidden">
             <zen-stat-card 
               [attr.label]="playLabel()"
               [attr.value]="playValue()"
@@ -35,42 +35,42 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
             </zen-stat-card>
           </div>
           
-          <div class="bg-[#18181B] border border-[#27272A]/50 rounded-lg p-4">
-            <h3 class="text-xs font-semibold text-slate-400 mb-2">کد تولید شده</h3>
-            <pre class="bg-[#09090B] p-3 rounded font-mono text-xs text-indigo-350 overflow-x-auto text-left" dir="ltr">{{ generatedCode() }}</pre>
+          <div class="bg-slate-50 dark:bg-[#18181B] border border-slate-200/50 dark:border-[#27272A]/50 rounded-lg p-4">
+            <h3 class="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-2">کد تولید شده</h3>
+            <pre class="bg-white dark:bg-[#09090B] p-3 rounded font-mono text-xs text-indigo-400 overflow-x-auto text-left" dir="ltr">{{ generatedCode() }}</pre>
           </div>
         </div>
 
         <!-- Playground Controls -->
-        <div class="lg:col-span-2 bg-[#121214]/60 border border-[#27272A] rounded-xl p-6 space-y-4">
-          <h2 class="text-sm font-semibold text-slate-100 mb-4 flex items-center gap-2">
-            <span class="material-icons text-indigo-400">tune</span>
+        <div class="lg:col-span-2 bg-white/60 dark:bg-[#121214]/60 border border-slate-200 dark:border-[#27272A] rounded-xl p-6 space-y-4">
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
+            <span class="material-icons text-indigo-600 dark:text-indigo-400">tune</span>
             تنظیمات و شخصی‌سازی کارت آمار
           </h2>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Label -->
             <div class="space-y-1.5">
-              <label for="stat-play-label" class="text-xs font-bold text-slate-400">عنوان شاخص (Label)</label>
-              <input id="stat-play-label" type="text" [value]="playLabel()" (input)="onLabelInput($event)" class="w-full px-3 py-2 text-xs rounded border border-[#27272A] bg-[#18181B] text-slate-100 outline-none focus:border-indigo-500 transition-colors">
+              <label for="stat-play-label" class="text-xs font-bold text-slate-600 dark:text-slate-400">عنوان شاخص (Label)</label>
+              <input id="stat-play-label" type="text" [value]="playLabel()" (input)="onLabelInput($event)" class="w-full px-3 py-2 text-xs rounded border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] text-slate-900 dark:text-slate-100 outline-none focus:border-indigo-500 transition-colors">
             </div>
 
             <!-- Value -->
             <div class="space-y-1.5">
-              <label for="stat-play-value" class="text-xs font-bold text-slate-400">مقدار عددی (Value)</label>
-              <input id="stat-play-value" type="text" [value]="playValue()" (input)="onValueInput($event)" class="w-full px-3 py-2 text-xs rounded border border-[#27272A] bg-[#18181B] text-slate-100 outline-none focus:border-indigo-500 transition-colors">
+              <label for="stat-play-value" class="text-xs font-bold text-slate-600 dark:text-slate-400">مقدار عددی (Value)</label>
+              <input id="stat-play-value" type="text" [value]="playValue()" (input)="onValueInput($event)" class="w-full px-3 py-2 text-xs rounded border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] text-slate-900 dark:text-slate-100 outline-none focus:border-indigo-500 transition-colors">
             </div>
 
             <!-- Change -->
             <div class="space-y-1.5">
-              <label for="stat-play-change" class="text-xs font-bold text-slate-400">میزان نوسان / رشد (Change)</label>
-              <input id="stat-play-change" type="text" [value]="playChange()" (input)="onChangeInput($event)" class="w-full px-3 py-2 text-xs rounded border border-[#27272A] bg-[#18181B] text-slate-100 outline-none focus:border-indigo-500 transition-colors">
+              <label for="stat-play-change" class="text-xs font-bold text-slate-600 dark:text-slate-400">میزان نوسان / رشد (Change)</label>
+              <input id="stat-play-change" type="text" [value]="playChange()" (input)="onChangeInput($event)" class="w-full px-3 py-2 text-xs rounded border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] text-slate-900 dark:text-slate-100 outline-none focus:border-indigo-500 transition-colors">
             </div>
 
             <!-- Change Type -->
             <div class="space-y-1.5">
-              <label for="stat-play-change-type" class="text-xs font-bold text-slate-400">نوع نوسان (Change Type)</label>
-              <select id="stat-play-change-type" [value]="playChangeType()" (change)="onTypeChange($event)" class="w-full px-3 py-2 text-xs rounded border border-[#27272A] bg-[#18181B] text-slate-100 outline-none focus:border-indigo-500 transition-colors">
+              <label for="stat-play-change-type" class="text-xs font-bold text-slate-600 dark:text-slate-400">نوع نوسان (Change Type)</label>
+              <select id="stat-play-change-type" [value]="playChangeType()" (change)="onTypeChange($event)" class="w-full px-3 py-2 text-xs rounded border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] text-slate-900 dark:text-slate-100 outline-none focus:border-indigo-500 transition-colors">
                 <option value="increase">رشد صعودی (increase)</option>
                 <option value="decrease">افت نزولی (decrease)</option>
                 <option value="neutral">خنثی / بدون تغییر (neutral)</option>
@@ -79,14 +79,14 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 
             <!-- Icon -->
             <div class="space-y-1.5">
-              <label for="stat-play-icon" class="text-xs font-bold text-slate-400">کد آیکون متریال (Icon)</label>
-              <input id="stat-play-icon" type="text" [value]="playIcon()" (input)="onIconInput($event)" class="w-full px-3 py-2 text-xs rounded border border-[#27272A] bg-[#18181B] text-slate-100 outline-none focus:border-indigo-500 transition-colors">
+              <label for="stat-play-icon" class="text-xs font-bold text-slate-600 dark:text-slate-400">کد آیکون متریال (Icon)</label>
+              <input id="stat-play-icon" type="text" [value]="playIcon()" (input)="onIconInput($event)" class="w-full px-3 py-2 text-xs rounded border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] text-slate-900 dark:text-slate-100 outline-none focus:border-indigo-500 transition-colors">
             </div>
 
             <!-- Icon Color -->
             <div class="space-y-1.5">
-              <label for="stat-play-icon-color" class="text-xs font-bold text-slate-400">رنگ آیکون (Icon Color)</label>
-              <select id="stat-play-icon-color" [value]="playIconColor()" (change)="onIconColorChange($event)" class="w-full px-3 py-2 text-xs rounded border border-[#27272A] bg-[#18181B] text-slate-100 outline-none focus:border-indigo-500 transition-colors">
+              <label for="stat-play-icon-color" class="text-xs font-bold text-slate-600 dark:text-slate-400">رنگ آیکون (Icon Color)</label>
+              <select id="stat-play-icon-color" [value]="playIconColor()" (change)="onIconColorChange($event)" class="w-full px-3 py-2 text-xs rounded border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] text-slate-900 dark:text-slate-100 outline-none focus:border-indigo-500 transition-colors">
                 <option value="indigo">بنفش (indigo)</option>
                 <option value="emerald">سبز (emerald)</option>
                 <option value="rose">قرمز (rose)</option>
@@ -98,8 +98,8 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 
             <!-- Trend Label -->
             <div class="space-y-1.5 md:col-span-2">
-              <label for="stat-play-trend-label" class="text-xs font-bold text-slate-400">توضیح زیرین نوسان (Trend Label)</label>
-              <input id="stat-play-trend-label" type="text" [value]="playTrendLabel()" (input)="onTrendLabelInput($event)" class="w-full px-3 py-2 text-xs rounded border border-[#27272A] bg-[#18181B] text-slate-100 outline-none focus:border-indigo-500 transition-colors">
+              <label for="stat-play-trend-label" class="text-xs font-bold text-slate-600 dark:text-slate-400">توضیح زیرین نوسان (Trend Label)</label>
+              <input id="stat-play-trend-label" type="text" [value]="playTrendLabel()" (input)="onTrendLabelInput($event)" class="w-full px-3 py-2 text-xs rounded border border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#18181B] text-slate-900 dark:text-slate-100 outline-none focus:border-indigo-500 transition-colors">
             </div>
           </div>
         </div>
@@ -107,11 +107,11 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 
       <!-- Dashboard Layout Simulation -->
       <div class="space-y-4 mb-8">
-        <h2 class="text-lg font-semibold text-slate-100 flex items-center gap-2">
-          <span class="material-icons text-indigo-400">dashboard</span>
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+          <span class="material-icons text-indigo-600 dark:text-indigo-400">dashboard</span>
           طراحی داشبورد آمار واکنش‌گرا (Dashboard Grid)
         </h2>
-        <p class="text-sm text-slate-400">با چیدمان مناسب کارت‌های آمار در یک شبکه واکنش‌گرا، جذابیت و خوانایی داشبورد خود را بهبود ببخشید.</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400">با چیدمان مناسب کارت‌های آمار در یک شبکه واکنش‌گرا، جذابیت و خوانایی داشبورد خود را بهبود ببخشید.</p>
         
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 pt-2">
           <zen-stat-card 
@@ -157,59 +157,59 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
       </div>
 
       <!-- API Documentation -->
-      <div class="bg-[#121214] border border-[#27272A] rounded-xl p-6 mb-8">
-        <h2 class="text-lg font-semibold text-slate-100 mb-4">مستندات مشخصه‌ها و ویژگی‌ها (API Document)</h2>
+      <div class="bg-white dark:bg-[#121214] border border-slate-200 dark:border-[#27272A] rounded-xl p-6 mb-8">
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">مستندات مشخصه‌ها و ویژگی‌ها (API Document)</h2>
         
         <div class="overflow-x-auto" dir="ltr">
           <table class="w-full text-left font-mono text-xs border-collapse">
             <thead>
-              <tr class="border-b border-[#27272A] text-slate-400 text-left">
-                <th class="py-3 px-4 font-bold text-right text-slate-100 font-sans">مشخصه (Attribute)</th>
+              <tr class="border-b border-slate-200 dark:border-[#27272A] text-slate-600 dark:text-slate-400 text-left">
+                <th class="py-3 px-4 font-bold text-right text-slate-900 dark:text-slate-100 font-sans">مشخصه (Attribute)</th>
                 <th class="py-3 px-4">Type</th>
                 <th class="py-3 px-4">Default</th>
-                <th class="py-3 px-4 font-sans text-right text-slate-100">توضیحات عملکرد</th>
+                <th class="py-3 px-4 font-sans text-right text-slate-900 dark:text-slate-100">توضیحات عملکرد</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#27272A]/50 text-slate-400 text-left">
+            <tbody class="divide-y divide-slate-200/50 dark:divide-[#27272A]/50 text-slate-600 dark:text-slate-400 text-left">
               <tr>
-                <td class="py-3 px-4 font-semibold text-indigo-400 text-right font-mono">label</td>
-                <td class="py-3 px-4 text-emerald-400">string</td>
+                <td class="py-3 px-4 font-semibold text-indigo-600 dark:text-indigo-400 text-right font-mono">label</td>
+                <td class="py-3 px-4 text-emerald-600 dark:text-emerald-400">string</td>
                 <td class="py-3 px-4">'شاخص کلیدی'</td>
                 <td class="py-3 px-4 font-sans text-right">عنوان اصلی نمایش داده شده در بالای کارت.</td>
               </tr>
               <tr>
-                <td class="py-3 px-4 font-semibold text-indigo-400 text-right font-mono">value</td>
-                <td class="py-3 px-4 text-emerald-400">string</td>
+                <td class="py-3 px-4 font-semibold text-indigo-600 dark:text-indigo-400 text-right font-mono">value</td>
+                <td class="py-3 px-4 text-emerald-600 dark:text-emerald-400">string</td>
                 <td class="py-3 px-4">'۰'</td>
                 <td class="py-3 px-4 font-sans text-right">نرخ یا آمار کلیدی عددی/متنی.</td>
               </tr>
               <tr>
-                <td class="py-3 px-4 font-semibold text-indigo-400 text-right font-mono">change</td>
-                <td class="py-3 px-4 text-emerald-400">string</td>
+                <td class="py-3 px-4 font-semibold text-indigo-600 dark:text-indigo-400 text-right font-mono">change</td>
+                <td class="py-3 px-4 text-emerald-600 dark:text-emerald-400">string</td>
                 <td class="py-3 px-4">''</td>
                 <td class="py-3 px-4 font-sans text-right">میزان افزایش یا کاهش در دوره تناوب فعلی.</td>
               </tr>
               <tr>
-                <td class="py-3 px-4 font-semibold text-indigo-400 text-right font-mono">change-type</td>
-                <td class="py-3 px-4 text-slate-300">'increase' | 'decrease' | 'neutral'</td>
+                <td class="py-3 px-4 font-semibold text-indigo-600 dark:text-indigo-400 text-right font-mono">change-type</td>
+                <td class="py-3 px-4 text-slate-700 dark:text-slate-300">'increase' | 'decrease' | 'neutral'</td>
                 <td class="py-3 px-4">'neutral'</td>
                 <td class="py-3 px-4 font-sans text-right">تعیین نوع رنگ‌بندی و آیکون جهت دار نوسان.</td>
               </tr>
               <tr>
-                <td class="py-3 px-4 font-semibold text-indigo-400 text-right font-mono">icon</td>
-                <td class="py-3 px-4 text-emerald-400">string</td>
+                <td class="py-3 px-4 font-semibold text-indigo-600 dark:text-indigo-400 text-right font-mono">icon</td>
+                <td class="py-3 px-4 text-emerald-600 dark:text-emerald-400">string</td>
                 <td class="py-3 px-4">''</td>
                 <td class="py-3 px-4 font-sans text-right">آیکون متریال قرار گرفته در هدر کارت.</td>
               </tr>
               <tr>
-                <td class="py-3 px-4 font-semibold text-indigo-400 text-right font-mono">icon-color</td>
-                <td class="py-3 px-4 text-slate-305">'indigo' | 'emerald' | 'rose' | 'sky' | 'amber' | 'default'</td>
+                <td class="py-3 px-4 font-semibold text-indigo-600 dark:text-indigo-400 text-right font-mono">icon-color</td>
+                <td class="py-3 px-4 text-slate-700 dark:text-slate-300">'indigo' | 'emerald' | 'rose' | 'sky' | 'amber' | 'default'</td>
                 <td class="py-3 px-4">'default'</td>
                 <td class="py-3 px-4 font-sans text-right">تعیین رنگ و پس‌زمینه افکت آیکون.</td>
               </tr>
               <tr>
-                <td class="py-3 px-4 font-semibold text-indigo-400 text-right font-mono">trend-label</td>
-                <td class="py-3 px-4 text-emerald-400">string</td>
+                <td class="py-3 px-4 font-semibold text-indigo-600 dark:text-indigo-400 text-right font-mono">trend-label</td>
+                <td class="py-3 px-4 text-emerald-600 dark:text-emerald-400">string</td>
                 <td class="py-3 px-4">''</td>
                 <td class="py-3 px-4 font-sans text-right">متن مکمل آوزا رشد، نمایش داده شده در پایین کارت.</td>
               </tr>
@@ -220,7 +220,7 @@ import { ZenDocNotes } from '../shared/zen-doc-helpers';
 
       <!-- Code Block Section -->
       <div class="space-y-4 shadow-inner">
-        <h2 class="text-lg font-semibold text-slate-100">نحوه استفاده در کدهای HTML</h2>
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">نحوه استفاده در کدهای HTML</h2>
         
         <zen-code-block [snippets]="htmlSnippets" />
       </div>

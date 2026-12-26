@@ -33,14 +33,14 @@ import { ZenNumberFormat } from '@zenith/index';
                 [value]="rawNumber()"
                 (input)="onNumberChange($event)"
                 placeholder="مثلاً 1234567"
-                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 font-mono text-left"
+                class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500 font-mono text-left"
                 dir="ltr"
               />
             </div>
 
             <div class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
               <span>واحد نمایش نرخ مالی:</span>
-              <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+              <div class="flex bg-slate-50 dark:bg-slate-900 rounded-lg p-0.5 border border-slate-200 dark:border-slate-800">
                 <button
                   type="button"
                   (click)="selectedCurrency.set('IRR')"
@@ -54,18 +54,18 @@ import { ZenNumberFormat } from '@zenith/index';
               </div>
             </div>
 
-            <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-2.5">
-              <div class="flex justify-between items-center text-xs text-slate-400">
+            <div class="p-4 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div class="flex justify-between items-center text-xs text-slate-600 dark:text-slate-400">
                 <span>نمایش مالی:</span>
-                <span class="text-emerald-400 font-bold">{{ formattedCurrency() }}</span>
+                <span class="text-emerald-600 dark:text-emerald-400 font-bold">{{ formattedCurrency() }}</span>
               </div>
-              <div class="flex justify-between items-center text-xs text-slate-400">
+              <div class="flex justify-between items-center text-xs text-slate-600 dark:text-slate-400">
                 <span>جداکننده‌های ۳ رقمی:</span>
-                <span class="text-slate-200 font-bold font-mono">{{ formattedNumber() }}</span>
+                <span class="text-slate-800 dark:text-slate-200 font-bold font-mono">{{ formattedNumber() }}</span>
               </div>
-              <div class="flex justify-between items-center text-xs text-slate-400">
+              <div class="flex justify-between items-center text-xs text-slate-600 dark:text-slate-400">
                 <span>تبدیل به حروف فارسی:</span>
-                <span class="text-indigo-400 font-bold">{{ spelledString() }}</span>
+                <span class="text-indigo-600 dark:text-indigo-400 font-bold">{{ spelledString() }}</span>
               </div>
             </div>
           </div>
@@ -77,26 +77,26 @@ import { ZenNumberFormat } from '@zenith/index';
               type="text"
               #mixedInput
               value="تلفن 09121234567 در سال 1403"
-              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 font-sans"
+              class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500 font-sans"
             />
             <div class="grid grid-cols-2 gap-2 text-center">
               <button
                 type="button"
                 (click)="convertDigits(mixedInput.value, 'toFarsi')"
-                class="p-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl text-xs text-slate-300 transition-all">
+                class="p-2 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-700 dark:text-slate-300 transition-all">
                 ارقام فارسی شود
               </button>
               <button
                 type="button"
                 (click)="convertDigits(mixedInput.value, 'toLatin')"
-                class="p-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl text-xs text-slate-300 transition-all">
+                class="p-2 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-700 dark:text-slate-300 transition-all">
                 ارقام لاتین شود
               </button>
             </div>
             @if (digitOutput()) {
-              <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 flex justify-between items-center">
+              <div class="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-700 dark:text-slate-300 flex justify-between items-center">
                 <span>نتیجه:</span>
-                <span class="text-emerald-400 font-bold font-mono">{{ digitOutput() }}</span>
+                <span class="text-emerald-600 dark:text-emerald-400 font-bold font-mono">{{ digitOutput() }}</span>
               </div>
             }
           </div>

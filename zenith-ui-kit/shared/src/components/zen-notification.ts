@@ -160,7 +160,7 @@ export class ZenNotification extends ZenBaseElement {
       ${avatarOrIconHtml}
 
       <div class="flex-1 min-w-0 pr-1 text-right">
-        <h4 class="text-sm font-semibold text-slate-850 dark:text-slate-100 truncate">${safeTitle}</h4>
+        <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">${safeTitle}</h4>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">${safeMessage}</p>
         
         ${safeActionText ? `

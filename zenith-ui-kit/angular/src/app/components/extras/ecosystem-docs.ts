@@ -50,7 +50,7 @@ import {
             اجرای آزمایش زنده
           </button>
         </div>
-        <pre dir="ltr" class="p-3 rounded-lg bg-slate-900 text-slate-100 text-xs overflow-x-auto leading-relaxed">{{ liveOutput() }}</pre>
+        <pre dir="ltr" class="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs overflow-x-auto leading-relaxed">{{ liveOutput() }}</pre>
       </div>
 
       <zen-doc-api-table title="جدول مرجع API اکوسیستم و همگام‌سازی دوره‌ای" [rows]="apiRows" />

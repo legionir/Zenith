@@ -12,17 +12,17 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
   template: `
     <div class="space-y-6 text-right" dir="rtl" id="zen-animations-doc-container">
       <!-- Header -->
-      <div class="border-b border-[#27272A] pb-4 mb-8 font-sans">
-        <h1 class="text-2xl font-semibold text-slate-100 mb-2 font-medium">انیمیشن و زمان‌بندی (Animation Tokens)</h1>
-        <p class="text-slate-400">توکن‌های کنترل منحنی سرعت (Easing Curves) و مدت‌زمان نمایش حرکات زنده با الهام از فیزیک طبیعی</p>
+      <div class="border-b border-slate-200 dark:border-[#27272A] pb-4 mb-8 font-sans">
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2 font-medium">انیمیشن و زمان‌بندی (Animation Tokens)</h1>
+        <p class="text-slate-600 dark:text-slate-400">توکن‌های کنترل منحنی سرعت (Easing Curves) و مدت‌زمان نمایش حرکات زنده با الهام از فیزیک طبیعی</p>
       </div>
 
       <!-- Quick Alert Info -->
-      <div class="p-4 bg-indigo-950/20 border border-indigo-500/15 rounded-2xl flex items-start gap-3 text-slate-300 font-sans">
-        <mat-icon class="text-indigo-400 mt-1">motion_photos_active</mat-icon>
+      <div class="p-4 bg-indigo-50/20 dark:bg-indigo-950/20 border border-indigo-500/15 rounded-2xl flex items-start gap-3 text-slate-700 dark:text-slate-300 font-sans">
+        <mat-icon class="text-indigo-600 dark:text-indigo-400 mt-1">motion_photos_active</mat-icon>
         <div class="space-y-1">
           <p class="font-semibold text-sm">⚡ احترام به تنظیمات دسترسی (Prefers-Reduced-Motion)</p>
-          <p class="text-xs text-slate-400 leading-relaxed text-slate-300/80">
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed text-slate-700/80">
             سیستم انیمیشن Zenith به صورت بومی تنظیمات سیستم‌عامل کاربر در خصوص سرعت فرآیندها را بررسی کرده و در صورت فعال بودن گزینه کاهش حرکت، تمام زمان‌بندی‌ها را به صفر تنزل می‌دهد.
           </p>
         </div>
@@ -33,17 +33,17 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
         
         <!-- Ease Curve Tester -->
         <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 space-y-4">
-          <h3 class="text-sm font-bold text-slate-200 border-b border-slate-200/5 dark:border-[#27272A]/30 pb-2 flex items-center gap-1.5">
-            <mat-icon class="text-indigo-400 text-sm">science</mat-icon>
+          <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 border-b border-slate-200/5 dark:border-[#27272A]/30 pb-2 flex items-center gap-1.5">
+            <mat-icon class="text-indigo-600 dark:text-indigo-400 text-sm">science</mat-icon>
             تست زنده منحنی‌های سرعت (Easing Curves)
           </h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             یک منحنی انتقال را انتخاب کرده و دکمه را فشار دهید تا سرعت و رفتار جابجایی ذره را ببینید:
           </p>
 
-          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-4">
+          <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-4">
             <!-- Simulated Track -->
-            <div class="h-16 bg-slate-900 border border-slate-800/60 rounded-xl relative overflow-hidden flex items-center px-4">
+            <div class="h-16 bg-slate-50 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 rounded-xl relative overflow-hidden flex items-center px-4">
               <div 
                 [class]="'w-8 h-8 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 shadow-md flex items-center justify-center transition-all absolute left-4'"
                 [style.transitionDuration]="'var(' + selectedDuration() + ')'"
@@ -56,12 +56,12 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
             <!-- Controls -->
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <label for="easing-select" class="block text-[11px] text-slate-400 mb-1">منحنی حرکت (Easing):</label>
+                <label for="easing-select" class="block text-[11px] text-slate-600 dark:text-slate-400 mb-1">منحنی حرکت (Easing):</label>
                 <select 
                   id="easing-select"
                   [value]="selectedEasing()"
                   (change)="setEasing($event)"
-                  class="w-full bg-slate-900 text-xs text-slate-200 border border-slate-800 p-2 rounded-lg outline-none">
+                  class="w-full bg-slate-50 dark:bg-slate-900 text-xs text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 p-2 rounded-lg outline-none">
                   @for (es of easings; track es.name) {
                     <option [value]="es.name">{{ es.label }}</option>
                   }
@@ -69,12 +69,12 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
               </div>
 
               <div>
-                <label for="duration-select" class="block text-[11px] text-slate-400 mb-1">سرعت زمان (Duration):</label>
+                <label for="duration-select" class="block text-[11px] text-slate-600 dark:text-slate-400 mb-1">سرعت زمان (Duration):</label>
                 <select 
                   id="duration-select"
                   [value]="selectedDuration()"
                   (change)="setDuration($event)"
-                  class="w-full bg-slate-900 text-xs text-slate-200 border border-slate-800 p-2 rounded-lg outline-none">
+                  class="w-full bg-slate-50 dark:bg-slate-900 text-xs text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 p-2 rounded-lg outline-none">
                   @for (dur of durations; track dur.name) {
                     <option [value]="dur.name">{{ dur.label }} ({{ dur.val }})</option>
                   }
@@ -95,14 +95,14 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
         <!-- Documentation and Details of variables -->
         <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 space-y-4">
-          <h3 class="text-sm font-bold text-slate-200 border-b border-slate-200/5 dark:border-[#27272A]/30 pb-2">لیست کامل زمان‌ها و توکن‌ها</h3>
+          <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 border-b border-slate-200/5 dark:border-[#27272A]/30 pb-2">لیست کامل زمان‌ها و توکن‌ها</h3>
           
           <div class="space-y-2 text-xs">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
               @for (dur of durations; track dur.name) {
-                <div class="p-3 bg-slate-900 border border-slate-800/80 rounded-xl text-center space-y-1">
-                  <span class="block font-bold text-indigo-400 font-mono text-[10px]" dir="ltr">{{ dur.name }}</span>
-                  <span class="block text-slate-300 font-bold text-[11px]">{{ dur.label }}</span>
+                <div class="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-xl text-center space-y-1">
+                  <span class="block font-bold text-indigo-600 dark:text-indigo-400 font-mono text-[10px]" dir="ltr">{{ dur.name }}</span>
+                  <span class="block text-slate-700 dark:text-slate-300 font-bold text-[11px]">{{ dur.label }}</span>
                   <span class="text-[9px] text-slate-500 font-mono">{{ dur.val }}</span>
                 </div>
               }
@@ -110,12 +110,12 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
             <div class="space-y-2 mt-4">
               @for (es of easings; track es.name) {
-                <div class="p-3 bg-slate-900 border border-slate-800/50 rounded-xl space-y-1.5">
+                <div class="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl space-y-1.5">
                   <div class="flex justify-between items-center text-[10px]">
-                    <span class="font-bold text-indigo-400 font-mono" dir="ltr">{{ es.name }}</span>
-                    <span class="text-slate-300 font-bold">{{ es.label }}</span>
+                    <span class="font-bold text-indigo-600 dark:text-indigo-400 font-mono" dir="ltr">{{ es.name }}</span>
+                    <span class="text-slate-700 dark:text-slate-300 font-bold">{{ es.label }}</span>
                   </div>
-                  <p class="text-[10px] text-slate-400 font-mono leading-none text-left" dir="ltr">{{ es.formula }}</p>
+                  <p class="text-[10px] text-slate-600 dark:text-slate-400 font-mono leading-none text-left" dir="ltr">{{ es.formula }}</p>
                 </div>
               }
             </div>
@@ -126,8 +126,8 @@ import { ZenDocApiRow, ZenDocApiTable, ZenDocNotes } from '../shared/zen-doc-hel
 
       <!-- Core CSS Style details -->
       <div class="bg-slate-50/50 dark:bg-[#18181b]/30 border border-slate-200/50 dark:border-[#27272A]/70 rounded-2xl p-6 font-sans">
-        <h3 class="text-sm font-bold text-slate-200 mb-3 flex items-center gap-1.5 border-b border-slate-200/10 dark:border-[#27272A]/40 pb-3">
-          <mat-icon class="text-sm text-indigo-400">code</mat-icon>
+        <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-3 flex items-center gap-1.5 border-b border-slate-200/10 dark:border-[#27272A]/40 pb-3">
+          <mat-icon class="text-sm text-indigo-600 dark:text-indigo-400">code</mat-icon>
           تنظیمات توکن در فایل استایل پایه
         </h3>
         <zen-code-block [snippets]="snippets" />
