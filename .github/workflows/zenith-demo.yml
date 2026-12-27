@@ -14,6 +14,10 @@ on:
       - '.github/workflows/zenith-demo.yml'
   workflow_dispatch:
 
+concurrency:
+  group: demo-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
@@ -23,12 +27,14 @@ jobs:
     env:
       CI: 'true'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: zenith-core/package-lock.json
+          cache-dependency-path: |
+            zenith-core/package-lock.json
+            zenith-demo/package-lock.json
       - name: Build zenith-core packages
         working-directory: zenith-core
         run: |
@@ -36,7 +42,7 @@ jobs:
           npm run build
       - name: Install demo dependencies
         working-directory: zenith-demo
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Unit tests
         working-directory: zenith-demo
         run: npm test
