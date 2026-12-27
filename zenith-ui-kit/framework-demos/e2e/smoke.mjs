@@ -19,7 +19,7 @@ const { chromium } = require('playwright');
 const args = process.argv.slice(2);
 const portIdx = args.indexOf('--port');
 const port = Number(portIdx >= 0 ? args[portIdx + 1] : 4331);
-const names = args.filter((arg, i) => !arg.startsWith('--') && i !== portIdx + 1);
+const names = args.filter((arg, i) => !arg.startsWith('--') && !(portIdx >= 0 && i === portIdx + 1));
 const ALL = ['angular', 'react', 'vue', 'lit', 'web-components', 'svelte', 'solid'];
 const selected = names.length > 0 ? names : ALL;
 
