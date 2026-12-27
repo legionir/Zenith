@@ -1,0 +1,9 @@
+{
+  "name": "zenith-demo-solid",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../scripts/build.mjs solid",
+    "serve": "node ../scripts/serve.mjs --only solid"
+  }
+}
