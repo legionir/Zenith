@@ -77,7 +77,10 @@ function renderIndex() {
   ul { list-style: none; padding: 0; margin-top: 1.5rem; display: grid; gap: 0.75rem; }
   a { display: block; background: #121214; border: 1px solid #27272a; color: #c7d2fe; text-decoration: none; border-radius: 0.75rem; padding: 1rem 1.1rem; font-size: 0.9rem; }
   a:hover { border-color: #6366f1; }
+  li.ssr { background: #121214; border: 1px solid #27272a; border-radius: 0.75rem; padding: 0.85rem 1.1rem; font-size: 0.85rem; line-height: 1.9; }
+  code { background: #18181b; border-radius: 0.35rem; padding: 0.1rem 0.35rem; font-size: 0.78rem; }
   span { color: #71717a; font-size: 0.75rem; }
+  .ssr-title { margin-top: 2rem; font-size: 1rem; }
 </style>
 </head>
 <body>
@@ -85,6 +88,13 @@ function renderIndex() {
   <h1>دموهای فریم‌ورکی Zenith</h1>
   <p>میز پشتیبانی یکسان با API شبیه‌سازی‌شدهٔ <span dir="ltr">@zenith/mock</span> در فریم‌ورک‌های مختلف. برای ساخت مجدد: <span dir="ltr">npm run frameworks:build</span></p>
   <ul>${links}</ul>
+  <h2 class="ssr-title">دموهای SSR (سرور اختصاصی)</h2>
+  <p>این سه دمو سرور Node خودشان را دارند و در این سرور استاتیک سرو نمی‌شوند؛ با اسکریپت‌های پوشهٔ خودشان یا <span dir="ltr">smoke.mjs</span> اجرا می‌شوند:</p>
+  <ul>
+    <li class="ssr"><span dir="ltr">ssr</span> — React 19 SSR — <code>cd ssr &amp;&amp; npm run build &amp;&amp; npm run serve</code> → <span dir="ltr">http://127.0.0.1:4340/</span> — تست: <code>node e2e/smoke.mjs ssr</code></li>
+    <li class="ssr"><span dir="ltr">next</span> — Next.js App Router — <code>cd next &amp;&amp; npm run build &amp;&amp; npm run serve</code> → <span dir="ltr">http://127.0.0.1:4340/</span> — تست: <code>node e2e/smoke.mjs next</code></li>
+    <li class="ssr"><span dir="ltr">nuxt</span> — Nuxt 4 — <code>cd nuxt &amp;&amp; npm run build &amp;&amp; npm run serve</code> → <span dir="ltr">http://127.0.0.1:4340/</span> — تست: <code>node e2e/smoke.mjs nuxt</code></li>
+  </ul>
 </main>
 </body>
 </html>`;
