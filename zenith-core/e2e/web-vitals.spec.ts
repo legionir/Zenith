@@ -105,6 +105,16 @@ const OBSERVER_INIT = `(() => {
         if (e.interactionId) window.__ZENITH_VITALS__.events.push({ duration: e.duration, interactionId: e.interactionId, name: e.name });
       }
     }).observe({ type: 'event', buffered: true, durationThreshold: 16 });
+    // Chrome suppresses event entries below the 16ms durationThreshold, so
+    // fast clicks on a static demo page produce no event entry at all.
+    // first-input always reports the first real interaction (with its
+    // duration and interactionId), giving an observed - never hardcoded -
+    // timing even when that interaction was under 16ms.
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries()) {
+        if (e.interactionId) window.__ZENITH_VITALS__.events.push({ duration: e.duration, interactionId: e.interactionId, name: e.name });
+      }
+    }).observe({ type: 'first-input', buffered: true });
   } catch (err) {
     window.__ZENITH_VITALS__.error = String(err);
   }
