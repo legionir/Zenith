@@ -89,8 +89,14 @@ describe('zenith create templates (standard & --pwa), demos, and automated a11y 
   });
 
   it('audits ecommerce-demo and dashboard HTML and catches intentional serious/critical violations (#33, #99)', () => {
-    const ecommerceHtml = readFileSync(join(process.cwd(), 'ecommerce-demo/index.html'), 'utf8');
-    const dashboardHtml = readFileSync(join(process.cwd(), 'dashboard/index.html'), 'utf8');
+    const ecommerceHtml = readFileSync(
+      join(process.cwd(), '../zenith-demo/ecommerce-demo/index.html'),
+      'utf8',
+    );
+    const dashboardHtml = readFileSync(
+      join(process.cwd(), '../zenith-demo/dashboard/index.html'),
+      'utf8',
+    );
 
     const parser = new DOMParser();
     const ecomDoc = parser.parseFromString(ecommerceHtml, 'text/html');

@@ -15,7 +15,7 @@ const LEGACY = JSON.stringify([{ id: 7, title: 'کتاب', price: 120000 }]);
 
 async function loadDemo() {
   vi.resetModules();
-  return import('../../../ecommerce-demo/src/store.js');
+  return import('../../../../zenith-demo/ecommerce-demo/src/store.js');
 }
 
 describe('ecommerce-demo cart on @zenith/storage (#145)', () => {
