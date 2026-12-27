@@ -61,6 +61,18 @@ jobs:
         run: |
           npm run typecheck:react
           npm run test:react
+      - name: Tools build + typecheck + tests
+        working-directory: zenith-ui-kit
+        run: |
+          npm run build:tools
+          npm run typecheck:tools
+          npm run test:tools
+      - name: Vue kit typecheck + build + tests
+        working-directory: zenith-ui-kit
+        run: |
+          npm run typecheck:vue
+          npm run build:vue
+          npm run test:vue
       - name: Build portal
         working-directory: zenith-ui-kit
         run: npm run build
