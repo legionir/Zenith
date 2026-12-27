@@ -42,12 +42,20 @@ const workspacePlugin = {
   setup(builder) {
     builder.onResolve({ filter: /^@zenith(-core)?\/.+$/ }, (args) => {
       const rel = WORKSPACE_IMPORTS[args.path];
-      if (!rel) return null;
-      const target = join(corePackages, rel);
-      if (!existsSync(target)) {
-        throw new Error(`Missing workspace build for ${args.path}: ${target} (build zenith-core first)`);
+      if (rel) {
+        const target = join(corePackages, rel);
+        if (!existsSync(target)) {
+          throw new Error(`Missing workspace build for ${args.path}: ${target} (build zenith-core first)`);
+        }
+        return { path: target };
       }
-      return { path: target };
+      // Subpath imports such as "@zenith/errors/internal" or "@zenith/schema/attr".
+      const sub = /^@zenith(?:-core)?\/([^/]+)\/(.+)$/.exec(args.path);
+      if (sub) {
+        const target = join(corePackages, sub[1], 'dist', `${sub[2]}.js`);
+        if (existsSync(target)) return { path: target };
+      }
+      return null;
     });
   },
 };
@@ -114,14 +122,61 @@ const ESBUILD_DEMOS = {
   },
 };
 
+// React 19 SSR demo: browser hydration bundle + Node server bundle using @zenith/mock server-side.
+async function buildSsr() {
+  const demoDir = join(demosRoot, 'ssr');
+  const outDir = join(demoDir, 'dist');
+  mkdirSync(outDir, { recursive: true });
+  await build({
+    entryPoints: [join(demoDir, 'src', 'client.jsx')],
+    bundle: true,
+    format: 'esm',
+    target: ['es2022'],
+    outfile: join(outDir, 'client.js'),
+    jsx: 'automatic',
+    plugins: [workspacePlugin],
+    legalComments: 'none',
+    logLevel: 'warning',
+  });
+  await build({
+    entryPoints: [join(demoDir, 'src', 'server.jsx')],
+    bundle: true,
+    format: 'esm',
+    platform: 'node',
+    target: ['node20'],
+    outfile: join(outDir, 'server.mjs'),
+    jsx: 'automatic',
+    external: ['react', 'react-dom', 'react-dom/server', 'react/jsx-runtime'],
+    plugins: [workspacePlugin],
+    legalComments: 'none',
+    logLevel: 'warning',
+  });
+  copyFileSync(join(demosRoot, 'shared', 'styles.css'), join(outDir, 'app.css'));
+  copyFileSync(join(demoDir, 'template.html'), join(outDir, 'template.html'));
+  console.log('[demos] built ssr -> ssr/dist/{client.js,server.mjs,app.css,template.html}');
+}
+
 const requested = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
-const names = requested.length > 0 ? requested : Object.keys(ESBUILD_DEMOS);
+const names = requested.length > 0 ? requested : [...Object.keys(ESBUILD_DEMOS), 'ssr'];
 
 for (const name of names) {
   const cfg = ESBUILD_DEMOS[name];
   if (!cfg) {
+    if (name === 'ssr') {
+      if (existsSync(join(demosRoot, 'ssr', 'src', 'server.jsx'))) await buildSsr();
+      else console.log('[demos] skip ssr (no entry)');
+      continue;
+    }
     if (name === 'angular') {
       console.log('[demos] angular is built with the Angular CLI (cd angular && npm run build)');
+      continue;
+    }
+    if (name === 'next') {
+      console.log('[demos] next is built with the Next.js CLI (cd next && npm run build)');
+      continue;
+    }
+    if (name === 'nuxt') {
+      console.log('[demos] nuxt is built with the Nuxt CLI (cd nuxt && npm run build)');
       continue;
     }
     console.error(`[demos] unknown demo: ${name}`);

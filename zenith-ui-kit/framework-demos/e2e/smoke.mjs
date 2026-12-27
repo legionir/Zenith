@@ -5,6 +5,7 @@
 // Usage: node e2e/smoke.mjs [demo ...] [--port 4331]
 // Env: PLAYWRIGHT_BROWSER_PATH (default /usr/bin/google-chrome)
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
@@ -20,8 +21,64 @@ const args = process.argv.slice(2);
 const portIdx = args.indexOf('--port');
 const port = Number(portIdx >= 0 ? args[portIdx + 1] : 4331);
 const names = args.filter((arg, i) => !arg.startsWith('--') && !(portIdx >= 0 && i === portIdx + 1));
-const ALL = ['angular', 'react', 'vue', 'lit', 'web-components', 'svelte', 'solid'];
+const ALL = ['angular', 'react', 'vue', 'lit', 'svelte', 'solid', 'ssr', 'next', 'nuxt'];
 const selected = names.length > 0 ? names : ALL;
+
+// SSR demos run their own Node server instead of the static server.
+const SSR_SERVERS = {
+  ssr: {
+    ready: resolve(demosRoot, 'ssr', 'dist', 'server.mjs'),
+    args: () => ['dist/server.mjs'],
+    env: (p) => ({ PORT: String(p) }),
+  },
+  next: {
+    ready: resolve(demosRoot, 'next', '.next', 'BUILD_ID'),
+    args: (p) => [resolve(uiKitRoot, 'node_modules', 'next', 'dist', 'bin', 'next'), 'start', '-p', String(p), '-H', '127.0.0.1'],
+    env: (p) => ({ PORT: String(p) }),
+  },
+  nuxt: {
+    ready: resolve(demosRoot, 'nuxt', '.output', 'server', 'index.mjs'),
+    args: () => ['.output/server/index.mjs'],
+    env: (p) => ({ PORT: String(p), HOST: '127.0.0.1', NITRO_PORT: String(p), NITRO_HOST: '127.0.0.1' }),
+  },
+};
+const extraServers = [];
+const demoUrls = {};
+
+async function startSsrServers() {
+  let offset = 10;
+  for (const name of selected) {
+    const cfg = SSR_SERVERS[name];
+    if (!cfg) continue;
+    const p = port + offset;
+    offset += 1;
+    if (!existsSync(cfg.ready)) {
+      console.log(`- ${name}: not built, skipped`);
+      continue;
+    }
+    const child = spawn(process.execPath, cfg.args(p), {
+      cwd: resolve(demosRoot, name),
+      env: { ...process.env, ...cfg.env(p) },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let log = '';
+    child.stdout.on('data', (chunk) => (log += chunk));
+    child.stderr.on('data', (chunk) => (log += chunk));
+    extraServers.push(child);
+    const url = `http://127.0.0.1:${p}/`;
+    const deadline = Date.now() + 20000;
+    let ok = false;
+    while (Date.now() < deadline) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) { ok = true; break; }
+      } catch {}
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    if (!ok) throw new Error(`SSR server ${name} did not start on ${p}: ${log}`);
+    demoUrls[name] = url;
+  }
+}
 
 const server = spawn(process.execPath, [resolve(demosRoot, 'scripts', 'serve.mjs'), '--port', String(port)], {
   stdio: ['ignore', 'pipe', 'pipe'],
@@ -203,22 +260,28 @@ async function runScenario(page, url, name) {
 
 async function main() {
   await waitForServer();
+  await startSsrServers();
   const executablePath = process.env.PLAYWRIGHT_BROWSER_PATH || '/usr/bin/google-chrome';
   const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] });
   let failed = 0;
   const results = [];
   try {
     for (const name of selected) {
-      const probe = await fetch(`http://127.0.0.1:${port}/${name}/`);
-      if (!probe.ok) {
-        console.log(`- ${name}: not built, skipped`);
-        continue;
+      let targetUrl = demoUrls[name];
+      if (!targetUrl) {
+        if (SSR_SERVERS[name]) continue;
+        const probe = await fetch(`http://127.0.0.1:${port}/${name}/`);
+        if (!probe.ok) {
+          console.log(`- ${name}: not built, skipped`);
+          continue;
+        }
+        targetUrl = `http://127.0.0.1:${port}/${name}/`;
       }
       console.log(`\n▶ ${name}`);
       const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'fa-IR' });
       const page = await context.newPage();
       try {
-        await runScenario(page, `http://127.0.0.1:${port}/${name}/`, name);
+        await runScenario(page, targetUrl, name);
         results.push({ name, ok: true });
         console.log(`✅ ${name} passed`);
       } catch (err) {
@@ -233,6 +296,7 @@ async function main() {
   } finally {
     await browser.close();
     server.kill('SIGTERM');
+    for (const child of extraServers) child.kill('SIGTERM');
   }
   console.log('\nSummary:');
   for (const r of results) console.log(`  ${r.ok ? 'PASS' : 'FAIL'} ${r.name}${r.error ? ` — ${r.error}` : ''}`);
