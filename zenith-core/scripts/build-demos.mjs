@@ -56,8 +56,6 @@ function isSampleDataUrl(url) {
 }
 
 const MANIFEST_REL = join('demos', 'manifest.json');
-const FONT_CDN_ALLOW =
-  'https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css';
 
 // Importmap tags may carry extra attributes or reorder them; never rely on the
 // exact `<script type="importmap">` spelling alone.
@@ -126,8 +124,10 @@ export function auditDemos(rootDir) {
   }
 
   // 1. manifest ↔ filesystem sync.
+  // `demos/assets/` holds shared static assets (self-hosted fonts), not a demo.
+  const ASSET_DIRS = new Set(['assets']);
   const demoDirs = readdirSync(join(rootDir, 'demos'), { withFileTypes: true })
-    .filter((d) => d.isDirectory())
+    .filter((d) => d.isDirectory() && !ASSET_DIRS.has(d.name))
     .map((d) => d.name);
   const manifestSlugs = new Set(
     manifest.demos.filter((d) => d.path.startsWith('demos/')).map((d) => d.slug),
@@ -207,9 +207,9 @@ export function auditDemos(rootDir) {
     for (const match of text.matchAll(/['"]\/packages\/([^'"]+)['"]/g)) {
       references.add(`packages/${match[1]}`);
     }
-    // 3c. remote imports other than the font allowlist.
+    // 3c. remote imports other than sample-data hosts.
     for (const match of text.matchAll(/["'](https?:\/\/[^"']+)["']/g)) {
-      if (match[1] !== FONT_CDN_ALLOW && !isSampleDataUrl(match[1])) {
+      if (!isSampleDataUrl(match[1])) {
         failures.push(`${rel}: remote URL not allowlisted: \`${match[1]}\``);
       }
     }

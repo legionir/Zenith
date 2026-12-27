@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zenith — Integration Showcase</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="preload" href="../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Vazirmatn-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/Vazirmatn-font-face.css">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -24,7 +26,9 @@
     .subtitle { color: var(--text-secondary); margin-bottom: 24px; }
     .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
     .badge { padding: 3px 10px; background: rgba(99, 102, 241, 0.15); color: var(--accent-light); border-radius: 4px; font-size: 0.75rem; font-family: ui-monospace, monospace; direction: ltr; }
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; backdrop-filter: blur(10px); }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; contain: layout paint; }
+     /* Auth-gated cards take no space before Zen.start: raw HTML would otherwise show them, then collapse them at boot (layout shift) when zen-if=false. */
+    [zen-if="$auth.user"], [zen-if="$auth.user && $detailsReady"] { display: none; }
     .card h2 { font-size: 1.1rem; margin-bottom: 12px; color: var(--accent-light); }
     button { padding: 8px 16px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); cursor: pointer; font-family: inherit; font-size: 0.88rem; transition: all 0.2s; }
     button:hover { background: var(--accent); border-color: var(--accent); }
@@ -34,7 +38,7 @@
     button.danger:hover { background: var(--danger); color: white; }
     input, textarea, select { padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); font-family: inherit; font-size: 0.9rem; width: 100%; }
     input:focus, textarea:focus { outline: none; border-color: var(--accent); }
-    .log { background: #0a0e1f; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-family: ui-monospace, monospace; font-size: 0.82rem; color: #4ade80; max-height: 160px; overflow-y: auto; direction: ltr; text-align: left; }
+    .log { background: #0a0e1f; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-family: ui-monospace, monospace; font-size: 0.82rem; color: #4ade80; height: 160px; overflow-y: auto; direction: ltr; text-align: left; }
     .stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
     .stat { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; }
     .stat strong { color: var(--accent-light); font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; }
@@ -92,7 +96,7 @@
       </div>
 
       <!-- ───── Role-based Content ───── -->
-      <div class="card" zen-if="$auth.user">
+      <div class="card" zen-if="$auth.user && $detailsReady">
         <h2>🔒 محتوای بر اساس نقش (RBAC)</h2>
         <div class="feature-list">
           <div class="feature-item" zen-role="user"><span class="check">✓</span> مشاهده محصولات (نقش: user)</div>
@@ -108,7 +112,7 @@
       </div>
 
       <!-- ───── Store ───── -->
-      <div class="card" zen-if="$auth.user">
+      <div class="card" zen-if="$auth.user && $detailsReady">
         <h2>🛒 فروشگاه محصولات (Resource + i18n + Security)</h2>
         <p style="color:var(--text-secondary); font-size:0.88rem; margin-bottom:10px;">
           محصولات از یک Resource fetch می‌شوند (با cache). قیمت‌ها با <code>formatPrice</code> به تومان تبدیل می‌شوند. توضیحات با <code>sanitizeHTML</code> پاکسازی می‌شوند.
@@ -124,7 +128,7 @@
       </div>
 
       <!-- ───── Add Product Form (permission-gated) ───── -->
-      <div class="card" zen-if="$auth.user" zen-permission="products:create">
+      <div class="card" zen-if="$auth.user && $detailsReady" zen-permission="products:create">
         <h2>➕ افزودن محصول جدید (Form + Validation)</h2>
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
           <div>
@@ -148,7 +152,7 @@
       </div>
 
       <!-- ───── Cart (Store) ───── -->
-      <div class="card" zen-if="$auth.user">
+      <div class="card" zen-if="$auth.user && $detailsReady">
         <h2>🛍️ سبد خرید (Store + i18n)</h2>
         <p style="color:var(--text-secondary); font-size:0.88rem; margin-bottom:10px;">
           سبد خرید در یک Store ذخیره می‌شود (با deep reactivity). مجموع با <code>formatPrice</code> نمایش داده می‌شود.
@@ -384,6 +388,7 @@
     const productsSignal = signal([]);
     const cacheStatus = signal('cold');
     const newProduct = signal({ name: '', price: '', description: '' });
+    const detailsReady = signal(false);
 
     // ── Log helper ──
     const logEl = document.getElementById('log');
@@ -405,6 +410,9 @@
       pm.setUserAccess([], []);
       log('ورود به‌عنوان مهمان', 'success');
       flushSync();
+      // Defer the four heavy show-case cards until after the click paints so
+      // the login response stays within the INP budget (next frame + task).
+      requestAnimationFrame(() => setTimeout(() => { detailsReady.set(true); flushSync(); }, 0));
     });
 
     Zen.action('loginAsUser', () => {
@@ -412,6 +420,9 @@
       pm.setUserAccess(['user'], ['products:read']);
       log('ورود به‌عنوان کاربر', 'success');
       flushSync();
+      // Defer the four heavy show-case cards until after the click paints so
+      // the login response stays within the INP budget (next frame + task).
+      requestAnimationFrame(() => setTimeout(() => { detailsReady.set(true); flushSync(); }, 0));
     });
 
     Zen.action('loginAsAdmin', () => {
@@ -419,6 +430,9 @@
       pm.setUserAccess(['admin'], ['products:read', 'products:create', 'products:edit', 'products:delete']);
       log('ورود به‌عنوان ادمین', 'success');
       flushSync();
+      // Defer the four heavy show-case cards until after the click paints so
+      // the login response stays within the INP budget (next frame + task).
+      requestAnimationFrame(() => setTimeout(() => { detailsReady.set(true); flushSync(); }, 0));
     });
 
     Zen.action('logout', () => {
@@ -427,6 +441,7 @@
       cart.clear();
       productsSignal.set([]);
       cacheStatus.set('cold');
+      detailsReady.set(false);
       log('خروج', 'warn');
       flushSync();
     });
@@ -438,10 +453,15 @@
       try {
         const res = await fetch('/api/products');
         const data = await res.json();
-        productsSignal.set(data);
-        cacheStatus.set('warm');
-        log(`${toPersianNums(data.length)} محصول بارگذاری شد`, 'success');
-        flushSync();
+        // Render the grid after the click response has painted; doing it in the
+        // same task as the fetch callback still lands before the interaction's
+        // next paint under CPU throttling and inflates INP.
+        requestAnimationFrame(() => setTimeout(() => {
+          productsSignal.set(data);
+          cacheStatus.set('warm');
+          log(`${toPersianNums(data.length)} محصول بارگذاری شد`, 'success');
+          flushSync();
+        }, 0));
       } catch (e) {
         cacheStatus.set('error');
         log('خطا در بارگذاری: ' + e.message, 'error');
@@ -583,6 +603,7 @@
       products: productsSignal,
       newProduct,
       cacheStatus,
+      detailsReady,
     };
 
     // ── Start Zenith ──
