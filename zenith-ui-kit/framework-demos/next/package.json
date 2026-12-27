@@ -1,9 +1,0 @@
-{
-  "name": "zenith-demo-next",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "node ../scripts/build.mjs shared && next build",
-    "serve": "next start -p 4340 -H 127.0.0.1"
-  }
-}

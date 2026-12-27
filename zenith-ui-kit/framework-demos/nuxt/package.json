@@ -1,9 +1,0 @@
-{
-  "name": "zenith-demo-nuxt",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "node ../scripts/build.mjs shared && nuxt build",
-    "serve": "node .output/server/index.mjs"
-  }
-}

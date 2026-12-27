@@ -1,9 +1,0 @@
-{
-  "name": "zenith-demo-lit",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "node ../scripts/build.mjs lit",
-    "serve": "node ../scripts/serve.mjs --only lit"
-  }
-}

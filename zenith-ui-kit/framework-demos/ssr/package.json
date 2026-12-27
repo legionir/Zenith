@@ -1,9 +1,0 @@
-{
-  "name": "zenith-demo-ssr",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "node ../scripts/build.mjs ssr",
-    "serve": "node dist/server.mjs"
-  }
-}

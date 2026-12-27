@@ -18,20 +18,7 @@
     "demos:build": "npm run demos:build --workspace=@zenith/ui-angular",
     "demos:serve": "npm run demos:serve --workspace=@zenith/ui-angular",
     "test:react": "npm run test --workspace=@zenith/ui-react",
-    "typecheck:react": "npm run typecheck --workspace=@zenith/ui-react",
-    "frameworks:build": "node framework-demos/scripts/build.mjs",
-    "frameworks:serve": "node framework-demos/scripts/serve.mjs",
-    "frameworks:test": "node framework-demos/e2e/smoke.mjs"
+    "typecheck:react": "npm run typecheck --workspace=@zenith/ui-react"
   },
-  "devDependencies": {
-    "@babel/core": "^7.29.21",
-    "babel-preset-solid": "^1.9.19",
-    "esbuild-svelte": "^0.9.5",
-    "lit": "^3.3.3",
-    "next": "^16.5.3",
-    "nuxt": "^4.7.1",
-    "solid-js": "^1.9.21",
-    "svelte": "^5.63.0",
-    "vue": "^3.5.48"
-  }
+  "devDependencies": {}
 }

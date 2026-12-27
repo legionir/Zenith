@@ -1,9 +1,0 @@
-{
-  "name": "zenith-demo-svelte",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "node ../scripts/build.mjs svelte",
-    "serve": "node ../scripts/serve.mjs --only svelte"
-  }
-}

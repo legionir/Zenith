@@ -1,9 +1,0 @@
-{
-  "name": "zenith-demo-angular",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "node ../../node_modules/@angular/cli/bin/ng.js build",
-    "serve": "node ../scripts/serve.mjs --only angular"
-  }
-}
