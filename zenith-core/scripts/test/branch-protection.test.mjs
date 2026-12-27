@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import {
   readWorkflowJobs,
+  readAllWorkflowJobs,
   expandJobCheckNames,
   requiredCheckNames,
   buildProtectionPayload,
@@ -15,7 +18,8 @@ import {
 // check-run نشان می‌دهد) باشد، نه «کلید job» در YAML. فرستادن کلید job یعنی
 // GitHub هیچ‌وقت آن status check را سبز نمی‌بیند و همهٔ PRها برای همیشه قفل می‌شوند.
 describe('branch protection automation (#80)', () => {
-  const jobs = readWorkflowJobs();
+  const root = process.cwd();
+  const jobs = readAllWorkflowJobs();
   const contexts = requiredCheckNames(jobs);
 
   // نام چک‌های واقعی `main.yml` — عیناً همان چیزی که در check-runهای گیت‌هاب
@@ -43,6 +47,8 @@ describe('branch protection automation (#80)', () => {
     'Build (Node 22)',
     'Build (Node 24)',
     'Declaration API contracts (#38/#56)',
+    'UI Kit CI',
+    'Demo CI',
   ];
 
   it('uses check-run names, not workflow job keys', () => {
@@ -63,9 +69,39 @@ describe('branch protection automation (#80)', () => {
     expect(contexts).toContain('Build (Node 24)');
   });
 
-  it('derives the full required list from the real workflow jobs', () => {
+  it('derives the full required list from all three product workflows', () => {
     expect(contexts).toEqual(EXPECTED);
-    expect(contexts.length).toBeGreaterThan(20);
+    expect(contexts.length).toBe(24);
+    expect(contexts).toContain('UI Kit CI');
+    expect(contexts).toContain('Demo CI');
+  });
+
+  it('reads the ui-kit and demo workflows and their explicit check names', () => {
+    const all = readAllWorkflowJobs();
+    for (const [key, name] of [
+      ['ui-kit', 'UI Kit CI'],
+      ['demo', 'Demo CI'],
+    ]) {
+      const job = all.find((j) => j.key === key);
+      expect(job?.name, `job ${key} must expose a check name`).toBe(name);
+      expect(contexts).toContain(name);
+      expect(contexts).not.toContain(key);
+    }
+  });
+
+  it('does not path-filter pull_request so required checks always run on PRs (X-2)', () => {
+    for (const file of ['zenith-core.yml', 'zenith-ui-kit.yml', 'zenith-demo.yml']) {
+      const raw = readFileSync(join(root, '..', '.github', 'workflows', file), 'utf8').replace(
+        /\r\n/g,
+        '\n',
+      );
+      const pullRequest = /^ {2}pull_request:\n((?: {4}.*\n|\n)*)/m.exec(raw)?.[1] ?? '';
+      expect(pullRequest, `${file} must not filter pull_request by paths`).not.toMatch(
+        /^ {4}paths:/m,
+      );
+      const push = /^ {2}push:\n((?: {4}.*\n|\n)*)/m.exec(raw)?.[1] ?? '';
+      expect(push, `${file} should keep paths under push`).toMatch(/^ {4}paths:/m);
+    }
   });
 
   it('never emits an unresolved matrix template', () => {

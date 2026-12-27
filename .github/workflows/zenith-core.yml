@@ -11,10 +11,9 @@ on:
     paths:
       - 'zenith-core/**'
       - '.github/workflows/zenith-core.yml'
+  # No `paths:` filter on pull_request: branch protection requires every check
+  # on every PR, and a skipped path-filtered workflow leaves its checks pending (X-2).
   pull_request:
-    paths:
-      - 'zenith-core/**'
-      - '.github/workflows/zenith-core.yml'
   workflow_dispatch:
 
 # DEC-050: runs for the same ref are serialized, never cancelled. A cancelled

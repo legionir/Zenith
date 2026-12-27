@@ -7,13 +7,14 @@ on:
       - 'zenith-demo/**'
       - 'zenith-core/packages/**'
       - '.github/workflows/zenith-demo.yml'
+  # No `paths:` filter on pull_request: branch protection requires every check
+  # on every PR, and a skipped path-filtered workflow leaves its checks pending (X-2).
   pull_request:
-    paths:
-      - 'zenith-demo/**'
-      - 'zenith-core/packages/**'
-      - '.github/workflows/zenith-demo.yml'
   workflow_dispatch:
 
+# DEC-050: runs for the same ref are serialized, never cancelled. A cancelled
+# run leaves its required checks in `cancelled`, which branch protection counts
+# as a failure.
 concurrency:
   group: demo-${{ github.ref }}
   cancel-in-progress: false
@@ -23,6 +24,7 @@ permissions:
 
 jobs:
   demo:
+    name: Demo CI
     runs-on: ubuntu-latest
     env:
       CI: 'true'

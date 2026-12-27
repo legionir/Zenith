@@ -7,24 +7,30 @@ on:
       - 'zenith-ui-kit/**'
       - 'zenith-core/packages/**'
       - '.github/workflows/zenith-ui-kit.yml'
+  # No `paths:` filter on pull_request: branch protection requires every check
+  # on every PR, and a skipped path-filtered workflow leaves its checks pending (X-2).
   pull_request:
-    paths:
-      - 'zenith-ui-kit/**'
-      - 'zenith-core/packages/**'
-      - '.github/workflows/zenith-ui-kit.yml'
   workflow_dispatch:
+
+# DEC-050: runs for the same ref are serialized, never cancelled. A cancelled
+# run leaves its required checks in `cancelled`, which branch protection counts
+# as a failure.
+concurrency:
+  group: ui-kit-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
   ui-kit:
+    name: UI Kit CI
     runs-on: ubuntu-latest
     env:
       CI: 'true'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm

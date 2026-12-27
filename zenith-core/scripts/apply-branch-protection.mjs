@@ -5,8 +5,9 @@
  * چرا اسکریپت و نه کلیک دستی؟ تنظیمات محافظت شاخه در مخزن ذخیره نمی‌شوند، پس
  * هیچ تستی نمی‌تواند نبودشان را بگیرد و هر بازسازی مخزن دوباره دستی می‌خواهد.
  * این اسکریپت همان چک‌لیست محافظت شاخه را به‌صورت قابل‌تکرار و
- * idempotent: فهرست چک‌های لازم از `.github/workflows/zenith-core.yml` (ریشهٔ monorepo) خوانده می‌شود
- * تا با اضافه‌شدن job جدید، فهرست قدیمی نماند.
+ * idempotent: فهرست چک‌های لازم از هر سه workflow محصول در
+ * `.github/workflows/` (ریشهٔ monorepo) خوانده می‌شود تا با اضافه‌شدن job جدید،
+ * فهرست قدیمی نماند.
  *
  *   node scripts/apply-branch-protection.mjs           # فقط نمایش payload (dry-run)
  *   node scripts/apply-branch-protection.mjs --apply   # اعمال واقعی (نیازمند gh auth با دسترسی admin)
@@ -38,7 +39,12 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const WORKFLOW = join(ROOT, '..', '.github', 'workflows', 'zenith-core.yml');
+const WORKFLOWS_DIR = join(ROOT, '..', '.github', 'workflows');
+const WORKFLOW = join(WORKFLOWS_DIR, 'zenith-core.yml');
+/** هر سه workflow محصول: contexts اجباری union چک‌های همهٔ آن‌هاست. */
+export const WORKFLOWS = ['zenith-core.yml', 'zenith-ui-kit.yml', 'zenith-demo.yml'].map((name) =>
+  join(WORKFLOWS_DIR, name),
+);
 
 /** برچسب‌های PR که `docs/CODE-REVIEW.md` به آن‌ها ارجاع می‌دهد. */
 export const PR_LABELS = [
@@ -83,7 +89,7 @@ function parseInlineList(raw) {
 }
 
 /**
- * jobهای CI از `main.yml` (کلیدهای زیر `jobs:`) با نام چک و مقادیر matrix.
+ * jobهای CI از یک فایل workflow (کلیدهای زیر `jobs:`) با نام چک و مقادیر matrix.
  *
  * @param {string} [file] مسیر فایل ورک‌فلو.
  * @returns {{ key: string, name: string, conditional: boolean, matrix: Record<string, string[]> }[]}
@@ -175,6 +181,16 @@ export function readWorkflowJobs(file = WORKFLOW) {
 }
 
 /**
+ * jobهای هر سه workflow محصول (هسته، UI Kit، Demo).
+ *
+ * @param {string[]} [files] مسیر فایل‌های workflow.
+ * @returns {ReturnType<typeof readWorkflowJobs>}
+ */
+export function readAllWorkflowJobs(files = WORKFLOWS) {
+  return files.flatMap((file) => readWorkflowJobs(file));
+}
+
+/**
  * نام‌های چکی که یک job تولید می‌کند (بسط `${{ matrix.x }}`).
  *
  * @param {{ key: string, name: string, matrix: Record<string, string[]> }} job
@@ -223,7 +239,7 @@ export function buildProtectionPayload(contexts) {
   // کلید job فقط برای jobهایی که `name:` جدا دارند خطر است؛ اگر jobی `name:`
   // نداشته باشد، نام چکِ گیت‌هاب خودش همان کلید است و کنار گذاشتن آن اشتباه می‌شود.
   const keyOnlyKeys = new Set(
-    readWorkflowJobs()
+    readAllWorkflowJobs()
       .filter((job) => job.name !== job.key)
       .map((job) => job.key),
   );
@@ -285,7 +301,7 @@ function actualCheckNames(slug, branch) {
 function main() {
   const apply = process.argv.includes('--apply');
   const skipVerify = process.argv.includes('--skip-verify');
-  const allJobs = readWorkflowJobs();
+  const allJobs = readAllWorkflowJobs();
   // jobهای شرطی (مثل `release` که فقط روی tag اجرا می‌شود) هرگز روی PR سبز
   // نمی‌شوند، پس required status check گذاشتنشان همهٔ mergeها را قفل می‌کند.
   const contexts = requiredCheckNames(allJobs);
