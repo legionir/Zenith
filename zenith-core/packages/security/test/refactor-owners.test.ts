@@ -80,11 +80,35 @@ it('retains protocol/control-character, srcset, style, template and image handli
   const owned = document.implementation.createHTMLDocument('owned');
   expect(api.sanitizeHTMLInDocument('<p onclick="evil()">owned</p>', owned)).toBe('<p>owned</p>');
 });
-it('retains the historical non-DOM fallback without asserting DOM-equivalent safety', () => {
+it('fails closed without DOMParser and keeps the legacy regex fallback opt-in', () => {
   vi.stubGlobal('DOMParser', undefined);
-  const input = '<script>bad()</script><p>ok</p><template><p>hidden</p></template>';
-  expect(api.sanitizeHTML(input)).toBe('<p>ok</p>');
-  expect(api.sanitizeHTMLWithOptions(input, { forbidTags: ['p'] })).toBe('<p>ok</p>');
+  const input = `<script>bad()</script><p>ok & "q" 's'</p><template><p>hidden</p></template>`;
+  const escaped =
+    '&lt;script&gt;bad()&lt;/script&gt;&lt;p&gt;ok &amp; &quot;q&quot; &#39;s&#39;&lt;/p&gt;&lt;template&gt;&lt;p&gt;hidden&lt;/p&gt;&lt;/template&gt;';
+  expect(api.sanitizeHTML(input)).toBe(escaped);
+  expect(api.sanitizeHTMLWithOptions(input, { forbidTags: ['p'] })).toBe(escaped);
+  expect(api.sanitizeHTML(input, { unsafeRegexFallback: true })).toBe(`<p>ok & "q" 's'</p>`);
+  expect(api.sanitizeHTMLWithOptions(input, { forbidTags: ['p'], unsafeRegexFallback: true })).toBe(
+    `<p>ok & "q" 's'</p>`,
+  );
+});
+it('escapes every non-DOM XSS vector into safe text by default', () => {
+  vi.stubGlobal('DOMParser', undefined);
+  for (const vector of [
+    '<script>alert(1)</script><p>ok</p>',
+    'javascript&colon;alert(1)',
+    '<img src=x onerror=1>',
+    '<iframe srcdoc="<script>alert(1)</script>"></iframe>',
+    '<svg onload=alert(1)><circle></circle></svg>',
+  ]) {
+    const clean = api.sanitizeHTML(vector);
+    expect(clean).not.toContain('<');
+    expect(clean).not.toContain('>');
+  }
+});
+it('keeps DOM sanitization behavior unchanged when DOMParser exists', () => {
+  expect(api.sanitizeHTML('<p onclick="evil()">ok</p><script>bad()</script>')).toBe('<p>ok</p>');
+  expect(api.sanitizeHTMLWithOptions('<p>x</p><b>y</b>', { forbidTags: ['p'] })).toBe('<b>y</b>');
 });
 it('keeps CSS/CSP ordering and nonce/Trusted Types header behavior', () => {
   expect(api.sanitizeCSS('@import "evil"; .x { behavior:url(x); color:red; }')).not.toContain(

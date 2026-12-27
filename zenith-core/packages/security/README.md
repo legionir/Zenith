@@ -139,7 +139,7 @@ export const quickStart = {
 
 | نماد | امضا | توضیح |
 |---|---|---|
-| `sanitizeHTML` | `(dirty: string) => string` | پاک‌سازی denylist؛ ورودی غیررشته/خالی ⇒ `''` |
+| `sanitizeHTML` | `(dirty: string, options?: SanitizeOptions) => string` | پاک‌سازی denylist؛ ورودی غیررشته/خالی ⇒ `''`؛ در نبود `DOMParser` به‌صورت پیش‌فرض fail-closed (escape متن) و با `unsafeRegexFallback: true` مسیر رجیکس قدیمی |
 | `sanitizeHTMLInDocument` | `(dirty: string, document: Document) => string` | پاک‌سازی با `div.innerHTML` در سند داده‌شده |
 | `sanitizeHTMLWithOptions` | `(dirty: string, options?: SanitizeOptions) => string` | پاک‌سازی allowlist با گزینه‌ها |
 | `sanitizeHTMLTrusted` | `(html: string) => string` | تابع identity؛ `null`/`undefined` ⇒ `''`، غیررشته ⇒ `String(html)`؛ در حالت dev فقط `logger.debug` هشدار می‌دهد؛ **هیچ پاک‌سازی انجام نمی‌دهد** |
@@ -206,12 +206,12 @@ export const quickStart = {
   2. المان در `FORBIDDEN_TAGS`: کل المان و فرزندانش حذف می‌شود.
   3. برای هر attribute: اگر `isAttributeDangerous` باشد معمولاً حذف می‌شود. (نکته: در `cleanNode` فراخوانی `isAttributeDangerous(attr.name, attr.value, el)` با شکل positional قدیمی است؛ در `cleanNodeWithOptions` از شکل جدید `{ value, el }` استفاده می‌شود.)
   4. فرزندان به‌صورت بازگشتی پاک می‌شوند؛ محتوای `template` نیز پاک می‌شود.
-- در نبود `DOMParser` (مثلاً SSR در Node بدون shim): fallback رجیکس تاریخی `sanitizeHTMLSimple` اجرا می‌شود که **معادل DOM نیست** (حذف بلوک‌های `script`/`style`/`template`/`svg`/`math`، تگ‌های دارای `on*=` و مقادیر دارای `javascript:`). برای امنیت معادل DOM در سرور، از DOM شبیه‌سازی‌شده (مثل jsdom) یا `sanitizeHTMLWithOptions` با `DOMParser` موجود استفاده کنید.
+- در نبود `DOMParser` (مثلاً SSR در Node بدون shim): پیش‌فرض D-08 **fail-closed** است؛ کل ورودی به متن امن HTML escape می‌شود (`&`، `<`، `>`، `"`، `'`). فقط با گزینهٔ opt-in `unsafeRegexFallback: true` (در `sanitizeHTML(dirty, { unsafeRegexFallback: true })` یا `sanitizeHTMLWithOptions`) مسیر قدیمی `sanitizeHtmlWithLegacyRegex` اجرا می‌شود که **معادل DOM نیست** و برای سازگاری موقت نگه داشته شده است. برای امنیت معادل DOM در سرور، `DOMParser` را فراهم کنید (مثل jsdom).
 - `sanitizeHTMLInDocument`: بدون `DOMParser`؛ `div.innerHTML = dirty` در سند داده‌شده، سپس همان `cleanNode`.
 
 ### `sanitizeHTMLWithOptions`
 
-- همان مسیر `DOMParser` (در نبود آن fallback رجیکس) اما `cleanNodeWithOptions`:
+- همان مسیر `DOMParser` (در نبود آن پیش‌فرض escape کامل؛ `unsafeRegexFallback: true` مسیر رجیکس قدیمی را فعال می‌کند) اما `cleanNodeWithOptions`:
   - تگ در `forbidden` ⇒ حذف کامل؛
   - تگ در `allowed` ⇒ حفظ و بررسی attributeها و فرزندان؛
   - تگ نه در `allowed` ⇒ بدون بازگشت به محتوا حذف می‌شود (allowlist).

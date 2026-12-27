@@ -2,11 +2,19 @@ import { FORBIDDEN_TAGS, ALLOWED_TAGS } from './html-policy';
 import { isAttributeDangerous } from './html-attributes';
 import { parseInertHTML } from './parse-inert';
 
-/** @public */
-export function sanitizeHTML(dirty: string): string {
+/**
+ * Sanitize an HTML string.
+ *
+ * In a DOM environment, HTML is parsed inertly and cleaned against the
+ * sanitizer policy. Without `DOMParser`, the default is fail-closed: the
+ * input is HTML-escaped into safe text. The legacy regex fallback is only
+ * available with `{ unsafeRegexFallback: true }`.
+ * @public
+ */
+export function sanitizeHTML(dirty: string, options: SanitizeOptions = {}): string {
   if (!dirty || typeof dirty !== 'string') return '';
 
-  // BUG-SEC-02 FIX: SSR fallback - try DOMParser first, fallback to regex-based sanitization
+  // BUG-SEC-02 FIX: SSR fallback - try DOMParser first
   if (typeof DOMParser !== 'undefined') {
     // Browser environment - use DOMParser
     const doc = parseInertHTML(dirty);
@@ -21,8 +29,9 @@ export function sanitizeHTML(dirty: string): string {
     return (root as Element).innerHTML;
   }
 
-  // Historical non-DOM regex fallback; not DOM-equivalent sanitization
-  return sanitizeHTMLSimple(dirty);
+  // D-08 fail-closed: without a DOM parser, return escaped text. The legacy
+  // regex path is not DOM-equivalent and is opt-in only.
+  return nonDomSanitize(dirty, options);
 }
 
 /** @public */
@@ -42,9 +51,22 @@ export interface SanitizeOptions {
   forbidTags?: string[];
   /** آیا <form> مجاز باشد؟ (پیش‌فرض: false) */
   allowForms?: boolean;
+  /**
+   * D-08: opt-in to the unsafe legacy regex fallback when `DOMParser` is
+   * unavailable. Default `false` returns HTML-escaped text (fail-closed).
+   * The regex path is not DOM-equivalent; use only for backwards
+   * compatibility in trusted non-DOM environments.
+   */
+  unsafeRegexFallback?: boolean;
 }
 
-/** @public */
+/**
+ * Sanitize HTML with an explicit allow/forbid policy.
+ *
+ * Without `DOMParser`, the default is fail-closed HTML escaping; pass
+ * `{ unsafeRegexFallback: true }` for the deprecated legacy regex output.
+ * @public
+ */
 export function sanitizeHTMLWithOptions(dirty: string, options: SanitizeOptions = {}): string {
   // BUG-SEC-03: اصلاح sanitizeHTMLWithOptions — ورودی خالی یا غیررشته‌ای امن
   // برمی‌گردد و policy (تگ‌ها و attributeهای مجاز) پیش از خروجی اعمال می‌شود.
@@ -52,8 +74,7 @@ export function sanitizeHTMLWithOptions(dirty: string, options: SanitizeOptions 
 
   // BUG-SEC-02 FIX: SSR fallback - try DOMParser first
   if (typeof DOMParser === 'undefined') {
-    // Historical non-DOM regex fallback; not DOM-equivalent sanitization
-    return sanitizeHTMLSimple(dirty);
+    return nonDomSanitize(dirty, options);
   }
 
   // Build customized forbidden and allowed tag sets
@@ -92,7 +113,27 @@ export function sanitizeHTMLWithOptions(dirty: string, options: SanitizeOptions 
   return (root as Element).innerHTML;
 }
 
-function sanitizeHTMLSimple(html: string): string {
+function nonDomSanitize(dirty: string, options: SanitizeOptions): string {
+  return options.unsafeRegexFallback === true
+    ? sanitizeHtmlWithLegacyRegex(dirty)
+    : escapeHtmlText(dirty);
+}
+
+function escapeHtmlText(html: string): string {
+  return html
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * @deprecated Unsafe legacy non-DOM regex fallback. Not DOM-equivalent;
+ * fail-open by design. Internal only and opt-in via
+ * `SanitizeOptions.unsafeRegexFallback` (D-08).
+ */
+function sanitizeHtmlWithLegacyRegex(html: string): string {
   return html
     .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
     .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')

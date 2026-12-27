@@ -56,9 +56,11 @@ Trusted Types policy is available. The positional form is a deprecated bridge
 `trusted: true` / `sanitizeHTMLTrusted` are explicit escape hatches, not input
 validation. Without a policy they may render unsanitized content; an installed
 Zenith policy still sanitizes its input. Do not use them with user-supplied HTML.
-The non-DOM regex fallback is not equivalent to DOM sanitization. Unit fixtures
-and this setup guide do not by themselves establish real-browser CSP/Trusted
-Types enforcement for every runtime/compiler sink.
+Without `DOMParser`, `sanitizeHTML` fails closed by HTML-escaping the input into
+safe text. The legacy non-DOM regex fallback is opt-in only via
+`{ unsafeRegexFallback: true }` and is not equivalent to DOM sanitization. Unit
+fixtures and this setup guide do not by themselves establish real-browser
+CSP/Trusted Types enforcement for every runtime/compiler sink.
 
 ---
 
