@@ -1,6 +1,6 @@
 # Zenith UI Kit
 
-کیت رابط کاربری Zenith برای **Angular**، **React** و **Vue** — همه روی یک هستهٔ مشترک و بدون وابستگی به فریم‌ورک.
+کیت رابط کاربری Zenith — یک هستهٔ مشترک و بدون وابستگی به فریم‌ورک (`@zenith/ui-elements`) با آداپترهایی برای **Angular** (به‌همراه پرتال مستندات و دموهای انگور)، **React** و **Vue**.
 
 > بخشی از خانوادهٔ محصولات Zenith: [Zenith Core](../zenith-core/README.md) (پکیج‌های هسته) · [Zenith Demo](../zenith-demo/README.md) (دموهای کاربردی) · **Zenith UI Kit** (این پوشه).
 
@@ -36,6 +36,23 @@ zenith-ui-kit/
 | `@zenith/ui-vue` | `0.1.0` |
 | ابزارها (`@zenith/ui-cli`، `@zenith/figma-plugin`، `@zenith/storybook-preset`، `@zenith/ui-optimizer`) | `0.1.0` |
 | پکیج‌های `zenith-core` (peer) | `^2.0.0-rc.1` |
+
+## وضعیت انتشار
+
+هیچ بستهٔ این پوشه هنوز روی npm منتشر نشده است. وضعیت فعلی (D-05):
+
+| بسته | مسیر | وضعیت انتشار |
+| :--- | :--- | :--- |
+| `@zenith/ui-elements` | `shared/` | قابل انتشار عمومی (`publishConfig.access: public`) — **هنوز منتشر نشده** |
+| `@zenith/ui-react` | `react/` | قابل انتشار عمومی (`publishConfig.access: public`) — **هنوز منتشر نشده** |
+| `@zenith/ui-angular` | `angular/` | خصوصی (`private: true`) — پرتال مستندات/دموهای انگور؛ منتشر نمی‌شود |
+| `@zenith/ui-vue` | `vue/` | خصوصی و آزمایشی (`private: true`) — بدون انتشار تا تصمیم جداگانه (D-05) |
+| `@zenith/ui-cli` | `tools/cli/` | خصوصی و آزمایشی (`private: true`) — منتشر نمی‌شود (D-04) |
+| `@zenith/figma-plugin` | `tools/figma-plugin/` | خصوصی و آزمایشی (`private: true`) — منتشر نمی‌شود (D-04) |
+| `@zenith/storybook-preset` | `tools/storybook-preset/` | خصوصی و آزمایشی (`private: true`) — منتشر نمی‌شود (D-04) |
+| `@zenith/ui-optimizer` | `tools/optimizer/` | خصوصی و آزمایشی (`private: true`) — منتشر نمی‌شود (D-04) |
+
+اسکریپت انتشار ریشه (`scripts/publish-all.mjs`) دو بستهٔ عمومی کیت را با `--no-provenance` منتشر می‌کند؛ به همین دلیل `publishConfig` آن‌ها نیز `provenance` ندارد (D-06). فعال‌کردن provenance یک کار آینده است و باید فقط از CI با مجوز `id-token: write` انجام شود، نه از اجرای محلی.
 
 هر کیت `@zenith/ui-elements@0.1.0` و پکیج‌های هسته را به‌صورت `peerDependencies` (اختیاری) اعلام می‌کند. نسخهٔ `@zenith/ui-angular` تنها از `angular/package.json` خوانده می‌شود و تست `angular/src/app/version.spec.ts` هم‌خوانی آن را تضمین می‌کند؛ عنوان صفحه و manifest هیچ نسخهٔ دستی ندارند.
 
