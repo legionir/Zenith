@@ -22,7 +22,7 @@ function check(label, condition, detail) {
   }
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_BROWSER_PATH || undefined });
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 
 async function openPage(name) {

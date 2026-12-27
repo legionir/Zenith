@@ -1,11 +1,12 @@
-// Builds the esbuild-based framework demos (React, Vue, Lit, Web Components).
+// Builds the esbuild-based framework demos (React, Vue, Lit, Svelte, Solid).
 // Angular is built by the Angular CLI in its own workspace (see angular/package.json).
 //
 // Usage: node scripts/build.mjs [name...]
-import { existsSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, copyFileSync, readFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { createRequire } from 'node:module';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const demosRoot = resolve(here, '..');
@@ -13,6 +14,7 @@ const uiKitRoot = resolve(demosRoot, '..');
 const frameworkDemosRoot = demosRoot;
 const corePackages = resolve(uiKitRoot, '..', 'zenith-core', 'packages');
 const nodeModules = resolve(uiKitRoot, 'node_modules');
+const requireFromUiKit = createRequire(resolve(uiKitRoot, 'package.json'));
 
 const WORKSPACE_IMPORTS = {
   '@zenith/mock': 'mock/dist/index.js',
@@ -50,6 +52,41 @@ const workspacePlugin = {
   },
 };
 
+// Svelte 5 single-file components compiled by esbuild-svelte.
+function sveltePlugins() {
+  const esbuildSvelte = requireFromUiKit('esbuild-svelte').default ?? requireFromUiKit('esbuild-svelte');
+  return [
+    esbuildSvelte({
+      compilerOptions: { dev: false, runes: true },
+      // esbuild-svelte resolves "svelte" from the entry dir, so point it at the ui-kit install.
+      svelteConfig: { compilerOptions: { runes: true } },
+    }),
+  ];
+}
+
+// Solid 1 JSX transformed by babel-preset-solid.
+function solidPlugins() {
+  const babel = requireFromUiKit('@babel/core');
+  const solidPreset = requireFromUiKit('babel-preset-solid');
+  return [
+    {
+      name: 'solid-jsx',
+      setup(builder) {
+        builder.onLoad({ filter: /\.jsx$/ }, async (args) => {
+          const source = readFileSync(args.path, 'utf8');
+          const result = await babel.transformAsync(source, {
+            filename: args.path,
+            babelrc: false,
+            configFile: false,
+            presets: [[solidPreset, { generate: 'dom', hydratable: false }]],
+          });
+          return { contents: result.code, loader: 'js' };
+        });
+      },
+    },
+  ];
+}
+
 const ESBUILD_DEMOS = {
   react: {
     entry: join(demosRoot, 'react', 'src', 'main.jsx'),
@@ -67,16 +104,13 @@ const ESBUILD_DEMOS = {
   lit: {
     entry: join(demosRoot, 'lit', 'src', 'main.js'),
   },
-  'web-components': {
-    entry: join(demosRoot, 'web-components', 'src', 'main.js'),
-  },
   svelte: {
     entry: join(demosRoot, 'svelte', 'src', 'main.js'),
-    svelte: true,
+    plugins: sveltePlugins(),
   },
   solid: {
     entry: join(demosRoot, 'solid', 'src', 'main.jsx'),
-    solid: true,
+    plugins: solidPlugins(),
   },
 };
 
@@ -110,7 +144,7 @@ for (const name of names) {
     jsx: cfg.jsx,
     define: cfg.define,
     alias: cfg.alias,
-    plugins: [workspacePlugin],
+    plugins: [...(cfg.plugins ?? []), workspacePlugin],
     legalComments: 'none',
     logLevel: 'warning',
     loader: { '.svg': 'dataurl', '.png': 'dataurl' },
