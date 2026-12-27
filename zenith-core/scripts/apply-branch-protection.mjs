@@ -91,7 +91,7 @@ function parseInlineList(raw) {
  *   `${{ matrix.x }}` بسط‌نیافته) و در نبودِ `name:` به کلید job برمی‌گردد.
  */
 export function readWorkflowJobs(file = WORKFLOW) {
-  const lines = readFileSync(file, 'utf8').split('\n');
+  const lines = readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split('\n');
   const jobs = [];
   let inJobs = false;
   let current = null;

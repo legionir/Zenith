@@ -9,7 +9,7 @@ describe('npm OIDC & provenance release workflow (#66)', () => {
   it('configures .github/workflows/release.yml with id-token: write, environment: release, and zero NPM_TOKEN secrets', () => {
     const wfPath = join(root, '..', '.github/workflows/zenith-core-release.yml');
     expect(existsSync(wfPath)).toBe(true);
-    const wf = readFileSync(wfPath, 'utf8');
+    const wf = readFileSync(wfPath, 'utf8').replace(/\r\n/g, '\n');
 
     expect(wf).toContain('id-token: write');
     expect(wf).toContain('environment: release');
