@@ -1,17 +1,13 @@
 import type { Signal } from './signal';
-/** Safe heterogeneous registry view; the actual object is not wrapped. @public */
+/** Safe heterogeneous registry view; the actual object is not wrapped. */
 export type InspectedSignal = Pick<
   Signal<unknown>,
   'get' | 'peek' | 'subscriberCount' | 'removeSubscriber' | 'dispose'
 >;
 
 /**
- * اطلاعات یک Signal در رجیستری.
- * @public
- *
- * @deprecated از `SignalInfo` در `@zenith/devtools-core` استفاده کنید (#147 / #50، ZEN-DEPR-029).
+ * اطلاعات یک Signal در رجیستری داخلی.
  */
-
 export interface SignalInfo {
   /** ID یکتای Signal. */
   id: number;
@@ -36,10 +32,7 @@ export interface SignalInfo {
 }
 
 /**
- * اطلاعات یک تغییر State (برای Timeline).
- * @public
- *
- * @deprecated از `StateChange` در `@zenith/devtools-core` استفاده کنید (#147 / #50، ZEN-DEPR-031).
+ * اطلاعات یک تغییر State (برای Timeline داخلی).
  */
 export interface StateChange {
   /** ID Signal که تغییر کرده. */

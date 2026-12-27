@@ -21,6 +21,19 @@ export { getEffectPriority } from './effect';
 export { registerStateInstance } from './error';
 /** @internal */
 export { resetErrorHubForTesting } from '@zenith/errors/internal';
+/** @internal */
+export {
+  _registerSignalInternal,
+  _recordStateChangeInternal,
+  _getAllSignalsInternal,
+  _getSignalInfoInternal,
+  _getStateTimelineInternal,
+  _onStateChangeInternal,
+  _nameSignalInternal,
+  _clearRegistryInternal,
+} from './registry';
+/** @internal */
+export type { SignalInfo, StateChange } from './registry-types';
 /**
  * Re-exported (GH#56) so the internal entry's signatures can name them;
  * both are public API (see `./context`, `./effect-subscriber`).

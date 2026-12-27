@@ -103,8 +103,6 @@ export const swConfigSchema: Schema<Required<SWConfig>>;
 
 // @public
 export interface SWController {
-    // @deprecated (undocumented)
-    destroy(): void;
     // (undocumented)
     dispose(): void;
     // (undocumented)

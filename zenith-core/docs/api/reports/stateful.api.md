@@ -6,9 +6,6 @@
 
 import { ZenithPlugin } from '@zenith/runtime';
 
-// @public @deprecated (undocumented)
-export function installStatefulComponents(): () => void;
-
 // @public
 export function processActionButton(el: HTMLElement, configAttr: string | null, _context: Record<string, unknown>, state?: Record<string, unknown>): () => void;
 

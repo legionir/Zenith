@@ -1,6 +1,9 @@
 import { expectTypeOf } from 'vitest';
-import type { processVirtualList } from '../src';
-expectTypeOf<Parameters<typeof processVirtualList>[2]>().toEqualTypeOf<Record<string, unknown>>();
-expectTypeOf<Parameters<Parameters<typeof processVirtualList>[3]>[1]>().toEqualTypeOf<
-  Record<string, unknown>
+import type { createVirtualList } from '../src';
+
+expectTypeOf<Parameters<typeof createVirtualList>[0]['container']>().toEqualTypeOf<
+  HTMLElement | string
+>();
+expectTypeOf<Parameters<typeof createVirtualList>[0]['renderItem']>().toEqualTypeOf<
+  (item: unknown, index: number) => HTMLElement
 >();

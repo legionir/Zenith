@@ -430,9 +430,15 @@ npx tsc --noEmit
 
 ## Deprecation & Migration Matrix (v1.4.x → v1.5.0 / v2.0.0) (#58)
 
-تمامی APIهای منسوخ‌شده در نسخهٔ ۱.۵.۰ طبق سیاست رسمی [`docs/DEPRECATION-POLICY.md`](./DEPRECATION-POLICY.md) تا نسخهٔ `2.0.0` با حفظ سازگاری کامل کار می‌کنند و در حالت توسعه فقط یک‌بار هشدار `ZEN-DEPR-xxx` چاپ می‌کنند:
+### مهاجرت 1.5 → 2.0: حذف APIهای ثبت‌شده (`ZEN-DEPR-001..041`)
 
-| کد هشدار | API قدیمی (Deprecated) | جایگزین پیشنهادی در ۱.۵+ | نسخهٔ حذف |
+در نسخهٔ ۲.۰.۰ همهٔ ۴۱ API ثبت‌شده در جدول زیر **حذف شده‌اند**؛ کدهای `ZEN-DEPR-001..041` در کاتالوگ
+`@zenith/errors` فقط به‌صورت reserved می‌مانند و هرگز بازاستفاده نمی‌شوند. پیش از ارتقا، هر فراخوانی
+جدول را با جایگزین ستون سوم عوض کنید. سایر نشانگرهای `@deprecated` خارج از این فهرست (legacy 2.0) در
+نسخهٔ ۲.۰ دست‌نخورده و بدون هشدار runtime می‌مانند و حذف‌شان زودتر از نسخهٔ `3.0.0` نخواهد بود؛ فهرست کامل در
+[`docs/deprecations/legacy-2.0.md`](./deprecations/legacy-2.0.md) آمده است.
+
+| کد هشدار | API حذف‌شده در 2.0.0 | جایگزین | نسخهٔ حذف |
 |---|---|---|---|
 | `ZEN-DEPR-001` | `processVirtualList(...)` | `createVirtualList({ items, itemSize, container, renderItem })` | `2.0.0` |
 | `ZEN-DEPR-002`..`004` | `enterTransition` / `leaveTransition` / `animateGroup` | `createTransition(name, options)` | `2.0.0` |
@@ -476,7 +482,7 @@ const unmount = app.mount('#app');
 
 #### ج) یکپارچه‌سازی قرارداد پاک‌سازی به `dispose()` (`#116`)
 ```ts
-// قبل (منسوخ با ZEN-DEPR-019..024):
+// قبل (حذف‌شده در 2.0.0 با ZEN-DEPR-019..024):
 resource.destroy();
 form.destroy();
 
@@ -487,7 +493,7 @@ form.dispose();
 
 #### د) مهاجرت توابع تاریخ شمسی به `@zenith/jalali` (`#146` / `#101`)
 ```ts
-// قبل (منسوخ با ZEN-DEPR-006..015 در @zenith/i18n):
+// قبل (حذف‌شده در 2.0.0 با ZEN-DEPR-006..015 در @zenith/i18n):
 import { toJalali, fromJalali } from '@zenith/i18n';
 
 // بعد (دقیق، منطبق با الگوریتم Borkowski و Intl در بازهٔ ۱۲۰۱..۱۵۰۰):

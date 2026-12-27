@@ -9,9 +9,6 @@ import { Disposable as Disposable_2 } from '@zenith/shared';
 import * as _zenith_schema from '@zenith/schema';
 import { ZenithError } from '@zenith/errors';
 
-// @public @deprecated
-export function addDaysJalali(date: Date | string | null | undefined, days: number): Date | null;
-
 // @public (undocumented)
 export function applyDocumentDirection(locale: string, doc?: Document): 'rtl' | 'ltr';
 
@@ -23,17 +20,6 @@ export type CalendarName = 'gregory' | 'persian';
 
 // @public (undocumented)
 export function clearSsrI18nData(): void;
-
-// @public @deprecated
-export function compareJalali(a: {
-    y: number;
-    m: number;
-    d: number;
-}, b: {
-    y: number;
-    m: number;
-    d: number;
-}): number;
 
 // @public (undocumented)
 export function createI18n(input?: I18nOptions): I18n;
@@ -100,9 +86,6 @@ export interface FormatHooks {
     plural(count: number): string;
 }
 
-// @public @deprecated
-export function formatJalali(date: Date | string, fmt?: string): string;
-
 // @public (undocumented)
 export function formatList(value: readonly string[], options?: LocaleFormatOptions<Intl.ListFormatOptions>): string;
 
@@ -129,9 +112,6 @@ export function formatRelativeTime(value: number, unit: Intl.RelativeTimeFormatU
 
 // @public (undocumented)
 export function formatTemplate(template: string, params: I18nParams, hooks: FormatHooks): string;
-
-// @public @deprecated
-export function fromJalali(jy: number, jm: number, jd: number): Date;
 
 // @public (undocumented)
 export function getDirection(localeOrText?: string): 'rtl' | 'ltr';
@@ -283,23 +263,11 @@ export function i18nStateGlobals(i18n: I18n): Record<string, unknown>;
 // @public (undocumented)
 export function icuInvalid(formatProblem: string, details?: Record<string, unknown>): ZenithError;
 
-// @public @deprecated
-export function isJalaliLeap(jy: number): boolean;
-
 // @public (undocumented)
 export function isolateBidi(text: string, dir?: 'rtl' | 'ltr' | 'auto'): string;
 
 // @public (undocumented)
 export function isRTL(text?: string): boolean;
-
-// @public @deprecated
-export function jalaliMonthDays(jy: number, jm: number): number;
-
-// @public @deprecated
-export function jalaliMonthName(jm: number): string;
-
-// @public @deprecated
-export function jalaliNow(): string;
 
 // @public (undocumented)
 export function languageOf(locale: string): string;
@@ -325,9 +293,6 @@ export type MissingStrategy = 'key' | 'empty' | 'throw';
 
 // @public (undocumented)
 export type NumberingSystem = 'latn' | 'arab' | 'arabext';
-
-// @public @deprecated
-export function parseJalaliParts(date: Date | string): [number, number, number] | null;
 
 // @public (undocumented)
 export function readSsrI18nData(): SsrI18nData | null;
@@ -369,9 +334,6 @@ export interface TCallOptions {
 
 // @public (undocumented)
 export function toArabicNums(n: number | string): string;
-
-// @public @deprecated
-export function toJalali(date: Date | string): string;
 
 // @public (undocumented)
 export function toLogicalCss(cssText: string): string;

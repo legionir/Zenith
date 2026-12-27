@@ -43,6 +43,7 @@ Every deprecated Public API MUST go through three stages before removal:
    - The deprecated API continues to delegate to the new implementation so existing code remains 100% functional.
 3. **Stage 3 — Major Release Removal (`2.0.0`)**:
    - In the target major release (`removedIn: '2.0.0'`), the deprecated wrapper/alias is removed while keeping the `ZEN-DEPR-NNN` entry reserved in the catalog (never reused).
+   - Legacy 2.0 deprecated aliases that are not part of the removal registry stay source-compatible without runtime warnings and are removed no earlier than `3.0.0` (see §6).
 
 ---
 
@@ -54,17 +55,19 @@ All runtime deprecations MUST use `deprecate()` from `@zenith/errors`:
 import { deprecate } from '@zenith/errors';
 
 /**
- * @deprecated Use `clearHttpCache` instead (ZEN-DEPR-005, removed in 2.0.0).
+ * @deprecated Use `createWidget({ options })` instead (ZEN-DEPR-NNN, removed in 3.0.0).
  */
-export function clearCache(tags?: string[]): void {
-  deprecate('ZEN-DEPR-005', 'clearCache (http)', 'clearHttpCache');
-  clearHttpCache(tags);
+export function createWidgetOptions(options: WidgetOptions) {
+  deprecate('ZEN-DEPR-NNN', 'createWidgetOptions', 'createWidget({ options })');
+  return createWidget({ options });
 }
 ```
 
 ---
 
-## 5. Active Deprecation Registry (`ZEN-DEPR-001` .. `ZEN-DEPR-041`)
+## 5. Removed in 2.0.0 — Reserved Codes (`ZEN-DEPR-001` .. `ZEN-DEPR-041`)
+
+These deprecated wrappers, overloads, and warnings were removed in `2.0.0`. Their `ZEN-DEPR-NNN` entries remain reserved in the `@zenith/errors` catalog and are never reused.
 
 | Code | Deprecated API | Replacement | Removed In |
 |---|---|---|---|
@@ -80,3 +83,12 @@ export function clearCache(tags?: string[]): void {
 | `ZEN-DEPR-026` | `installStatefulComponents()` | `Zen.use(ZenithStatefulPlugin)` | `2.0.0` |
 | `ZEN-DEPR-027`..`034` | `@zenith/state` DevTools registry functions | `@zenith/devtools-core` | `2.0.0` |
 | `ZEN-DEPR-035`..`041` | Positional >2-arg overloads (`#55`) | Options-object signatures (`#55`) | `2.0.0` |
+
+---
+
+## 6. Legacy 2.0 Deprecations (Retained, Removal >= 3.0.0)
+
+The remaining `@deprecated` markers in package and tool sources are legacy 2.0 aliases/overloads
+outside the `ZEN-DEPR-001..041` removal registry. They remain source-compatible in `2.x`, emit
+**no runtime warning**, and will not be removed earlier than `3.0.0`. The complete generated
+inventory lives in [`docs/deprecations/legacy-2.0.md`](./deprecations/legacy-2.0.md).

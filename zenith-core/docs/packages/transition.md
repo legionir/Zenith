@@ -7,11 +7,7 @@
 ## نصب
 
 ```ts
-import {
-  createTransition,
-  enterTransition,
-  leaveTransition,
-} from '@zenith/transition';
+import { createTransition } from '@zenith/transition';
 ```
 
 ## `createTransition`
@@ -154,26 +150,13 @@ const modalTransition = createTransition('modal-transition', {
 
 `zen-transition:name="state"` و `zen-transition-options` بخشی از API فعلی نیستند.
 
-## API ساده و سازگار با نسخه‌های قبل (منسوخ — #47)
+## helperهای وضعیت transition
 
-این توابع در v1.5 فقط **wrapper روی `createTransition`** شدند و در محیط dev
-یک‌بار هشدار می‌دهند: `enterTransition` → `ZEN-DEPR-002`، `leaveTransition` →
-`ZEN-DEPR-003`، `animateGroup` → `ZEN-DEPR-004` (خاموش با
-`globalThis.__ZENITH_DEV__ = false`؛ حذف در major بعدی طبق سیاست #58).
-برای یک اجرای منفرد باقی مانده‌اند و یک تابع لغو برمی‌گردانند:
+`enterTransition`، `leaveTransition` و `animateGroup` در ۲.۰ حذف شدند؛ به‌جای آن‌ها
+از `createTransition(name).enter(el)` و `createTransition(name).leave(el)` استفاده کنید
+(کدهای `ZEN-DEPR-002`..`004` در کاتالوگ خطا reserve می‌مانند).
 
-```ts
-const cancelEnter = enterTransition(panel, 'fade', 300, () => {
-  console.log('enter complete');
-});
-
-const cancelLeave = leaveTransition(panel, 'fade', 300);
-
-cancelEnter();
-cancelLeave();
-```
-
-همچنین:
+helperهای زیر روی عنصر باقی مانده‌اند:
 
 ```ts
 isTransitioning(panel); // boolean

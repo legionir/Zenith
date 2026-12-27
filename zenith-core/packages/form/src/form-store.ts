@@ -1,9 +1,9 @@
 import { addFormFieldOptions, moveFormItemOptions } from './validation-options';
+import { deprecate } from '@zenith/errors';
 import type { AddFormFieldOptions, MoveFormItemOptions } from './validation-types';
 import { createAddedFieldState, withFieldSummary } from './form-dynamic';
 import { signal, onCleanup, type Signal } from '@zenith/state';
 import { createResetState, readFormValues, touchFormState, touchFieldState } from './form-reset';
-import { deprecate } from '@zenith/errors';
 import type { Disposable } from '@zenith/shared';
 import { validateField, validateForm, type FormValidation } from './validator';
 import type { FormStoreState, FormFieldState, FormFieldDefinitions } from './form-types';
@@ -383,14 +383,5 @@ export class FormStore implements Disposable {
       }
     }
     if (failure) throw failure.error;
-  }
-
-  /**
-   * @deprecated #116 — نام قدیمی چرخهٔ عمر؛ از `dispose()` استفاده کن
-   * (ZEN-DEPR-022؛ حذف در ۲.۰ — DEC-026).
-   */
-  destroy(): void {
-    deprecate('ZEN-DEPR-022', 'form.destroy()', 'form.dispose()');
-    this.dispose();
   }
 }

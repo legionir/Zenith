@@ -25,18 +25,12 @@ export type {
 } from './fetcher';
 
 /** @public */
-export {
-  createMutation,
-  type MutationOptions,
-  type LegacyMutationCallbacks,
-  type MutationController,
-} from './mutation';
+export { createMutation, type MutationOptions, type MutationController } from './mutation';
 
 /** @public */
 export {
   createInfiniteQuery,
   type InfiniteQueryOptions,
-  type LegacyInfiniteQueryRest,
   type InfiniteQueryController,
 } from './infinite-query';
 

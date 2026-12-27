@@ -46,8 +46,8 @@ export interface SafeInnerHTMLOptions {
 // @public (undocumented)
 export function sanitizeCSS(css: string): string;
 
-// @public (undocumented)
-export function sanitizeHTML(dirty: string): string;
+// @public
+export function sanitizeHTML(dirty: string, options?: SanitizeOptions): string;
 
 // @public (undocumented)
 export function sanitizeHTMLInDocument(dirty: string, document: Document): string;
@@ -55,7 +55,7 @@ export function sanitizeHTMLInDocument(dirty: string, document: Document): strin
 // @public (undocumented)
 export function sanitizeHTMLTrusted(html: string): string;
 
-// @public (undocumented)
+// @public
 export function sanitizeHTMLWithOptions(dirty: string, options?: SanitizeOptions): string;
 
 // @public (undocumented)
@@ -63,6 +63,7 @@ export interface SanitizeOptions {
     allowForms?: boolean;
     allowTags?: string[];
     forbidTags?: string[];
+    unsafeRegexFallback?: boolean;
 }
 
 export { secureId }

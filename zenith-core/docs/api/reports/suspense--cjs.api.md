@@ -77,9 +77,6 @@ export interface SuspenseState {
 export function trackPromise<T>(promise: Promise<T>, options?: TrackPromiseOptions): Promise<T>;
 
 // @public (undocumented)
-export function trackPromise<T>(promise: Promise<T>, suspense?: SuspenseContext | SuspenseController, key?: string, timeout?: number): Promise<T>;
-
-// @public (undocumented)
 export interface TrackPromiseOptions {
     // (undocumented)
     key?: string;
@@ -91,9 +88,6 @@ export interface TrackPromiseOptions {
 
 // @public (undocumented)
 export function withTimeout<T>(promise: Promise<T>, options: WithTimeoutOptions): Promise<T>;
-
-// @public (undocumented)
-export function withTimeout<T>(promise: Promise<T>, ms: number, message?: string): Promise<T>;
 
 // @public (undocumented)
 export interface WithTimeoutOptions {

@@ -8,12 +8,7 @@
 //   • هشدار deprecation یک‌باره روی بازصادرات میراث در @zenith/state
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import {
-  signal,
-  setSignalObserver,
-  getSignalObserver,
-  registerSignal as legacyStateRegisterSignal,
-} from '@zenith/state';
+import { signal, setSignalObserver, getSignalObserver } from '@zenith/state';
 import { ZenithError } from '@zenith/errors';
 import type { Disposable } from '@zenith/shared';
 import {
@@ -250,19 +245,15 @@ describe('@zenith/devtools-core (#147, SPEC §2.7)', () => {
     expect(getRegisteredApps().has('main')).toBe(false);
   });
 
-  it('is a safe no-op in SSR mode and emits deprecation warnings on legacy @zenith/state registry calls', () => {
+  it('is a safe no-op in SSR mode and no longer exposes legacy @zenith/state registry calls', async () => {
     (globalThis as any).__ZENITH_SSR__ = true;
     core = installDevtoolsCore();
     expect(getSignalObserver()).toBeNull();
     delete (globalThis as any).__ZENITH_SSR__;
 
-    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    try {
-      const s = signal(1);
-      legacyStateRegisterSignal(s, 'legacy');
-      expect(warnSpy.mock.calls.flat().join('\n')).toContain('ZEN-DEPR-027');
-    } finally {
-      warnSpy.mockRestore();
+    const statePublic = await import('@zenith/state');
+    for (const name of ['registerSignal', 'getAllSignals', 'clearRegistry'] as const) {
+      expect(name in statePublic).toBe(false);
     }
 
     // setSignalObserver cleanup is idempotent

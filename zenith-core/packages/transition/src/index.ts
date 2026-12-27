@@ -1,13 +1,10 @@
 // packages/transition/src/index.ts
 /** @public */
 export {
-  enterTransition,
-  leaveTransition,
   isTransitioning,
   cancelTransition,
   TRANSITION_NAMES,
   validateEasing,
-  animateGroup,
   createTransition,
   animate,
   animateEnter,
@@ -20,8 +17,6 @@ export {
   type TransitionController,
   type AnimateCallOptions,
   type AnimateDirectionOptions,
-  type AnimateGroupOptions,
-  type LegacyDirectionOptions,
 } from './transition';
 
 // FEATURE (v0.5.0): zen-animate — Web Animations API.

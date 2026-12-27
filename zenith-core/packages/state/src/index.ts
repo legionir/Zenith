@@ -81,20 +81,8 @@ export { Priority } from '@zenith/scheduler';
 // ── #147: SignalObserver hook برای @zenith/devtools-core (SPEC §۲.۷) ──
 export { setSignalObserver, getSignalObserver, type SignalObserver } from './observer';
 
-// ── فاز ۱۰: State Registry (منسوخ‌شده در #147؛ حذف در ۲.۰ — DEC-026) ──
-export {
-  registerSignal,
-  recordStateChange,
-  getAllSignals,
-  getSignalInfo,
-  getStateTimeline,
-  onStateChange,
-  nameSignal,
-  clearRegistry,
-  type SignalInfo,
-  type InspectedSignal,
-  type StateChange,
-} from './registry';
+// Type-only internal registry view used to describe observed signals.
+export type { InspectedSignal } from './registry';
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/state` (`AsyncOptions` / `WatchOptions`).

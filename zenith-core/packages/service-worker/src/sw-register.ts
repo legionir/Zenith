@@ -2,7 +2,6 @@
 //
 // ثبت Service Worker — استخراج مکانیکی از index.ts، بدون تغییر رفتار (#40).
 
-import { deprecate } from '@zenith/errors';
 import { s, validate } from '@zenith/schema';
 import { logger } from '@zenith/logger';
 import type { RegisterSWOptions, SWController } from './sw-types';
@@ -57,14 +56,6 @@ export function registerSW(
         /* no-op */
       },
       dispose: () => {
-        /* no-op */
-      },
-      /**
-       * @deprecated #116 — نام قدیمی؛ از `dispose()` استفاده کن
-       * (ZEN-DEPR-024؛ حذف در ۲.۰ — DEC-026).
-       */
-      destroy: () => {
-        deprecate('ZEN-DEPR-024', 'SWController.destroy()', 'SWController.dispose()');
         /* no-op */
       },
     };
@@ -158,20 +149,6 @@ export function registerSW(
     },
     dispose: () => {
       // #116: idempotent — listeners.length = 0 دوباره بی‌اثر است.
-      for (const { type, fn } of listeners) {
-        sw.removeEventListener(type, fn);
-        if (registration) {
-          registration.removeEventListener(type, fn);
-        }
-      }
-      listeners.length = 0;
-    },
-    /**
-     * @deprecated #116 — نام قدیمی؛ از `dispose()` استفاده کن
-     * (ZEN-DEPR-024؛ حذف در ۲.۰ — DEC-026).
-     */
-    destroy: () => {
-      deprecate('ZEN-DEPR-024', 'SWController.destroy()', 'SWController.dispose()');
       for (const { type, fn } of listeners) {
         sw.removeEventListener(type, fn);
         if (registration) {

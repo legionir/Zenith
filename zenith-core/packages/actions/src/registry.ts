@@ -3,7 +3,7 @@
 // Instance-based action registry (multi-app friendly). No module-level state
 // lives here — the default singleton and its SSR scoping live in
 // `./default-registry`, which delegates to this class.
-import { deprecate, developerError, ErrorCode } from '@zenith/errors';
+import { developerError, ErrorCode } from '@zenith/errors';
 import { logger } from '@zenith/logger';
 import type { Disposable } from '@zenith/shared';
 import type { ActionContext, ActionFn, ActionMiddleware, ActionMetadata } from './types';
@@ -210,15 +210,6 @@ export class ActionRegistry implements Disposable {
     this._disposed = true;
     this._actions.clear();
     this._middlewares = [];
-  }
-
-  /**
-   * @deprecated #116 — نام قدیمی چرخهٔ عمر؛ از `dispose()` استفاده کن
-   * (ZEN-DEPR-019؛ حذف در ۲.۰ — DEC-026).
-   */
-  destroy(): void {
-    deprecate('ZEN-DEPR-019', 'registry.destroy()', 'registry.dispose()');
-    this.dispose();
   }
 
   /**

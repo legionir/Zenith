@@ -3,7 +3,6 @@
 // animate و helperهای جهت — استخراج مکانیکی از transition.ts،
 // بدون تغییر رفتار (#40).
 
-import { deprecate } from '@zenith/errors';
 import { createTransition } from './transition-core';
 import { validateEasing } from './transition-group';
 import type { TransitionRun } from './transition-types';
@@ -29,63 +28,21 @@ export interface AnimateDirectionOptions {
 }
 
 /**
- * Run a WAAPI animation on `el` using an options object (#55).
+ * Run a WAAPI animation on `el` using an options object.
  */
 /** @public */
-export function animate(el: HTMLElement, options: AnimateCallOptions): Promise<void>;
-/**
- * @deprecated Use `animate(el, { keyframes, duration, easing, delay, fill, onFinish })` (#55, ZEN-DEPR-039).
- 
- * @public
- */
-export function animate(
-  el: HTMLElement,
-  keyframes: Keyframe[],
-  duration?: number,
-  easing?: string,
-  delay?: number,
-  fill?: FillMode,
-  onFinish?: () => void,
-): Promise<void>;
-export function animate(
-  el: HTMLElement,
-  keyframesOrOptions: Keyframe[] | AnimateCallOptions,
-  legacyDuration?: number,
-  legacyEasing?: string,
-  legacyDelay?: number,
-  legacyFill?: FillMode,
-  legacyOnFinish?: () => void,
-): Promise<void> {
-  let opts: AnimateCallOptions;
-  if (Array.isArray(keyframesOrOptions)) {
-    deprecate(
-      'ZEN-DEPR-039',
-      'animate(el, keyframes, duration, easing, delay, fill, onFinish)',
-      'animate(el, { keyframes, duration, easing, delay, fill, onFinish })',
-    );
-    opts = {
-      keyframes: keyframesOrOptions,
-      duration: legacyDuration,
-      easing: legacyEasing,
-      delay: legacyDelay,
-      fill: legacyFill,
-      onFinish: legacyOnFinish,
-    };
-  } else {
-    opts = keyframesOrOptions;
-  }
-
+export function animate(el: HTMLElement, options: AnimateCallOptions): Promise<void> {
   if (typeof el.animate !== 'function') {
-    opts.onFinish?.();
+    options.onFinish?.();
     return Promise.resolve();
   }
 
   return new Promise((resolve) => {
-    const anim = el.animate(opts.keyframes, {
-      duration: opts.duration ?? 300,
-      easing: validateEasing(opts.easing ?? 'ease'),
-      delay: opts.delay ?? 0,
-      fill: opts.fill ?? 'forwards',
+    const anim = el.animate(options.keyframes, {
+      duration: options.duration ?? 300,
+      easing: validateEasing(options.easing ?? 'ease'),
+      delay: options.delay ?? 0,
+      fill: options.fill ?? 'forwards',
     });
     anim.onfinish = () => {
       try {
@@ -94,7 +51,7 @@ export function animate(
         /* ignore */
       }
       anim.cancel();
-      opts.onFinish?.();
+      options.onFinish?.();
       resolve();
     };
     anim.oncancel = () => resolve();
@@ -102,93 +59,31 @@ export function animate(
 }
 
 /**
- * Run an enter transition on `el` using an options object (#55).
+ * Run an enter transition on `el` using an options object.
  */
 /** @public */
-export function animateEnter(el: HTMLElement, options?: AnimateDirectionOptions): TransitionRun;
-/**
- * @deprecated Use `animateEnter(el, { name, duration, easing, onFinish })` (#55, ZEN-DEPR-040).
- 
- * @public
- */
 export function animateEnter(
   el: HTMLElement,
-  name: string,
-  duration?: number,
-  easing?: string,
-  onFinish?: () => void,
-): TransitionRun;
-export function animateEnter(
-  el: HTMLElement,
-  nameOrOptions?: string | AnimateDirectionOptions,
-  legacyDuration?: number,
-  _legacyEasing?: string,
-  legacyOnFinish?: () => void,
+  options: AnimateDirectionOptions = {},
 ): TransitionRun {
-  let opts: AnimateDirectionOptions;
-  if (typeof nameOrOptions === 'string') {
-    deprecate(
-      'ZEN-DEPR-040',
-      'animateEnter(el, name, duration, easing, onFinish)',
-      'animateEnter(el, { name, duration, easing, onFinish })',
-    );
-    opts = {
-      name: nameOrOptions,
-      duration: legacyDuration,
-      onFinish: legacyOnFinish,
-    };
-  } else {
-    opts = nameOrOptions ?? {};
-  }
-  const controller = createTransition(opts.name ?? 'fade', {
-    duration: opts.duration ?? 300,
-    onAfterEnter: () => opts.onFinish?.(),
+  const controller = createTransition(options.name ?? 'fade', {
+    duration: options.duration ?? 300,
+    onAfterEnter: () => options.onFinish?.(),
   });
   return controller.enter(el);
 }
 
 /**
- * Run a leave transition on `el` using an options object (#55).
+ * Run a leave transition on `el` using an options object.
  */
 /** @public */
-export function animateLeave(el: HTMLElement, options?: AnimateDirectionOptions): TransitionRun;
-/**
- * @deprecated Use `animateLeave(el, { name, duration, easing, onFinish })` (#55, ZEN-DEPR-041).
- 
- * @public
- */
 export function animateLeave(
   el: HTMLElement,
-  name: string,
-  duration?: number,
-  easing?: string,
-  onFinish?: () => void,
-): TransitionRun;
-export function animateLeave(
-  el: HTMLElement,
-  nameOrOptions?: string | AnimateDirectionOptions,
-  legacyDuration?: number,
-  _legacyEasing?: string,
-  legacyOnFinish?: () => void,
+  options: AnimateDirectionOptions = {},
 ): TransitionRun {
-  let opts: AnimateDirectionOptions;
-  if (typeof nameOrOptions === 'string') {
-    deprecate(
-      'ZEN-DEPR-041',
-      'animateLeave(el, name, duration, easing, onFinish)',
-      'animateLeave(el, { name, duration, easing, onFinish })',
-    );
-    opts = {
-      name: nameOrOptions,
-      duration: legacyDuration,
-      onFinish: legacyOnFinish,
-    };
-  } else {
-    opts = nameOrOptions ?? {};
-  }
-  const controller = createTransition(opts.name ?? 'fade', {
-    duration: opts.duration ?? 300,
-    onAfterLeave: () => opts.onFinish?.(),
+  const controller = createTransition(options.name ?? 'fade', {
+    duration: options.duration ?? 300,
+    onAfterLeave: () => options.onFinish?.(),
   });
   return controller.leave(el);
 }

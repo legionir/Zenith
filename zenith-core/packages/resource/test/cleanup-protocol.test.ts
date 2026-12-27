@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 //
-// #116 — Resource: dispose idempotency + alias destroy ZEN-DEPR-023 +
+// #116 — Resource: dispose idempotency +
 // تست نشت interval/abort + cleanup در processResource (اگرچه directive
 // برای DOM واقعی است؛ در jsdom با fetch mock بررسی می‌کنیم).
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -49,19 +49,6 @@ describe('#116 Resource dispose/cleanup', () => {
     expect(getResource('r116a')).toBe(res);
     res.dispose();
     expect(getResource('r116a')).toBeUndefined();
-  });
-
-  it('destroy() warns once ZEN-DEPR-023 and delegates to dispose', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    try {
-      const res = new Resource({ url: '/api/x' });
-      res.destroy();
-      res.destroy();
-      const depr = warn.mock.calls.filter((c) => String(c[0]).includes('ZEN-DEPR-023'));
-      expect(depr).toHaveLength(1);
-    } finally {
-      warn.mockRestore();
-    }
   });
 
   it('processResource returns an idempotent Cleanup; also populates disposes[]', async () => {

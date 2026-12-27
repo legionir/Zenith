@@ -17,9 +17,6 @@ export const DEFAULTS: Readonly<{
     direction: "vertical";
 }>;
 
-// @public @deprecated (undocumented)
-export function processVirtualList(el: HTMLElement, listExpr: string, context: Record<string, unknown>, processChildren: (node: HTMLElement, ctx: Record<string, unknown>, disposes: (() => void)[]) => void, disposes: (() => void)[]): VirtualListController;
-
 // @public (undocumented)
 export type ScrollAlignment = 'start' | 'center' | 'end';
 

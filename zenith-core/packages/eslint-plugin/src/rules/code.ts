@@ -200,7 +200,6 @@ export const codeRules: Record<string, Rule.RuleModule> = {
         'clearPermissionManagers',
         'resetResourceRegistry',
         'compileAndRender',
-        'processVirtualList',
       ]);
       const collectImport = (
         node: Extract<

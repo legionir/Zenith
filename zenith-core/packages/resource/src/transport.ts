@@ -58,8 +58,8 @@ export async function executeWithRetry<R>(options: TransportRequest): Promise<Cr
           ...config.headers,
         },
         credentials: config.credentials,
-        // FEATURE (v1.0.0): ارسال signal برای امکان abort توسط destroy().
-        // وقتی destroy() صدا زده شود، abort() این signal را reject می‌کند
+        // FEATURE (v1.0.0): ارسال signal برای امکان abort توسط dispose().
+        // وقتی dispose() صدا زده شود، abort() این signal را reject می‌کند
         // و fetch بلافاصله با AbortError لغو می‌شود.
         // IMP-RES-02 (v1.3.0): Also listen to the per-request controller so
         // that rapid successive calls cancel the previous in-flight request.
@@ -91,7 +91,7 @@ export async function executeWithRetry<R>(options: TransportRequest): Promise<Cr
       // The caller-selected response generic is the transport decode boundary.
       return { success: true, data: data as R };
     } catch (err) {
-      // FEATURE (v1.0.0): AbortError نباید retry شود — destroy() آن را
+      // FEATURE (v1.0.0): AbortError نباید retry شود — dispose() آن را
       // صدا زده و نباید منابع (تلاش مجدد، wait) هدر برود. for-loop را با
       // return مستقیم ترک می‌کنیم تا نتیجه‌ی 'aborted' برگردد.
       if (signal.aborted || (err instanceof Error && err.name === 'AbortError')) {

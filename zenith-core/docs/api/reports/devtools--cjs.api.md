@@ -29,9 +29,9 @@ import { replay } from '@zenith/devtools-core';
 import { restore } from '@zenith/devtools-core';
 import { RuntimeGraph } from '@zenith/devtools-core';
 import { runtimeGraph } from '@zenith/devtools-core';
-import { SignalInfo as SignalInfo_2 } from '@zenith/state';
+import { SignalInfo as SignalInfo_2 } from '@zenith/state/internal';
 import { snapshot } from '@zenith/devtools-core';
-import { StateChange as StateChange_2 } from '@zenith/state';
+import { StateChange as StateChange_2 } from '@zenith/state/internal';
 
 // @public
 export function cleanupDevtools(): void;

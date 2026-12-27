@@ -168,16 +168,16 @@ describe('@zenith/language-server diagnostics (#160)', () => {
 
   it('flags deprecated identifiers with their catalog code and skips quoted text', () => {
     const text =
-      '<div zen-text="clearCache()"><span zen-text="\'clearCache\'">$registerStore</span></div>';
+      '<div zen-text="registerStore()"><span zen-text="\'registerStore\'">$registerStore</span></div>';
     const diagnostics = computeDiagnostics(text);
     const codes = diagnostics.map((d) => d.code);
-    expect(codes).toContain('ZEN-DEPR-005');
+    expect(codes).toContain('ZEN-DEPR-043');
     expect(codes).not.toContain('ZEN-501');
-    const deprecated = diagnostics.find((d) => d.code === 'ZEN-DEPR-005')!;
+    const deprecated = diagnostics.find((d) => d.code === 'ZEN-DEPR-043')!;
     expect(deprecated.tags).toEqual([2]);
-    expect(deprecated.message).toContain('clearHttpCache');
-    // The quoted 'clearCache' and the $-prefixed signal are not flagged.
-    expect(diagnostics.filter((d) => d.code === 'ZEN-DEPR-005')).toHaveLength(1);
+    expect(deprecated.message).toContain('registerDevtoolsStore');
+    // The quoted 'registerStore' and the $-prefixed signal are not flagged.
+    expect(diagnostics.filter((d) => d.code === 'ZEN-DEPR-043')).toHaveLength(1);
   });
 });
 
@@ -372,13 +372,13 @@ describe('@zenith/language-server formatting and actions (#160)', () => {
 
   it('offers the catalogued replacement for deprecated identifiers', () => {
     const uri = 'file:///a.html';
-    const text = '<div zen-text="clearCache()">x</div>';
+    const text = '<div zen-text="registerStore()">x</div>';
     const diagnostics = computeDiagnostics(text, uri);
     const actions = codeActionsFor(text, uri, diagnostics);
     expect(actions).toHaveLength(1);
-    expect(actions[0]!.title).toBe("Replace 'clearCache' with 'clearHttpCache'");
+    expect(actions[0]!.title).toBe("Replace 'registerStore' with 'registerDevtoolsStore'");
     expect(applyEdits(text, actions[0]!.edit.changes[uri]!)).toBe(
-      '<div zen-text="clearHttpCache()">x</div>',
+      '<div zen-text="registerDevtoolsStore()">x</div>',
     );
   });
 });
@@ -603,7 +603,7 @@ describe('@zenith/language-server fuzz (#160)', () => {
       'class',
       'zen-zzz',
     ];
-    const values = ['$a', 'clearCache()', "'quoted'", '', 'a"b', '$registerStore'];
+    const values = ['$a', 'registerStore()', "'quoted'", '', 'a"b', '$registerStore'];
     const pick = <T>(items: T[]): T => items[Math.floor(random() * items.length)]!;
     for (let i = 0; i < 300; i++) {
       let text = '';

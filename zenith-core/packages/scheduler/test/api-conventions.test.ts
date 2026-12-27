@@ -1,10 +1,6 @@
-// #117 — یک نام برای schedule/scheduleEffect: `scheduleEffect` مبنا و
-// `schedule` alias منسوخ‌شونده (ZEN-DEPR-025؛ هشدار یک‌بار؛ حذف در 2.0 — DEC-026).
-// رفتار یکسان: همان تابع را به همان queue ثبت می‌کند.
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { resetDeprecationWarnings } from '@zenith/errors';
+// Canonical scheduler queue API (`scheduleEffect`).
+import { describe, it, expect, beforeEach } from 'vitest';
 import {
-  schedule,
   scheduleEffect,
   flushSync,
   pendingEffectCount,
@@ -12,45 +8,28 @@ import {
   Priority,
 } from '../src/scheduler';
 
-describe('#117 schedule → scheduleEffect unification', () => {
+describe('scheduleEffect queue behavior', () => {
   beforeEach(() => {
-    resetDeprecationWarnings();
-    clearScheduler();
-    vi.spyOn(console, 'warn').mockImplementation(() => {});
-  });
-  afterEach(() => {
-    vi.restoreAllMocks();
     clearScheduler();
   });
 
-  it('schedule() registers the same effect and warns once with ZEN-DEPR-025', () => {
+  it('queues an effect once and flushes it on flushSync', () => {
     let ran = 0;
     const fn = () => ran++;
-    schedule(fn);
-    schedule(fn); // یک‌بار هشدار به‌ازای کد
-    expect(
-      (console.warn as ReturnType<typeof vi.fn>).mock.calls.filter((c) =>
-        String(c[0]).includes('ZEN-DEPR-025'),
-      ),
-    ).toHaveLength(1);
+    scheduleEffect(fn);
+    scheduleEffect(fn);
+    expect(pendingEffectCount()).toBe(1);
     flushSync();
     expect(ran).toBe(1);
   });
 
-  it('scheduleEffect() is silent (canonical name)', () => {
-    scheduleEffect(() => {});
-    flushSync();
-    expect(
-      (console.warn as ReturnType<typeof vi.fn>).mock.calls.filter((c) =>
-        String(c[0]).includes('ZEN-DEPR'),
-      ),
-    ).toHaveLength(0);
-  });
-
-  it('schedule(fn, Priority.idle) delegates priority + disposed args identically', () => {
+  it('honors priority and disposed callbacks', () => {
     let ran = 0;
-    const fn = () => ran++;
-    schedule(fn, Priority.idle, () => true); // disposed=true ⇒ اجرا نمی‌شود
+    scheduleEffect(
+      () => ran++,
+      Priority.idle,
+      () => true,
+    );
     expect(pendingEffectCount()).toBe(1);
     flushSync();
     expect(ran).toBe(0);

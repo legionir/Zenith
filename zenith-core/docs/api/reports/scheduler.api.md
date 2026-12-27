@@ -51,9 +51,6 @@ export type PriorityInput = Priority | 'urgent' | 'high' | 'normal' | 'low' | 'i
 // @public
 export function registerSchedulerInstance(token?: object): number;
 
-// @public @deprecated (undocumented)
-export function schedule(effectFn: () => void, priority?: PriorityInput, disposed?: () => boolean): void;
-
 // @public
 export function scheduleEffect(effectFn: () => void, priority?: PriorityInput, disposed?: () => boolean): void;
 

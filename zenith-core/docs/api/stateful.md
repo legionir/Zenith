@@ -8,7 +8,6 @@
 
 | نام نماد | نوع (Kind) | سطح پایداری |
 |----------|------------|-------------|
-| `installStatefulComponents` | `function` | `@deprecated` |
 | `processActionButton` | `function` | `@public` |
 | `processAuthView` | `function` | `@public` |
 | `processResourceView` | `function` | `@public` |

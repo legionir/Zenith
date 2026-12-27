@@ -3,7 +3,6 @@
 // #116 — پروتکل یکسان cleanup برای Auth:
 //   * dispose() idempotent است و timer refresh + listenerها را پاک می‌کند
 //     (تست نشت: بعد از dispose، setTimeout معلق نباید refresh بزند).
-//   * alias destroy() با deprecate ZEN-DEPR-020 به dispose delegate می‌کند.
 //   * registerAuth یک Cleanup برمی‌گرداند؛ getAuth بعد از آن undefined.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { resetDeprecationWarnings } from '@zenith/errors';
@@ -44,20 +43,6 @@ describe('#116 Auth dispose/cleanup', () => {
       expect(() => auth.dispose()).not.toThrow();
     } finally {
       vi.unstubAllGlobals();
-    }
-  });
-
-  it('destroy() is a deprecated alias warning once with ZEN-DEPR-020', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    try {
-      const auth = new Auth(baseConfig);
-      auth.destroy();
-      auth.destroy();
-      const depr = warn.mock.calls.filter((c) => String(c[0]).includes('ZEN-DEPR-020'));
-      expect(depr).toHaveLength(1);
-      expect(depr[0]!.join(' ')).toContain('dispose');
-    } finally {
-      warn.mockRestore();
     }
   });
 

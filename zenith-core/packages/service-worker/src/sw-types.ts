@@ -143,9 +143,6 @@ export interface RegisterSWOptions {
 
 /**
  * Controller بازگشتی از `registerSW`.
- * #116/DEC-032: `destroy` alias منسوخ `dispose()` است؛ فراخوانی
- * deprecate('ZEN-DEPR-024', ...) در پیاده‌سازی (sw-register.ts) است و
- * interface نمی‌تواند آن را صدا بزند — در گیت cleanup-hygiene allowlist شده.
  * @public
  */
 export interface SWController {
@@ -155,8 +152,6 @@ export interface SWController {
   unregister(): Promise<boolean>;
   skipWaiting(): void;
   dispose(): void;
-  /** @deprecated #116 — از `dispose()` استفاده کنید (ZEN-DEPR-024). */
-  destroy(): void;
 }
 
 /** ساختار حداقلی `Zen` که پلاگین SW به آن نیاز دارد. */

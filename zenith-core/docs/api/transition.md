@@ -13,14 +13,11 @@
 | `AnimateCallOptions` | `type` | `@public` |
 | `AnimateDirectionOptions` | `type` | `@public` |
 | `animateEnter` | `function` | `@public` |
-| `animateGroup` | `function` | `@deprecated` |
 | `animateLeave` | `function` | `@public` |
 | `cancelTransition` | `function` | `@public` |
 | `createTransition` | `function` | `@public` |
 | `DEFAULTS` | `const` | `@public` |
-| `enterTransition` | `function` | `@deprecated` |
 | `isTransitioning` | `function` | `@public` |
-| `leaveTransition` | `function` | `@deprecated` |
 | `parseAnimateAttr` | `function` | `@public` |
 | `ParsedAnimateAttr` | `type` | `@public` |
 | `prefersReducedMotion` | `function` | `@public` |

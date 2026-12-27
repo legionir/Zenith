@@ -2058,18 +2058,6 @@
         "deprecated": false
       },
       {
-        "name": "LegacyInfiniteQueryRest",
-        "kind": "type",
-        "tag": "public",
-        "deprecated": false
-      },
-      {
-        "name": "LegacyMutationCallbacks",
-        "kind": "type",
-        "tag": "public",
-        "deprecated": false
-      },
-      {
         "name": "MutationController",
         "kind": "interface",
         "tag": "public",
@@ -4202,18 +4190,6 @@
         "deprecated": false
       },
       {
-        "name": "fromJsonSchema",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
-        "name": "fromZod",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": false
-      },
-      {
         "name": "getAsyncRule",
         "kind": "function",
         "tag": "public",
@@ -4242,12 +4218,6 @@
         "kind": "function",
         "tag": "public",
         "deprecated": false
-      },
-      {
-        "name": "JsonSchema",
-        "kind": "interface",
-        "tag": "public",
-        "deprecated": true
       },
       {
         "name": "LifecycleValidationOptions",
@@ -4346,12 +4316,6 @@
         "deprecated": false
       },
       {
-        "name": "validateWithZod",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": false
-      },
-      {
         "name": "ValidationResult",
         "kind": "type",
         "tag": "public",
@@ -4380,12 +4344,6 @@
         "kind": "interface",
         "tag": "public",
         "deprecated": false
-      },
-      {
-        "name": "ZodSchema",
-        "kind": "interface",
-        "tag": "public",
-        "deprecated": true
       }
     ]
   },
@@ -4560,12 +4518,6 @@
         "kind": "function",
         "tag": "public",
         "deprecated": false
-      },
-      {
-        "name": "clearCache",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
       },
       {
         "name": "clearHttpCache",
@@ -4772,12 +4724,6 @@
     "target": "universal",
     "exports": [
       {
-        "name": "addDaysJalali",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
         "name": "applyDocumentDirection",
         "kind": "function",
         "tag": "public",
@@ -4800,12 +4746,6 @@
         "kind": "function",
         "tag": "public",
         "deprecated": false
-      },
-      {
-        "name": "compareJalali",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
       },
       {
         "name": "createI18n",
@@ -4880,12 +4820,6 @@
         "deprecated": false
       },
       {
-        "name": "formatJalali",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
         "name": "formatList",
         "kind": "function",
         "tag": "public",
@@ -4920,12 +4854,6 @@
         "kind": "function",
         "tag": "public",
         "deprecated": false
-      },
-      {
-        "name": "fromJalali",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
       },
       {
         "name": "getDirection",
@@ -5012,12 +4940,6 @@
         "deprecated": false
       },
       {
-        "name": "isJalaliLeap",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
         "name": "isolateBidi",
         "kind": "function",
         "tag": "public",
@@ -5028,24 +4950,6 @@
         "kind": "function",
         "tag": "public",
         "deprecated": false
-      },
-      {
-        "name": "jalaliMonthDays",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
-        "name": "jalaliMonthName",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
-        "name": "jalaliNow",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
       },
       {
         "name": "languageOf",
@@ -5082,12 +4986,6 @@
         "kind": "type",
         "tag": "public",
         "deprecated": false
-      },
-      {
-        "name": "parseJalaliParts",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
       },
       {
         "name": "readSsrI18nData",
@@ -5142,12 +5040,6 @@
         "kind": "function",
         "tag": "public",
         "deprecated": false
-      },
-      {
-        "name": "toJalali",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
       },
       {
         "name": "toLogicalCss",
@@ -8908,12 +8800,6 @@
         "deprecated": false
       },
       {
-        "name": "schedule",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
         "name": "scheduleEffect",
         "kind": "function",
         "tag": "public",
@@ -10642,12 +10528,6 @@
         "deprecated": false
       },
       {
-        "name": "clearRegistry",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
         "name": "computed",
         "kind": "function",
         "tag": "public",
@@ -10744,12 +10624,6 @@
         "deprecated": false
       },
       {
-        "name": "getAllSignals",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
         "name": "getCurrentPriority",
         "kind": "function",
         "tag": "public",
@@ -10768,27 +10642,15 @@
         "deprecated": false
       },
       {
-        "name": "getSignalInfo",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
         "name": "getSignalObserver",
         "kind": "function",
         "tag": "public",
         "deprecated": false
       },
       {
-        "name": "getStateTimeline",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
         "name": "InspectedSignal",
         "kind": "type",
-        "tag": "public",
+        "tag": "unclassified",
         "deprecated": false
       },
       {
@@ -10816,12 +10678,6 @@
         "deprecated": false
       },
       {
-        "name": "nameSignal",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
         "name": "onCleanup",
         "kind": "function",
         "tag": "public",
@@ -10838,12 +10694,6 @@
         "kind": "function",
         "tag": "public",
         "deprecated": false
-      },
-      {
-        "name": "onStateChange",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
       },
       {
         "name": "Owner",
@@ -10868,18 +10718,6 @@
         "kind": "type",
         "tag": "public",
         "deprecated": false
-      },
-      {
-        "name": "recordStateChange",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
-        "name": "registerSignal",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
       },
       {
         "name": "setCurrentPriority",
@@ -10924,22 +10762,10 @@
         "deprecated": false
       },
       {
-        "name": "SignalInfo",
-        "kind": "interface",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
         "name": "SignalObserver",
         "kind": "interface",
         "tag": "public",
         "deprecated": false
-      },
-      {
-        "name": "StateChange",
-        "kind": "interface",
-        "tag": "public",
-        "deprecated": true
       },
       {
         "name": "untrack",
@@ -11007,6 +10833,54 @@
     ],
     "exports": [
       {
+        "name": "_clearRegistryInternal",
+        "kind": "function",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "_getAllSignalsInternal",
+        "kind": "function",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "_getSignalInfoInternal",
+        "kind": "function",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "_getStateTimelineInternal",
+        "kind": "function",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "_nameSignalInternal",
+        "kind": "function",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "_onStateChangeInternal",
+        "kind": "function",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "_recordStateChangeInternal",
+        "kind": "function",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "_registerSignalInternal",
+        "kind": "function",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
         "name": "EffectContext",
         "kind": "interface",
         "tag": "internal",
@@ -11059,6 +10933,18 @@
         "kind": "function",
         "tag": "internal",
         "deprecated": false
+      },
+      {
+        "name": "SignalInfo",
+        "kind": "interface",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "StateChange",
+        "kind": "interface",
+        "tag": "internal",
+        "deprecated": false
       }
     ]
   },
@@ -11066,12 +10952,6 @@
     "slug": "stateful",
     "target": "browser",
     "exports": [
-      {
-        "name": "installStatefulComponents",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
       {
         "name": "processActionButton",
         "kind": "function",
@@ -12265,18 +12145,6 @@
         "deprecated": false
       },
       {
-        "name": "animateGroup",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": false
-      },
-      {
-        "name": "AnimateGroupOptions",
-        "kind": "interface",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
         "name": "animateLeave",
         "kind": "function",
         "tag": "public",
@@ -12301,28 +12169,10 @@
         "deprecated": false
       },
       {
-        "name": "enterTransition",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": false
-      },
-      {
         "name": "isTransitioning",
         "kind": "function",
         "tag": "public",
         "deprecated": false
-      },
-      {
-        "name": "leaveTransition",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
-      },
-      {
-        "name": "LegacyDirectionOptions",
-        "kind": "interface",
-        "tag": "public",
-        "deprecated": true
       },
       {
         "name": "parseAnimateAttr",
@@ -13685,12 +13535,6 @@
         "kind": "const",
         "tag": "public",
         "deprecated": false
-      },
-      {
-        "name": "processVirtualList",
-        "kind": "function",
-        "tag": "public",
-        "deprecated": true
       },
       {
         "name": "ScrollAlignment",

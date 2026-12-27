@@ -27,14 +27,14 @@
 // 4) Disabled capture:
 //    در حالت غیرفعال مقدارها ثبت نمی‌شوند؛ guardها هنوز اجرا می‌شوند.
 
+import { untrack } from '@zenith/state';
 import {
-  untrack,
-  getAllSignals,
-  getStateTimeline,
-  onStateChange,
+  _getAllSignalsInternal,
+  _getStateTimelineInternal,
+  _onStateChangeInternal,
   type SignalInfo,
   type StateChange,
-} from '@zenith/state';
+} from '@zenith/state/internal';
 import { componentRegistry } from '@zenith/components';
 import { logger } from '@zenith/logger';
 import { deprecate, onGlobalReset } from '@zenith/errors';
@@ -371,12 +371,12 @@ export function initDevTools(): void {
       version: DEVTOOLS_VERSION,
       graphProtocolVersion: 2,
       installedAt: Date.now(),
-      getSignals: () => (usable() ? getAllSignals() : []),
-      getTimeline: (limit) => (usable() ? getStateTimeline(limit) : []),
+      getSignals: () => (usable() ? _getAllSignalsInternal() : []),
+      getTimeline: (limit) => (usable() ? _getStateTimelineInternal(limit) : []),
       onStateChange: (callback) => {
         if (!usable()) return noop;
         let actual: ((change: StateChange) => void) | null = callback;
-        let native: (() => void) | null = onStateChange((change) => {
+        let native: (() => void) | null = _onStateChangeInternal((change) => {
           if (usable()) actual?.(change);
         });
         const stop = () => {

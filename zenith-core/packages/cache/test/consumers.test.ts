@@ -64,11 +64,10 @@ describe('consumer migration (#144)', () => {
     }
   });
 
-  it('http: unique clear name + deprecated alias (کار #3 — نام‌های تکراری)', () => {
+  it('http: unique clear name; legacy clearCache alias removed in 2.0', () => {
     const text = src('http');
     expect(text).toMatch(/export function clearHttpCache/);
-    expect(text).toMatch(/export function clearCache/); // alias no-breaking
-    expect(text).toMatch(/deprecate\(/);
+    expect(text).not.toMatch(/export function clearCache/);
   });
 
   it('each consumer package.json declares the @zenith/cache dependency', () => {

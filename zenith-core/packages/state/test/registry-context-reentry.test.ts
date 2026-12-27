@@ -1,12 +1,12 @@
 import { afterEach, expect, it, vi } from 'vitest';
+import { signal } from '../src';
 import {
   clearRegistry,
   getAllSignals,
   getStateTimeline,
   onStateChange,
   registerSignal,
-  signal,
-} from '../src';
+} from './legacy-registry';
 import { setEffectContextStore, type EffectContext } from '@zenith/state/internal';
 import { _runInEffectContext } from '../src/context';
 

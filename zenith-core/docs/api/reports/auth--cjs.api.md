@@ -16,8 +16,6 @@ export class Auth implements Disposable_2 {
     // (undocumented)
     authHeaders(): Record<string, string>;
     configure(config: Partial<AuthConfig>): void;
-    // @deprecated (undocumented)
-    destroy(): void;
     // (undocumented)
     dispose(): void;
     enableCrossTabSync(channelName?: string): () => void;

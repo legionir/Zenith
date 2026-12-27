@@ -7,7 +7,7 @@
 
 import type { Signal, ReadonlySignal } from './signal';
 import { _getStateRuntime, type ObserverLease } from './runtime-state';
-import { isGlobalObservationEnabled } from '@zenith/state/internal';
+import { isGlobalObservationEnabled } from './context';
 
 /** @public */
 export interface SignalObserver {

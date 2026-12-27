@@ -1,7 +1,11 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { clearRegistry, signal } from '@zenith/state';
-import { setEffectContextStore, type EffectContext } from '@zenith/state/internal';
+import { signal } from '@zenith/state';
+import {
+  _clearRegistryInternal as clearRegistry,
+  setEffectContextStore,
+  type EffectContext,
+} from '@zenith/state/internal';
 import { cleanupDevtools, initDevTools, isDevtoolsHookInstalled } from '../src';
 
 function published(): object {

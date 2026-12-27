@@ -3,16 +3,14 @@ import { createApp } from '@zenith/runtime-core';
 import { clearScheduler, Priority } from '@zenith/scheduler';
 // #56: the devtools registry reset moved to `@zenith/devtools-core/internal`.
 import { clearDevtoolsRegistryInternal } from '@zenith/devtools-core/internal';
+import { getCurrentPriority, setCurrentPriority, signal } from '@zenith/state';
 import {
-  clearRegistry,
-  getAllSignals,
-  getCurrentPriority,
-  getStateTimeline,
-  onStateChange,
-  registerSignal,
-  setCurrentPriority,
-  signal,
-} from '@zenith/state';
+  _clearRegistryInternal as clearRegistry,
+  _getAllSignalsInternal as getAllSignals,
+  _getStateTimelineInternal as getStateTimeline,
+  _onStateChangeInternal as onStateChange,
+  _registerSignalInternal as registerSignal,
+} from '@zenith/state/internal';
 import { renderToString, renderToStream } from '../src';
 import { getDOMGlobals, bindSSRCallback } from '../src/dom-context';
 

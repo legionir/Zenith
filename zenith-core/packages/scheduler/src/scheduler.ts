@@ -34,29 +34,9 @@
 // #115 (DEC-031): مسیر واحد انتشار خطا — hub در @zenith/errors (dependency
 // مستقیم؛ مجاز چون errors هیچ وابستگی ندارد و چرخه‌ای نمی‌سازد).
 
-import { deprecate } from '@zenith/errors';
-import { scheduleEffect } from './scheduler-schedule';
-import { Priority, type PriorityInput } from './scheduler-priority';
-
 export { Priority, type PriorityInput } from './scheduler-priority';
 export { registerSchedulerInstance } from './scheduler-state';
 export * from './scheduler-schedule';
-
-/**
- * @deprecated #117 — یک نام مبنا برای ثبت Effect: `scheduleEffect`.
- * `schedule` تنها یک alias سازگار است که یک‌بار ZEN-DEPR-025 هشدار می‌دهد و
- * به `scheduleEffect` delegate می‌کند (حذف در ۲.۰ — DEC-026).
- 
- * @public
- */
-export function schedule(
-  effectFn: () => void,
-  priority: PriorityInput = Priority.normal,
-  disposed?: () => boolean,
-): void {
-  deprecate('ZEN-DEPR-025', 'schedule()', 'scheduleEffect()');
-  scheduleEffect(effectFn, priority, disposed);
-}
 
 export {
   flushSync,

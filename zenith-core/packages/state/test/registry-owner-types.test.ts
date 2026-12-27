@@ -1,32 +1,41 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import * as api from '../src';
-import * as registry from '../src/registry';
+import { signal } from '../src';
+import {
+  registerSignal,
+  getSignalInfo,
+  getAllSignals,
+  getStateTimeline,
+  clearRegistry,
+} from './legacy-registry';
 const cleanups: Array<() => void> = [];
 afterEach(() => {
   for (const stop of cleanups.splice(0).reverse()) stop();
-  registry.clearRegistry();
+  clearRegistry();
   vi.unstubAllGlobals();
 });
-it('retains the established registry facade functions and original weak signal identity after type extraction', () => {
+it('removes legacy registry facade from the public entry while keeping internal weak signal identity', () => {
   for (const name of [
     'registerSignal',
     'getSignalInfo',
     'getAllSignals',
     'getStateTimeline',
+    'onStateChange',
+    'nameSignal',
     'clearRegistry',
   ] as const)
-    expect(api[name]).toBe(registry[name]);
+    expect(name in api).toBe(false);
   vi.stubGlobal('__ZENITH_DEVTOOLS__', true);
-  const source = api.signal({ payload: true });
+  const source = signal({ payload: true });
   cleanups.push(() => source.dispose());
-  const id = api.registerSignal(source, 'payload');
-  const info = registry.getSignalInfo(id)!;
+  const id = registerSignal(source, 'payload');
+  const info = getSignalInfo(id)!;
   expect(info.signalRef.deref()).toBe(source);
   expect(info.value).toBe(source.peek());
   source.set({ payload: false });
-  expect(registry.getSignalInfo(id)?.value).toBe(source.peek());
-  expect(api.getAllSignals()).toContain(info);
-  expect(api.getStateTimeline().some((change) => change.signalId === id)).toBe(true);
-  api.clearRegistry();
-  expect(registry.getSignalInfo(id)).toBeUndefined();
+  expect(getSignalInfo(id)?.value).toBe(source.peek());
+  expect(getAllSignals()).toContain(info);
+  expect(getStateTimeline().some((change) => change.signalId === id)).toBe(true);
+  clearRegistry();
+  expect(getSignalInfo(id)).toBeUndefined();
 });

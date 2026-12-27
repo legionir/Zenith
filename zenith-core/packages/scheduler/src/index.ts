@@ -11,7 +11,6 @@
 /** @public */
 export {
   scheduleEffect,
-  schedule,
   setEffectDisposal,
   flushSync,
   nextTick,

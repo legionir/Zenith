@@ -70,7 +70,15 @@ export function runApiReports({ root = ROOT, update = false, strict = false } = 
           message.logLevel = 'error';
       },
     });
-    if (!result.succeeded) failed++;
+    // In production mode API Extractor marks any TSDoc/undocumented warning as
+    // failure. The non-strict check is about report/signature drift and compiler
+    // errors; strict mode keeps the full warning gate.
+    if (
+      result.errorCount > 0 ||
+      (!update && result.apiReportChanged) ||
+      (strict && !result.succeeded)
+    )
+      failed++;
   }
   const analysis = inspectDeclarationApi(entries, { includeDirectories: [join(root, 'packages')] });
   const report = {

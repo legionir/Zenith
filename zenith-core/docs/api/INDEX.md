@@ -22,7 +22,7 @@
 | `@zenith/components` | `browser` | 23 | [components.md](./components.md) |
 | `@zenith/create-zenith` | `node` | 15 | [create-zenith.md](./create-zenith.md) |
 | `@zenith/crud` | `universal` | 7 | [crud.md](./crud.md) |
-| `@zenith/data` | `universal` | 21 | [data.md](./data.md) |
+| `@zenith/data` | `universal` | 19 | [data.md](./data.md) |
 | `@zenith/data-table` | `browser` | 12 | [data-table.md](./data-table.md) |
 | `@zenith/dependency-graph` | `universal` | 5 | [dependency-graph.md](./dependency-graph.md) |
 | `@zenith/devtools` | `browser` | 50 | [devtools.md](./devtools.md) |
@@ -33,10 +33,10 @@
 | `@zenith/events` | `browser` | 28 | [events.md](./events.md) |
 | `@zenith/expressions` | `universal` | 26 | [expressions.md](./expressions.md) |
 | `@zenith/feature-flags` | `universal` | 13 | [feature-flags.md](./feature-flags.md) |
-| `@zenith/form` | `universal` | 62 | [form.md](./form.md) |
+| `@zenith/form` | `universal` | 57 | [form.md](./form.md) |
 | `@zenith/head` | `universal` | 18 | [head.md](./head.md) |
-| `@zenith/http` | `universal` | 43 | [http.md](./http.md) |
-| `@zenith/i18n` | `universal` | 66 | [i18n.md](./i18n.md) |
+| `@zenith/http` | `universal` | 42 | [http.md](./http.md) |
+| `@zenith/i18n` | `universal` | 56 | [i18n.md](./i18n.md) |
 | `@zenith/icons` | `universal` | 12 | [icons.md](./icons.md) |
 | `@zenith/jalali` | `universal` | 32 | [jalali.md](./jalali.md) |
 | `@zenith/language-server` | `node` | 98 | [language-server.md](./language-server.md) |
@@ -49,15 +49,15 @@
 | `@zenith/router` | `universal` | 32 | [router.md](./router.md) |
 | `@zenith/runtime` | `browser` | 197 | [runtime.md](./runtime.md) |
 | `@zenith/runtime-core` | `universal` | 39 | [runtime-core.md](./runtime-core.md) |
-| `@zenith/scheduler` | `universal` | 19 | [scheduler.md](./scheduler.md) |
+| `@zenith/scheduler` | `universal` | 18 | [scheduler.md](./scheduler.md) |
 | `@zenith/schema` | `universal` | 33 | [schema.md](./schema.md) |
 | `@zenith/security` | `universal` | 16 | [security.md](./security.md) |
 | `@zenith/service-worker` | `worker` | 33 | [service-worker.md](./service-worker.md) |
 | `@zenith/shared` | `universal` | 26 | [shared.md](./shared.md) |
 | `@zenith/ssg` | `node` | 12 | [ssg.md](./ssg.md) |
 | `@zenith/ssr` | `node` | 74 | [ssr.md](./ssr.md) |
-| `@zenith/state` | `universal` | 65 | [state.md](./state.md) |
-| `@zenith/stateful` | `browser` | 5 | [stateful.md](./stateful.md) |
+| `@zenith/state` | `universal` | 55 | [state.md](./state.md) |
+| `@zenith/stateful` | `browser` | 4 | [stateful.md](./stateful.md) |
 | `@zenith/storage` | `universal` | 33 | [storage.md](./storage.md) |
 | `@zenith/store` | `universal` | 18 | [store.md](./store.md) |
 | `@zenith/suspense` | `universal` | 13 | [suspense.md](./suspense.md) |
@@ -65,10 +65,10 @@
 | `@zenith/testing` | `universal` | 35 | [testing.md](./testing.md) |
 | `@zenith/testing-e2e` | `node` | 19 | [testing-e2e.md](./testing-e2e.md) |
 | `@zenith/theme` | `universal` | 16 | [theme.md](./theme.md) |
-| `@zenith/transition` | `browser` | 29 | [transition.md](./transition.md) |
+| `@zenith/transition` | `browser` | 24 | [transition.md](./transition.md) |
 | `@zenith/ui` | `universal` | 58 | [ui.md](./ui.md) |
 | `@zenith/unplugin-zenith` | `node` | 38 | [unplugin-zenith.md](./unplugin-zenith.md) |
-| `@zenith/virtual-list` | `browser` | 15 | [virtual-list.md](./virtual-list.md) |
+| `@zenith/virtual-list` | `browser` | 14 | [virtual-list.md](./virtual-list.md) |
 | `@zenith/vite-plugin` | `node` | 18 | [vite-plugin.md](./vite-plugin.md) |
 | `zenith` | `universal` | 70 | [zenith.md](./zenith.md) |
 
@@ -104,7 +104,7 @@
 | `@zenith/shared/internal` | `universal` | 5 | [shared--internal.md](./shared--internal.md) |
 | `@zenith/ssr/edge` | `node` | 7 | [ssr--edge.md](./ssr--edge.md) |
 | `@zenith/ssr/internal` | `node` | 11 | [ssr--internal.md](./ssr--internal.md) |
-| `@zenith/state/internal` | `universal` | 9 | [state--internal.md](./state--internal.md) |
+| `@zenith/state/internal` | `universal` | 19 | [state--internal.md](./state--internal.md) |
 | `@zenith/storage/signal` | `universal` | 8 | [storage--signal.md](./storage--signal.md) |
 | `@zenith/testing-e2e/browser` | `node` | 9 | [testing-e2e--browser.md](./testing-e2e--browser.md) |
 | `@zenith/ui/position` | `universal` | 5 | [ui--position.md](./ui--position.md) |

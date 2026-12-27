@@ -1,11 +1,9 @@
 // Deprecated registry bridge. Its records belong to the selected EffectContext;
 // native signal updates fan out to the scopes that explicitly registered them.
-import { deprecate } from '@zenith/errors';
 import { logger } from '@zenith/logger';
 import { isDevtoolsEnabled } from './devtools';
 import { untrack } from './signal';
-import { notifySignalName, _setLegacyRegistryHooks } from './observer';
-import { _getMutableContext, _bindToEffectContext } from './context';
+import { _setLegacyRegistryHooks, notifySignalName } from './observer';
 import { _getStateRuntime } from './runtime-state';
 import {
   _getLegacyRegistryRuntime,
@@ -13,6 +11,7 @@ import {
   type LegacyRegistryRuntime,
   type LegacyListener,
 } from './registry-runtime';
+import { _bindToEffectContext, _getMutableContext } from './context';
 import type { InspectedSignal, SignalInfo, StateChange } from './registry-types';
 export type { InspectedSignal, SignalInfo, StateChange } from './registry-types';
 
@@ -33,7 +32,7 @@ function maybeCleanupDisposedSignals(registry: LegacyRegistryRuntime): void {
   }
 }
 
-/** Constructor hook, without a deprecation diagnostic or dependency tracking. */
+/** @internal Constructor hook, without a deprecation diagnostic or dependency tracking. */
 export function _registerSignalInternal(sig: InspectedSignal, name?: string): number {
   if (!isDevtoolsEnabled()) return -1;
   const registry = _getLegacyRegistryRuntime();
@@ -80,17 +79,6 @@ export function _registerSignalInternal(sig: InspectedSignal, name?: string): nu
   }
 }
 
-/** @public @deprecated #147 — Use @zenith/devtools-core registerSignal / installDevtoolsCore (ZEN-DEPR-027; removal in 2.0). */
-export function registerSignal(sig: InspectedSignal, name?: string): number {
-  deprecate(
-    'ZEN-DEPR-027',
-    'registerSignal (@zenith/state)',
-    '@zenith/devtools-core registerSignal / installDevtoolsCore',
-  );
-  if (name !== undefined) notifySignalName(sig, name);
-  return _registerSignalInternal(sig, name);
-}
-
 function recordInRegistry(
   registry: LegacyRegistryRuntime,
   sig: InspectedSignal,
@@ -132,7 +120,7 @@ function recordInRegistry(
   }
 }
 
-/** Native notification follows real Signal identity, not the writer's context. */
+/** @internal Native notification follows real Signal identity, not the writer's context. */
 export function _recordStateChangeInternal(
   sig: InspectedSignal,
   oldValue: unknown,
@@ -149,48 +137,26 @@ export function _recordStateChangeInternal(
   }
 }
 
-/** @public @deprecated #147 — Use @zenith/devtools-core recordStateChange (ZEN-DEPR-028; removal in 2.0). */
-export function recordStateChange(
-  sig: InspectedSignal,
-  oldValue: unknown,
-  newValue: unknown,
-): void {
-  deprecate(
-    'ZEN-DEPR-028',
-    'recordStateChange (@zenith/state)',
-    '@zenith/devtools-core recordStateChange',
-  );
-  if (isDevtoolsEnabled()) recordInRegistry(_getLegacyRegistryRuntime(), sig, oldValue, newValue);
-}
-
-/** @public @deprecated #147 — Use @zenith/devtools-core getAllSignals (ZEN-DEPR-029; removal in 2.0). */
-export function getAllSignals(): SignalInfo[] {
-  deprecate('ZEN-DEPR-029', 'getAllSignals (@zenith/state)', '@zenith/devtools-core getAllSignals');
+/** @internal */
+export function _getAllSignalsInternal(): SignalInfo[] {
   if (!isDevtoolsEnabled()) return [];
   const registry = _getLegacyRegistryRuntime();
   cleanupDisposedSignals(registry);
   return Array.from(registry.idToInfo.values());
 }
 
-/** @public @deprecated #147 — Use @zenith/devtools-core getSignalInfo (ZEN-DEPR-030; removal in 2.0). */
-export function getSignalInfo(id: number): SignalInfo | undefined {
-  deprecate('ZEN-DEPR-030', 'getSignalInfo (@zenith/state)', '@zenith/devtools-core getSignalInfo');
+/** @internal */
+export function _getSignalInfoInternal(id: number): SignalInfo | undefined {
   return isDevtoolsEnabled() ? _getLegacyRegistryRuntime().idToInfo.get(id) : undefined;
 }
 
-/** @public @deprecated #147 — Use @zenith/devtools-core getTimeline (ZEN-DEPR-031; removal in 2.0). */
-export function getStateTimeline(limit: number = 100): StateChange[] {
-  deprecate(
-    'ZEN-DEPR-031',
-    'getStateTimeline (@zenith/state)',
-    '@zenith/devtools-core getTimeline',
-  );
+/** @internal */
+export function _getStateTimelineInternal(limit: number = 100): StateChange[] {
   return isDevtoolsEnabled() ? _getLegacyRegistryRuntime().timeline.slice(-limit) : [];
 }
 
-/** @public @deprecated #147 — Use @zenith/devtools-core onStateChange (ZEN-DEPR-032; removal in 2.0). */
-export function onStateChange(callback: (change: StateChange) => void): () => void {
-  deprecate('ZEN-DEPR-032', 'onStateChange (@zenith/state)', '@zenith/devtools-core onStateChange');
+/** @internal */
+export function _onStateChangeInternal(callback: (change: StateChange) => void): () => void {
   if (!isDevtoolsEnabled()) return () => {};
   const registry = _getLegacyRegistryRuntime();
   if (registry.closed) return () => {};
@@ -211,17 +177,15 @@ export function onStateChange(callback: (change: StateChange) => void): () => vo
   };
 }
 
-/** @public @deprecated #147 — Use @zenith/devtools-core clearRegistry (ZEN-DEPR-034; removal in 2.0). */
-export function clearRegistry(): void {
-  deprecate('ZEN-DEPR-034', 'clearRegistry (@zenith/state)', '@zenith/devtools-core clearRegistry');
-  _clearLegacyRegistry(_getLegacyRegistryRuntime());
-}
-
-/** @public @deprecated #147 — Use @zenith/devtools-core nameSignal (ZEN-DEPR-033; removal in 2.0). */
-export function nameSignal(sig: InspectedSignal, name: string): void {
-  deprecate('ZEN-DEPR-033', 'nameSignal (@zenith/state)', '@zenith/devtools-core nameSignal');
+/** @internal */
+export function _nameSignalInternal(sig: InspectedSignal, name: string): void {
   notifySignalName(sig, name);
   if (isDevtoolsEnabled()) _registerSignalInternal(sig, name);
+}
+
+/** @internal */
+export function _clearRegistryInternal(): void {
+  _clearLegacyRegistry(_getLegacyRegistryRuntime());
 }
 
 const _legacyHooksInstalled = _setLegacyRegistryHooks(

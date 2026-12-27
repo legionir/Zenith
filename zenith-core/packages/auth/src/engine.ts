@@ -1,5 +1,4 @@
 import { signal, type Signal } from '@zenith/state';
-import { deprecate } from '@zenith/errors';
 import { logger } from '@zenith/logger';
 import type { Disposable } from '@zenith/shared';
 import { resolveAuthConfig } from './options';
@@ -258,12 +257,6 @@ export class Auth implements Disposable {
     // Disposal releases the in-memory session, but is not a persistent/server logout.
     this._resetState();
     this._signal.dispose();
-  }
-
-  /** @deprecated Use dispose(); removed in 2.0.0. */
-  destroy(): void {
-    deprecate('ZEN-DEPR-020', 'auth.destroy()', 'auth.dispose()');
-    this.dispose();
   }
 
   async fetchUser(): Promise<boolean> {

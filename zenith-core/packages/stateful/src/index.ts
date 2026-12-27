@@ -31,7 +31,6 @@
 
 import type { ZenithPlugin } from '@zenith/runtime';
 import { logger } from '@zenith/logger';
-import { deprecate } from '@zenith/errors';
 import {
   registerCustomDirective,
   hasCustomDirective,
@@ -88,8 +87,7 @@ const statefulDirectives = [
 //
 // #117 — تک‌مسیر نصب: پیاده‌سازی واقعی اینجاست (registerStatefulDirectives)؛
 // `ZenithStatefulPlugin.install` تنها مسیر canonical است (`Zen.use(...)`) و
-// `installStatefulComponents()` alias منسوخ‌شونده‌ای است که به همان توابع
-// داخلی delegate می‌کند (ZEN-DEPR-026؛ حذف در ۲.۰ — DEC-026).
+// the legacy `installStatefulComponents()` alias was removed in 2.0.
 function registerStatefulDirectives(): {
   installed: string[];
   unregister: () => void;
@@ -125,25 +123,3 @@ export const ZenithStatefulPlugin: ZenithPlugin = {
     registerStatefulDirectives();
   },
 };
-
-/**
- * @public @deprecated #117 — یک مسیر نصب برای stateful: `Zen.use(ZenithStatefulPlugin)`.
- * این تابع همان ثبت‌ها را انجام می‌دهد (delegate به پیاده‌سازی مشترک) و یک
- * `Cleanup` (`() => void`) idempotent برای unregister برمی‌گرداند؛ یک‌بار
- * ZEN-DEPR-026 هشدار می‌دهد و در ۲.۰ حذف می‌شود (DEC-026).
- *
- * مسیر Canonical:
- *   import { Zen } from '@zenith/runtime';
- *   import { ZenithStatefulPlugin } from '@zenith/stateful';
- *   Zen.use(ZenithStatefulPlugin);
- */
-export function installStatefulComponents(): () => void {
-  deprecate('ZEN-DEPR-026', 'installStatefulComponents()', 'Zen.use(ZenithStatefulPlugin)');
-  const { unregister } = registerStatefulDirectives();
-  let cleaned = false;
-  return () => {
-    if (cleaned) return;
-    cleaned = true;
-    unregister();
-  };
-}

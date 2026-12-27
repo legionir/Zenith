@@ -298,8 +298,6 @@ export class FormStore implements Disposable_2 {
     addField(options: AddFormFieldOptions): void;
     // @deprecated (undocumented)
     addField(name: string, initial: unknown, rules?: string): void;
-    // @deprecated (undocumented)
-    destroy(): void;
     dispose(): void;
     // (undocumented)
     endSubmit(): void;
@@ -375,12 +373,6 @@ export interface FormValidationLifecycle {
     onFormValid?: (values: Record<string, unknown>) => void;
 }
 
-// @public @deprecated
-export function fromJsonSchema(jsonSchema: JsonSchema, initialValues?: Record<string, unknown>): FormStore;
-
-// @public
-export function fromZod(zodSchema: ZodSchema, fieldConfig?: Record<string, Partial<SchemaField>>): FormStore;
-
 // @public (undocumented)
 export function getAsyncRule(name: string): AsyncFieldValidationRule | undefined;
 
@@ -395,26 +387,6 @@ export function hasAsyncRule(name: string): boolean;
 
 // @public (undocumented)
 export function hasRule(name: string): boolean;
-
-// @public @deprecated (undocumented)
-export interface JsonSchema {
-    // (undocumented)
-    properties?: Record<string, {
-        type?: string;
-        format?: string;
-        minLength?: number;
-        maxLength?: number;
-        minimum?: number;
-        maximum?: number;
-        pattern?: string;
-        enum?: unknown[];
-        description?: string;
-    }>;
-    // (undocumented)
-    required?: string[];
-    // (undocumented)
-    type?: string;
-}
 
 // @public (undocumented)
 export interface LifecycleValidationOptions {
@@ -520,9 +492,6 @@ export function validateWithLifecycle(values: Record<string, unknown>, options: 
 // @public @deprecated (undocumented)
 export function validateWithLifecycle(values: Record<string, unknown>, rules: Record<string, string>, lifecycle: FormValidationLifecycle, async?: boolean): Promise<FormValidation>;
 
-// @public
-export function validateWithZod(form: FormStore, zodSchema: ZodSchema): Promise<boolean>;
-
 // @public (undocumented)
 export type ValidationResult = boolean | string | Promise<boolean | string>;
 
@@ -567,21 +536,6 @@ export interface WizardStep {
     title: string;
     // (undocumented)
     validate?: () => Promise<boolean>;
-}
-
-// @public @deprecated (undocumented)
-export interface ZodSchema {
-    // (undocumented)
-    safeParse(data: unknown): {
-        success: boolean;
-        data?: unknown;
-        error?: {
-            issues: Array<{
-                path: (string | number)[];
-                message: string;
-            }>;
-        };
-    };
 }
 
 // (No @packageDocumentation comment for this package)

@@ -11,8 +11,8 @@ import {
   setDevMode,
   isDevMode,
 } from '@zenith/state';
+import { signal } from '@zenith/state';
 import {
-  signal,
   registerSignal,
   getAllSignals,
   getSignalInfo,
@@ -20,7 +20,7 @@ import {
   onStateChange,
   nameSignal,
   clearRegistry,
-} from '@zenith/state';
+} from './legacy-registry';
 
 describe('error system (#115 model)', () => {
   beforeEach(() => clearErrorHistory());

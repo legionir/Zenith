@@ -17,7 +17,6 @@
 | `cacheConfigSchema` | `const` | `@public` |
 | `cancelAllRequests` | `function` | `@public` |
 | `cancelRequest` | `function` | `@public` |
-| `clearCache` | `function` | `@deprecated` |
 | `clearHttpCache` | `function` | `@public` |
 | `getHttpConfig` | `function` | `@public` |
 | `http` | `const` | `@public` |

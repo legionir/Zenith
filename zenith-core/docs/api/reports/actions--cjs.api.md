@@ -63,8 +63,6 @@ export interface ActionRegisterOptions {
 // @public (undocumented)
 export class ActionRegistry implements Disposable_2 {
     clear(): void;
-    // @deprecated (undocumented)
-    destroy(): void;
     dispose(): void;
     execute(name: string, ctx: ActionContext): Promise<void>;
     get(name: string): ActionFn | undefined;

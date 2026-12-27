@@ -100,12 +100,12 @@ Cleanup)؛ `@zenith/bind-signature` (#159) امضای `BindContext`.
 ```ts
 import { Zen } from '@zenith/runtime';
 import { ZenithStatefulPlugin } from '@zenith/stateful';
-Zen.use(ZenithStatefulPlugin); // تک‌مسیر نصب (alias منسوخ: installStatefulComponents)
+Zen.use(ZenithStatefulPlugin); // تک‌مسیر نصب (installStatefulComponents در ۲.۰ حذف شد)
 ```
 
-**اجرا (رفتاری، در همین #117):** `installStatefulComponents()` شد alias منسوخ‌شونده
-روی `ZenithStatefulPlugin.install` (ZEN-DEPR-026). باقی فعل‌ها (`initAuth` و …) در
-جدول §۶ برای migration ثبت‌اند.
+**اجرا:** `installStatefulComponents()` در ۲.۰ حذف شد (ZEN-DEPR-026 در کاتالوگ
+reserve می‌ماند)؛ تنها مسیر نصب `Zen.use(ZenithStatefulPlugin)` است. باقی فعل‌ها
+(`initAuth` و …) در جدول §۶ برای migration ثبت‌اند.
 
 ### ۱.۶ رویداد: `onX(cb) → Cleanup` / `beforeX`
 
@@ -193,7 +193,7 @@ function resolveData<T>(o: TableOptions<T>): T[] {
 - `process*`/`register*`/`on*`/`beforeEach` همیشه `Cleanup` idempotent برمی‌گردانند.
 
 ```ts
-resource.dispose();          // alias منسوخ: resource.destroy() → ZEN-DEPR-023
+resource.dispose();          // destroy() در ۲.۰ حذف شد (ZEN-DEPR-023)
 const cleanup = registerComponent('x-card', tpl);
 cleanup(); cleanup();        // idempotent
 ```
@@ -237,8 +237,8 @@ export const DEFAULTS = defineDefaults({ ttl: 0, maxSize: 100 });
 | `animateGroup(els, direction, name, duration, stagger)` | `animateGroup(els, { direction, name, duration, staggerDelay })` | `ZEN-DEPR-004` |
 | `createMutation(fn, options)` / `createInfiniteQuery(key, fn, opts)` | `createMutation({ fn, ... })` / `createInfiniteQuery({ key, fn, ... })` | `ZEN-DEPR-035/036` |
 
-هر overload قدیمی TSDoc `@deprecated` دارد و یک‌بار با `deprecate()` هشدار
-می‌دهد؛ حذف در ۲.۰ (DEC-026).
+هر overload قدیمی در ۲.۰ حذف شد (DEC-026)؛ کدهای `ZEN-DEPR-NNN` در
+کاتالوگ `@zenith/errors` reserve می‌مانند و بازاستفاده نمی‌شوند.
 
 ---
 
@@ -271,9 +271,9 @@ export const DEFAULTS = defineDefaults({ ttl: 0, maxSize: 100 });
 
 | فعل/نام فعلی | قرارداد | کد | وضعیت |
 |---|---|---|---|
-| `schedule(fn, …)` | `scheduleEffect(fn, …)` | ZEN-DEPR-025 | alias منسوخ (#117) |
-| `installStatefulComponents()` | `Zen.use(ZenithStatefulPlugin)` | ZEN-DEPR-026 | alias منسوخ (#117) |
-| `Resource/FormStore/Auth/CrudEngine/ActionRegistry/SWController.destroy()` | `.dispose()` | ZEN-DEPR-019..024 | alias منسوخ (#116) |
+| `schedule(fn, …)` | `scheduleEffect(fn, …)` | ZEN-DEPR-025 | حذف‌شده در ۲.۰ |
+| `installStatefulComponents()` | `Zen.use(ZenithStatefulPlugin)` | ZEN-DEPR-026 | حذف‌شده در ۲.۰ |
+| `Resource/FormStore/Auth/CrudEngine/ActionRegistry/SWController.destroy()` | `.dispose()` | ZEN-DEPR-019..024 | حذف‌شده در ۲.۰ |
 
 ### ۶.۲ فعل‌های راه‌اندازی ناهمگون (migration هدف: `install`/`start`)
 
@@ -291,7 +291,8 @@ export const DEFAULTS = defineDefaults({ ttl: 0, maxSize: 100 });
 
 | نام فعلی | هدف | شماره |
 |---|---|---|
-| `clearActions`/`clearComponents`/`clearAuth`/`clearStores`/`clearResources`/`clearPermissionManagers`/`clearServerComponents`/`clearEventModifiers`/`clearCustomDirectives`/`clearScheduler`/`clearRegistry` | روی شیء/registry: `dispose()` یا `unregisterX` | #118 |
+| `clearActions`/`clearComponents`/`clearAuth`/`clearStores`/`clearResources`/`clearPermissionManagers`/`clearServerComponents`/`clearEventModifiers`/`clearCustomDirectives`/`clearScheduler` | روی شیء/registry: `dispose()` یا `unregisterX` | #118 |
+| `clearRegistry` (state) | حذف‌شده در ۲.۰؛ رجیستری داخلی فقط در `@zenith/state/internal` | Z-21 |
 | `cleanupRouter`/`cleanupDevtools`/`cleanupSWListeners` | `dispose()` | #118 |
 | `cleanupDeadSignals`/`cleanupRender`/`cleanupScope` (داخلی) | helperهای پاک‌سازی داخلی؛ نام می‌ماند (رفتاری) | — |
 | `cleanupRemovedSpecifiers` (codemod، داخلی) | helper پس‌پردازش متنِ حذف specifier؛ عمومی نیست — نام می‌ماند (رفتاری) | — |
@@ -314,8 +315,8 @@ export const DEFAULTS = defineDefaults({ ttl: 0, maxSize: 100 });
 | `alert` / `confirm` (notifications) | تصادم با Web API | `showAlert`/`showConfirm` | #118 |
 | `request` (http) | بسیار عمومی | `httpRequest` | #118 |
 | `login`/`logout`/`register` سراسری | namespace عمومی | فقط روی `auth` | #118 |
-| `clearCache` در `http` و `expressions` | دو مفهوم | `clearHttpCache`/`clearExpressionCache` | #118 |
-| `registerSignal` (state→number، devtools→void) | امضای متفاوت | یکی‌سازی شناسه | #118 |
+| `clearCache` در `http` و `expressions` | دو مفهوم | `clearHttpCache`/`clearExpressionCache` (نسخهٔ http در ۲.۰ حذف شد) | #118 |
+| `registerSignal` (state→number، devtools→void) | امضای متفاوت | یکی‌سازی شناسه (نسخهٔ state در ۲.۰ حذف شد؛ `registerPanelSignal` در devtools) | #118 |
 
 ---
 

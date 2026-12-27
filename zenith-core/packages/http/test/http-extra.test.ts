@@ -5,7 +5,6 @@ import {
   addResponseInterceptor,
   cancelAllRequests,
   cancelRequest,
-  clearCache,
   clearHttpCache,
   http,
   mockHttp,
@@ -187,7 +186,7 @@ describe('@zenith/http request helpers, interceptors and cache', () => {
     removeError();
   });
 
-  it('clears cache globally and by legacy __tag keys, and supports clearCache alias', async () => {
+  it('clears cache globally and by legacy __tag keys', async () => {
     let count = 0;
     const cleanupMock = mockHttp(async () => {
       count += 1;
@@ -215,9 +214,6 @@ describe('@zenith/http request helpers, interceptors and cache', () => {
         cache: { enabled: true, key: '__tag:legacy', ttl: 60000 },
       });
       expect(afterClear.data).toEqual({ count: 3 });
-
-      clearCache(['legacy']);
-      clearCache();
     } finally {
       cleanupMock();
     }

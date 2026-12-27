@@ -9,9 +9,6 @@ import { reducedMotionMatches as prefersReducedMotion } from '@zenith/a11y';
 // @public (undocumented)
 export function animate(el: HTMLElement, options: AnimateCallOptions): Promise<void>;
 
-// @public @deprecated (undocumented)
-export function animate(el: HTMLElement, keyframes: Keyframe[], duration?: number, easing?: string, delay?: number, fill?: FillMode, onFinish?: () => void): Promise<void>;
-
 // @public (undocumented)
 export const ANIMATE_PRESETS: Record<string, Keyframe[]>;
 
@@ -46,28 +43,8 @@ export interface AnimateDirectionOptions {
 // @public (undocumented)
 export function animateEnter(el: HTMLElement, options?: AnimateDirectionOptions): TransitionRun;
 
-// @public @deprecated (undocumented)
-export function animateEnter(el: HTMLElement, name: string, duration?: number, easing?: string, onFinish?: () => void): TransitionRun;
-
-// @public (undocumented)
-export function animateGroup(elements: HTMLElement[], options: AnimateGroupOptions): Promise<void>;
-
-// @public @deprecated (undocumented)
-export function animateGroup(elements: HTMLElement[], direction: TransitionDirection, name: string, duration?: number, staggerDelay?: number): Promise<void>;
-
-// @public @deprecated (undocumented)
-export interface AnimateGroupOptions {
-    direction: TransitionDirection;
-    duration?: number;
-    name: string;
-    staggerDelay?: number;
-}
-
 // @public (undocumented)
 export function animateLeave(el: HTMLElement, options?: AnimateDirectionOptions): TransitionRun;
-
-// @public @deprecated (undocumented)
-export function animateLeave(el: HTMLElement, name: string, duration?: number, easing?: string, onFinish?: () => void): TransitionRun;
 
 // @public (undocumented)
 export function cancelTransition(el: HTMLElement): void;
@@ -83,26 +60,7 @@ export const DEFAULTS: Readonly<{
 }>;
 
 // @public (undocumented)
-export function enterTransition(el: HTMLElement, options: LegacyDirectionOptions): () => void;
-
-// @public @deprecated (undocumented)
-export function enterTransition(el: HTMLElement, name: string, duration?: number, onComplete?: () => void): () => void;
-
-// @public (undocumented)
 export function isTransitioning(el: HTMLElement): boolean;
-
-// @public @deprecated (undocumented)
-export function leaveTransition(el: HTMLElement, options: LegacyDirectionOptions): () => void;
-
-// @public @deprecated (undocumented)
-export function leaveTransition(el: HTMLElement, name: string, duration?: number, onComplete?: () => void): () => void;
-
-// @public @deprecated (undocumented)
-export interface LegacyDirectionOptions {
-    duration?: number;
-    name: string;
-    onComplete?: () => void;
-}
 
 // @public
 export function parseAnimateAttr(value: string): ParsedAnimateAttr;

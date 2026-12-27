@@ -62,8 +62,6 @@ export class Resource<T = unknown> implements Disposable_2 {
     get data(): T | null;
     delete(id: string | number): Promise<CrudResult<T>>;
     deleteOptimistic(id: string | number): Promise<CrudResult<T>>;
-    // @deprecated (undocumented)
-    destroy(): void;
     dispose(): void;
     enqueueMutation(op: () => Promise<CrudResult<unknown>>, rollback?: () => void): void;
     get error(): string | null;

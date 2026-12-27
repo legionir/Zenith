@@ -11,8 +11,6 @@ export {
   type VirtualListState,
 } from './controller';
 
-/** @public @deprecated Use `createVirtualList` (ZEN-DEPR-001, removal in 2.0). */
-export { processVirtualList } from './virtual-list';
 /** @public */
 export {
   virtualListConfigToOptions,

@@ -246,7 +246,7 @@ export interface RenderOptions {
     timeout?: number;
 }
 
-// @public
+// @public (undocumented)
 export function renderServerComponent(name: string, props?: Record<string, unknown>): Promise<string>;
 
 // @public (undocumented)

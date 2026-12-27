@@ -11,8 +11,6 @@ import { Resource } from '@zenith/resource';
 // @public
 export class CrudEngine implements Disposable_2 {
     constructor(config: CrudEngineConfig, host: HTMLElement);
-    // @deprecated (undocumented)
-    destroy(): void;
     dispose(): void;
     fetchWithRetry(force?: boolean): Promise<boolean>;
     // (undocumented)

@@ -10,7 +10,6 @@
 |----------|------------|-------------|
 | `createVirtualList` | `function` | `@public` |
 | `DEFAULTS` | `const` | `@public` |
-| `processVirtualList` | `function` | `@deprecated` |
 | `ScrollAlignment` | `type` | `@public` |
 | `ScrollInfo` | `type` | `@public` |
 | `VirtualItem` | `type` | `@public` |

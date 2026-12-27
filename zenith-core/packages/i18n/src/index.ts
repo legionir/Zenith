@@ -1,35 +1,13 @@
 // @zenith/i18n — Persian/RTL helpers (Phase 5) + v1.0.1 enhancements.
 //
-// #146 — توابع تقویم جلالی به @zenith/jalali (L0، SPEC §۲.۶) منتقل شدند.
-// این فایل alias سازگاری نگه می‌دارد:
-//   • رفتار legacy حفظ شده: رشته با ارقام فارسی، ورودی نامعتبر ⇒ ''/null،
-//     تاریخ‌های ۶۲۲..۹۹۹ میلادی همان مسیر legacy (warn و '')؛
-//   • از سال جلالی ≥۱۰۰۰ (بازهٔ پشتیبانی‌شدهٔ SPEC) به الگوریتم Borkowski
-//     (jalali) واگذار می‌شود — دقیق‌تر و Intl-_verified؛
-//   • هر alias یک‌بار ZEN-DEPR-006..015 هشدار می‌دهد (DEC-019/#58؛ حذف در 2.0).
+// #146 — Jalali calendar helpers live in @zenith/jalali; the legacy i18n aliases were removed in 2.0.
 
 import { detectFromSources } from './core';
 import { resolveI18nOptions as resolveI18nOptionsForDetect } from './options';
 import type { I18nOptions as I18nOptionsDetect } from './types';
 
 /** @public */
-export {
-  toPersianNums,
-  toArabicNums,
-  toJalali,
-  jalaliNow,
-  formatNumber,
-  formatPrice,
-  isRTL,
-  parseJalaliParts,
-  fromJalali,
-  compareJalali,
-  addDaysJalali,
-  isJalaliLeap,
-  jalaliMonthDays,
-  formatJalali,
-  jalaliMonthName,
-} from './jalali-compat';
+export { toPersianNums, toArabicNums, formatNumber, formatPrice, isRTL } from './jalali-compat';
 /** @public */
 export {
   RTL_LOCALES,

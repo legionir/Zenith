@@ -2,7 +2,7 @@ import { signal, effect, type Signal, type ReadonlySignal } from '@zenith/state'
 import { getResource, type Resource } from '@zenith/resource';
 import { Zen } from '@zenith/runtime';
 import type { ActionFn } from '@zenith/actions';
-import { deprecate, developerError, ErrorCode } from '@zenith/errors';
+import { developerError, ErrorCode } from '@zenith/errors';
 import { logger } from '@zenith/logger';
 import type { Disposable } from '@zenith/shared';
 import type { CrudEngineConfig } from './types';
@@ -230,15 +230,6 @@ export class CrudEngine implements Disposable {
 
   getRetryCount(): number {
     return this._retryCount;
-  }
-
-  /**
-   * @deprecated #116 — نام قدیمی چرخهٔ عمر؛ از `dispose()` استفاده کن
-   * (ZEN-DEPR-021؛ حذف در ۲.۰ — DEC-026).
-   */
-  destroy(): void {
-    deprecate('ZEN-DEPR-021', 'engine.destroy()', 'engine.dispose()');
-    this.dispose();
   }
 
   private buildState(): Record<string, unknown> {

@@ -73,8 +73,6 @@ export interface ZenithDiagnosticData {
 export const DEPRECATED_IDENTIFIER_RENAMES: Readonly<
   Record<string, { code: string; replacement: string }>
 > = {
-  processVirtualList: { code: 'ZEN-DEPR-001', replacement: 'createVirtualList' },
-  clearCache: { code: 'ZEN-DEPR-005', replacement: 'clearHttpCache' },
   registerCache: { code: 'ZEN-DEPR-042', replacement: 'registerDevtoolsCache' },
   registerStore: { code: 'ZEN-DEPR-043', replacement: 'registerDevtoolsStore' },
   registerSignal: { code: 'ZEN-DEPR-044', replacement: 'registerPanelSignal' },

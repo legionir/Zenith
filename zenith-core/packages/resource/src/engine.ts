@@ -1,5 +1,5 @@
 import { signal, type Signal } from '@zenith/state';
-import { deprecate, resourceDestroyedError } from '@zenith/errors';
+import { resourceDestroyedError } from '@zenith/errors';
 import { logger } from '@zenith/logger';
 import type { Disposable } from '@zenith/shared';
 import { createCache, type Cache } from '@zenith/cache';
@@ -192,7 +192,7 @@ export class Resource<T = unknown> implements Disposable {
 
   /**
    * BUG-RES-04 (v1.3.0): Register a DOM element that depends on this Resource.
-   * When destroy() is called, all registered DOM cleanup functions are invoked
+   * When dispose() is called, all registered DOM cleanup functions are invoked
    * to remove element references, preventing memory leaks.
    *
    * Usage from @zenith/resource/directive:
@@ -213,15 +213,6 @@ export class Resource<T = unknown> implements Disposable {
   }
 
   /**
-   * @deprecated #116 — نام قدیمی چرخهٔ عمر؛ از `dispose()` استفاده کن
-   * (ZEN-DEPR-023؛ حذف در ۲.۰ — DEC-026). `reset()` دوباره قابل-dispose می‌کند.
-   */
-  destroy(): void {
-    deprecate('ZEN-DEPR-023', 'resource.destroy()', 'resource.dispose()');
-    this.dispose();
-  }
-
-  /**
    * Start background refresh on interval.
    * بعد از staleTime، داده در پس‌زمینه refresh می‌شود.
    */
@@ -234,7 +225,7 @@ export class Resource<T = unknown> implements Disposable {
     const interval = intervalMs || this._config.staleTime;
     this._refreshTimer = setInterval(() => {
       // FIX (v1.2.3): re-check destroyed داخل callback — ممکن است بین start و
-      // tick، destroy() صدا زده شده باشد.
+      // tick، dispose() صدا زده شده باشد.
       if (this._destroyed) return;
       if (this._signal.get().data) {
         // SWR: return stale data immediately, revalidate in background

@@ -10,16 +10,10 @@ import { Signal } from '@zenith/state';
 export function clearFetchCache(): void;
 
 // @public (undocumented)
-export function createInfiniteQuery<TPage = unknown, TPageParam = number>(options: InfiniteQueryOptions<TPage, TPageParam>): InfiniteQueryController<TPage>;
-
-// @public @deprecated (undocumented)
-export function createInfiniteQuery<TPage = unknown, TPageParam = number>(key: string, fn: (pageParam: TPageParam) => Promise<TPage>, options: LegacyInfiniteQueryRest<TPage, TPageParam>): InfiniteQueryController<TPage>;
+export function createInfiniteQuery<TPage = unknown, TPageParam = number>(resolved: InfiniteQueryOptions<TPage, TPageParam>): InfiniteQueryController<TPage>;
 
 // @public (undocumented)
-export function createMutation<TData = unknown, TVariables = void, TError = Error>(options: MutationOptions<TData, TVariables, TError>): MutationController<TData, TVariables, TError>;
-
-// @public @deprecated (undocumented)
-export function createMutation<TData = unknown, TVariables = void, TError = Error>(fn: (variables: TVariables) => Promise<TData>, options?: LegacyMutationCallbacks<TData, TVariables, TError>): MutationController<TData, TVariables, TError>;
+export function createMutation<TData = unknown, TVariables = void, TError = Error>(resolved: MutationOptions<TData, TVariables, TError>): MutationController<TData, TVariables, TError>;
 
 // @public
 export const DEFAULTS: Readonly<{
@@ -90,12 +84,6 @@ export function invalidate(tags?: string | string[]): void;
 
 // @public (undocumented)
 export function invalidateFetchCache(tags?: string | string[]): void;
-
-// @public (undocumented)
-export type LegacyInfiniteQueryRest<TPage = unknown, TPageParam = number> = Omit<InfiniteQueryOptions<TPage, TPageParam>, 'key' | 'fn'>;
-
-// @public (undocumented)
-export type LegacyMutationCallbacks<TData = unknown, TVariables = void, TError = Error> = Omit<MutationOptions<TData, TVariables, TError>, 'fn'>;
 
 // @public (undocumented)
 export interface MutationController<TData = unknown, TVariables = void, TError = Error> {

@@ -66,37 +66,3 @@ export interface TransitionController {
   /** لغو تمام transitionهای فعال و غیرقابل‌استفاده کردن کنترلر. */
   dispose(): void;
 }
-
-// ── Single implementation path (#47) ──
-//
-// موتور مبنا `createTransition` (کلاس‌محور) است. `enterTransition` /
-// `leaveTransition` / `animateGroup` فقط wrapper روی همان موتورند و در dev
-// یک‌بار هشدار deprecation با کد ZEN-DEPR-002/003/004 می‌دهند.
-// موتور موازی WAAPI در این فایل حذف شده است؛ برای انیمیشن مبتنی بر
-// Web Animations API از `zenAnimate`/`processAnimate` (animate.ts) و
-// دایرکتیو `zen-animate` استفاده کنید — آن‌ها قابلیت جدا (keyframes جاوااسکریپتی)
-// هستند، نه پیاده‌سازی موازی transition کلاس‌محور.
-
-/**
- * @deprecated از createTransition استفاده کنید (ZEN-DEPR-002، #47).
- *
- * وارد کردن یک عنصر با transition (enter). صرفاً wrapper روی موتور کلاس‌محور
- * `createTransition` است: کلاس‌های `name` + `zen-enter-from/active` همزمان،
- * swap به `zen-enter-to` در دو rAF، پایان با transitionend/animationend
- * (هدف‌چک‌شده) یا تایمر fallback، و پاک‌سازی کامل در cancel.
- *
- * @param el عنصری که به DOM اضافه شده.
- * @param name نام transition (مثل 'fade').
- * @param duration مدت زمان fallback به میلی‌ثانیه (پیش‌فرض: 300).
- * @param onComplete callback بعد از پایان transition (پایان موفق).
- * @returns تابع cancel.
- * @public
- */
-export interface LegacyDirectionOptions {
-  /** نام transition (مثل 'fade'). */
-  name: string;
-  /** مدت زمان fallback به میلی‌ثانیه. @default 300 */
-  duration?: number;
-  /** callback بعد از پایان موفق transition. */
-  onComplete?: () => void;
-}

@@ -1,23 +1,25 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { clearScheduler, flushSync, Priority } from '@zenith/scheduler';
 import {
-  clearRegistry,
   createRoot,
   effect,
-  getAllSignals,
   getCurrentPriority,
-  getSignalInfo,
   getSignalObserver,
-  getStateTimeline,
-  nameSignal,
   onEffectError,
-  onStateChange,
-  registerSignal,
   setCurrentPriority,
   setSignalObserver,
   signal,
   type SignalObserver,
 } from '../src';
+import {
+  clearRegistry,
+  getAllSignals,
+  getSignalInfo,
+  getStateTimeline,
+  nameSignal,
+  onStateChange,
+  registerSignal,
+} from './legacy-registry';
 import { setEffectContextStore, type EffectContext } from '@zenith/state/internal';
 
 const cleanups: Array<() => void> = [];

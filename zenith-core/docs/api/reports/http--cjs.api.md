@@ -45,9 +45,6 @@ export function cancelAllRequests(): void;
 // @public (undocumented)
 export function cancelRequest(key: string): void;
 
-// @public @deprecated (undocumented)
-export function clearCache(tags?: string[]): void;
-
 // @public (undocumented)
 export function clearHttpCache(tags?: string[]): void;
 

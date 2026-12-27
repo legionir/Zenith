@@ -59,9 +59,8 @@ it('validates canonical context options while retaining explicit undefined legac
   expect(events).toEqual([false, true]);
   expect(messages.some((message) => message.includes('ZEN-DEPR-065'))).toBe(true);
 });
-it('keeps the legacy negative-timeout no-op but validates canonical nonnegative timeouts', () => {
+it('treats zero timeout as a no-op and validates canonical nonnegative timeouts', () => {
   const original = Promise.resolve('value');
-  expect(withTimeout(original, -1)).toBe(original);
   expect(withTimeout(original, { ms: 0 })).toBe(original);
   expect(() => withTimeout(original, { ms: -1 })).toThrow();
 });
@@ -81,7 +80,7 @@ it('retains tracking identity and real context callbacks rather than wrapping th
   const plain = Promise.resolve(3);
   expect(trackPromise(plain, {})).toBe(plain);
 });
-it('validates canonical tracking capabilities and timer messages without changing legacy bridges', () => {
+it('validates canonical tracking capabilities and timer messages', () => {
   const original = Promise.resolve(1);
   // @ts-expect-error Context capabilities must be callable.
   expect(() => trackPromise(original, { suspense: { startLoading: true } })).toThrow();

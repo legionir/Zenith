@@ -49,9 +49,6 @@ export function batch(fn: () => void): void;
 
 export { clearErrorHistory }
 
-// @public @deprecated (undocumented)
-export function clearRegistry(): void;
-
 // @public
 export class Computed<T> implements ReadonlySignal<T> {
     constructor(computation: () => T, options?: {
@@ -118,9 +115,6 @@ export { ErrorHandler }
 
 export { ErrorSeverity }
 
-// @public @deprecated (undocumented)
-export function getAllSignals(): SignalInfo[];
-
 // @public
 export function getCurrentPriority(): Priority;
 
@@ -129,14 +123,8 @@ export { getErrorHistory }
 // @public
 export function getOwner(): Owner | null;
 
-// @public @deprecated (undocumented)
-export function getSignalInfo(id: number): SignalInfo | undefined;
-
 // @public (undocumented)
 export function getSignalObserver(): SignalObserver | null;
-
-// @public @deprecated (undocumented)
-export function getStateTimeline(limit?: number): StateChange[];
 
 // @public
 export type InspectedSignal = Pick<Signal<unknown>, 'get' | 'peek' | 'subscriberCount' | 'removeSubscriber' | 'dispose'>;
@@ -152,9 +140,6 @@ export function isWritable(value: unknown): value is WritableCapability;
 // @public (undocumented)
 export type MaybeSignal<T> = T | Readable<T>;
 
-// @public @deprecated (undocumented)
-export function nameSignal(sig: InspectedSignal, name: string): void;
-
 // @public
 export function onCleanup(fn: () => void): () => void;
 
@@ -162,9 +147,6 @@ export function onCleanup(fn: () => void): () => void;
 export function onEffectError(handler: ((err: unknown, effect: EffectSubscriber) => void) | null): () => void;
 
 export { onError }
-
-// @public @deprecated (undocumented)
-export function onStateChange(callback: (change: StateChange) => void): () => void;
 
 // @public
 export interface Owner {
@@ -190,12 +172,6 @@ export interface Readable<T = unknown> {
 
 // @public
 export type ReadonlySignal<T> = Pick<Signal<T>, 'get' | 'peek' | 'subscriberCount' | 'removeSubscriber' | 'dispose'>;
-
-// @public @deprecated (undocumented)
-export function recordStateChange(sig: InspectedSignal, oldValue: unknown, newValue: unknown): void;
-
-// @public @deprecated (undocumented)
-export function registerSignal(sig: InspectedSignal, name?: string): number;
 
 // @public
 export function setCurrentPriority(priority: Priority | string): Priority;
@@ -232,16 +208,6 @@ export function signal<T>(initialValue: T, options?: {
     readonly?: boolean;
 }): Signal<T>;
 
-// @public @deprecated
-export interface SignalInfo {
-    createdAt: number;
-    id: number;
-    name?: string;
-    signalRef: WeakRef<InspectedSignal>;
-    subscriberCount: number;
-    value: unknown;
-}
-
 // @public (undocumented)
 export interface SignalObserver {
     // (undocumented)
@@ -252,16 +218,6 @@ export interface SignalObserver {
     onDispose?<T>(sig: Signal<T>): void;
     // (undocumented)
     onName?<T>(sig: ReadonlySignal<T>, name: string): void;
-}
-
-// @public @deprecated
-export interface StateChange {
-    newValue: unknown;
-    oldValue: unknown;
-    signalId: number;
-    signalName?: string;
-    stack?: string;
-    timestamp: number;
 }
 
 // @public (undocumented)

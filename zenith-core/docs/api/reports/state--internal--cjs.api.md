@@ -7,6 +7,9 @@
 import { Priority } from '@zenith/scheduler';
 import { resetErrorHubForTesting } from '@zenith/errors/internal';
 
+// @internal (undocumented)
+export function _clearRegistryInternal(): void;
+
 // @internal
 export interface EffectContext {
     // (undocumented)
@@ -24,11 +27,26 @@ export interface EffectContext {
 // @public
 export type EffectSubscriber = () => void;
 
+// @internal (undocumented)
+export function _getAllSignalsInternal(): SignalInfo[];
+
 // @internal
 export function getEffectPriority(effectFn: EffectSubscriber): Priority;
 
+// @internal (undocumented)
+export function _getSignalInfoInternal(id: number): SignalInfo | undefined;
+
+// @internal (undocumented)
+export function _getStateTimelineInternal(limit?: number): StateChange[];
+
 // @internal
 export function isGlobalObservationEnabled(): boolean;
+
+// @internal (undocumented)
+export function _nameSignalInternal(sig: InspectedSignal, name: string): void;
+
+// @internal (undocumented)
+export function _onStateChangeInternal(callback: (change: StateChange) => void): () => void;
 
 // @public
 export interface Owner {
@@ -45,6 +63,12 @@ export interface Owner {
 }
 
 // @internal
+export function _recordStateChangeInternal(sig: InspectedSignal, oldValue: unknown, newValue: unknown): void;
+
+// @internal
+export function _registerSignalInternal(sig: InspectedSignal, name?: string): number;
+
+// @internal
 export function registerStateInstance(token?: object): number;
 
 export { resetErrorHubForTesting }
@@ -54,6 +78,26 @@ export function resetStateInstanceTrackingForTesting(): void;
 
 // @internal
 export function setEffectContextStore(provider: (() => EffectContext | null) | null): void;
+
+// @public
+export interface SignalInfo {
+    createdAt: number;
+    id: number;
+    name?: string;
+    signalRef: WeakRef<InspectedSignal>;
+    subscriberCount: number;
+    value: unknown;
+}
+
+// @public
+export interface StateChange {
+    newValue: unknown;
+    oldValue: unknown;
+    signalId: number;
+    signalName?: string;
+    stack?: string;
+    timestamp: number;
+}
 
 // (No @packageDocumentation comment for this package)
 
