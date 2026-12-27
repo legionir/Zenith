@@ -15,7 +15,6 @@ import {
 // check-run نشان می‌دهد) باشد، نه «کلید job» در YAML. فرستادن کلید job یعنی
 // GitHub هیچ‌وقت آن status check را سبز نمی‌بیند و همهٔ PRها برای همیشه قفل می‌شوند.
 describe('branch protection automation (#80)', () => {
-  const root = process.cwd();
   const jobs = readWorkflowJobs();
   const contexts = requiredCheckNames(jobs);
 

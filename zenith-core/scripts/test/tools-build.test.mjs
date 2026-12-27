@@ -116,7 +116,9 @@ describe('explicit tools build/package (#51/#97)', () => {
     expect(pkg.workspaces).toContain('tools/*');
     expect(pkg.scripts.build).toContain('build:tools');
     expect(readFileSync('vitest.config.ts', 'utf8')).toContain('tools/*/test/**/*.test.ts');
-    expect(readFileSync('../.github/workflows/zenith-core.yml', 'utf8')).toContain('npm run package:tools');
+    expect(readFileSync('../.github/workflows/zenith-core.yml', 'utf8')).toContain(
+      'npm run package:tools',
+    );
   });
   it('keeps engines.vscode at or above the @types/vscode range (vsce packaging gate, #97)', () => {
     const pkg = JSON.parse(

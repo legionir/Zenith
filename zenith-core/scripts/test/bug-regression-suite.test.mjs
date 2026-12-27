@@ -78,5 +78,4 @@ describe('BUG/IMP/SEC regression suite (#31)', () => {
     expect(store.state.count).toBe(1);
     expect(store.state.items).toEqual(['a']);
   });
-
 });
