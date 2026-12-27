@@ -1,6 +1,10 @@
 {
   "name": "zenith-ui-kit",
   "version": "0.1.0",
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": ">=22"
+  },
   "private": true,
   "license": "MIT",
   "description": "Zenith UI Kit workspace — shared framework-agnostic core and per-framework kits (Angular, React, Vue) plus tools.",
@@ -9,6 +13,9 @@
     "angular",
     "react"
   ],
+  "overrides": {
+    "vite": "7.3.8"
+  },
   "scripts": {
     "start": "npm run start --workspace=@zenith/ui-angular",
     "build": "npm run build --workspace=@zenith/ui-angular",
