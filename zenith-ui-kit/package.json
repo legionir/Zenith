@@ -12,6 +12,7 @@
     "shared",
     "angular",
     "react",
+    "vue",
     "tools/cli",
     "tools/figma-plugin",
     "tools/optimizer",
@@ -33,7 +34,10 @@
     "typecheck:react": "npm run typecheck --workspace=@zenith/ui-react",
     "build:tools": "npm run build --workspace=@zenith/ui-cli && npm run build --workspace=@zenith/figma-plugin && npm run build --workspace=@zenith/ui-optimizer && npm run build --workspace=@zenith/storybook-preset",
     "typecheck:tools": "npm run typecheck --workspace=@zenith/ui-cli && npm run typecheck --workspace=@zenith/figma-plugin && npm run typecheck --workspace=@zenith/ui-optimizer && npm run typecheck --workspace=@zenith/storybook-preset",
-    "test:tools": "npm run test --workspace=@zenith/ui-cli && npm run test --workspace=@zenith/figma-plugin && npm run test --workspace=@zenith/ui-optimizer && npm run test --workspace=@zenith/storybook-preset"
+    "test:tools": "npm run test --workspace=@zenith/ui-cli && npm run test --workspace=@zenith/figma-plugin && npm run test --workspace=@zenith/ui-optimizer && npm run test --workspace=@zenith/storybook-preset",
+    "test:vue": "npm run test --workspace=@zenith/ui-vue",
+    "typecheck:vue": "npm run typecheck --workspace=@zenith/ui-vue",
+    "build:vue": "npm run build --workspace=@zenith/ui-vue"
   },
   "devDependencies": {}
 }

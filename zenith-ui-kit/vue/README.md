@@ -2,7 +2,7 @@
 
 آداپتر **Vue 3** و composableهای Zenith روی هستهٔ مشترک [`@zenith/ui-elements`](../shared/README.md).
 
-- `@zenith/ui-vue`: `0.1.0`
+- `@zenith/ui-vue`: `0.1.0` — **آزمایشی و خصوصی (`private: true`)، بدون انتشار تا تصمیم جداگانه (D-05/D-07)**
 - `peerDependencies`: `@zenith/ui-elements@0.1.0`، پکیج‌های `zenith-core@^2.0.0-rc.1` و `vue@^3.0.0`
 
 ```ts
