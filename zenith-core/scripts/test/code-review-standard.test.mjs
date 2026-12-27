@@ -36,7 +36,7 @@ describe('Code review standard & process (DEC-042)', () => {
 
   it('is linked from CONTRIBUTING.md and the PR template, and the DEC exists', () => {
     expect(readFileSync(join(root, 'CONTRIBUTING.md'), 'utf8')).toContain('docs/CODE-REVIEW.md');
-    expect(readFileSync(join(root, '.github', 'PULL_REQUEST_TEMPLATE.md'), 'utf8')).toContain(
+    expect(readFileSync(join(root, '..', '.github', 'PULL_REQUEST_TEMPLATE.md'), 'utf8')).toContain(
       'docs/CODE-REVIEW.md',
     );
     const dec = join(root, 'docs', 'decisions', 'DEC-042-code-review-standard.md');

@@ -70,7 +70,7 @@ describe('RFC #175 — eight open design decisions are closed with ADRs', () => 
     expect(trigger).toContain("tags: ['v*']");
     expect(trigger).toContain('pull_request:');
     expect(trigger).toContain('workflow_dispatch:');
-    const ciDocs = readFileSync(join(ROOT, '.github/CI.md'), 'utf8');
+    const ciDocs = readFileSync(join(ROOT, '..', '.github/CI.md'), 'utf8');
     expect(ciDocs).toContain('| Push to `main`');
     expect(ciDocs).not.toContain('| Push to any branch');
   });

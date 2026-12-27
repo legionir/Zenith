@@ -177,7 +177,7 @@ describe('explicit tools build/package (#51/#97)', () => {
         else scanFile(rel);
       }
     }
-    for (const dir of ['scripts', 'tools', '.github', 'docs']) walk(dir);
+    for (const dir of ['scripts', 'tools', 'docs']) walk(dir);
     for (const file of [
       'package.json',
       'tsconfig.json',

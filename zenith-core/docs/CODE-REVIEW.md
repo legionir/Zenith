@@ -10,8 +10,8 @@
 > [`docs/ARCHITECTURE-LAYERS.md`](./ARCHITECTURE-LAYERS.md)،
 > [`GOVERNANCE.md`](../GOVERNANCE.md)،
 > [`docs/decisions/DEC-042-code-review-standard.md`](./decisions/DEC-042-code-review-standard.md)،
-> [`.github/CODEOWNERS`](../.github/CODEOWNERS)،
-> [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md).
+> [`.github/CODEOWNERS`](../../.github/CODEOWNERS)،
+> [`.github/PULL_REQUEST_TEMPLATE.md`](../../.github/PULL_REQUEST_TEMPLATE.md).
 
 ---
 

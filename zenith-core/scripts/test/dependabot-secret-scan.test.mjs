@@ -7,13 +7,20 @@ const ROOT = process.cwd();
 
 describe('Dependabot, npm audit (prod+dev), and secret scanning (#65)', () => {
   it('configures weekly grouped Dependabot updates for npm and github-actions', () => {
-    const p = join(ROOT, '.github/dependabot.yml');
+    const p = join(ROOT, '..', '.github/dependabot.yml');
     expect(existsSync(p)).toBe(true);
     const raw = readFileSync(p, 'utf8');
     expect(raw).toContain('package-ecosystem: "npm"');
     expect(raw).toContain('package-ecosystem: "github-actions"');
     expect(raw).toContain('interval: "weekly"');
     expect(raw).toContain('groups:');
+    for (const dir of ['/zenith-core', '/zenith-ui-kit', '/zenith-demo']) {
+      expect(raw).toContain(`directory: "${dir}"`);
+    }
+    for (const prefix of ['core-', 'ui-kit-', 'demo-']) {
+      expect(raw).toContain(`${prefix}production-dependencies:`);
+      expect(raw).toContain(`${prefix}development-dependencies:`);
+    }
   });
 
   it('configures CI workflow with prod+dev npm audit and gitleaks secret-scan job', () => {

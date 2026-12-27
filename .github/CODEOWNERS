@@ -1,0 +1,25 @@
+# Zenith Framework CODEOWNERS (#80, #107)
+# Default owner for everything in the repository.
+* @legionir
+
+# D-11: @zenith-framework/* teams do not resolve on the personal `legionir`
+# account, and an unresolved owner makes a CODEOWNERS line ineffective. Only
+# @legionir is listed today. When the repository moves to an organization,
+# restore the intended teams here (@zenith-framework/core-maintainers for
+# docs/review paths and @zenith-framework/security-reviewers for security
+# paths and workflows).
+/zenith-core/docs/CODE-REVIEW.md @legionir
+/zenith-core/docs/decisions/ @legionir
+
+# Security-critical packages and workflows (future: @zenith-framework/security-reviewers)
+/zenith-core/SECURITY.md @legionir
+/zenith-core/docs/security/ @legionir
+/zenith-core/packages/security/ @legionir
+/zenith-core/packages/auth/ @legionir
+/zenith-core/packages/permission/ @legionir
+/zenith-core/packages/expressions/ @legionir
+/zenith-core/packages/ssr/ @legionir
+/.github/workflows/ @legionir
+/zenith-core/scripts/release.mjs @legionir
+
+/zenith-core/tools/ @legionir

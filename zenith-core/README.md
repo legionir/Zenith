@@ -185,7 +185,7 @@ npm run size          # size-limit budgets
 npm run deps          # dependency-cruiser gate
 ```
 
-CI کامل (۱۱ job موازی: lint/format/typecheck/unit+coverage/audit/deps/build×Node22/24/publint/size/e2e) در [.github/CI.md](.github/CI.md) مستند است؛ تصمیم‌ها در [docs/decisions/](docs/decisions/).
+CI کامل (۱۱ job موازی: lint/format/typecheck/unit+coverage/audit/deps/build×Node22/24/publint/size/e2e) در [.github/CI.md](../.github/CI.md) مستند است؛ تصمیم‌ها در [docs/decisions/](docs/decisions/).
 
 ## 🌐 سازگاری مرورگرها و Node.js (`browserslist` — `#32`)
 

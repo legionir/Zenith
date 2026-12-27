@@ -128,7 +128,7 @@ describe('new-package scaffold (#172, SPEC §6)', () => {
     scaffoldPackage({ name: 'check-pkg', layer: 'L2', rootDir });
 
     const readme = readFileSync(join(rootDir, 'packages', 'check-pkg', 'README.md'), 'utf8');
-    const templatePath = join(ROOT, '.github', 'ISSUE_TEMPLATE', 'new-package.md');
+    const templatePath = join(ROOT, '..', '.github', 'ISSUE_TEMPLATE', 'new-package.md');
     expect(existsSync(templatePath)).toBe(true);
     const issueTemplate = readFileSync(templatePath, 'utf8');
 

@@ -24,12 +24,17 @@ describe('Project governance, community health files & CODEOWNERS (#80, #107)', 
     expect(maintainers).toContain('@legionir');
     expect(maintainers).toContain('@zenith-framework/core-maintainers');
 
-    const codeownersPath = join(root, '.github/CODEOWNERS');
+    const codeownersPath = join(root, '..', '.github/CODEOWNERS');
     expect(existsSync(codeownersPath)).toBe(true);
     const codeowners = readFileSync(codeownersPath, 'utf8');
-    expect(codeowners).toContain('* @legionir @zenith-framework/core-maintainers');
-    expect(codeowners).toContain('/packages/security/');
-    expect(codeowners).toContain('/packages/auth/');
-    expect(codeowners).toContain('/packages/expressions/');
+    expect(codeowners).toContain('* @legionir');
+    expect(codeowners).toContain('/zenith-core/packages/security/');
+    expect(codeowners).toContain('/zenith-core/packages/auth/');
+    expect(codeowners).toContain('/zenith-core/packages/expressions/');
+    const activeOwners = codeowners
+      .split('\n')
+      .filter((line) => !line.trimStart().startsWith('#'))
+      .join('\n');
+    expect(activeOwners).not.toContain('@zenith-framework/');
   });
 });
