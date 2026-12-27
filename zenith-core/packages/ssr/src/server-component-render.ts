@@ -53,6 +53,14 @@ export function makeCloseMarker(name: string): string {
  
  * @public
  */
+function escapeCommentText(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/--/g, '- -');
+}
+
 export async function renderServerComponent(
   name: string,
   props: Record<string, unknown> = {},
@@ -62,7 +70,8 @@ export async function renderServerComponent(
 
   const comp = getServerComponent(name);
   if (!comp) {
-    return `${open}<!-- ERROR: server component "${name}" not registered -->${close}`;
+    const safeName = escapeCommentText(name);
+    return `${open}<!-- ERROR: server component "${safeName}" not registered -->${close}`;
   }
 
   let html: string;
@@ -70,8 +79,7 @@ export async function renderServerComponent(
     html = await comp.render(props);
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    // escape موقت برای جلوگیری از injection در HTML (simplified).
-    const safeMsg = msg.replace(/-->/g, '--&gt;').replace(/</g, '&lt;');
+    const safeMsg = escapeCommentText(msg);
     return `${open}<!-- server-component-error: ${safeMsg} -->${close}`;
   }
 
