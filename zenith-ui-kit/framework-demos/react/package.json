@@ -1,0 +1,9 @@
+{
+  "name": "zenith-demo-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../scripts/build.mjs react",
+    "serve": "node ../scripts/serve.mjs --only react"
+  }
+}

@@ -19,5 +19,9 @@
     "demos:serve": "npm run demos:serve --workspace=@zenith/ui-angular",
     "test:react": "npm run test --workspace=@zenith/ui-react",
     "typecheck:react": "npm run typecheck --workspace=@zenith/ui-react"
+  },
+  "devDependencies": {
+    "lit": "^3.3.3",
+    "vue": "^3.5.48"
   }
 }

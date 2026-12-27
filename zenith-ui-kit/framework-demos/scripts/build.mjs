@@ -1,0 +1,120 @@
+// Builds the esbuild-based framework demos (React, Vue, Lit, Web Components).
+// Angular is built by the Angular CLI in its own workspace (see angular/package.json).
+//
+// Usage: node scripts/build.mjs [name...]
+import { existsSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const demosRoot = resolve(here, '..');
+const uiKitRoot = resolve(demosRoot, '..');
+const frameworkDemosRoot = demosRoot;
+const corePackages = resolve(uiKitRoot, '..', 'zenith-core', 'packages');
+const nodeModules = resolve(uiKitRoot, 'node_modules');
+
+const WORKSPACE_IMPORTS = {
+  '@zenith/mock': 'mock/dist/index.js',
+  '@zenith/state': 'state/dist/index.js',
+  '@zenith/scheduler': 'scheduler/dist/index.js',
+  '@zenith/errors': 'errors/dist/index.js',
+  '@zenith/security': 'security/dist/index.js',
+  '@zenith/shared': 'shared/dist/index.js',
+  '@zenith/logger': 'logger/dist/index.js',
+  '@zenith/schema': 'schema/dist/index.js',
+  '@zenith/jalali': 'jalali/dist/index.js',
+  '@zenith-core/state': 'state/dist/index.js',
+  '@zenith-core/scheduler': 'scheduler/dist/index.js',
+  '@zenith-core/errors': 'errors/dist/index.js',
+  '@zenith-core/security': 'security/dist/index.js',
+  '@zenith-core/shared': 'shared/dist/index.js',
+  '@zenith-core/logger': 'logger/dist/index.js',
+  '@zenith-core/schema': 'schema/dist/index.js',
+  '@zenith-core/jalali': 'jalali/dist/index.js',
+  '@zenith-core/mock': 'mock/dist/index.js',
+};
+
+const workspacePlugin = {
+  name: 'zenith-workspace',
+  setup(builder) {
+    builder.onResolve({ filter: /^@zenith(-core)?\/.+$/ }, (args) => {
+      const rel = WORKSPACE_IMPORTS[args.path];
+      if (!rel) return null;
+      const target = join(corePackages, rel);
+      if (!existsSync(target)) {
+        throw new Error(`Missing workspace build for ${args.path}: ${target} (build zenith-core first)`);
+      }
+      return { path: target };
+    });
+  },
+};
+
+const ESBUILD_DEMOS = {
+  react: {
+    entry: join(demosRoot, 'react', 'src', 'main.jsx'),
+    jsx: 'automatic',
+  },
+  vue: {
+    entry: join(demosRoot, 'vue', 'src', 'main.js'),
+    alias: { vue: join(nodeModules, 'vue', 'dist', 'vue.esm-bundler.js') },
+    define: {
+      __VUE_OPTIONS_API__: 'true',
+      __VUE_PROD_DEVTOOLS__: 'false',
+      __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false',
+    },
+  },
+  lit: {
+    entry: join(demosRoot, 'lit', 'src', 'main.js'),
+  },
+  'web-components': {
+    entry: join(demosRoot, 'web-components', 'src', 'main.js'),
+  },
+  svelte: {
+    entry: join(demosRoot, 'svelte', 'src', 'main.js'),
+    svelte: true,
+  },
+  solid: {
+    entry: join(demosRoot, 'solid', 'src', 'main.jsx'),
+    solid: true,
+  },
+};
+
+const requested = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
+const names = requested.length > 0 ? requested : Object.keys(ESBUILD_DEMOS);
+
+for (const name of names) {
+  const cfg = ESBUILD_DEMOS[name];
+  if (!cfg) {
+    if (name === 'angular') {
+      console.log('[demos] angular is built with the Angular CLI (cd angular && npm run build)');
+      continue;
+    }
+    console.error(`[demos] unknown demo: ${name}`);
+    process.exitCode = 1;
+    continue;
+  }
+  if (!existsSync(cfg.entry)) {
+    console.log(`[demos] skip ${name} (no entry ${cfg.entry})`);
+    continue;
+  }
+  const demoDir = join(demosRoot, name);
+  const outDir = join(demoDir, 'dist');
+  mkdirSync(outDir, { recursive: true });
+  await build({
+    entryPoints: [cfg.entry],
+    bundle: true,
+    format: 'esm',
+    target: ['es2022'],
+    outfile: join(outDir, 'app.js'),
+    jsx: cfg.jsx,
+    define: cfg.define,
+    alias: cfg.alias,
+    plugins: [workspacePlugin],
+    legalComments: 'none',
+    logLevel: 'warning',
+    loader: { '.svg': 'dataurl', '.png': 'dataurl' },
+  });
+  copyFileSync(join(demosRoot, 'shared', 'styles.css'), join(outDir, 'app.css'));
+  console.log(`[demos] built ${name} -> ${name}/dist/app.js`);
+}
