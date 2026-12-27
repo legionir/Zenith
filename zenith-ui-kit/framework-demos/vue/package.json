@@ -1,0 +1,9 @@
+{
+  "name": "zenith-demo-vue",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../scripts/build.mjs vue",
+    "serve": "node ../scripts/serve.mjs --only vue"
+  }
+}

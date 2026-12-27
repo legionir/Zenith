@@ -18,7 +18,10 @@
     "demos:build": "npm run demos:build --workspace=@zenith/ui-angular",
     "demos:serve": "npm run demos:serve --workspace=@zenith/ui-angular",
     "test:react": "npm run test --workspace=@zenith/ui-react",
-    "typecheck:react": "npm run typecheck --workspace=@zenith/ui-react"
+    "typecheck:react": "npm run typecheck --workspace=@zenith/ui-react",
+    "frameworks:build": "node framework-demos/scripts/build.mjs",
+    "frameworks:serve": "node framework-demos/scripts/serve.mjs",
+    "frameworks:test": "node framework-demos/e2e/smoke.mjs"
   },
   "devDependencies": {
     "lit": "^3.3.3",
