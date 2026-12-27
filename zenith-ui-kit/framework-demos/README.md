@@ -90,7 +90,7 @@ PLAYWRIGHT_BROWSER_PATH=/usr/bin/google-chrome node e2e/smoke.mjs nuxt --port 43
 ```bash
 cd zenith-ui-kit/angular
 node scripts/serve-demos.mjs --port 4320 &
-PLAYWRIGHT_BROWSER_PATH=/usr/bin/google-chrome node scripts/verify-demos.mjs      # ۷۴ بررسی
+PLAYWRIGHT_BROWSER_PATH=/usr/bin/google-chrome node scripts/verify-demos.mjs      # ۷۶ بررسی
 ```
 
 ## ساختار مشترک
