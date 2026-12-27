@@ -33,6 +33,13 @@ done
 | `zenith-demo.yml` | [52127672745](https://github.com/legionir/Zenith/actions/runs/52127672745) | `be6486e` | 2026-12-27 15:07:53 | ✅ success |
 | `zenith-demo.yml` | [52127116695](https://github.com/legionir/Zenith/actions/runs/52127116695) | `11c25eb` | 2026-12-27 15:03:29 | ❌ failure |
 
+## گیت‌های قرارداد API (Z-25)
+
+- **وضعیت: غیربلوکه تا رفع** (DEC-065، `zenith-core/docs/decisions/DEC-065-api-contract-gates-nonblocking.md`).
+- `npm run api:strict` → exit 1: `{"failed":153,"entries":161,"publicAny":0,"unclassified":9}`. از ۱۶۱ ورودی، ۱۵۲ ورودی تشخیص API Extractor داشتند (۶٬۵۰۴ warning + ۱۱ error) و یک شکست سطح surface وجود دارد: ۳٬۷۵۳ اعلان (۳٬۶۶۵ public، ۷۹ internal، ۹ unclassified) با ۳۱ مورد `tag != releaseLevel`؛ `publicAny=0`.
+- `npm run check:positional-config:published` → exit 1: `9294 published signatures; 110 positional configuration violations.` (جزئیات گروه‌بندی و فهرست کامل در DEC-065).
+- هر دو گام در `.github/workflows/zenith-core.yml` با `continue-on-error: true` و کامنت `TEMP` مانده‌اند؛ هیچ گیت/allowlistی تضعیف نشد.
+
 ## وضعیت فعلی و قدم‌های بعدی
 
 - روی کامیت `e8e06db`، هر سه workflow آخرین اجرای موفق دارند: Core `52151970538`، UI Kit `52147500335` (روی `d745a0e`) و Demo `52147500322` (روی `d745a0e`).

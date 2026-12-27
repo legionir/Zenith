@@ -4,7 +4,7 @@
 `node scripts/generate-dec-index.mjs` برای بازتولید و `npm run check:dec-index` برای اطمینان از
 هم‌گامیِ فهرست با پوشه (هر دو در CI از طریق `scripts/test/rfc-decisions.test.mjs`).
 
-آخرین شماره: **DEC-064** — تعداد تصمیم‌ها: **64** (بدون شمارهٔ تکراری).
+آخرین شماره: **DEC-065** — تعداد تصمیم‌ها: **65** (بدون شمارهٔ تکراری).
 
 | # | فایل | عنوان |
 |---|------|-------|
@@ -72,6 +72,7 @@
 | DEC-062 | [`DEC-062-ci-single-run-and-flaky-tests.md`](./DEC-062-ci-single-run-and-flaky-tests.md) | یک‌بار اجرای CI روی هر commit (push فقط main/tags) و پایدارسازی تست‌های فلِیک |
 | DEC-063 | [`DEC-063-data-table-core-subpath.md`](./DEC-063-data-table-core-subpath.md) | هستهٔ خالص data-table و زیرمسیر @zenith/data-table/core |
 | DEC-064 | [`DEC-064-dec-scaffold-auto-max.md`](./DEC-064-dec-scaffold-auto-max.md) | اسکفولد DEC و شمارش خودکار سقف تصمیم‌ها |
+| DEC-065 | [`DEC-065-api-contract-gates-nonblocking.md`](./DEC-065-api-contract-gates-nonblocking.md) | گیت‌های قرارداد API: ثبت بدهی و باقی‌ماندن غیربلوکه تا رفع |
 
 ## قواعد ثبت
 
