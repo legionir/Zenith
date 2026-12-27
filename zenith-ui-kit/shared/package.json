@@ -1,6 +1,7 @@
 {
   "name": "@zenith/ui-elements",
   "version": "0.1.0",
+  "license": "MIT",
   "type": "module",
   "description": "Shared framework-agnostic Zenith UI Kit web components, reactivity bridge, i18n and design tokens.",
   "main": "./dist/index.js",
@@ -35,15 +36,33 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "peerDependenciesMeta": {
-    "@zenith/errors": { "optional": true },
-    "@zenith/jalali": { "optional": true },
-    "@zenith/logger": { "optional": true },
-    "@zenith/mock": { "optional": true },
-    "@zenith/scheduler": { "optional": true },
-    "@zenith/schema": { "optional": true },
-    "@zenith/security": { "optional": true },
-    "@zenith/shared": { "optional": true },
-    "@zenith/state": { "optional": true }
+    "@zenith/errors": {
+      "optional": true
+    },
+    "@zenith/jalali": {
+      "optional": true
+    },
+    "@zenith/logger": {
+      "optional": true
+    },
+    "@zenith/mock": {
+      "optional": true
+    },
+    "@zenith/scheduler": {
+      "optional": true
+    },
+    "@zenith/schema": {
+      "optional": true
+    },
+    "@zenith/security": {
+      "optional": true
+    },
+    "@zenith/shared": {
+      "optional": true
+    },
+    "@zenith/state": {
+      "optional": true
+    }
   },
   "dependencies": {
     "jsbarcode": "^3.12.3",

@@ -2,6 +2,7 @@
   "name": "@zenith/ui-cli",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Zenith UI Kit CLI helpers that scaffold components, directives and demo pages.",
   "main": "./src/index.ts",

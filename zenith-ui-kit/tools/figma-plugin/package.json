@@ -2,6 +2,7 @@
   "name": "@zenith/figma-plugin",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Figma token bridge for Zenith UI Kit themes.",
   "main": "./src/index.ts",

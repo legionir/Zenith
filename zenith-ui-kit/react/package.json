@@ -1,6 +1,7 @@
 {
   "name": "@zenith/ui-react",
   "version": "0.1.0",
+  "license": "MIT",
   "type": "module",
   "description": "Zenith UI Kit adapter and hooks for React on the shared @zenith/ui-elements core.",
   "main": "./dist-lib/index.js",

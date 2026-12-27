@@ -2,6 +2,7 @@
   "name": "@zenith/ui-optimizer",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Tree-shaking, code-splitting, image/font/CSS optimizer helpers for Zenith UI Kit.",
   "main": "./src/index.ts",

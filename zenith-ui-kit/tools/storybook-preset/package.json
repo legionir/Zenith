@@ -2,6 +2,7 @@
   "name": "@zenith/storybook-preset",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Storybook CSF3 generator preset for Zenith web components.",
   "main": "./src/index.ts",

@@ -2,6 +2,7 @@
   "name": "zenith-ui-kit",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Zenith UI Kit workspace — shared framework-agnostic core and per-framework kits (Angular, React, Vue) plus tools.",
   "workspaces": [
     "shared",

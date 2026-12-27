@@ -2,6 +2,7 @@
   "name": "@zenith/ui-vue",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Zenith UI Kit adapter and composables for Vue 3 on the shared @zenith/ui-elements core.",
   "main": "./src/index.ts",
