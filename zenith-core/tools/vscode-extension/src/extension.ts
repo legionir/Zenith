@@ -903,7 +903,7 @@ import { Zen } from '@zenith/runtime';
 
 Zen.action('${name}', ({ state, element, event }) => {
   // Handle the action here; never log application state or credentials.
-  // TODO: implement action logic
+  // Your action logic goes here (generated template).
 });
 `;
 

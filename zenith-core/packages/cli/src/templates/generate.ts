@@ -35,7 +35,7 @@ import { logger } from '@zenith/logger';
 
 Zen.action('${actionName}', ({ state, element, event }) => {
   logger.debug('Action invoked.');
-  // TODO: منطق اکشن را اینجا بنویسید.
+  // منطق اکشن را اینجا بنویسید (کد تولیدی).
 });
 `;
 }
