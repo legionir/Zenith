@@ -230,6 +230,20 @@ describe('#86 — گیت بازتولیدپذیری', () => {
     expect(toleranceFor({ group: 'unknown-group' }, 0)).toBe(5);
   });
 
+  it('benchmarks 100k virtual-list mount and scroll in its own group', async () => {
+    const report = await runBenchmarkSuite({ groups: ['virtual-list'], virtualListRuns: 1 });
+    const byId = new Map(report.metrics.map((m) => [m.id, m]));
+    for (const id of ['virtual-list.mount-100k', 'virtual-list.scroll-100k']) {
+      const metric = byId.get(id);
+      expect(metric, id).toBeTruthy();
+      expect(metric.group).toBe('virtual-list');
+      expect(metric.unit).toBe('ms');
+      expect(metric.value).toBeGreaterThan(0);
+      expect(metric.samples.maxDomNodes).toBeLessThanOrEqual(25);
+      expect(metric.script).toBe('benchmarks/suite.mjs');
+    }
+  });
+
   it('only gates metrics whose observed spread stayed inside the group limit', () => {
     expect(GATE_LIMIT_PCT.reactive).toBe(15);
     expect(GATE_LIMIT_PCT.dom).toBe(15);
@@ -264,7 +278,7 @@ describe('#86 — گیت بازتولیدپذیری', () => {
     expect(groupsForOnly(['whatever.id'])).toBeNull(); // ناشناخته ⇒ همهٔ گروه‌ها
     expect(groupsForOnly([])).toBeNull();
     expect(groupsForOnly(null)).toBeNull();
-    expect(SUITE_GROUPS).toEqual(['reactive', 'dom', 'memory', 'ssr']);
+    expect(SUITE_GROUPS).toEqual(['reactive', 'dom', 'memory', 'ssr', 'virtual-list']);
   });
 
   it('cancels noise in the right direction: min for times, max for rates', () => {

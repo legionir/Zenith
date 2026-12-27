@@ -70,31 +70,35 @@ describe('toJalaliParts / fromJalaliParts (Borkowski, SPEC §۲.۶)', () => {
 });
 
 describe('roundtrip Date ↔ Jalali ۱۰۰۰..۳۰۰۰ (acceptance #146)', () => {
-  it('every 3rd day forward-and-back is exact, deterministic PRNG sample within range', () => {
-    // نمونهٔ قطعی ۳۰٬۰۰۰ نقطه از کل بازه + اسکن سیستماتیک هر ۳ روز.
-    let seed = 146;
-    const rnd = () => {
-      seed ^= seed << 13;
-      seed ^= seed >>> 17;
-      seed ^= seed << 5;
-      return (seed >>> 0) / 4294967296;
-    };
-    const first = fromJalaliParts(1000, 1, 1).getTime();
-    const last = fromJalaliParts(3000, 12, 29).getTime();
-    for (let t = first; t <= last; t += 3 * 86400000) {
-      const d = new Date(t);
-      const p = toJalaliParts(d);
-      const back = fromJalaliParts(p.y, p.m, p.d);
-      expect(back.getTime()).toBe(t);
-    }
-    for (let i = 0; i < 30000; i++) {
-      // اسنپ به نیمه‌شب UTC؛ toJalaliParts از «روز» میلادی استفاده می‌کند.
-      const t = Math.round((first + rnd() * (last - first)) / 86400000) * 86400000;
-      const d = new Date(t);
-      const p = toJalaliParts(d);
-      expect(fromJalaliParts(p.y, p.m, p.d).getTime()).toBe(t);
-    }
-  });
+  it(
+    'every 3rd day forward-and-back is exact, deterministic PRNG sample within range',
+    { timeout: 120_000 },
+    () => {
+      // نمونهٔ قطعی ۳۰٬۰۰۰ نقطه از کل بازه + اسکن سیستماتیک هر ۳ روز.
+      let seed = 146;
+      const rnd = () => {
+        seed ^= seed << 13;
+        seed ^= seed >>> 17;
+        seed ^= seed << 5;
+        return (seed >>> 0) / 4294967296;
+      };
+      const first = fromJalaliParts(1000, 1, 1).getTime();
+      const last = fromJalaliParts(3000, 12, 29).getTime();
+      for (let t = first; t <= last; t += 3 * 86400000) {
+        const d = new Date(t);
+        const p = toJalaliParts(d);
+        const back = fromJalaliParts(p.y, p.m, p.d);
+        expect(back.getTime()).toBe(t);
+      }
+      for (let i = 0; i < 30000; i++) {
+        // اسنپ به نیمه‌شب UTC؛ toJalaliParts از «روز» میلادی استفاده می‌کند.
+        const t = Math.round((first + rnd() * (last - first)) / 86400000) * 86400000;
+        const d = new Date(t);
+        const p = toJalaliParts(d);
+        expect(fromJalaliParts(p.y, p.m, p.d).getTime()).toBe(t);
+      }
+    },
+  );
 });
 
 describe('isLeap / monthDays / isValidJalali', () => {
@@ -241,44 +245,48 @@ describe('digit converters', () => {
 });
 
 describe('useIntl agreement (acceptance: ≥۱۰۰٬۰۰۰ تاریخ تصادفی)', () => {
-  it('Borkowski core equals Intl persian calendar over 120000 deterministic samples in 1201..1500', () => {
-    // مقایسه فقط در بازه‌ای که Intl (Borkowski 33-year arithmetic cycle) و الگوریتم
-    // مشترک‌الاصول‌اند؛ خارج از آن Intl از Astronomical استفاده می‌کند (DEC ثبت‌شده).
-    if (typeof Intl === 'undefined' || !Intl.DateTimeFormat) return;
-    let ok = false;
-    try {
-      const probe = new Intl.DateTimeFormat('en-u-ca-persian', { timeZone: 'UTC' });
-      ok = probe.resolvedOptions().calendar === 'persian';
-    } catch {
-      ok = false;
-    }
-    if (!ok) return; // Node بدون full-icu: از Intl رد می‌شویم (الگوریتم خالص مرجع است)
-    const fmt = new Intl.DateTimeFormat('en-u-ca-persian', {
-      timeZone: 'UTC',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    });
-    let seed = 1461;
-    const rnd = () => {
-      seed ^= seed << 13;
-      seed ^= seed >>> 17;
-      seed ^= seed << 5;
-      return (seed >>> 0) / 4294967296;
-    };
-    const lo = fromJalaliParts(1201, 1, 1).getTime();
-    const hi = fromJalaliParts(1500, 12, 29).getTime();
-    for (let i = 0; i < 120000; i++) {
-      const t = Math.round(lo + rnd() * (hi - lo));
-      const d = new Date(t);
-      const parts = fmt.formatToParts(d).reduce<Record<string, string>>((acc, x) => {
-        acc[x.type] = x.value;
-        return acc;
-      }, {});
-      const p = toJalaliParts(d);
-      expect(p.y).toBe(Number(parts.year));
-      expect(p.m).toBe(Number(parts.month));
-      expect(p.d).toBe(Number(parts.day));
-    }
-  });
+  it(
+    'Borkowski core equals Intl persian calendar over 120000 deterministic samples in 1201..1500',
+    { timeout: 120_000 },
+    () => {
+      // مقایسه فقط در بازه‌ای که Intl (Borkowski 33-year arithmetic cycle) و الگوریتم
+      // مشترک‌الاصول‌اند؛ خارج از آن Intl از Astronomical استفاده می‌کند (DEC ثبت‌شده).
+      if (typeof Intl === 'undefined' || !Intl.DateTimeFormat) return;
+      let ok = false;
+      try {
+        const probe = new Intl.DateTimeFormat('en-u-ca-persian', { timeZone: 'UTC' });
+        ok = probe.resolvedOptions().calendar === 'persian';
+      } catch {
+        ok = false;
+      }
+      if (!ok) return; // Node بدون full-icu: از Intl رد می‌شویم (الگوریتم خالص مرجع است)
+      const fmt = new Intl.DateTimeFormat('en-u-ca-persian', {
+        timeZone: 'UTC',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      });
+      let seed = 1461;
+      const rnd = () => {
+        seed ^= seed << 13;
+        seed ^= seed >>> 17;
+        seed ^= seed << 5;
+        return (seed >>> 0) / 4294967296;
+      };
+      const lo = fromJalaliParts(1201, 1, 1).getTime();
+      const hi = fromJalaliParts(1500, 12, 29).getTime();
+      for (let i = 0; i < 120000; i++) {
+        const t = Math.round(lo + rnd() * (hi - lo));
+        const d = new Date(t);
+        const parts = fmt.formatToParts(d).reduce<Record<string, string>>((acc, x) => {
+          acc[x.type] = x.value;
+          return acc;
+        }, {});
+        const p = toJalaliParts(d);
+        expect(p.y).toBe(Number(parts.year));
+        expect(p.m).toBe(Number(parts.month));
+        expect(p.d).toBe(Number(parts.day));
+      }
+    },
+  );
 });

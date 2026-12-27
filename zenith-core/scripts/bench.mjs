@@ -24,7 +24,7 @@
  *   --record        ثبت baseline جدید در `benchmarks/results/baseline.json`
  *   --passes <n>    تعداد پاس‌های اندازه‌گیری برای ثبت (پیش‌فرض ۳؛ کمینه در هر متریک برنده است)
  *   --only <id>     فقط یک متریک (یا چند تا با کاما) — مسیرِ بازتولید یک عدد خاص
- *   --groups <list> فقط گروه‌های مشخص (reactive,dom,memory,ssr) — مثل --groups reactive
+ *   --groups <list> فقط گروه‌های مشخص (reactive,dom,memory,ssr,virtual-list) — مثل --groups reactive
  *   --strict        انحراف یک متریک، کد خطای ۱ بدهد (پیش‌فرض: فقط گزارش)
  *   --quick         اندازه‌گیری سریع برای تست‌ها (تکرار کم)
  *   --list          فهرست شناسهٔ متریک‌ها و خارج شدن
@@ -49,6 +49,7 @@ export const GROUP_TOLERANCE_PCT = Object.freeze({
   ssr: 5,
   dom: 15, // نویز ذاتی jsdom (سقف مجاز) — درصد واقعی هر متریک در baseline ثبت می‌شود
   memory: 25, // تخمین heap بدون --expose-gc
+  'virtual-list': 15, // نویز jsdom برای mount/scroll
 });
 
 /**
@@ -63,6 +64,7 @@ export const GATE_LIMIT_PCT = Object.freeze({
   dom: 15,
   memory: 25,
   ssr: 15,
+  'virtual-list': 15,
 });
 
 /**
@@ -103,6 +105,7 @@ export const QUICK_OPTIONS = Object.freeze({
   domWarmupRuns: 0,
   ssrPages: 10,
   memorySignals: 5_000,
+  virtualListRuns: 1,
 });
 
 /** کامیت جاری — برای «هر عدد به یک کامیت گره خورده است». */

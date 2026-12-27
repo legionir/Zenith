@@ -7,6 +7,7 @@
 //   2) dom       — عملیات لیست js-framework-benchmark روی jsdom (benchmarks/dom-suite.js).
 //   3) memory    — heap delta به‌ازای هر signal.
 //   4) ssr       — نرخ رندر صفحهٔ ۵۰ آیتمی در Node.
+//   5) virtual-list — mount و پیمایش ۱۰۰٬۰۰۰ آیتم روی jsdom.
 //
 // هر متریک یک رکورد یکنواخت است: { id, group, impl, label, unit, value,
 // samples, script } — سند `docs/BENCHMARKS.md` از همین رکوردها ساخته می‌شود،
@@ -27,7 +28,7 @@ import { DOM_SUITE_OPERATIONS, runDomListSuite } from './dom-suite.js';
 export const SUITE_SCRIPT = 'benchmarks/suite.mjs';
 
 /** گروه‌های سوئیت — ترتیب همین است که در خروجی و سند چاپ می‌شود. */
-export const SUITE_GROUPS = Object.freeze(['reactive', 'dom', 'memory', 'ssr']);
+export const SUITE_GROUPS = Object.freeze(['reactive', 'dom', 'memory', 'ssr', 'virtual-list']);
 
 /** پیش‌فرض‌های قابل‌تنظیم (آبجکت گزینه‌ها — DEC-036). */
 export const SUITE_DEFAULTS = Object.freeze({
@@ -40,6 +41,7 @@ export const SUITE_DEFAULTS = Object.freeze({
   domWarmupRuns: 2,
   ssrPages: 100,
   memorySignals: 100_000,
+  virtualListRuns: 3,
 });
 
 /** دسته‌های DOM جدا نگه داشته می‌شوند تا گزارش خوانا بماند. */
@@ -360,6 +362,132 @@ export async function runSsrBenchmark(options = {}) {
   };
 }
 
+/** ۵) لیست مجازی: mount و پیمایش ۱۰۰٬۰۰۰ آیتم روی jsdom. */
+export async function runVirtualListBenchmark(options = {}) {
+  const opts = { ...SUITE_DEFAULTS, ...options };
+  const { JSDOM } = await import('jsdom');
+  let createVirtualList;
+  try {
+    ({ createVirtualList } = await import('../packages/virtual-list/dist/index.js'));
+  } catch {
+    ({ createVirtualList } = await import('../packages/virtual-list/src/index.ts'));
+  }
+
+  const items = Array.from({ length: 100_000 }, (_, i) => ({ id: i, label: `Row #${i}` }));
+  const runs = Math.max(1, opts.virtualListRuns);
+  const mountSamples = [];
+  const scrollSamples = [];
+  const nodeSamples = [];
+
+  for (let run = 0; run < runs; run++) {
+    const dom = new JSDOM('<!doctype html><html><body></body></html>');
+    const saved = {
+      window: globalThis.window,
+      document: globalThis.document,
+      getComputedStyle: globalThis.getComputedStyle,
+    };
+    try {
+      globalThis.window = dom.window;
+      globalThis.document = dom.window.document;
+      globalThis.getComputedStyle = dom.window.getComputedStyle.bind(dom.window);
+      const container = dom.window.document.createElement('div');
+      Object.defineProperty(container, 'clientHeight', { value: 400, configurable: true });
+      Object.defineProperty(container, 'clientWidth', { value: 600, configurable: true });
+      dom.window.document.body.appendChild(container);
+      // گرم‌کردن پارسر تنبل CSSOM پیش از اندازه‌گیری mount.
+      void globalThis.getComputedStyle(container).position;
+
+      const mountStart = performance.now();
+      const list = createVirtualList({
+        container,
+        items,
+        itemSize: 40,
+        overscan: 3,
+        renderItem: (item) => {
+          const el = dom.window.document.createElement('div');
+          el.textContent = item.label;
+          return el;
+        },
+      });
+      const mountMs = performance.now() - mountStart;
+
+      const content = container.querySelector('.zen-virtual-list-content');
+      const initialState = list.getState();
+      if (!content || initialState.totalSize !== 4_000_000) {
+        throw new Error('virtual-list benchmark: unexpected initial state');
+      }
+      let maxNodes = content.children.length;
+      const scrollStart = performance.now();
+      for (let step = 1; step <= 50; step++) {
+        list.scrollToOffset(step * 75_000);
+        if (content.children.length > maxNodes) maxNodes = content.children.length;
+      }
+      const scrollMs = (performance.now() - scrollStart) / 50;
+      list.dispose();
+      mountSamples.push(mountMs);
+      scrollSamples.push(scrollMs);
+      nodeSamples.push(maxNodes);
+    } finally {
+      if (saved.window === undefined) delete globalThis.window;
+      else globalThis.window = saved.window;
+      if (saved.document === undefined) delete globalThis.document;
+      else globalThis.document = saved.document;
+      if (saved.getComputedStyle === undefined) delete globalThis.getComputedStyle;
+      else globalThis.getComputedStyle = saved.getComputedStyle;
+      dom.window.close();
+    }
+  }
+
+  const summarize = (values) => {
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const median = [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
+    return {
+      min,
+      max,
+      spreadPct: median > 0 ? Number(((max - min) / median * 100).toFixed(2)) : 0,
+    };
+  };
+  const mount = summarize(mountSamples);
+  const scroll = summarize(scrollSamples);
+  return {
+    rows: [
+      metric({
+        id: 'virtual-list.mount-100k',
+        group: 'virtual-list',
+        impl: 'zenith-virtual-list',
+        label: 'mount ۱۰۰٬۰۰۰ آیتم با ارتفاع ثابت (itemSize=40)',
+        unit: 'ms',
+        value: Number(Math.max(0.001, mount.min).toFixed(3)),
+        samples: {
+          runs,
+          min: Number(mount.min.toFixed(3)),
+          max: Number(mount.max.toFixed(3)),
+          spreadPct: mount.spreadPct,
+          maxDomNodes: Math.max(...nodeSamples),
+        },
+        note: 'jsdom: ساخت لیست و mount ردیف‌های قابل‌مشاهده',
+      }),
+      metric({
+        id: 'virtual-list.scroll-100k',
+        group: 'virtual-list',
+        impl: 'zenith-virtual-list',
+        label: 'میانگین هر پرش اسکرول در ۱۰۰٬۰۰۰ آیتم (۵۰ پرش)',
+        unit: 'ms',
+        value: Number(Math.max(0.001, scroll.min).toFixed(3)),
+        samples: {
+          runs,
+          min: Number(scroll.min.toFixed(3)),
+          max: Number(scroll.max.toFixed(3)),
+          spreadPct: scroll.spreadPct,
+          maxDomNodes: Math.max(...nodeSamples),
+        },
+        note: 'jsdom: scrollToOffset پیاپی روی ۴٬۰۰۰٬۰۰۰px',
+      }),
+    ],
+  };
+}
+
 /**
  * کل سوئیت. `opts` روی همهٔ گروه‌ها اعمال می‌شود (بیش‌نویسی آبجکت گزینه‌ها).
  * @param {{iterations?: number, batches?: number, domRuns?: number, groups?: string[]}} [opts]
@@ -384,6 +512,7 @@ export async function runBenchmarkSuite(opts = {}) {
   }
   if (groups.includes('memory')) rows.push(...(await runMemoryBenchmark(opts)).rows);
   if (groups.includes('ssr')) rows.push(...(await runSsrBenchmark(opts)).rows);
+  if (groups.includes('virtual-list')) rows.push(...(await runVirtualListBenchmark(opts)).rows);
 
   return {
     suite: 'zenith-benchmarks',
