@@ -21,7 +21,7 @@ ADR = «چرا این معماری، در نگاه بلندمدت».
 | [ADR-0008](./0008-dual-esm-cjs-exports.md) | انتشار دوگانه ESM/CJS، شکل `exports` و یک `.d.ts` تجمیع‌شده برای هر ورودی | Accepted |
 | [ADR-0009](./0009-lockstep-and-deprecation.md) | نسخه‌گذاری lockstep `1.5.0` و سیاست deprecation (حذف فقط در ۲.۰) | Accepted |
 | [ADR-0010](./0010-test-strategy-vitest.md) | راهبرد تست — vitest واحد، آستانهٔ پوشش و گیت‌های مستندات | Accepted |
-| [ADR-0011](./0011-platform-support-matrix.md) | کف پشتیبانی — Node ≥18.19 و ماتریس مرورگر، بدون API نود در پکیج‌های رانتایم | Accepted |
+| [ADR-0011](./0011-platform-support-matrix.md) | کف پشتیبانی — Node ≥22.0.0 و ماتریس مرورگر، بدون API نود در پکیج‌های رانتایم | Accepted |
 | [ADR-0012](./0012-registry-contract.md) | قرارداد رجیستری — `registerX → Cleanup`, `resetForTesting()`، بدون `clear*` سراسری | Accepted |
 | [ADR-0013](./0013-generated-docs-and-gates.md) | مستندات تولیدشده و گیت‌های تازگی در CI | Accepted |
 | [ADR-0014](./0014-privacy-and-opt-in-telemetry.md) | حریم خصوصی به‌صورت پیش‌فرض — telemetry فقط با opt-in صریح | Accepted |

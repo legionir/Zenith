@@ -237,7 +237,7 @@ describe('RFC #175 — eight open design decisions are closed with ADRs', () => 
   it('DEC-040 distinguishes secure development tools from the unchanged library floor', () => {
     const text = readFileSync(join(DEC, 'DEC-040-secure-development-toolchain.md'), 'utf8');
     expect(text).toContain('22.12');
-    expect(text).toContain('>=18.19');
+    expect(text).toContain('>=22.0.0');
     expect(text).toContain('#13');
     expect(text).toContain('#110');
     expect(text).toContain('^6.4.4 || ^7.3.7');
@@ -341,9 +341,9 @@ describe('RFC #175 — eight open design decisions are closed with ADRs', () => 
     expect(text).toContain('#148');
   });
 
-  it('node-floor ADR keeps engines ≥18.19 from #14/DEC-007 (no bump to 20)', () => {
+  it('node-floor ADR keeps engines ≥22.0.0 from #14/DEC-007 (EOL Node 18/20 removed)', () => {
     const text = readFileSync(join(DEC, 'DEC-027-node-floor-dual-format.md'), 'utf8');
-    expect(text).toContain('18.19');
+    expect(text).toContain('>=22.0.0');
     expect(text).toContain('DEC-007');
     expect(text).toMatch(/ESM/);
   });

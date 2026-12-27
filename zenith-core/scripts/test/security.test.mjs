@@ -39,7 +39,7 @@ describe('SECURITY.md (issue #59)', () => {
   });
 
   it('references the Node floor decision', () => {
-    expect(security).toMatch(/Node ≥ 18\.19/);
+    expect(security).toMatch(/Node ≥ 22\.0\.0/);
     expect(security).toMatch(/DEC-007/);
   });
 

@@ -71,7 +71,7 @@
   ],
   "sideEffects": false,
   "engines": {
-    "node": ">=18.19"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "build": "node ../../scripts/build-package.mjs ui",

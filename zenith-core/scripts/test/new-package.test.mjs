@@ -81,7 +81,7 @@ describe('new-package scaffold (#172, SPEC §6)', () => {
     });
     expect(res.pkgJson.exports['./package.json']).toBe('./package.json');
     expect(res.pkgJson.files).toEqual(['dist', 'README.md', 'LICENSE']);
-    expect(res.pkgJson.engines).toEqual({ node: '>=18.19' });
+    expect(res.pkgJson.engines).toEqual({ node: '>=22.0.0' });
     expect(res.pkgJson.publishConfig).toEqual({ access: 'public', provenance: true });
   });
 

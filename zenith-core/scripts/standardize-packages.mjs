@@ -6,7 +6,7 @@ import { entryFor, exportsFor, isDualEntry } from './lib/exports-shape.mjs';
 // - DEC-026/DEC-044: one lockstep version for the whole workspace (no per-package carve-out)
 // - DEC-027: ESM-only exports on born-ESM packages; dual ESM+CJS on legacy/tooling packages
 // - #68: LICENSE included in files[]
-// - #70: repository, homepage, bugs, publishConfig, sideEffects, engines >=18.19
+// - #70: repository, homepage, bugs, publishConfig, sideEffects, engines >=22.0.0
 /** نسخهٔ lockstep ورک‌اسپیس، خوانده‌شده از `package.json` ریشه (DEC-044). */
 export function lockstepRootVersion(packagesDir = './packages') {
   try {
@@ -43,7 +43,7 @@ export function standardizePackages(
     pkg.version = rootVersion;
     pkg.type = 'module';
     pkg.license = pkg.license || 'MIT';
-    pkg.engines = { node: '>=18.19' };
+    pkg.engines = { node: '>=22.0.0' };
 
     if (pkg.name !== 'zenith-vscode') {
       const rootExp = pkg.exports?.['.'];

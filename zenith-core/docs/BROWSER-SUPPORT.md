@@ -6,13 +6,12 @@
 
 ## ۱. ماتریس Node.js در CI
 
-فریم‌ورک Zenith از `engines.node: ">=18.19"` پشتیبانی می‌کند و در CI (`.github/workflows/main.yml`) روی سه نسخهٔ اصلی تست و بیلد می‌شود:
+فریم‌ورک Zenith از `engines.node: ">=22.0.0"` پشتیبانی می‌کند و در CI (`.github/workflows/zenith-core.yml`) روی دو نسخهٔ LTS تست و بیلد می‌شود:
 
 | نسخهٔ Node.js | وضعیت | دلیل |
 |---|---|---|
-| `18.19` | حداقل نسخهٔ پشتیبانی‌شده (Floor) | پشتیبانی از `process.getBuiltinModule` برای ایزولاسیون SSR |
-| `20` | Maintenance LTS | سازگاری با محیط‌های سرور و کلود LTS |
-| `22` | Active LTS | محیط پیش‌فرض CI و انتشار |
+| `22` | حداقل نسخهٔ پشتیبانی‌شده (Floor / Maintenance LTS) | پشتیبانی از `process.getBuiltinModule` برای ایزولاسیون SSR و حذف Node 18/20 EOL |
+| `24` | Active LTS | تأیید artifacts روی نسخهٔ جاری LTS و آمادگی ارتقا |
 
 ---
 

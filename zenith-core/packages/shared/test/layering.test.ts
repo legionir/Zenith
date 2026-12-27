@@ -53,7 +53,7 @@ describe('@zenith/shared L0 layering contract (#141)', () => {
     expect(entry.require).toBeUndefined();
     expect(pkg.exports['./package.json']).toBe('./package.json');
     expect(pkg.version).toBe(LOCKSTEP);
-    expect(pkg.engines.node).toBe('>=18.19');
+    expect(pkg.engines.node).toBe('>=22.0.0');
   });
 
   it('has no CJS artifacts declared in files/exports', () => {

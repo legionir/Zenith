@@ -1,12 +1,11 @@
 // Tests for the engines floor (#14, AUDIT.md A10).
-// process.getBuiltinModule (router SSR isolation) needs Node 18.19+, so the
-// declared floor must be >=18.19 everywhere: root, every package, and the
-// lockfile. This test is the executable contract for that decision.
+// Node 18 and 20 are EOL, so the declared floor must be >=22.0.0 everywhere:
+// root, every package, and the lockfile. This test is the executable contract.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 
-const EXPECTED = '>=18.19';
+const EXPECTED = '>=22.0.0';
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'));
@@ -46,7 +45,7 @@ describe('engines.node floor (#14)', () => {
 
   it('CI matrix covers the floor and the current LTS', () => {
     const wf = readFileSync('../.github/workflows/zenith-core.yml', 'utf8');
-    // Node 18.19 (floor), 20, and 22 (active LTS) must appear in the build matrix (#14, #32).
-    expect(wf).toMatch(/node: \['18(?:\.19)?', (?:'20', )?'22'\]/);
+    // Node 22 (floor) and Node 24 (active LTS) must appear in the build matrix (#14, #32).
+    expect(wf).toMatch(/node: \['22', '24'\]/);
   });
 });

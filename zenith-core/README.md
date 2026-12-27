@@ -2,7 +2,7 @@
   <img alt="Zenith Core" src="https://img.shields.io/badge/Zenith_Core-v2.0.0--rc.1-6c5ce7?style=for-the-badge">
   <a href="https://github.com/legionir/zenith-core/actions/workflows/main.yml"><img alt="CI" src="https://github.com/legionir/zenith-core/workflows/CI/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href="docs/decisions/DEC-007-node-floor.md"><img alt="node" src="https://img.shields.io/badge/node-%E2%89%A518.19-brightgreen"></a>
+  <a href="docs/decisions/DEC-007-node-floor.md"><img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.0.0-brightgreen"></a>
 </p>
 
 # Zenith Core
@@ -185,12 +185,12 @@ npm run size          # size-limit budgets
 npm run deps          # dependency-cruiser gate
 ```
 
-CI کامل (۱۱ job موازی: lint/format/typecheck/unit+coverage/audit/deps/build×Node18/22/publint/size/e2e) در [.github/CI.md](.github/CI.md) مستند است؛ تصمیم‌ها در [docs/decisions/](docs/decisions/).
+CI کامل (۱۱ job موازی: lint/format/typecheck/unit+coverage/audit/deps/build×Node22/24/publint/size/e2e) در [.github/CI.md](.github/CI.md) مستند است؛ تصمیم‌ها در [docs/decisions/](docs/decisions/).
 
 ## 🌐 سازگاری مرورگرها و Node.js (`browserslist` — `#32`)
 
-- **Node.js**: نسخه‌های `>= 18.19`، `20` (LTS) و `22` (Active LTS) در ماتریس CI بیلد و تست می‌شوند.
-  - مصرف **ESM** (`import`) از `18.19` پشتیبانی می‌شود. مصرف **CommonJS** (`require`) به `require(esm)` نیاز دارد (Node `>= 20.19` یا `>= 22.12`)، چون پکیج‌های ESM-only لایهٔ پایه (logger، cache، schema …) را بارگذاری می‌کند؛ روی Node قدیمی‌تر خطای `ERR_REQUIRE_ESM` می‌گیرید ([DEC-034](docs/decisions/DEC-034-exports-shape-dts-bundle-require-esm.md)).
+- **Node.js**: نسخه‌های `>= 22.0.0`، `22` (Maintenance LTS) و `24` (Active LTS) در ماتریس CI بیلد و تست می‌شوند.
+  - مصرف **ESM** (`import`) از `22.0.0` پشتیبانی می‌شود. مصرف **CommonJS** (`require`) به `require(esm)` نیاز دارد (Node `>= 22.12`)، چون پکیج‌های ESM-only لایهٔ پایه (logger، cache، schema …) را بارگذاری می‌کند؛ روی Node قدیمی‌تر خطای `ERR_REQUIRE_ESM` می‌گیرید ([DEC-034](docs/decisions/DEC-034-exports-shape-dts-bundle-require-esm.md)).
 - **مرورگرهای پشتیبانی‌شده (`browserslist`)**:
   - `Chrome >= 109` · `Edge >= 109`
   - `Firefox >= 115`

@@ -8,7 +8,7 @@
 | < 1.4    | ❌ EOL (upgrade)   |
 
 Security fixes are released for the current minor line only. Minimum runtime:
-**Node ≥ 18.19** (see `docs/decisions/DEC-007-node-floor.md`) — vulnerabilities
+**Node ≥ 22.0.0** (see `docs/decisions/DEC-007-node-floor.md`) — vulnerabilities
 that only affect older unsupported Node runtimes are not patched.
 
 ## Reporting a vulnerability

@@ -17,7 +17,7 @@ export function passesLevel(threshold: LogLevel, record: LogRecordLevel): boolea
  * می‌کنند؛ فقط مقدار صریح `false` حالت prod است (مطابق errors).
  */
 export function defaultLevel(): LogLevel {
-  // globalThis در ES2020+ همیشه هست (هدف DEC-027: node ≥18.19/مرورگرهای
+  // globalThis در ES2020+ همیشه هست (هدف DEC-027: node ≥22.0.0/مرورگرهای
   // مدرن) ⇒ typeof guard اضافی؛ فقط مقادیر صریح `false` حالت prod است.
   return globalThis.__ZENITH_DEV__ !== false ? 'debug' : 'warn';
 }

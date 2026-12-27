@@ -76,7 +76,7 @@ export const info = {
 ## پشتیبانی Vite و مهاجرت امنیتی (#13)
 
 - نسخه‌های peer پشتیبانی‌شده: **Vite `^6.4.6 || ^7.3.8`**. Vite 5 و پچ‌های قدیمی‌تر 6/7 پشتیبانی نمی‌شوند؛ قبل از نصب پلاگین Vite را ارتقا دهید و peer check را با `--force` یا `--legacy-peer-deps` دور نزنید.
-- Vite 7 به Node 20.19+ یا 22.12+ نیاز دارد (DEC-040)؛ `engines >=18.19` پکیج به معنای اجرای همهٔ ابزارهای dev روی آن نیست.
+- Vite 7 به Node 20.19+ یا 22.12+ نیاز دارد (DEC-040)؛ `engines >=22.0.0` پکیج به معنای اجرای همهٔ ابزارهای dev روی آن نیست.
 - پس از build این checkout، `node scripts/vite-plugin-integration.mjs` تست‌های واقعی production compile/bundle و dev-server HTTP را روی هر دو major اجرا می‌کند.
 - **Vite 8 و قرارداد کامل HMR با حفظ state/sourcemap هنوز پشتیبانی نمی‌شوند (#110).**
 

@@ -9,7 +9,7 @@
 // وارد src نکند.
 //
 // بودجه ≤ ۲KB gzip: این فایل عمداً فشرده است. transport beaconSink فقط
-// `fetch` را می‌شناسد (Node ≥18.19 و همهٔ مرورگرهای هدف آن را دارند —
+// `fetch` را می‌شناسد (Node ≥22.0.0 و همهٔ مرورگرهای هدف آن را دارند —
 // DEC-027) و مسیر sendBeacon عمداً پیاده نشده؛ مصرف‌کنندهٔ خاص می‌تواند
 // `transport` خودش را بدهد.
 /* eslint-disable no-console -- consoleSink مرز رسمی console است (SPEC §۲.۳؛ #143) */

@@ -27,4 +27,4 @@ labels: ['new-package', 'source:NEWPKG']
 - [ ] README (نصب، مثال، جدول گزینه‌ها و attributeها)، TypeDoc، `CHANGELOG`.
 - [ ] `api-extractor` snapshot؛ هیچ export داخلی در `index.ts`.
 - [ ] بدون `console.*`، `throw new Error` ساده، `any` در API عمومی، `Math.random` امنیتی.
-- [ ] تست در Node 18.19/20/22 و مرورگرهای Chromium/Firefox/WebKit.
+- [ ] تست در Node 22/24 و مرورگرهای Chromium/Firefox/WebKit.

@@ -176,7 +176,7 @@ export const summary = {
 
 ## سازگاری
 
-- ESM-only، Node ≥ 18.19 (DEC-027)؛ نسخهٔ تولد 1.5.0 (DEC-026).
+- ESM-only، Node ≥ 22.0.0 (DEC-027)؛ نسخهٔ تولد 1.5.0 (DEC-026).
 - وابستگی فقط `@zenith/errors` + `@zenith/shared` (لایهٔ L0).
 - بدون `Intl` هم کامل کار می‌کند (الگوریتم خالص)؛ `timeZone` رشتهٔ IANA در محیط بدون full-icu با `ZEN-1303` رد می‌شود.
 - بودجهٔ حجم: ≤ ۴KB gzip (`.size-limit.json`).

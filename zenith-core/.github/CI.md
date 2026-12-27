@@ -4,8 +4,8 @@
 
 Every gate is its **own parallel job**, so each appears as a separate check on
 a PR and a failure in any single one blocks merging. Normal development/test gates run on Node 22.12+ (22 LTS, DEC-040);
-the bundle build retains the 18.19/20/22 artifact-compatibility matrix.
-Library `engines >=18.19` is not a promise of Vitest 4/lint-staged 16 support on old Node. A normal PR completes well under ~10 minutes.
+the bundle build runs the 22/24 artifact-compatibility matrix.
+Library `engines >=22.0.0` is not a promise of Vitest 4/lint-staged 16 support on Node 22.0–22.11 (the dev toolchain needs >=22.12). A normal PR completes well under ~10 minutes.
 
 ### When it runs
 
@@ -31,7 +31,7 @@ superseding it.
 | Unit tests     | `npm run test:coverage` (#27 vitest)             | failing test **or** <70% core statement coverage  | `coverage/` (14 days)        |
 | Dependency audit | `npm audit --omit=dev --audit-level=high` + `node scripts/audit-gate.mjs --mode full` (= `npm audit --audit-level=low`) | any advisory in prod+dev; dev-only exceptions only via the expiring `scripts/audit-allowlist.json` (#266), never reachable from prod | — |
 | Dependency graph | `npm run deps` (dependency-cruiser, #79 baseline; #49 extends) | static import cycle or src→devDep import | —                        |
-| Build          | `npm run build` + collect (Node 18 **and** 22)   | build or `.d.ts` emit error                       | `zenith-bundles-node18/22`   |
+| Build          | `npm run build` + collect (Node 22 **and** 24)   | build or `.d.ts` emit error                       | `zenith-bundles-node22/24`   |
 | Package lint   | `npm run publint` (needs Build; #74 adds attw)   | publint **error** in any package's published shape| —                            |
 | Size budget    | `npm run size` (needs Build; `.size-limit.json`) | bundle exceeds its gzip budget (#83 expands)      | —                            |
 | Browser e2e    | `npm run test:e2e` (needs Build; Playwright Chromium, real built ESM via `scripts/e2e-server.mjs`) | smoke test fails in a real browser | `playwright-report/` (14 days) |
@@ -54,8 +54,8 @@ inside their own runner (each job is self-contained; no cross-job dist sharing).
 
 Open the workflow run and download from the **Artifacts** section:
 
-- `zenith-bundles-node18`
 - `zenith-bundles-node22`
+- `zenith-bundles-node24`
 
 Retained for 30 days. Each archive contains:
 

@@ -23,7 +23,7 @@ npx @zenith/cli create my-app
 npx tsx packages/cli/src/index.ts --help
 ```
 
-- Node موردنیاز خود CLI: `>=18.19`. کف Node **ابزارهای پروژهٔ تولیدی** (Vite/Vitest) `^20.19.0 || >=22.12.0` است (در `engines` قالب‌ها).
+- Node موردنیاز خود CLI: `>=22.0.0`. کف Node **ابزارهای پروژهٔ تولیدی** (Vite/Vitest) `^20.19.0 || >=22.12.0` است (در `engines` قالب‌ها).
 - وابستگی‌ها: `@zenith/expressions`، `@zenith/runtime`، `@zenith/logger`، `@zenith/templates`، `commander`، `semver`؛ peer: `@zenith/state`، `typescript`.
 - ورودی‌های صادرشده در `package.json`: `.` (اجرایی/`getCliVersion`) و `./program` (کتابخانه‌ای؛ بدون autorun).
 - اجرای `zenith` بدون آرگومان، help را چاپ می‌کند. `--version` نسخهٔ CLI را چاپ می‌کند.

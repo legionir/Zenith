@@ -14,7 +14,7 @@
 | DEC-004 | [`DEC-004-ci-pipeline.md`](./DEC-004-ci-pipeline.md) | ساختار پایپ‌لاین CI: jobهای موازی مستقل به‌جای یک job بزرگ |
 | DEC-005 | [`DEC-005-package-order.md`](./DEC-005-package-order.md) | package-order: لبه‌های dev وارد گراف، چرخهٔ فقط-dev با هشدار شکسته می‌شود |
 | DEC-006 | [`DEC-006-typecheck-noemit.md`](./DEC-006-typecheck-noemit.md) | typecheck-all: noEmit + paths به src؛ نوشتن دیست از دستور بررسی حذف شد |
-| DEC-007 | [`DEC-007-node-floor.md`](./DEC-007-node-floor.md) | حداقل Node به ≥18.19 افزایش یافت (نه ≥20) |
+| DEC-007 | [`DEC-007-node-floor.md`](./DEC-007-node-floor.md) | حداقل Node به ≥22.0.0 ارتقا یافت (حذف Node 18 و 20 EOL) |
 | DEC-008 | [`DEC-008-package-fields.md`](./DEC-008-package-fields.md) | فیلدهای package.json: sideEffects صریح برای router/cli، بقیه false |
 | DEC-009 | [`DEC-009-readable-brand.md`](./DEC-009-readable-brand.md) | Brand «readable» با Symbol.for برای Signal/Computed |
 | DEC-010 | [`DEC-010-virtual-list-untrack.md`](./DEC-010-virtual-list-untrack.md) | untrack کردن همهٔ callbackهای کاربر در virtual-list |
@@ -34,7 +34,7 @@
 | DEC-024 | [`DEC-024-charts-icons-community.md`](./DEC-024-charts-icons-community.md) | `charts` و `icons` — community/اختیاری تا بازخورد مصرف‌کنندگان |
 | DEC-025 | [`DEC-025-runtime-core-split-parity.md`](./DEC-025-runtime-core-split-parity.md) | تقسیم `runtime-core` — گروگان تست parity پیش از هر انتقال |
 | DEC-026 | [`DEC-026-lockstep-150-removal-200.md`](./DEC-026-lockstep-150-removal-200.md) | نسخه‌گذاری — lockstep روی `1.5.0` برای پکیج‌های جدید؛ حذف نام‌های قدیمی فقط در `2.0.0` |
-| DEC-027 | [`DEC-027-node-floor-dual-format.md`](./DEC-027-node-floor-dual-format.md) | حداقل Node همان `18.19` می‌ماند؛ ESM-first با CJS فقط برای ابزارها |
+| DEC-027 | [`DEC-027-node-floor-dual-format.md`](./DEC-027-node-floor-dual-format.md) | حداقل Node به `>=22.0.0` ارتقا یافت؛ ESM-first با CJS فقط برای ابزارها |
 | DEC-028 | [`DEC-028-jalali-algorithm.md`](./DEC-028-jalali-algorithm.md) | الگوریتم جلالی مرجع = چرخهٔ حسابی ۳۳‌سالهٔ Borkowski؛ `@zenith/jalali` L0 با خروجی قطعی UTC |
 | DEC-029 | [`DEC-029-schema-boundaries.md`](./DEC-029-schema-boundaries.md) | مرزهای @zenith/schema — بدون console با reporter تزریق‌شده، zod دونگی، subpathها و امضای سازگار form |
 | DEC-030 | [`DEC-030-storage-l0.md`](./DEC-030-storage-l0.md) | مرزهای @zenith/storage — سیگنال ساختاری خودکفا، دادهٔ میراث v0، لاگ ASCII و SyncBus تزریق‌پذیر |

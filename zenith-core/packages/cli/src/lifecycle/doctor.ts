@@ -92,8 +92,8 @@ export function inspectProject(directory = '.'): DoctorReport {
         location,
       );
   };
-  if (!satisfies(process.versions.node, '>=18.19.0'))
-    add('NODE_MINIMUM', 'error', 'Zenith CLI requires Node >=18.19.');
+  if (!satisfies(process.versions.node, '>=22.0.0'))
+    add('NODE_MINIMUM', 'error', 'Zenith CLI requires Node >=22.0.0.');
   nodeCheck(manifest, file);
   const queue: Array<{ file: string; manifest: ProjectManifest; root: boolean }> = [
     { file, manifest, root: true },

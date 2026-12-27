@@ -117,7 +117,7 @@
     "jiti": "^2.6.1"
   },
   "engines": {
-    "node": ">=18.19"
+    "node": ">=22.0.0"
   },
   "browserslist": [
     "Chrome >= 109",

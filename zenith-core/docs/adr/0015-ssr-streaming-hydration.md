@@ -32,7 +32,7 @@ HTML-First یعنی سرور می‌تواند همان markup را رندر ک�
 `startFromSSR`/`hydrate` در `runtime-core` همان state سریالایز‌شده را مصرف
 می‌کند. ایزولاسیون per-request روی `AsyncLocalStorage` (و در مرورگر:
 `process.getBuiltinModule` وقتی موجود نیست، fallback محلی) بنا شده است؛ همین
-نیاز، کف نسخهٔ Node را به `>=18.19` می‌رساند (ADR-0011). suspense داخلی برای
+نیاز، کف نسخهٔ Node را به `>=22.0.0` می‌رساند (ADR-0011). suspense داخلی برای
 پرامیس‌های رندر، نسل‌دار است (DEC-011) تا نتیجهٔ نسل قبلی به نسل جدید نشت نکند.
 
 ### Consequences

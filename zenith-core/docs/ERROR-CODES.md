@@ -53,7 +53,7 @@ createReservedError('ZEN-1821'); // ← پیام به زبان انتخاب‌ش
 | `ZEN-1801` | adapters | Runtime | رندر SSR با timeout متوقف شد. | SSR render stopped by timeout. | renderTimeoutMs را افزایش یا داده‌های کندِ path را به suspense ببرید. | [صفحه](./errors/ZEN-1801.md) |
 | `ZEN-1802` | adapters | Validation | template نامعتبر: نشانگر خروجی نیست. | Invalid template: no output marker. | <!--zen-outlet--> (یا کانفیگ marker) داخل template بگذارید. | [صفحه](./errors/ZEN-1802.md) |
 | `ZEN-1803` | adapters | Runtime | AsyncLocalStorage در این runtime در دسترس نیست. | AsyncLocalStorage unavailable in this runtime. | context صریح (domImpl/ALS-free مسیر #92) را فعال کنید (DEC-022). | [صفحه](./errors/ZEN-1803.md) |
-| `ZEN-1811` | adapters | Runtime | runtime پشتیبانی نمی‌شود. | Unsupported runtime. | Node ≥18.19، Cloudflare Workers یا Deno (DEC-027) را انتخاب کنید. | [صفحه](./errors/ZEN-1811.md) |
+| `ZEN-1811` | adapters | Runtime | runtime پشتیبانی نمی‌شود. | Unsupported runtime. | Node ≥22.0.0، Cloudflare Workers یا Deno (DEC-027) را انتخاب کنید. | [صفحه](./errors/ZEN-1811.md) |
 | `ZEN-1812` | adapters | Runtime | DOM implementation نصب نیست. | DOM implementation not installed. | linkedom یا happy-dom را به‌عنوان dependency نصب کنید (domImpl). | [صفحه](./errors/ZEN-1812.md) |
 | `ZEN-1821` | adapters | Runtime | مسیر در SSG رندر نشد. | Route failed to render during SSG. | path در routes/paths پیکربندی وجود دارد و prerender سبز شد را بررسی کنید. | [صفحه](./errors/ZEN-1821.md) |
 | `ZEN-1822` | adapters | Runtime | داده در زمان build در دسترس نیست. | Data unavailable at build time. | منبع داده را در build stage در دسترس کنید یا مسیر را CSR/ISR کنید. | [صفحه](./errors/ZEN-1822.md) |

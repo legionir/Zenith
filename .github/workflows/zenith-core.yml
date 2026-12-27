@@ -610,9 +610,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # #14, #32: Lowest supported version (package.json engines: >=18.19),
-        # Node 20 LTS, and Node 22 active LTS.
-        node: ['18.19', '20', '22']
+        # #14, #32: Lowest supported version (package.json engines: >=22.0.0),
+        # Node 22 maintenance LTS, and Node 24 active LTS.
+        node: ['22', '24']
     steps:
       - uses: actions/checkout@v6
       - name: Set up Node ${{ matrix.node }}

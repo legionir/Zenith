@@ -28,7 +28,7 @@
 
 ## پیامدها
 
-- **CJS مصرف‌کننده‌ها** (هر پکیجی با `require`) به `require(esm)` نیاز دارد (Node ≥ 20.19 / 22.12)، چون وابستگی‌های ESM-only را require می‌کنند. ESM بدون تغییر از Node 18.19 کار می‌کند. در Node قدیمی‌تر، خطای شفاف `ERR_REQUIRE_ESM` می‌دهد (به‌جای `ERR_PACKAGE_PATH_NOT_EXPORTED` مبهم). Node 18 و 20 در این تاریخ EOL‌اند؛ افزایش floor در 2.0 (DEC-027) این محدودیت را رسمی می‌کند.
+- **CJS مصرف‌کننده‌ها** (هر پکیجی با `require`) به `require(esm)` نیاز دارد (Node ≥ 22.12)، چون وابستگی‌های ESM-only را require می‌کنند. ESM از `>=22.0.0` پشتیبانی می‌شود. در Node قدیمی‌تر، خطای شفاف `ERR_REQUIRE_ESM` می‌دهد (به‌جای `ERR_PACKAGE_PATH_NOT_EXPORTED` مبهم). Node 18 و 20 EOL شده‌اند و کف `>=22.0.0` در DEC-027 ثبت شده است.
 - `typescript` در lockfile یک نسخه می‌ماند: `@arethetypeswrong/core` به `5.6.1-rc` پین است و با `overrides` به نسخهٔ ریشه (`$typescript`) هدایت شده (معیار #42).
 - `buildPackage` حالا در پوشهٔ کناری `dist.build-<pid>-<n>` می‌سازد و با rename جایگزین `dist/` می‌کند (پیش‌تر `dist/` ابتدا پاک می‌شد و تست‌های موازی `TS7016` می‌گرفتند).
 - فایل‌های `*.d.ts.map` و `.d.ts` تک‌ماژولی دیگر در tarball نیستند؛ فقط ورودی‌های تجمیع‌شده.

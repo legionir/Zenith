@@ -20,10 +20,10 @@ Vitest 3 و tinypool و ابزارهای قدیمی glob/braces را نمی‌ت
 - توسعه، test runner، hook و گیت‌های معمول با **Node 22.12+ از خط 22 LTS**؛ نمونهٔ اجرا
   Node 22.22.3 است. Vitest/coverage روی 4.1.12، lint-staged روی 16.4.0، Vite روی
   6.4.4 و 7.3.7 در lockfile قفل‌اند؛ هیچ override امنیتی ناسازگار اضافه نشد.
-- `engines.node >=18.19` کتابخانه‌ها فعلاً تغییر نمی‌کند. ماتریس build قدیمی
-  18.19/20/22 اثبات سازگاری artifact است، **نه توصیهٔ استفادهٔ production از Node EOL**
-  و نه وعدهٔ اجرای Vitest 4 یا lint-staged 16 روی Node 18. روی خط قدیمی، npm ممکن است
-  برای devDependencyها `EBADENGINE` هشدار دهد؛ تست و hook را با Node توسعه اجرا کنید.
+- `engines.node >=22.0.0` کف کتابخانه‌هاست (Node 18 و 20 به‌دلیل EOL حذف شدند) و
+  ماتریس build روی 22/24 اجرا می‌شود. این کف هنوز وعدهٔ اجرای Vitest 4 یا
+  lint-staged 16 روی Node 22.0–22.11 نیست؛ ابزار dev به 22.12+ نیاز دارد.
+  تست و hook را با Node توسعه اجرا کنید.
 - peer افزونه فقط `^6.4.4 || ^7.3.7` است: major 5 و patchهای قبل از رفع advisory از
   قرارداد پشتیبانی خارج‌اند. مهاجرت در README و راهنمای migration ثبت شده است.
 - build واقعی و HTTP dev-server در دو job Vite 6/7 اجرا می‌شوند. نصب peer نامعتبر یا

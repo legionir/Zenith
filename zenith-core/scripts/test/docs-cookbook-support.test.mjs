@@ -30,7 +30,7 @@ describe('Getting Started, Cookbook, Support Lifecycle & Migration Guide (#104, 
 
     const support = readFileSync(supportPath, 'utf8');
     expect(support).toContain('Active LTS');
-    expect(support).toContain('>= 18.19.0');
+    expect(support).toContain('>= 22.0.0');
     expect(support).toContain('SECURITY.md');
 
     const migration = readFileSync(migrationPath, 'utf8');

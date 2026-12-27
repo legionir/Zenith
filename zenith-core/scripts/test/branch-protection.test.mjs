@@ -40,9 +40,8 @@ describe('branch protection automation (#80)', () => {
     'Browser e2e (Chromium, Firefox, WebKit)',
     'Demo site build + smoke (#114)',
     'Template fixtures + e2e (#33)',
-    'Build (Node 18.19)',
-    'Build (Node 20)',
     'Build (Node 22)',
+    'Build (Node 24)',
     'Declaration API contracts (#38/#56)',
   ];
 
@@ -60,9 +59,8 @@ describe('branch protection automation (#80)', () => {
     expect(contexts).toContain('Unit tests (macos-15-intel)');
     expect(contexts).toContain('Vite 6 integration');
     expect(contexts).toContain('Vite 7 integration');
-    expect(contexts).toContain('Build (Node 18.19)');
-    expect(contexts).toContain('Build (Node 20)');
     expect(contexts).toContain('Build (Node 22)');
+    expect(contexts).toContain('Build (Node 24)');
   });
 
   it('derives the full required list from the real workflow jobs', () => {

@@ -6,7 +6,7 @@
   "publisher": "zenith",
   "engines": {
     "vscode": "^1.150.0",
-    "node": ">=18.19"
+    "node": ">=22.0.0"
   },
   "sideEffects": false,
   "categories": [

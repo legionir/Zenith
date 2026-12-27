@@ -46,7 +46,7 @@ describe('@zenith/logger L0 layering contract (#143)', () => {
     expect(entry.require).toBeUndefined();
     expect(pkg.exports['./package.json']).toBe('./package.json');
     expect(pkg.version).toBe(LOCKSTEP);
-    expect(pkg.engines.node).toBe('>=18.19');
+    expect(pkg.engines.node).toBe('>=22.0.0');
     expect(pkg.main.endsWith('.cjs')).toBe(false);
     expect(JSON.stringify(pkg.exports)).not.toContain('.cjs');
   });

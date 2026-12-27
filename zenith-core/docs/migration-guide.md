@@ -4,9 +4,9 @@
 >
 > v1.0.0 یک **major release** است با تغییرات breaking (با backwards compatibility).
 >
-> **الزامات Node (v1.4.0 به بعد):** حداقل `node >= 18.19` در تمام پکیج‌ها (DEC-007).
-> اگر روی 18.0–18.18 قفل هستید، ایزولاسیون per-request روتر در SSR (`process.getBuiltinModule`)
-> غیرفعال است؛ یا Node را ارتقا دهید یا به shared route signal متکی بمانید.
+> **الزامات Node (کف فعلی کتابخانه‌ها):** حداقل `node >= 22.0.0` در تمام پکیج‌ها (DEC-007)؛ Node 18 و 20 EOL شده‌اند.
+> اگر روی Node 18 یا 20 هستید، برای ایزولاسیون per-request روتر در SSR (`process.getBuiltinModule`)
+> Node را به 22.0.0+ ارتقا دهید (پیشنهادی: 22.12+ برای ابزارهای dev).
 
 ---
 
@@ -459,8 +459,8 @@ npx tsc --noEmit
 
 ### ۳. مهاجرت از `v1.3.x` به `v1.4.0 / v1.5.0`
 
-#### الف) پیش‌نیاز موتور Node.js (`>= 18.19.0`)
-تمامی پکیج‌ها به `"engines": { "node": ">=18.19" }` ارتقا یافته‌اند تا `process.getBuiltinModule('node:async_hooks')` بدون وابستگی باندلر در SSR و Edge کار کند.
+#### الف) پیش‌نیاز موتور Node.js (`>= 22.0.0`)
+تمامی پکیج‌ها به `"engines": { "node": ">=22.0.0" }` ارتقا یافته‌اند تا `process.getBuiltinModule('node:async_hooks')` بدون وابستگی باندلر در SSR و Edge کار کند؛ Node 18 و 20 به‌دلیل EOL بودن حذف شده‌اند.
 
 #### ب) مهاجرت از `Zen.start` سراسری به نمونهٔ ایزولهٔ `createApp()` (`#148`)
 ```ts
@@ -511,9 +511,9 @@ const formatted = formatJalali(new Date(), 'YYYY/MM/DD');
 
 ## 2026-10-16 remediation: development toolchain and CSP
 
-- For this checkout's test runner and hooks, use Node 22 LTS >=22.12. The
-  published libraries' Node >=18.19 floor is unchanged (DEC-040); old build-only
-  compatibility jobs do not promise old-Node dev-tool support.
+- For this checkout's test runner and hooks, use Node 22 LTS >=22.12. Published libraries
+  declare Node >=22.0.0, while the dev toolchain additionally requires >=22.12
+  (DEC-040); old build-only compatibility jobs do not promise old-Node dev-tool support.
 - Upgrade Vite 5 / unpatched Vite 6 or 7 to `^6.4.6` or `^7.3.8` before updating
   `@zenith/vite-plugin`. Its peer range now rejects the former insecure chain.
   Dropping Vite 5 is a breaking tooling-support change (major changeset); no

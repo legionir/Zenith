@@ -301,7 +301,7 @@ node_modules حاصل می‌شود و یک getter store به signal بیرون�
 - حدود ۴۲ متغیر سطح ماژول و ۴۴ دسترسی `as any` به `window`/`globalThis`.
 - نشانه‌های سراسری: `__ZENITH_DEV__`، `__ZENITH_CONTEXT__`، `__zenCleanupHandlers` و …
 - singletonها: scheduler، router، error handler، cache عبارت‌ها.
-- ایزولاسیون SSR با `AsyncLocalStorage` (`process.getBuiltinModule`، Node ≥ 18.19).
+- ایزولاسیون SSR با `AsyncLocalStorage` (`process.getBuiltinModule`، Node ≥ 22.0.0).
 
 پیامدها (تحلیل): دو برنامه در یک صفحه تداخل می‌کنند؛ تست‌ها باید وضعیت را reset کنند؛ محیط‌هایی بدون `AsyncLocalStorage` (بعضی Edge runtimeها) ایزولاسیون ندارند.
 

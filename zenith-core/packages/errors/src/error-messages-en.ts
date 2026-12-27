@@ -162,7 +162,7 @@ export const ERROR_MESSAGES_EN: Readonly<Record<string, { message: string; sugge
     },
     'ZEN-1811': {
       message: 'Unsupported runtime.',
-      suggestion: 'Choose Node >=18.19, Cloudflare Workers or Deno (DEC-027).',
+      suggestion: 'Choose Node >=22.0.0, Cloudflare Workers or Deno (DEC-027).',
     },
     'ZEN-1812': {
       message: 'DOM implementation not installed.',

@@ -56,7 +56,7 @@ describe('@zenith/storage L0 layering contract (#145)', () => {
     expect(pkg.exports['./signal'].require).toBeUndefined();
     expect(pkg.exports['./package.json']).toBe('./package.json');
     expect(pkg.version).toBe(LOCKSTEP);
-    expect(pkg.engines.node).toBe('>=18.19');
+    expect(pkg.engines.node).toBe('>=22.0.0');
     expect(JSON.stringify(pkg.exports)).not.toContain('.cjs');
   });
 

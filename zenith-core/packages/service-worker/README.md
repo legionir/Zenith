@@ -397,7 +397,7 @@ cleanupSWListeners();
 - در `activate`، `setupSW` همهٔ کش‌های CacheStorage خارج از لیست نگه‌داشته‌شده را حذف می‌کند؛ اگر برنامه کش‌های غیر-Zenith روی همان origin دارد، این رفتار را در نظر بگیرید.
 - `registerSW`/`unregisterSW`/`updateSW` در نبود مرورگر یا SW مقدار `undefined`/`false` می‌دهند و throw نمی‌کنند؛ خطای ثبت در نبود `onError` فقط لاگ می‌شود.
 - صحت‌سنجی نهایی در مرورگر واقعی (نصب SW، Cache API، Background Sync، IndexedDB) در این محیط انجام نشده است؛ توضیحات بالا قرارداد سورس فعلی است.
-- نسخهٔ حداقلی Node برای خود پکیج `>=18.19` است؛ `setupSW` برای اجرا به محیط Service Worker مرورگر نیاز دارد.
+- نسخهٔ حداقلی Node برای خود پکیج `>=22.0.0` است؛ `setupSW` برای اجرا به محیط Service Worker مرورگر نیاز دارد.
 
 ## مستندات مرتبط
 

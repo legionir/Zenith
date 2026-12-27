@@ -242,7 +242,7 @@ export const RESERVED_ERROR_CODES_A: Readonly<Record<string, ReservedErrorMeta>>
     domain: 'adapters',
     category: 'Runtime',
     message: 'runtime پشتیبانی نمی‌شود.',
-    suggestion: 'Node ≥18.19، Cloudflare Workers یا Deno (DEC-027) را انتخاب کنید.',
+    suggestion: 'Node ≥22.0.0، Cloudflare Workers یا Deno (DEC-027) را انتخاب کنید.',
   },
   'ZEN-1812': {
     domain: 'adapters',

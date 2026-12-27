@@ -2,12 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-describe('Browser (Chrome/Firefox/Safari) & Node (18.19/20/22) compatibility (#32)', () => {
+describe('Browser (Chrome/Firefox/Safari) & Node (22/24) compatibility (#32)', () => {
   const root = process.cwd();
 
-  it('defines Node 18.19, 20, and 22 in the CI build matrix', () => {
+  it('defines Node 22 and 24 in the CI build matrix', () => {
     const wf = readFileSync(join(root, '..', '.github/workflows/zenith-core.yml'), 'utf8');
-    expect(wf).toContain("node: ['18.19', '20', '22']");
+    expect(wf).toContain("node: ['22', '24']");
     expect(wf).toContain('npx playwright install --with-deps chromium firefox webkit');
   });
 
