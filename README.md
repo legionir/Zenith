@@ -11,29 +11,29 @@
 ## نقشهٔ پوشه‌ها
 
 ```text
-production/
-  zenith-core/          # monorepo پکیج‌های هسته + docs + demos پایه
-    packages/           # ۶۴ پکیج @zenith/*
-    tools/              # vscode-extension، devtools-extension
-    docs/               # مستندات، تصمیم‌ها (DEC-*)، برنامه‌ها
-    demos/              # ۲۰ دموی پایه
-    scripts/            # build/test/audit scripts
-    e2e/                # تست‌های e2e دموهای پایه
-  zenith-demo/          # دموهای کاربردی (مصرف‌کنندهٔ zenith-core)
-    demos/{clinic,warehouse,helpdesk}/
-    dashboard/
-    ecommerce-demo/
-    scripts/serve.mjs   # سرور محلی 8090 + نگاشت /packages/* به zenith-core
-    e2e/                # تست‌های Playwright دموهای کاربردی
-    scripts/test/       # تست‌های واحد منطق دموها
-  zenith-ui-kit/        # کیت‌های فریم‌ورک روی هستهٔ مشترک
-    shared/             # @zenith/ui-elements 0.1.0
-    angular/            # @zenith/ui-angular 0.1.0 (پرتال + آداپتر + دموها)
-    react/              # @zenith/ui-react 0.1.0
-    vue/                # @zenith/ui-vue 0.1.0
-    tools/              # cli، figma-plugin، storybook-preset، optimizer
-    docs/               # plans و reports/ui-kit (خارج از git)
-  .github/workflows/    # CI جداگانه برای هر محصول
+zenith-core/            # monorepo پکیج‌های هسته + docs + demos پایه
+  packages/             # ۶۴ پکیج @zenith/*
+  tools/                # vscode-extension، devtools-extension
+  docs/                 # مستندات، تصمیم‌ها (DEC-*)
+  demos/                # ۲۰ دموی پایه
+  scripts/              # build/test/audit scripts
+  e2e/                  # تست‌های e2e دموهای پایه
+zenith-demo/            # دموهای کاربردی (مصرف‌کنندهٔ zenith-core)
+  demos/{clinic,warehouse,helpdesk}/
+  dashboard/
+  ecommerce-demo/
+  scripts/serve.mjs     # سرور محلی 8090 + نگاشت /packages/* به zenith-core
+  e2e/                  # تست‌های Playwright دموهای کاربردی
+  scripts/test/         # تست‌های واحد منطق دموها
+zenith-ui-kit/          # کیت‌های فریم‌ورک روی هستهٔ مشترک
+  shared/               # @zenith/ui-elements 0.1.0
+  angular/              # @zenith/ui-angular 0.1.0 (پرتال + آداپتر + دموها)
+  react/                # @zenith/ui-react 0.1.0
+  vue/                  # @zenith/ui-vue 0.1.0
+  tools/                # cli، figma-plugin، storybook-preset، optimizer
+  docs/                 # plans (ردیابی‌شده) و reports/ui-kit (خارج از git)
+scripts/publish-all.mjs # اسکریپت انتشار هماهنگ پکیج‌ها
+.github/workflows/      # CI جداگانه برای هر محصول
 ```
 
 ## نسخه‌بندی
@@ -59,7 +59,7 @@ npm test
 
 # 2) دموهای کاربردی
 cd ../zenith-demo
-npm install
+npm ci
 npm test
 npm run serve          # http://127.0.0.1:8090/
 
@@ -77,5 +77,9 @@ npm run demos:build && npm run demos:serve
 - `zenith-demo` فقط فایل‌های موردنیاز خود را نگه می‌دارد و پکیج‌های `zenith-core` را از طریق `/packages/*` در سرور محلی مصرف می‌کند.
 - `zenith-ui-kit/shared` هیچ وابستگی به Angular/React/Vue ندارد؛ آداپترهای فریم‌ورک داخل خود کیت‌های فریم‌ورک (`angular/`، `react/`، `vue/`) قرار دارند و ابزارهای `CLI/Figma/Storybook/Optimizer` زیر `zenith-ui-kit/tools` مشترک‌اند.
 - `zenith-ui-kit` یک npm workspace است: `npm ci` در ریشهٔ `zenith-ui-kit/` انجام می‌شود و تنها قفل آن `zenith-ui-kit/package-lock.json` است (کیت Angular به‌صورت workspace لینک می‌شود).
-- گزارش‌ها و اسکرین‌شات‌های UI Kit در `zenith-ui-kit/docs/reports/ui-kit/` تولید می‌شوند اما با `.gitignore` خارج از git نگه داشته می‌شوند.
+- پوشهٔ `zenith-ui-kit/docs/plans/` در git ردیابی می‌شود؛ گزارش‌ها و اسکرین‌شات‌های UI Kit در `zenith-ui-kit/docs/reports/ui-kit/` تولید می‌شوند اما با `.gitignore` خارج از git نگه داشته می‌شوند.
 - `package-lock.json` منبع اصلی قفل وابستگی‌هاست؛ خروجی‌های build و پوشه‌های `node_modules`/`dist`/`.angular` و فایل‌های قفل غیرnpm وارد مخزن نمی‌شوند.
+
+## مشارکت
+
+قواعد commit، تست، CI و ارسال تغییرات در [CONTRIBUTING.md](CONTRIBUTING.md) آمده است.

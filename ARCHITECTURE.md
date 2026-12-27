@@ -5,7 +5,7 @@
 ```text
                     ┌──────────────────────────────┐
                     │        zenith-core           │
-                    │  packages/* (64 pkg)  2.0.0  │
+                    │ packages/* (64 pkg) 2.0.0-rc.1 │
                     │  tools/* · docs · base demos │
                     └──────────────┬───────────────┘
                                    │ dist/* (aliasهای tsconfig و /packages/*)
