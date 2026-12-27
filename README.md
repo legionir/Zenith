@@ -83,3 +83,5 @@ npm run demos:build && npm run demos:serve
 ## مشارکت
 
 قواعد commit، تست، CI و ارسال تغییرات در [CONTRIBUTING.md](CONTRIBUTING.md) آمده است.
+
+ارجاع‌های تاریخی `#NN` در کد و تست‌ها که به issueهای تاریخچهٔ پیش از بازآرایی مربوط‌اند در [docs/ISSUE-REFERENCES.md](docs/ISSUE-REFERENCES.md) توضیح داده شده‌اند.
