@@ -156,12 +156,31 @@ async function buildSsr() {
   console.log('[demos] built ssr -> ssr/dist/{client.js,server.mjs,app.css,template.html}');
 }
 
+// Self-contained ESM bundle of shared/mock-api.js for Next.js / Nuxt (no bundler alias needed).
+async function buildSharedMock() {
+  await build({
+    entryPoints: [join(demosRoot, 'shared', 'mock-api.js')],
+    bundle: true,
+    format: 'esm',
+    target: ['es2022'],
+    outfile: join(demosRoot, 'shared', 'mock-api.bundle.mjs'),
+    plugins: [workspacePlugin],
+    legalComments: 'none',
+    logLevel: 'warning',
+  });
+  console.log('[demos] built shared mock bundle -> shared/mock-api.bundle.mjs');
+}
+
 const requested = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
-const names = requested.length > 0 ? requested : [...Object.keys(ESBUILD_DEMOS), 'ssr'];
+const names = requested.length > 0 ? requested : [...Object.keys(ESBUILD_DEMOS), 'ssr', 'shared'];
 
 for (const name of names) {
   const cfg = ESBUILD_DEMOS[name];
   if (!cfg) {
+    if (name === 'shared') {
+      await buildSharedMock();
+      continue;
+    }
     if (name === 'ssr') {
       if (existsSync(join(demosRoot, 'ssr', 'src', 'server.jsx'))) await buildSsr();
       else console.log('[demos] skip ssr (no entry)');

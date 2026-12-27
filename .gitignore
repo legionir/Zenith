@@ -37,3 +37,7 @@ Thumbs.db
 
 # Local e2e failure screenshots
 zenith-ui-kit/framework-demos/e2e/failure-*.png
+.next/
+.nuxt/
+.output/
+zenith-ui-kit/framework-demos/shared/mock-api.bundle.mjs
