@@ -135,16 +135,20 @@ export default defineConfig({
     globals: false,
     coverage: {
       provider: 'v8',
-      // #29: the four core packages must each reach >= 80% statement coverage.
-      include: [
-        'packages/state/src/**',
-        'packages/scheduler/src/**',
-        'packages/expressions/src/**',
-        'packages/compiler/src/**',
-      ],
+      // Measure every package's source; keep .d.ts declarations out (Z-18).
+      include: ['packages/*/src/**/*.{ts,tsx}'],
+      exclude: ['**/*.d.ts'],
       reporter: ['text', 'json', 'json-summary', 'html'],
       thresholds: {
-        statements: 80,
+        statements: 70,
+        'packages/security/src/**': { statements: 80 },
+        'packages/auth/src/**': { statements: 80 },
+        'packages/auth-oauth/src/**': { statements: 80 },
+        'packages/ssr/src/**': { statements: 80 },
+        'packages/runtime/src/**': { statements: 80 },
+        'packages/http/src/**': { statements: 80 },
+        'packages/storage/src/**': { statements: 80 },
+        'packages/schema/src/**': { statements: 80 },
         'packages/state/src/**': { statements: 80 },
         'packages/scheduler/src/**': { statements: 80 },
         'packages/expressions/src/**': { statements: 80 },
