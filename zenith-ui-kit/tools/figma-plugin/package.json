@@ -5,12 +5,20 @@
   "license": "MIT",
   "type": "module",
   "description": "Figma token bridge for Zenith UI Kit themes.",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./*": "./src/*"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
   },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
   "peerDependencies": {
     "@zenith/ui-elements": "0.1.0",
     "@zenith/errors": "^2.0.0-rc.1",
@@ -54,5 +62,15 @@
     "@zenith/state": {
       "optional": true
     }
+  },
+  "scripts": {
+    "build": "tsup --config tsup.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "tsup": "^9.0.0",
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.0"
   }
 }
