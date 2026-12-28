@@ -78,6 +78,39 @@ it('does not let one deprecated overload exempt the live overload or a same-name
   expect(result.violations).toHaveLength(1);
   expect(result.violations[0].params[1]).toBe('width: string');
 });
+it('attributes declarations to the package that owns them across umbrella re-exports', () => {
+  const root = mkdtempSync(join(tmpdir(), 'zenith-callables-'));
+  temporary.push(root);
+  const files = {
+    'package.json': '{"type":"module"}',
+    'packages/owner/dist/index.d.ts':
+      'export declare function run(host: string, width: number, height: number): void;',
+    'packages/umbrella/dist/index.d.ts': 'export { run } from "../../owner/dist/index.js";',
+  };
+  for (const [file, text] of Object.entries(files)) {
+    const path = join(root, file);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, text);
+  }
+  const result = inspectPublishedCallables(
+    [
+      {
+        packageName: '@zenith/umbrella',
+        directory: 'umbrella',
+        subpath: '.',
+        releaseLevel: 'public',
+        file: join(root, 'packages/umbrella/dist/index.d.ts'),
+      },
+    ],
+    { root, includeDirectories: [join(root, 'packages')] },
+  );
+  expect(result.violations).toHaveLength(1);
+  expect(result.violations[0]).toMatchObject({
+    pkg: 'owner',
+    name: 'run',
+    file: 'packages/owner/dist/index.d.ts',
+  });
+});
 it('fails closed for missing declarations and unresolved public references', () => {
   expect(() => inspectPublishedCallables([{ file: '/not-present/zenith-fixture.d.ts' }])).toThrow(
     'Missing declaration',

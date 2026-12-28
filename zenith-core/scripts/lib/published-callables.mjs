@@ -134,13 +134,18 @@ export function inspectPublishedCallables(
           [[]],
         );
       const file = relative(root, sf.fileName).split('\\').join('/');
+      const ownerSegments = file.split('/');
+      const pkg =
+        ownerSegments[0] === 'packages' && ownerSegments[1]
+          ? ownerSegments[1]
+          : (entry.directory ?? entry.packageName);
       const name = declarationName(declaration, path);
       for (const params of variants) {
         const key = `${entry.packageName}:${entry.subpath}:${entry.file}:${sf.fileName}:${declaration.pos}:${checker.signatureToString(signature)}:${JSON.stringify(params)}`;
         let row = records.get(key);
         if (!row) {
           row = {
-            pkg: entry.directory ?? entry.packageName,
+            pkg,
             name,
             file,
             line: sf.getLineAndCharacterOfPosition(declaration.getStart(sf)).line + 1,

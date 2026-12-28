@@ -101,7 +101,7 @@
 
 ### positional-config منتشرشده
 
-- [ ] **Z-44** — اصلاح انتساب `pkg` در `published-callables.mjs` به پکیج واقعیِ دارندهٔ declaration (به‌جای پکیج entry بازصدورکننده) تا ۴۲ مورد از allowlist بازبینی‌شدهٔ منبع به‌درستی اعمال شود؛ بدون افزودن/threshold کم‌کردن.
+- [x] **Z-44** — اصلاح انتساب `pkg` در `published-callables.mjs` به پکیج واقعیِ دارندهٔ declaration (به‌جای پکیج entry بازصدورکننده) تا ۴۲ مورد از allowlist بازبینی‌شدهٔ منبع به‌درستی اعمال شود؛ بدون افزودن/threshold کم‌کردن.
 - [ ] **Z-45** — مهاجرت امضاهای باقی‌ماندهٔ positional-config به options-object با overload قدیمی `@deprecated` + هشدار runtime + ثبت در CHANGELOG و snapshotها (adapter-edge، adapter-node، Cache.onEvict/processChildren/SyncBus و…).
 
 ### بستن بدهی و CI
