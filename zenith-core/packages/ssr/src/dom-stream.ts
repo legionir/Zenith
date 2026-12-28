@@ -142,12 +142,17 @@ export function serializeDOMChunks(
   root: Element,
   options?: { size?: number; check?: () => void },
 ): Generator<string>;
-/** @deprecated Use serializeDOMChunks(root, { size, check }) (removal in 2.0). */
+/**
+ * Handles the `serializeDOMChunks` operation.
+ *
+ * @deprecated Use serializeDOMChunks(root, \{ size, check \}) (removal in 2.0).
+ */
 export function serializeDOMChunks(
   root: Element,
   size?: number,
   check?: () => void,
 ): Generator<string>;
+/** Handles the `serializeDOMChunks` operation. */
 export function* serializeDOMChunks(
   root: Element,
   sizeOrOptions: number | { size?: number; check?: () => void } = 16384,

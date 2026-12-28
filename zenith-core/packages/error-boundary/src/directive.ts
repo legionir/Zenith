@@ -34,30 +34,40 @@ interface BoundaryElement extends HTMLElement {
 
 /**
  * #134: گزینه‌های Error Boundary محلی شامل تلاش مجدد خودکار با backoff و fallback قابل‌پیکربندی.
+ *
+ * @public
  */
-/** @public */
 export interface ErrorBoundaryRetryOptions {
+  /** The `attempts` property. */
   attempts?: number;
+  /** The `delay` property. */
   delay?: number;
+  /** The `factor` property. */
   factor?: number;
 }
 
-/** @public */
+/**
+ * Represents the `ErrorBoundaryOptions` API type.
+ *
+ * @public
+ */
 export interface ErrorBoundaryOptions {
+  /** The `retry` property. */
   retry?: ErrorBoundaryRetryOptions;
+  /** The `fallback` property. */
   fallback?: string | ((error: unknown) => string);
 }
 
 /**
  * پردازش دایرکتیو zen-error.
  *
- * @param el              عنصری که zen-error روی آن است.
- * @param options         `processChildren` برای walk فرزندان، آرایه‌ی dispose
+ * @param el - عنصری که zen-error روی آن است.
+ * @param options - `processChildren` برای walk فرزندان، آرایه‌ی dispose
  *                        functions (سازگاری با گذشته — #116)، و گزینه‌های
  *                        اختیاری تلاش مجدد و fallback (#134).
  * @returns Cleanup تابعی idempotent که unsubscribe و dispose فرزندان را انجام
  *           می‌دهد (#116: همهٔ `process*` باید `Cleanup` برگردانند).
- 
+ *
  * @public
  */
 export function processErrorBoundary(
@@ -67,13 +77,18 @@ export function processErrorBoundary(
     disposes: (() => void)[];
   } & ErrorBoundaryOptions,
 ): () => void;
-/** @deprecated #55 — positional form; use `processErrorBoundary(el, { processChildren, disposes, ...options })`.  @public */
+/**
+ * Handles the `processErrorBoundary` operation.
+ *
+ * @deprecated #55 — positional form; use `processErrorBoundary(el, { processChildren, disposes, ...options })`.  @public
+ */
 export function processErrorBoundary(
   el: HTMLElement,
   processChildren: (node: HTMLElement, disposes: (() => void)[]) => void,
   disposes: (() => void)[],
   options?: ErrorBoundaryOptions,
 ): () => void;
+/** Handles the `processErrorBoundary` operation. */
 export function processErrorBoundary(
   el: HTMLElement,
   processChildrenOrOptions:
@@ -210,9 +225,9 @@ export function processErrorBoundary(
 /**
  * نمایش fallback UI در یک element.
  *
- * @param el       عنصر هدف.
- * @param fallback محتوای fallback (HTML).
- 
+ * @param el - عنصر هدف.
+ * @param fallback - محتوای fallback (HTML).
+ *
  * @public
  */
 export function showFallback(el: HTMLElement, fallback: string): void {
@@ -221,8 +236,9 @@ export function showFallback(el: HTMLElement, fallback: string): void {
 
 /**
  * بازیابی محتوای اصلی (پنهان کردن fallback).
+ *
+ * @public
  */
-/** @public */
 export function recoverFromError(el: HTMLElement): void {
   clearError();
   const originalHTML = (el as BoundaryElement).__zenithOriginalHTML__;
@@ -244,8 +260,9 @@ export function recoverFromError(el: HTMLElement): void {
 
 /**
  * #134: بازنشانی کامل وضعیت Error Boundary (شمارندهٔ تلاش مجدد و محتوای اصلی).
+ *
+ * @public
  */
-/** @public */
 export function resetErrorBoundary(el: HTMLElement): void {
   (el as BoundaryElement).__zenithRetryCount__ = 0;
   recoverFromError(el);

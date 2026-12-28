@@ -18,12 +18,17 @@
 //
 // Hooks are registered via registerLifecycle() and applied by
 // processComponent() when it processes a component element.
+/** Represents the `ComponentLifecycle` API type. */
 export interface ComponentLifecycle {
+  /** The `onMount` property. */
   onMount?: () => void | (() => void);
+  /** The `onDestroy` property. */
   onDestroy?: () => void;
+  /** The `onUpdate` property. */
   onUpdate?: (props: Record<string, unknown>) => void;
 }
 
+/** The `lifecycleHooks` constant. */
 export const lifecycleHooks = new Map<string, ComponentLifecycle>();
 
 /**

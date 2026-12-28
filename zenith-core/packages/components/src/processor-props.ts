@@ -46,8 +46,8 @@ function normalizePropName(name: string): string {
  * محلی از Object.create(parentContext) ساخته شده، هر کلید جدید روی Context
  * محلی، کلید والد را shadow می‌کند (در prototype chain).
  *
- * @param el            تگ کامپوننت (مثل <app-product-card prop:id="product.id">).
- * @param parentContext Context والد (شامل getter های `$user`, `$product` و …).
+ * @param el - تگ کامپوننت (مثل \<app-product-card prop:id="product.id"\>).
+ * @param parentContext - Context والد (شامل getter های `$user`, `$product` و …).
  * @returns Context محلی کامپوننت.
  */
 export function buildComponentContext(

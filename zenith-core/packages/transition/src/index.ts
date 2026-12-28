@@ -37,7 +37,7 @@ export {
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/transition` (`TransitionOptions`).
  * @public
- * @default { duration: 300, easing: 'ease', delay: 0 }
+ * @default \{ duration: 300, easing: 'ease', delay: 0 \}
  * @unit ms (duration, delay)
  * @since 1.4.0
  */

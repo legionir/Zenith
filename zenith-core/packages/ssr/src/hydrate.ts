@@ -23,9 +23,13 @@ import { logger } from '@zenith/logger';
 
 /** Legacy SSR hydration result — tied to the deprecated `hydrate` bridge below. @public @deprecated #56 — canonical type is `HydrationResult` from `@zenith/runtime-core` (removal in 2.0). */
 export interface HydrationResult {
+  /** The `success` property. */
   success: boolean;
+  /** The `elementsAdopted` property. */
   elementsAdopted: number;
+  /** The `duration` property. */
   duration: number;
+  /** The `error` property. */
   error?: string;
   /**
    * FEATURE (v0.4.0): تعداد عناصر داخل مناطق server-component که
@@ -39,11 +43,10 @@ export interface HydrationResult {
  *
  * BUG FIX (BUG-09): این تابع حالا قبل از iteration، type validation انجام
  * می‌دهد تا از prototype pollution و خطاهای runtime جلوگیری شود.
- */
-/**
  * Deserialize state from a JSON string.
+ *
+ * @public
  */
-/** @public */
 export function deserializeStateFromString(serialized: string): Record<string, unknown> {
   try {
     const value: unknown = JSON.parse(serialized);
@@ -57,8 +60,9 @@ export function deserializeStateFromString(serialized: string): Record<string, u
 
 /**
  * Load preloaded state on client from the injected script tag.
+ *
+ * @public
  */
-/** @public */
 export function loadPreloadedState(): Record<string, unknown> | null {
   if (typeof document === 'undefined') return null;
   const el = document.getElementById('zenith-state');
@@ -66,7 +70,11 @@ export function loadPreloadedState(): Record<string, unknown> | null {
   return deserializeStateFromString(el.textContent || '{}');
 }
 
-/** @public */
+/**
+ * Handles the `deserializeState` operation.
+ *
+ * @public
+ */
 export function deserializeState(serializedState: unknown): Record<string, unknown> {
   const state: Record<string, unknown> = {};
 
@@ -127,8 +135,8 @@ export function deserializeState(serializedState: unknown): Record<string, unkno
  *
  * @public @deprecated #56 — از `hydrate` بستهٔ `@zenith/runtime-core` استفاده کنید (ZEN-DEPR-108، حذف در ۲.۰).
  *
- * @param root     عنصر root.
- * @param initFn   تابع init برای ثبت actions.
+ * @param root - عنصر root.
+ * @param initFn - تابع init برای ثبت actions.
  */
 export async function hydrate(
   root: HTMLElement,
@@ -208,6 +216,8 @@ export async function hydrate(
 }
 
 /**
+ * Handles the `startFromSSR` operation.
+ *
  * @public @deprecated #56 — از `hydrate(root, init?)` بستهٔ `@zenith/runtime-core` استفاده کنید (ZEN-DEPR-108، حذف در ۲.۰).
  */
 export async function startFromSSR(
@@ -217,12 +227,20 @@ export async function startFromSSR(
   return hydrate(root, initFn);
 }
 
-/** @public */
+/**
+ * Handles the `isHydrationMode` operation.
+ *
+ * @public
+ */
 export function isHydrationMode(): boolean {
   return typeof window !== 'undefined' && !!Reflect.get(window, '__ZENITH_STATE__');
 }
 
-/** @public */
+/**
+ * Handles the `clearHydrationData` operation.
+ *
+ * @public
+ */
 export function clearHydrationData(): void {
   if (typeof window !== 'undefined') {
     Reflect.deleteProperty(window, '__ZENITH_STATE__');
@@ -245,7 +263,7 @@ const SC_CLOSE_PREFIX = '/zenith-server-component:';
  * می‌کند تا runtime walker وارد آن‌ها نشود.
  *
  * مناطق server-component با commentهای زیر محصور شده‌اند:
- *   <!--zenith-server-component:NAME-->...<!--/zenith-server-component:NAME-->
+ *   \<!--zenith-server-component:NAME--\>...\<!--/zenith-server-component:NAME--\>
  *
  * نحوه کار:
  *   1. تمام comment nodeها در root را پیمایش می‌کنیم.
@@ -256,7 +274,7 @@ const SC_CLOSE_PREFIX = '/zenith-server-component:';
  * SSR-Safe: این تابع فقط در کلاینت (هنگام hydrate) اجرا می‌شود و هیچ
  * ارجاعی به globals سرور ندارد.
  *
- * @param root عنصر ریشه.
+ * @param root - عنصر ریشه.
  * @returns تعداد کل attributeهای zen-* که حذف شده‌اند.
  */
 function skipServerComponents(root: HTMLElement): number {

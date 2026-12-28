@@ -1,6 +1,10 @@
 import type { Signal, ReadonlySignal } from '@zenith/state';
 
-/** @public */
+/**
+ * Represents the `SuspenseState` API type.
+ *
+ * @public
+ */
 export interface SuspenseState {
   /** آیا در حال loading است؟ */
   loading: boolean;
@@ -12,7 +16,11 @@ export interface SuspenseState {
   error: string | null;
 }
 
-/** @public */
+/**
+ * Represents the `SuspenseContext` API type.
+ *
+ * @public
+ */
 export interface SuspenseContext {
   /** Signal وضعیت. */
   signal: Signal<SuspenseState>;
@@ -32,13 +40,23 @@ export interface SuspenseContext {
   reset(): void;
 }
 
-/** @public */
+/**
+ * Represents the `SuspenseContextOptions` API type.
+ *
+ * @public
+ */
 export interface SuspenseContextOptions {
+  /** The `timeoutMs` property. */
   timeoutMs?: number;
+  /** The `onSettle` property. */
   onSettle?: (settled: boolean) => void;
 }
 
-/** @public */
+/**
+ * Represents the `SuspenseOptions` API type.
+ *
+ * @public
+ */
 export interface SuspenseOptions {
   /** حداکثر زمان انتظار به میلی‌ثانیه؛ صفر یا undefined یعنی بدون timeout. */
   timeout?: number;
@@ -48,10 +66,17 @@ export interface SuspenseOptions {
   onTimeout?: () => void;
 }
 
-/** @public */
+/**
+ * Represents the `SuspenseController` API type.
+ *
+ * @public
+ */
 export interface SuspenseController {
+  /** The `signal` property. */
   readonly signal: Signal<SuspenseState>;
+  /** The `loading` property. */
   readonly loading: ReadonlySignal<boolean>;
+  /** The `error` property. */
   readonly error: ReadonlySignal<Error | null>;
   /** Promise را تا زمان resolve/reject شدن به مرز suspense متصل می‌کند. */
   track(promise: Promise<unknown>): void;
@@ -65,16 +90,29 @@ export interface SuspenseController {
   dispose(): void;
 }
 
-/** @public */
+/**
+ * Represents the `TrackPromiseOptions` API type.
+ *
+ * @public
+ */
 export interface TrackPromiseOptions {
+  /** The `suspense` property. */
   suspense?: SuspenseContext | SuspenseController;
+  /** The `key` property. */
   key?: string;
+  /** The `timeout` property. */
   timeout?: number;
 }
 
-/** @public */
+/**
+ * Represents the `WithTimeoutOptions` API type.
+ *
+ * @public
+ */
 export interface WithTimeoutOptions {
+  /** The `ms` property. */
   ms: number;
+  /** The `message` property. */
   message?: string;
 }
 

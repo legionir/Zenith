@@ -10,7 +10,7 @@ import { parseJsonValue } from '@zenith/schema/attr';
 
 /**
  * چون SSR string-based است، از regex برای پیدا کردن تگ‌های
- * <zen-server-component> استفاده می‌کنیم. این ساده‌ترین و سریع‌ترین
+ * \<zen-server-component\> استفاده می‌کنیم. این ساده‌ترین و سریع‌ترین
  * راه است. در آینده می‌توان از یک HTML parser واقعی استفاده کرد.
  *
  * Regex فقط opening tag را match می‌کند. سپس در کد، برای non-self-closing
@@ -23,6 +23,7 @@ import { parseJsonValue } from '@zenith/schema/attr';
 const OPEN_TAG_REGEX = /<zen-server-component\b([^>]*)>/g;
 const CLOSE_TAG_REGEX = /<\/zen-server-component\s*>/g;
 
+/** Represents the `FoundTag` API type. */
 export interface FoundTag {
   /** اندیس شروع opening tag در HTML اصلی. */
   start: number;
@@ -35,11 +36,11 @@ export interface FoundTag {
 }
 
 /**
- * پیدا کردن تمام تگ‌های <zen-server-component> در HTML.
+ * پیدا کردن تمام تگ‌های \<zen-server-component\> در HTML.
  *
  * این تابع فقط parse می‌کند — رندر انجام نمی‌دهد.
  *
- * @param html HTML ورودی.
+ * @param html - HTML ورودی.
  * @returns لیست تگ‌های پیدا شده، به ترتیب document.
  */
 export function findServerComponentTags(html: string): FoundTag[] {
@@ -88,7 +89,7 @@ export function findServerComponentTags(html: string): FoundTag[] {
 }
 
 /**
- * Parse کردن attributeهای یک تگ <zen-server-component>.
+ * Parse کردن attributeهای یک تگ \<zen-server-component\>.
  *
  * attributeهای با پیشوند `prop:` به props تبدیل می‌شوند.
  * attributeی `name` نام کامپوننت را مشخص می‌کند.
@@ -99,10 +100,10 @@ export function findServerComponentTags(html: string): FoundTag[] {
  *   - "literal"     → string.
  *   - true/false    → boolean.
  *   - 123 / 1.5     → number.
- *   - {...} / [...] → JSON.parse.
+ *   - \{...\} / [...] → JSON.parse.
  *
- * @param attrs  رشته‌ی attributeها (مثلاً ' name="x" prop:foo="bar"').
- * @param state  آبجکت state برای resolve کردن $ expressions (اختیاری).
+ * @param attrs - رشته‌ی attributeها (مثلاً ' name="x" prop:foo="bar"').
+ * @param state - آبجکت state برای resolve کردن $ expressions (اختیاری).
  */
 export function parseServerComponentAttrs(
   attrs: string,
@@ -145,7 +146,7 @@ export function parseServerComponentAttrs(
  * - اگر "true"/"false" → boolean.
  * - اگر "null"/"undefined" → null/undefined.
  * - اگر عدد باشد → number.
- * - اگر با { یا [ شروع شود → JSON.parse.
+ * - اگر با \{ یا [ شروع شود → JSON.parse.
  * - در غیر این صورت → string.
  */
 function resolvePropValue(raw: string, state: Record<string, unknown>): unknown {
@@ -171,7 +172,7 @@ function resolvePropValue(raw: string, state: Record<string, unknown>): unknown 
  * - اگر مقدار یک signal باشد (تابع get دارد)، unwrap می‌شود.
  * - سپس path به‌صورت dotted پیمایش می‌شود.
  *
- * مثال: state = { post: signal({ body: 'hello' }) }
+ * مثال: state = \{ post: signal(\{ body: 'hello' \}) \}
  *        '$post.body' → 'hello'
  *
  * اگر path نامعتبر باشد یا مقدار undefined باشد، undefined برمی‌گرداند.

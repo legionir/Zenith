@@ -13,33 +13,33 @@ import { renderHead } from '@zenith/head';
 import { titleFromRoute } from '@zenith/head';
 import * as _zenith_head from '@zenith/head';
 
-// @public (undocumented)
+// @public
 export function calculateChecksum(content: string): string;
 
-// @public (undocumented)
+// @public
 export function clearHydrationData(): void;
 
 // @public @deprecated
 export function clearServerComponents(): void;
 
-// @public (undocumented)
+// @public
 export function clearSSRTemplateCache(): void;
 
 // @public
 export function cloneRequestState(input: Record<string, unknown>, options: RequestStateOptions): Record<string, unknown>;
 
-// @public (undocumented)
+// @public
 export const createCloudflareHandler: typeof createFetchHandler;
 
-// @public (undocumented)
+// @public
 export const createDenoHandler: typeof createFetchHandler;
 
-// @public (undocumented)
+// @public
 export function createFetchHandler(options: SSRAdapterOptions): (request: Request) => Promise<Response>;
 
 export { createHead }
 
-// @public (undocumented)
+// @public
 export function createNodeHandler(options: SSRAdapterOptions): (req: {
     url?: string;
     method?: string;
@@ -67,49 +67,49 @@ export const DEFAULTS: Readonly<{
 // @public
 export function defineServerComponent(name: string, render: (props: Record<string, unknown>) => Promise<string> | string): ServerComponent;
 
-// @public (undocumented)
+// @public
 export function defineStaticRoutes(routes: Array<string | StaticRouteDef | RouterLikeRoute>): StaticRouteDef[];
 
-// @public (undocumented)
+// @public
 export function deserializeState(serializedState: unknown): Record<string, unknown>;
 
-// @public (undocumented)
+// @public
 export function deserializeStateFromString(serialized: string): Record<string, unknown>;
 
-// @public (undocumented)
+// @public
 export function generateFullPage(result: SSRResult, head?: string, nonce?: string): string;
 
-// @public (undocumented)
+// @public
 export function generateHydrationScript(result: SSRResult, nonce?: string): string;
 
-// @public (undocumented)
+// @public
 export function generateRobotsTxt(opts?: boolean | {
     userAgent?: string;
     disallow?: string[];
     sitemapUrl?: string;
 }): string;
 
-// @public (undocumented)
+// @public
 export function generateSitemapXml(urls: string[], opts?: {
     changefreq?: string;
     priority?: number;
     lastmod?: string;
 }): string;
 
-// @public (undocumented)
+// @public
 export function getEnvironment(): 'server' | 'client';
 
-// @public (undocumented)
+// @public
 export function getServerComponent(name: string): ServerComponent | undefined;
 
-// @public (undocumented)
+// @public
 export function getSSRTemplateCacheStats(): {
     cachedTemplates: number;
     pooledDOMInstances: number;
     parseCountFor: (html: string) => number;
 };
 
-// @public (undocumented)
+// @public
 export function hasServerComponent(name: string): boolean;
 
 export { HeadManager }
@@ -119,105 +119,82 @@ export function hydrate(root: HTMLElement, initFn?: (state: Record<string, unkno
 
 // @public @deprecated
 export interface HydrationResult {
-    // (undocumented)
     duration: number;
-    // (undocumented)
     elementsAdopted: number;
-    // (undocumented)
     error?: string;
     serverComponentsSkipped?: number;
-    // (undocumented)
     success: boolean;
 }
 
-// @public (undocumented)
+// @public
 export function injectState(html: string, state: string): string;
 
 // @public
 export function inlineServerComponents(html: string, state?: Record<string, unknown>): Promise<string>;
 
-// @public (undocumented)
+// @public
 export function isClient(): boolean;
 
-// @public (undocumented)
+// @public
 export function isHydrationMode(): boolean;
 
-// @public (undocumented)
+// @public
 export function isServer(): boolean;
 
-// @public (undocumented)
+// @public
 export function listServerComponents(): string[];
 
-// @public (undocumented)
+// @public
 export function loadPreloadedState(): Record<string, unknown> | null;
 
-// @public (undocumented)
+// @public
 export function makeCloseMarker(name: string): string;
 
-// @public (undocumented)
+// @public
 export function makeOpenMarker(name: string): string;
 
-// @public (undocumented)
+// @public
 export function prerender(options: PrerenderOptions): Promise<PrerenderArtifacts>;
 
-// @public (undocumented)
+// @public
 export interface PrerenderArtifacts {
-    // (undocumented)
     files: Map<string, string>;
-    // (undocumented)
     report: PrerenderReport;
 }
 
-// @public (undocumented)
+// @public
 export interface PrerenderOptions {
-    // (undocumented)
     app?: RenderOptions['app'];
-    // (undocumented)
     concurrency?: number;
-    // (undocumented)
     failOnError?: boolean;
-    // (undocumented)
     head?: SSRHeadInput | string | ((route: StaticRouteDef, url: string) => SSRHeadInput | string | undefined);
-    // (undocumented)
     i18n?: SSRI18nInput | ((route: StaticRouteDef, url: string) => SSRI18nInput | undefined);
-    // (undocumented)
     renderPage?: (route: StaticRouteDef, url: string) => Promise<string>;
-    // (undocumented)
     robots?: boolean | {
         userAgent?: string;
         disallow?: string[];
         sitemapUrl?: string;
     };
-    // (undocumented)
     routes: Array<string | StaticRouteDef | RouterLikeRoute>;
-    // (undocumented)
     sitemap?: false | {
         hostname: string;
         changefreq?: string;
         priority?: number;
     };
-    // (undocumented)
     state?: Record<string, unknown> | ((route: StaticRouteDef, url: string) => Record<string, unknown>);
-    // (undocumented)
     template: string;
-    // (undocumented)
     timeout?: number;
-    // (undocumented)
     trailingSlash?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export interface PrerenderReport {
-    // (undocumented)
     durationMs: number;
-    // (undocumented)
     failed: Array<{
         route: string;
         error: string;
     }>;
-    // (undocumented)
     rendered: number;
-    // (undocumented)
     routes: string[];
 }
 
@@ -226,7 +203,7 @@ export function registerServerComponent(comp: ServerComponent): () => void;
 
 export { renderHead }
 
-// @public (undocumented)
+// @public
 export interface RenderOptions {
     actions?: Record<string, ActionFn>;
     app?: App | ((context: SSRAppContext) => App | Promise<App>);
@@ -237,26 +214,24 @@ export interface RenderOptions {
     locale?: string;
     nonce?: string;
     renderTimeoutMs?: number;
-    // (undocumented)
     route?: string;
-    // (undocumented)
     serializeState?: boolean;
     serverComponents?: Record<string, ServerComponent | ServerComponent['render']>;
     signal?: AbortSignal;
     timeout?: number;
 }
 
-// @public (undocumented)
+// @public
 export function renderServerComponent(name: string, props?: Record<string, unknown>): Promise<string>;
 
-// @public (undocumented)
+// @public
 export function renderSSRHead(head?: SSRHeadInput | string | HeadManager, options?: RenderSSRHeadOptions): {
     headTags: string;
     htmlAttrs: string;
     bodyAttrs: string;
 };
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function renderSSRHead(head?: SSRHeadInput | string | HeadManager, i18n?: SSRI18nInput, fallbackLocale?: string): {
     headTags: string;
     htmlAttrs: string;
@@ -269,225 +244,171 @@ export interface RenderSSRHeadOptions {
     i18n?: SSRI18nInput;
 }
 
-// @public (undocumented)
+// @public
 export function renderToReadableStream(input: {
     html: string;
     state: Record<string, unknown>;
 }, options?: StreamOptions): ReadableStream<Uint8Array>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function renderToReadableStream(html: string, state: Record<string, unknown>, options?: StreamOptions): ReadableStream<Uint8Array>;
 
-// @public (undocumented)
+// @public
 export function renderToStream(html: string, options: StreamOptions & {
     state: Record<string, unknown>;
 }): AsyncGenerator<StreamChunk>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function renderToStream(html: string, state: Record<string, unknown>, options?: StreamOptions): AsyncGenerator<StreamChunk>;
 
-// @public (undocumented)
+// @public
 export function renderToString(html: string, options?: RenderOptions & {
     state?: Record<string, unknown>;
 }): Promise<SSRResult>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function renderToString(html: string, state: Record<string, unknown>, options?: RenderOptions): Promise<SSRResult>;
 
 // @public
 export interface RequestStateOptions {
-    // (undocumented)
     cleanup: Disposer;
-    // (undocumented)
     invalid?: () => Error;
 }
 
-// @public (undocumented)
+// @public
 export interface RouterLikeRoute {
-    // (undocumented)
     meta?: Record<string, unknown> & {
         prerender?: boolean;
         getStaticPaths?: StaticRouteDef['getStaticPaths'];
     };
-    // (undocumented)
     path: string;
 }
 
-// @public (undocumented)
+// @public
 export function runOnClient<T>(fn: () => T): T | undefined;
 
-// @public (undocumented)
+// @public
 export function runOnServer<T>(fn: () => T): T | undefined;
 
-// @public (undocumented)
+// @public
 export function serializeState(state: Record<string, unknown>): string;
 
-// @public (undocumented)
+// @public
 export const SERVER_COMPONENT_CLOSE_PREFIX = "/zenith-server-component:";
 
-// @public (undocumented)
+// @public
 export const SERVER_COMPONENT_OPEN_PREFIX = "zenith-server-component:";
 
 // @public
 export interface ServerComponent {
-    // (undocumented)
     readonly name: string;
-    // (undocumented)
     render: (props: Record<string, unknown>) => Promise<string> | string;
 }
 
-// @public (undocumented)
+// @public
 export interface SSRAdapterOptions {
-    // (undocumented)
     app?: () => App;
-    // (undocumented)
     cacheControl?: string;
     csp?: {
         nonce?: boolean;
         policy?: string;
     };
-    // (undocumented)
     head?: SSRHeadInput | ((url: string) => SSRHeadInput);
-    // (undocumented)
     health?: string | false;
-    // (undocumented)
     i18n?: SSRI18nInput | ((url: string) => SSRI18nInput);
     onError?: (error: unknown) => void;
-    // (undocumented)
     state?: Record<string, unknown> | ((url: string) => Record<string, unknown> | Promise<Record<string, unknown>>);
-    // (undocumented)
     template: string;
-    // (undocumented)
     timeout?: number;
 }
 
 // @public
 export interface SSRAppContext {
-    // (undocumented)
     document: Document;
-    // (undocumented)
     head: HeadManager;
-    // (undocumented)
     route?: string;
-    // (undocumented)
     signal: AbortSignal;
-    // (undocumented)
     state: Record<string, unknown>;
 }
 
 // @public
 export interface SSRDocument extends Document {
-    // (undocumented)
     __zenithSSR__?: boolean;
-    // (undocumented)
     __zenithSSRRequest__?: object;
 }
 
 // @public
 export interface SSRDOMInstance {
-    // (undocumented)
     close?(): void;
-    // (undocumented)
     window: SSRDOMWindow;
 }
 
 // @public
 export interface SSRDOMWindow {
-    // (undocumented)
     close?(): void;
-    // (undocumented)
     document: SSRDocument;
-    // (undocumented)
     DOMParser?: typeof DOMParser;
-    // (undocumented)
     Element?: typeof Element;
-    // (undocumented)
     Event?: typeof Event;
-    // (undocumented)
     history?: History;
-    // (undocumented)
     HTMLElement?: typeof HTMLElement;
-    // (undocumented)
     KeyboardEvent?: typeof KeyboardEvent;
-    // (undocumented)
     location?: Location;
-    // (undocumented)
     MouseEvent?: typeof MouseEvent;
-    // (undocumented)
     Node?: typeof Node;
 }
 
-// @public (undocumented)
+// @public
 export interface SSRHeadInput {
-    // (undocumented)
     bodyAttrs?: Record<string, string>;
-    // (undocumented)
     htmlAttrs?: Record<string, string>;
-    // (undocumented)
     jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
-    // (undocumented)
     link?: Array<Record<string, string>>;
-    // (undocumented)
     meta?: Array<Record<string, string>>;
-    // (undocumented)
     title?: string;
 }
 
-// @public (undocumented)
+// @public
 export interface SSRI18nInput {
-    // (undocumented)
     dir?: 'rtl' | 'ltr';
-    // (undocumented)
     locale: string;
-    // (undocumented)
     messages?: Record<string, unknown>;
 }
 
-// @public (undocumented)
+// @public
 export interface SSRResult {
     bodyAttrs?: string;
     headTags?: string;
-    // (undocumented)
     html: string;
     htmlAttrs?: string;
     i18n?: string;
-    // (undocumented)
     route?: string;
-    // (undocumented)
     state: string;
 }
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function startFromSSR(root: HTMLElement, initFn?: (state: Record<string, unknown>) => void): Promise<HydrationResult>;
 
-// @public (undocumented)
+// @public
 export interface StaticRouteDef {
-    // (undocumented)
     getStaticPaths?: () => string[] | Promise<string[]>;
-    // (undocumented)
     head?: SSRHeadInput;
-    // (undocumented)
     i18n?: SSRI18nInput;
-    // (undocumented)
     path: string;
-    // (undocumented)
     prerender?: boolean;
-    // (undocumented)
     state?: Record<string, unknown>;
 }
 
-// @public (undocumented)
+// @public
 export interface StreamChunk {
-    // (undocumented)
     done: boolean;
-    // (undocumented)
     html: string;
 }
 
 // @public
 export type StreamMetadata = Omit<SSRResult, 'html'>;
 
-// @public (undocumented)
+// @public
 export interface StreamOptions extends RenderOptions {
     chunkSize?: number;
     deferHead?: boolean;
@@ -512,13 +433,13 @@ export { titleFromRoute }
 // @public
 export function unregisterServerComponent(name: string): boolean;
 
-// @public (undocumented)
+// @public
 export function useHead(input: SSRHeadInput, head?: HeadManager): _zenith_head.HeadEntry;
 
-// @public (undocumented)
+// @public
 export function validateHydration(clientState: unknown, serverState: unknown): boolean;
 
-// @public (undocumented)
+// @public
 export function validateHydrationChecksum(serverHtml: string, clientRoot: HTMLElement): boolean;
 
 // (No @packageDocumentation comment for this package)

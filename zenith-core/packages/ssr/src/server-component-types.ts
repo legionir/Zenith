@@ -15,6 +15,8 @@
  * @public
  */
 export interface ServerComponent {
+  /** The `name` property. */
   readonly name: string;
+  /** The `render` property. */
   render: (props: Record<string, unknown>) => Promise<string> | string;
 }

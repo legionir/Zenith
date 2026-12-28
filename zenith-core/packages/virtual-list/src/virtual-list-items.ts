@@ -43,9 +43,12 @@ const UNMOUNT_PRESETS: Record<string, Keyframe[]> = {
 
 /** Options for `animateItem(el, options)`. */
 export interface AnimateItemOptions {
+  /** The `preset` property. */
   preset: string;
+  /** The `isMount` property. */
   isMount: boolean;
 }
+/** Handles the `animateItem` operation. */
 export function animateItem(el: HTMLElement, options: AnimateItemOptions): void {
   const { preset, isMount } = options;
   const presets = isMount ? MOUNT_PRESETS : UNMOUNT_PRESETS;
@@ -64,9 +67,13 @@ export function animateItem(el: HTMLElement, options: AnimateItemOptions): void 
 
 /** context آیتم‌محور: $item/$index getter + نگاشت سیگنال‌ها برای zen-* . */
 export interface ItemBinding {
+  /** The `itemSignal` property. */
   itemSignal: Signal<unknown>;
+  /** The `indexSignal` property. */
   indexSignal: Signal<number>;
+  /** The `ctx` property. */
   ctx: Record<string, unknown>;
+  /** The `itemDisposes` property. */
   itemDisposes: (() => void)[];
 }
 

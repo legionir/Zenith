@@ -22,8 +22,9 @@ import { dismissNotification, pauseAutoDismiss, resumeAutoDismiss } from './noti
  * می‌شود. لسنرها با `disposeElement()` آزاد می‌شوند.
  *
  * @returns عنصر toast (با متد `dispose` روی خودِ عنصر برای جمع‌آوری لسنرها).
+ *
+ * @public
  */
-/** @public */
 export function renderAccessibleToast(
   notification: Notification,
   doc: Document = document,
@@ -108,8 +109,9 @@ export function renderAccessibleToast(
  * #98 (WCAG 2.2 AA): ساخت عنصر DOM دسترس‌پذیر برای دیالوگ Alert/Confirm با
  * `role="alertdialog"`, `aria-modal="true"`, `aria-labelledby` و
  * `aria-describedby`.
+ *
+ * @public
  */
-/** @public */
 export function renderAccessibleDialog(
   options: AlertOptions | ConfirmOptions,
   idPrefix = 'zen_dialog',

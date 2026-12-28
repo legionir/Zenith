@@ -25,8 +25,9 @@ import type {
  * کنترلر عمداً از classهای CSS استفاده می‌کند، تا classهای سفارشی و CSS
  * برنامه قابل پیش‌بینی باشند. `zenAnimate` برای animationهای WAAPI در دسترس
  * است و مسئولیت متفاوتی دارد.
+ *
+ * @public
  */
-/** @public */
 export function createTransition(
   name: string,
   options: TransitionOptions = {},

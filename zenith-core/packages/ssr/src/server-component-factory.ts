@@ -11,17 +11,17 @@ import type { ServerComponent } from './server-component-types';
  * Factory helper برای تعریف یک Server Component با type safety.
  *
  * استفاده:
- *   const Markdown = defineServerComponent('markdown', async (props) => {
+ *   const Markdown = defineServerComponent('markdown', async (props) =\> \{
  *     return `<div class="markdown">${props.content}</div>`;
- *   });
+ *   \});
  *   registerServerComponent(Markdown);
  *
  * یا به‌صورت inline:
- *   registerServerComponent(defineServerComponent('header', (p) => `<h1>${p.title}</h1>`));
+ *   registerServerComponent(defineServerComponent('header', (p) =\> `<h1>${p.title}</h1>`));
  *
- * @param name   نام کامپوننت.
- * @param render تابع رندر.
- 
+ * @param name - نام کامپوننت.
+ * @param render - تابع رندر.
+ *
  * @public
  */
 export function defineServerComponent(

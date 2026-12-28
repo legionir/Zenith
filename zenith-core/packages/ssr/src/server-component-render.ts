@@ -10,29 +10,36 @@ import { getServerComponent } from './server-component-registry';
 /**
  * نام markerهای اطراف HTML رندرشده‌ی یک Server Component.
  *
- *   OPEN:  <!--zenith-server-component:NAME-->
- *   CLOSE: <!--/zenith-server-component:NAME-->
+ *   OPEN:  \<!--zenith-server-component:NAME--\>
+ *   CLOSE: \<!--/zenith-server-component:NAME--\>
  *
  * این فرمت برای hydrate قابل parse است و نام کامپوننت را هم ذخیره
  * می‌کند (برای debug و DevTools).
+ *
+ * @public
  */
-/** @public */
 export const SERVER_COMPONENT_OPEN_PREFIX = 'zenith-server-component:';
-/** @public */
+/**
+ * The `SERVER_COMPONENT_CLOSE_PREFIX` constant.
+ *
+ * @public
+ */
 export const SERVER_COMPONENT_CLOSE_PREFIX = '/zenith-server-component:';
 
 /**
  * ساخت marker comment بازشونده.
+ *
+ * @public
  */
-/** @public */
 export function makeOpenMarker(name: string): string {
   return `<!--${SERVER_COMPONENT_OPEN_PREFIX}${name}-->`;
 }
 
 /**
  * ساخت marker comment بست‌شونده.
+ *
+ * @public
  */
-/** @public */
 export function makeCloseMarker(name: string): string {
   return `<!--${SERVER_COMPONENT_CLOSE_PREFIX}${name}-->`;
 }
@@ -47,10 +54,10 @@ export function makeCloseMarker(name: string): string {
  *
  * اگر render خطا دهد، یک کامنت خطا رندر می‌شود.
  *
- * @param name   نام کامپوننت در registry.
- * @param props  Props پاس‌داده‌شده به render().
+ * @param name - نام کامپوننت در registry.
+ * @param props - Props پاس‌داده‌شده به render().
  * @returns HTML شامل marker comments.
- 
+ *
  * @public
  */
 function escapeCommentText(text: string): string {
@@ -61,6 +68,7 @@ function escapeCommentText(text: string): string {
     .replace(/--/g, '- -');
 }
 
+/** Handles the `renderServerComponent` operation. */
 export async function renderServerComponent(
   name: string,
   props: Record<string, unknown> = {},

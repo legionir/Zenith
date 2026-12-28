@@ -1,8 +1,8 @@
 /**
- * @zenith/notifications - Standard notification system
+ * \@zenith/notifications - Standard notification system
+ *
+ * @public
  */
-
-/** @public */
 export {
   DEFAULTS,
   // #132: نام‌های canonical دیالوگ‌ها

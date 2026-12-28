@@ -7,7 +7,7 @@
 import { ReadonlySignal } from '@zenith/state';
 import { Signal } from '@zenith/state';
 
-// @public (undocumented)
+// @public
 export function createVirtualList<T>(options: VirtualListOptions<T>): VirtualListApi<T>;
 
 // @public
@@ -17,75 +17,58 @@ export const DEFAULTS: Readonly<{
     direction: "vertical";
 }>;
 
-// @public (undocumented)
+// @public
 export type ScrollAlignment = 'start' | 'center' | 'end';
 
-// @public (undocumented)
+// @public
 export interface ScrollInfo {
-    // (undocumented)
     direction: VirtualListDirection;
-    // (undocumented)
     offset: number;
-    // (undocumented)
     totalSize: number;
-    // (undocumented)
     viewportSize: number;
 }
 
-// @public (undocumented)
+// @public
 export interface VirtualItem<T> {
-    // (undocumented)
     index: number;
-    // (undocumented)
     item: T;
-    // (undocumented)
     offset: number;
 }
 
-// @public (undocumented)
+// @public
 export type VirtualItemSize<T> = number | ((item: T, index: number) => number);
 
-// @public (undocumented)
+// @public
 export interface VirtualListApi<T> {
-    // (undocumented)
     dispose(): void;
     getState(): VirtualListState;
     invalidateMeasurements(key?: string | number): void;
-    // (undocumented)
     readonly items: ReadonlySignal<T[]>;
-    // (undocumented)
     refresh(): void;
     remeasure(): void;
-    // (undocumented)
     scrollToIndex(index: number, align?: ScrollAlignment): void;
-    // (undocumented)
     scrollToOffset(offset: number): void;
-    // (undocumented)
     readonly visibleItems: ReadonlySignal<VirtualItem<T>[]>;
 }
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export interface VirtualListConfig {
     animateMount: string | null;
-    // (undocumented)
     animateUnmount: string | null;
-    // (undocumented)
     buffer: number;
-    // (undocumented)
     direction: 'vertical' | 'horizontal';
     dynamicHeights: boolean;
-    // (undocumented)
     itemHeight: number;
 }
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function virtualListConfigToOptions<T, B extends Pick<VirtualListOptions<T>, 'items' | 'container'>>(config: VirtualListConfig, base: B): B & {
     itemSize: VirtualItemSize<T>;
     overscan: number;
     direction: VirtualListDirection;
 };
 
-// @public (undocumented)
+// @public
 export interface VirtualListController {
     (): void;
     dispose(): void;
@@ -94,20 +77,15 @@ export interface VirtualListController {
     scrollToIndex(index: number): void;
 }
 
-// @public (undocumented)
+// @public
 export type VirtualListDirection = 'vertical' | 'horizontal';
 
-// @public (undocumented)
+// @public
 export interface VirtualListOptions<T> {
-    // (undocumented)
     container: HTMLElement | string;
-    // (undocumented)
     direction?: VirtualListDirection;
-    // (undocumented)
     getItemKey?: (item: T, index: number) => string | number;
-    // (undocumented)
     items: T[] | Signal<T[]>;
-    // (undocumented)
     itemSize: VirtualItemSize<T>;
     // @deprecated
     onItemUpdated?: (node: HTMLElement, item: T, index: number) => void;
@@ -118,36 +96,25 @@ export interface VirtualListOptions<T> {
         }): void;
         (node: HTMLElement, item: T, index: number): void;
     };
-    // (undocumented)
     onScroll?: (info: ScrollInfo) => void;
-    // (undocumented)
     onVisibleRangeChange?: (start: number, end: number) => void;
-    // (undocumented)
     overscan?: number;
     renderItem: (item: T, index: number) => HTMLElement;
 }
 
-// @public (undocumented)
+// @public
 export interface VirtualListState {
-    // (undocumented)
     end: number;
-    // (undocumented)
     offset: number;
-    // (undocumented)
     start: number;
-    // (undocumented)
     totalSize: number;
 }
 
-// @public (undocumented)
+// @public
 export interface VirtualRange {
-    // (undocumented)
     end: number;
-    // (undocumented)
     offsetY: number;
-    // (undocumented)
     start: number;
-    // (undocumented)
     totalHeight: number;
 }
 

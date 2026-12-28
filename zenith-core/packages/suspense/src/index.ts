@@ -16,7 +16,7 @@ export {
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/suspense` (`SuspenseOptions`).
- * @default { timeout: 0, minDelay: 0 }
+ * @default \{ timeout: 0, minDelay: 0 \}
  * @unit ms (timeout, minDelay)
  * @since 1.4.0
  * @public

@@ -3,13 +3,22 @@ import { deprecate } from '@zenith/errors';
 import { suspenseContextOptions } from './options';
 import type { SuspenseContext, SuspenseContextOptions, SuspenseState } from './types';
 
-/** @public */
+/**
+ * Handles the `createSuspenseContext` operation.
+ *
+ * @public
+ */
 export function createSuspenseContext(options?: SuspenseContextOptions): SuspenseContext;
-/** @public @deprecated Use createSuspenseContext({ timeoutMs, onSettle }) (ZEN-DEPR-065). */
+/**
+ * Handles the `createSuspenseContext` operation.
+ *
+ * @public @deprecated Use createSuspenseContext(\{ timeoutMs, onSettle \}) (ZEN-DEPR-065).
+ */
 export function createSuspenseContext(
   timeoutMs?: number,
   onSettle?: (settled: boolean) => void,
 ): SuspenseContext;
+/** Handles the `createSuspenseContext` operation. */
 export function createSuspenseContext(
   timeoutOrOptions?: number | SuspenseContextOptions,
   legacyOnSettle?: (settled: boolean) => void,

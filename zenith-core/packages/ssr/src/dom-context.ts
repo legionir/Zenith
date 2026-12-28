@@ -9,9 +9,15 @@ import type { HeadManager } from '@zenith/head';
 // 18, which is not async-context isolation. Use the native API on every Node floor.
 import { AsyncLocalStorage } from 'node:async_hooks';
 
-/** @internal */
+/**
+ * Represents the `AsyncContextStore` API type.
+ *
+ * @internal
+ */
 export interface AsyncContextStore<T> {
+  /** Handles the `getStore` operation. */
   getStore(): T | undefined;
+  /** Handles the `run` operation. */
   run<R>(store: T, callback: () => R): R;
 }
 
@@ -47,24 +53,41 @@ export function getSSRRuntimeEnv(): 'node' | 'edge' | 'browser' {
 
 /** Request-scoped DOM/registry globals; host integration only. @internal */
 export interface DOMGlobals {
+  /** The `registryOwner` property. */
   registryOwner?: RegistryOwner;
+  /** The `head` property. */
   head?: HeadManager;
+  /** The `window` property. */
   window?: SSRDOMWindow;
+  /** The `document` property. */
   document?: SSRDOMWindow['document'];
+  /** The `Node` property. */
   Node?: SSRDOMWindow['Node'];
+  /** The `HTMLElement` property. */
   HTMLElement?: SSRDOMWindow['HTMLElement'];
+  /** The `Element` property. */
   Element?: SSRDOMWindow['Element'];
+  /** The `Event` property. */
   Event?: SSRDOMWindow['Event'];
+  /** The `history` property. */
   history?: SSRDOMWindow['history'];
+  /** The `location` property. */
   location?: SSRDOMWindow['location'];
+  /** The `DOMParser` property. */
   DOMParser?: SSRDOMWindow['DOMParser'];
+  /** The `MouseEvent` property. */
   MouseEvent?: SSRDOMWindow['MouseEvent'];
+  /** The `KeyboardEvent` property. */
   KeyboardEvent?: SSRDOMWindow['KeyboardEvent'];
   /** #92: ایزولاسیون رجیستری‌های سطح درخواست در SSR هم‌زمان */
   effectContext?: EffectContext;
+  /** The `componentRegistry` property. */
   componentRegistry?: Map<string, HTMLTemplateElement>;
+  /** The `actionRegistry` property. */
   actionRegistry?: ActionRegistry;
+  /** The `serverComponents` property. */
   serverComponents?: Map<string, ServerComponent>;
+  /** The `locale` property. */
   locale?: string;
 }
 
@@ -95,7 +118,11 @@ export function getSSRAppOwnership(): Pick<DOMContextSingleton, 'activeApps' | '
   return getDOMContextSingleton();
 }
 
-/** @internal */
+/**
+ * The `domAls` constant.
+ *
+ * @internal
+ */
 export const domAls: AsyncContextStore<DOMGlobals> = getDOMContextSingleton().store;
 
 /** Capture ALL native ALS stores (DOM, route, App), once per registration. */
@@ -127,7 +154,11 @@ const GLOBAL_KEYS = [
   'KeyboardEvent',
 ] as const;
 
-/** @internal (canonical home: `@zenith/ssr/internal`) */
+/**
+ * Handles the `installDOMGlobalGetters` operation.
+ *
+ * @internal (canonical home: `@zenith/ssr/internal`)
+ */
 export function installDOMGlobalGetters(): void {
   const singleton = getDOMContextSingleton();
   if (singleton.globalsInstalled) return;

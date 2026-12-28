@@ -21,7 +21,11 @@ function createSSRTimeoutError(timeoutMs: number): ZenithError {
   });
 }
 
-/** @public */
+/**
+ * Represents the `RaceWithTimeoutOptions` API type.
+ *
+ * @public
+ */
 export interface RaceWithTimeoutOptions {
   /**
    * مهلت به میلی‌ثانیه. `undefined`، غیرمتناهی یا نامثبت ⇒ بدون timeout
@@ -30,13 +34,22 @@ export interface RaceWithTimeoutOptions {
   timeoutMs?: number;
 }
 
-/** @public */
+/**
+ * Handles the `raceWithTimeout` operation.
+ *
+ * @public
+ */
 export async function raceWithTimeout<T>(
   promise: Promise<T>,
   options?: RaceWithTimeoutOptions,
 ): Promise<T>;
-/** @public @deprecated #55 — امضای positional؛ از `raceWithTimeout(promise, { timeoutMs })` استفاده کنید (ZEN-DEPR-068، حذف در ۲.۰). */
+/**
+ * Handles the `raceWithTimeout` operation.
+ *
+ * @public @deprecated #55 — امضای positional؛ از `raceWithTimeout(promise, { timeoutMs })` استفاده کنید (ZEN-DEPR-068، حذف در ۲.۰).
+ */
 export async function raceWithTimeout<T>(promise: Promise<T>, timeoutMs?: number): Promise<T>;
+/** Handles the `raceWithTimeout` operation. */
 export async function raceWithTimeout<T>(
   promise: Promise<T>,
   timeoutMsOrOptions?: number | RaceWithTimeoutOptions,
@@ -65,6 +78,7 @@ export async function raceWithTimeout<T>(
 }
 
 let _effectContextStoreInstalled = false;
+/** Handles the `setEffectContextStoreOnce` operation. */
 export function setEffectContextStoreOnce(): void {
   if (_effectContextStoreInstalled) return;
   _effectContextStoreInstalled = true;

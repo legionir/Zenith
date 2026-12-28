@@ -6,7 +6,11 @@
 import { logger } from '@zenith/logger';
 import { safeScriptValue, isRouteSafe, type SSRResult } from './render-serialize';
 
-/** @public */
+/**
+ * Handles the `generateHydrationScript` operation.
+ *
+ * @public
+ */
 export function generateHydrationScript(result: SSRResult, nonce?: string): string {
   const nonceAttr = nonce
     ? ` nonce="${nonce.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}"`
@@ -29,7 +33,11 @@ export function generateHydrationScript(result: SSRResult, nonce?: string): stri
   return `<script${nonceAttr}>window.__ZENITH_STATE__=${safeState};${routePart}${i18nPart}</script>`;
 }
 
-/** @public */
+/**
+ * Handles the `generateFullPage` operation.
+ *
+ * @public
+ */
 export function generateFullPage(result: SSRResult, head = '', nonce?: string): string {
   const htmlAttrs = result.htmlAttrs ?? '';
   const bodyAttrs = result.bodyAttrs ?? '';

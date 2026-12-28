@@ -60,8 +60,9 @@ export function registerServerComponent(comp: ServerComponent): () => void {
  * گرفتن یک Server Component از registry.
  * فقط رجیستری owner جاری خوانده می‌شود؛ request/App غایب را با مقدار global
  * پر نمی‌کند. کامپوننت‌های مشترک را صریحاً در RenderOptions.serverComponents بدهید.
+ *
+ * @public
  */
-/** @public */
 export function getServerComponent(name: string): ServerComponent | undefined {
   return serverComponentRegistry.get(name);
 }
@@ -78,14 +79,20 @@ export function unregisterServerComponent(name: string): boolean {
   return serverComponentRegistry.delete(name);
 }
 
-/** #118: بررسی وجود ServerComponent در رجیستری (`hasX`). */
-/** @public */
+/**
+ * #118: بررسی وجود ServerComponent در رجیستری (`hasX`).
+ *
+ * @public
+ */
 export function hasServerComponent(name: string): boolean {
   return serverComponentRegistry.has(name);
 }
 
-/** #118: فهرست نام تمام ServerComponentهای ثبت‌شده (`listXs`). */
-/** @public */
+/**
+ * #118: فهرست نام تمام ServerComponentهای ثبت‌شده (`listXs`).
+ *
+ * @public
+ */
 export function listServerComponents(): string[] {
   return [...serverComponentRegistry.keys()];
 }
@@ -93,7 +100,7 @@ export function listServerComponents(): string[] {
 /**
  * پاکسازی کل registry.
  * عمدتاً برای تست‌ها.
- * @public @deprecated Use resetForTesting() (@zenith/testing). ZEN-DEPR-060; removed in 2.0.
+ * @public @deprecated Use resetForTesting() (\@zenith/testing). ZEN-DEPR-060; removed in 2.0.
  */
 export function clearServerComponents(): void {
   deprecate('ZEN-DEPR-060', 'clearServerComponents', 'resetForTesting() (@zenith/testing)');

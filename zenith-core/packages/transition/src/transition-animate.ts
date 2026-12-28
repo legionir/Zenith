@@ -9,28 +9,47 @@ import type { TransitionRun } from './transition-types';
 
 // ── #55: Options-object signatures for animate / animateEnter / animateLeave ──
 
-/** @public */
+/**
+ * Represents the `AnimateCallOptions` API type.
+ *
+ * @public
+ */
 export interface AnimateCallOptions {
+  /** The `keyframes` property. */
   keyframes: Keyframe[];
+  /** The `duration` property. */
   duration?: number;
+  /** The `easing` property. */
   easing?: string;
+  /** The `delay` property. */
   delay?: number;
+  /** The `fill` property. */
   fill?: FillMode;
+  /** The `onFinish` property. */
   onFinish?: () => void;
 }
 
-/** @public */
+/**
+ * Represents the `AnimateDirectionOptions` API type.
+ *
+ * @public
+ */
 export interface AnimateDirectionOptions {
+  /** The `name` property. */
   name?: string;
+  /** The `duration` property. */
   duration?: number;
+  /** The `easing` property. */
   easing?: string;
+  /** The `onFinish` property. */
   onFinish?: () => void;
 }
 
 /**
  * Run a WAAPI animation on `el` using an options object.
+ *
+ * @public
  */
-/** @public */
 export function animate(el: HTMLElement, options: AnimateCallOptions): Promise<void> {
   if (typeof el.animate !== 'function') {
     options.onFinish?.();
@@ -60,8 +79,9 @@ export function animate(el: HTMLElement, options: AnimateCallOptions): Promise<v
 
 /**
  * Run an enter transition on `el` using an options object.
+ *
+ * @public
  */
-/** @public */
 export function animateEnter(
   el: HTMLElement,
   options: AnimateDirectionOptions = {},
@@ -75,8 +95,9 @@ export function animateEnter(
 
 /**
  * Run a leave transition on `el` using an options object.
+ *
+ * @public
  */
-/** @public */
 export function animateLeave(
   el: HTMLElement,
   options: AnimateDirectionOptions = {},
@@ -90,18 +111,24 @@ export function animateLeave(
 
 /**
  * #133: اجرای انتقال بین دو صفحهٔ مسیریاب (`mode: 'out-in' | 'in-out'`) با رعایت `prefersReducedMotion`.
+ *
+ * @public
  */
-/** @public */
 export async function runRouteTransition(
   elements: { outEl: HTMLElement | null; inEl: HTMLElement | null },
   options?: { name?: string; duration?: number; mode?: 'out-in' | 'in-out' },
 ): Promise<void>;
-/** @deprecated Use `runRouteTransition({ outEl, inEl }, options)`.  @public */
+/**
+ * Handles the `runRouteTransition` operation.
+ *
+ * @deprecated Use `runRouteTransition({ outEl, inEl }, options)`.  @public
+ */
 export async function runRouteTransition(
   outEl: HTMLElement | null,
   inEl: HTMLElement | null,
   options?: { name?: string; duration?: number; mode?: 'out-in' | 'in-out' },
 ): Promise<void>;
+/** Handles the `runRouteTransition` operation. */
 export async function runRouteTransition(
   outElOrElements: HTMLElement | null | { outEl: HTMLElement | null; inEl: HTMLElement | null },
   inElOrOptions?:

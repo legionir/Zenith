@@ -46,18 +46,24 @@ import type { SSRDOMInstance } from './dom-types';
  * Bug Fix: routeSignal نیز با runWithRoute() ایزوله می‌شود.
  * قبلاً routeSignal یک singleton ماژول-level بود و در SSR concurrent
  * باعث race condition می‌شد. حالا هر درخواست context مستقل خود را دارد.
+ *
+ * @public
  */
-/** @public */
 export function renderToString(
   html: string,
   options?: RenderOptions & { state?: Record<string, unknown> },
 ): Promise<SSRResult>;
-/** @deprecated #55 — positional form; use `renderToString(html, { state, ...options })`.  @public */
+/**
+ * Handles the `renderToString` operation.
+ *
+ * @deprecated #55 — positional form; use `renderToString(html, { state, ...options })`.  @public
+ */
 export function renderToString(
   html: string,
   state: Record<string, unknown>,
   options?: RenderOptions,
 ): Promise<SSRResult>;
+/** Handles the `renderToString` operation. */
 export function renderToString(
   html: string,
   stateOrOptions:
@@ -83,13 +89,18 @@ export async function renderWithRoot<T>(
     consume: (root: HTMLElement, finalize: (html: string) => SSRResult) => T | Promise<T>;
   },
 ): Promise<T>;
-/** @deprecated #55 — positional form; use `renderWithRoot(html, { state, ...options, consume })`. */
+/**
+ * Handles the `renderWithRoot` operation.
+ *
+ * @deprecated #55 — positional form; use `renderWithRoot(html, { state, ...options, consume })`.
+ */
 export async function renderWithRoot<T>(
   html: string,
   state: Record<string, unknown>,
   options: RenderOptions,
   consume: (root: HTMLElement, finalize: (html: string) => SSRResult) => T | Promise<T>,
 ): Promise<T>;
+/** Handles the `renderWithRoot` operation. */
 export async function renderWithRoot<T>(
   html: string,
   stateOrOptions:

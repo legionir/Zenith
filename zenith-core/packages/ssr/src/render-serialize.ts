@@ -6,8 +6,9 @@
 /**
  * Serialize state for server-to-client transfer.
  * Strips functions and other non-serializable values.
+ *
+ * @public
  */
-/** @public */
 export function serializeState(state: Record<string, unknown>): string {
   return JSON.stringify(state, (_key: string, value: unknown) => {
     if (typeof value === 'function') return undefined;
@@ -20,8 +21,9 @@ export function serializeState(state: Record<string, unknown>): string {
  *
  * BUG-8: state در script جداگانه (zenith-state) و جدا از placeholderهای head
  * emit می‌شود؛ دیگر با head chunk overwrite نمی‌گردد.
+ *
+ * @public
  */
-/** @public */
 export function injectState(html: string, state: string): string {
   const script = `<script id="zenith-state" type="application/json">${state}</script>`;
   return html.replace('</head>', `${script}</head>`);
@@ -29,33 +31,58 @@ export function injectState(html: string, state: string): string {
 
 /**
  * Validate hydration consistency between client and server state.
+ *
+ * @public
  */
-/** @public */
 export function validateHydration(clientState: unknown, serverState: unknown): boolean {
   return JSON.stringify(clientState) === JSON.stringify(serverState);
 }
 
-/** @public */
+/**
+ * Represents the `SSRHeadInput` API type.
+ *
+ * @public
+ */
 export interface SSRHeadInput {
+  /** The `title` property. */
   title?: string;
+  /** The `meta` property. */
   meta?: Array<Record<string, string>>;
+  /** The `link` property. */
   link?: Array<Record<string, string>>;
+  /** The `jsonLd` property. */
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  /** The `htmlAttrs` property. */
   htmlAttrs?: Record<string, string>;
+  /** The `bodyAttrs` property. */
   bodyAttrs?: Record<string, string>;
 }
 
-/** @public */
+/**
+ * Represents the `SSRI18nInput` API type.
+ *
+ * @public
+ */
 export interface SSRI18nInput {
+  /** The `locale` property. */
   locale: string;
+  /** The `dir` property. */
   dir?: 'rtl' | 'ltr';
+  /** The `messages` property. */
   messages?: Record<string, unknown>;
 }
 
-/** @public */
+/**
+ * Represents the `SSRResult` API type.
+ *
+ * @public
+ */
 export interface SSRResult {
+  /** The `html` property. */
   html: string;
+  /** The `state` property. */
   state: string;
+  /** The `route` property. */
   route?: string;
   /** #174: تگ‌های رندرشدهٔ `<head>` */
   headTags?: string;
@@ -73,6 +100,7 @@ export interface SSRResult {
 //   `>` → `\u003e` (defense-in-depth for `<!--`-style sequences)
 //   U+2028 / U+2029 → line/paragraph separators (valid in JSON, fatal in JS string literals)
 // Applied to BOTH state AND route before emitting them inside <script>...</script>.
+/** Handles the `safeScriptValue` operation. */
 export function safeScriptValue(jsonString: string): string {
   return jsonString
     .replace(/</g, '\\u003c')
@@ -86,6 +114,7 @@ export function safeScriptValue(jsonString: string): string {
 // the only sequence that can terminate a script element from inside a JS string
 // literal after JSON.stringify has done its job). Returning false here lets the
 // caller drop the route entirely rather than emit an unsafe value.
+/** Handles the `isRouteSafe` operation. */
 export function isRouteSafe(route: string | undefined | null): boolean {
   if (route == null) return true;
   return !route.includes('</');
@@ -94,8 +123,9 @@ export function isRouteSafe(route: string | undefined | null): boolean {
 /**
  * Calculate a simple checksum for hydration validation.
  * Used to verify server output matches client DOM before hydration.
+ *
+ * @public
  */
-/** @public */
 export function calculateChecksum(content: string): string {
   let hash = 0;
   for (let i = 0; i < content.length; i++) {
@@ -109,8 +139,9 @@ export function calculateChecksum(content: string): string {
 /**
  * Validate hydration using checksum comparison.
  * More reliable than simple JSON comparison of state alone.
+ *
+ * @public
  */
-/** @public */
 export function validateHydrationChecksum(serverHtml: string, clientRoot: HTMLElement): boolean {
   const serverChecksum = calculateChecksum(serverHtml);
   const clientChecksum = calculateChecksum(clientRoot.innerHTML);
@@ -121,32 +152,36 @@ export function validateHydrationChecksum(serverHtml: string, clientRoot: HTMLEl
 
 /**
  * Get current environment (server or client).
+ *
+ * @public
  */
-/** @public */
 export function getEnvironment(): 'server' | 'client' {
   return typeof window === 'undefined' ? 'server' : 'client';
 }
 
 /**
  * Check if running on server.
+ *
+ * @public
  */
-/** @public */
 export function isServer(): boolean {
   return getEnvironment() === 'server';
 }
 
 /**
  * Check if running on client/browser.
+ *
+ * @public
  */
-/** @public */
 export function isClient(): boolean {
   return getEnvironment() === 'client';
 }
 
 /**
  * Run code only on server.
+ *
+ * @public
  */
-/** @public */
 export function runOnServer<T>(fn: () => T): T | undefined {
   if (isServer()) return fn();
   return undefined;
@@ -154,8 +189,9 @@ export function runOnServer<T>(fn: () => T): T | undefined {
 
 /**
  * Run code only on client.
+ *
+ * @public
  */
-/** @public */
 export function runOnClient<T>(fn: () => T): T | undefined {
   if (isClient()) return fn();
   return undefined;

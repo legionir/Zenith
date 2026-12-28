@@ -8,19 +8,35 @@
 import { ZenithError } from '@zenith/errors';
 import { renderToString, generateFullPage, type SSRHeadInput, type SSRI18nInput } from './render';
 
-/** @public */
+/**
+ * Represents the `StaticRouteDef` API type.
+ *
+ * @public
+ */
 export interface StaticRouteDef {
+  /** The `path` property. */
   path: string;
+  /** The `prerender` property. */
   prerender?: boolean;
+  /** The `getStaticPaths` property. */
   getStaticPaths?: () => string[] | Promise<string[]>;
+  /** The `head` property. */
   head?: SSRHeadInput;
+  /** The `i18n` property. */
   i18n?: SSRI18nInput;
+  /** The `state` property. */
   state?: Record<string, unknown>;
 }
 
-/** @public */
+/**
+ * Represents the `RouterLikeRoute` API type.
+ *
+ * @public
+ */
 export interface RouterLikeRoute {
+  /** The `path` property. */
   path: string;
+  /** The `meta` property. */
   meta?: Record<string, unknown> & {
     prerender?: boolean;
     getStaticPaths?: StaticRouteDef['getStaticPaths'];
@@ -29,8 +45,9 @@ export interface RouterLikeRoute {
 
 /**
  * #163: تبدیل تعریف‌های ساده/build-time به مسیرهای استاتیک.
+ *
+ * @public
  */
-/** @public */
 export function defineStaticRoutes(
   routes: Array<string | StaticRouteDef | RouterLikeRoute>,
 ): StaticRouteDef[] {
@@ -51,38 +68,69 @@ export function defineStaticRoutes(
     .filter((r) => r.prerender !== false);
 }
 
-/** @public */
+/**
+ * Represents the `PrerenderOptions` API type.
+ *
+ * @public
+ */
 export interface PrerenderOptions {
+  /** The `routes` property. */
   routes: Array<string | StaticRouteDef | RouterLikeRoute>;
+  /** The `template` property. */
   template: string;
+  /** The `app` property. */
   app?: import('./render').RenderOptions['app'];
+  /** The `renderPage` property. */
   renderPage?: (route: StaticRouteDef, url: string) => Promise<string>;
+  /** The `concurrency` property. */
   concurrency?: number;
+  /** The `trailingSlash` property. */
   trailingSlash?: boolean;
+  /** The `sitemap` property. */
   sitemap?: false | { hostname: string; changefreq?: string; priority?: number };
+  /** The `robots` property. */
   robots?: boolean | { userAgent?: string; disallow?: string[]; sitemapUrl?: string };
+  /** The `failOnError` property. */
   failOnError?: boolean;
+  /** The `timeout` property. */
   timeout?: number;
+  /** The `state` property. */
   state?:
     Record<string, unknown> | ((route: StaticRouteDef, url: string) => Record<string, unknown>);
+  /** The `head` property. */
   head?:
     | SSRHeadInput
     | string
     | ((route: StaticRouteDef, url: string) => SSRHeadInput | string | undefined);
+  /** The `i18n` property. */
   i18n?: SSRI18nInput | ((route: StaticRouteDef, url: string) => SSRI18nInput | undefined);
 }
 
-/** @public */
+/**
+ * Represents the `PrerenderReport` API type.
+ *
+ * @public
+ */
 export interface PrerenderReport {
+  /** The `rendered` property. */
   rendered: number;
+  /** The `failed` property. */
   failed: Array<{ route: string; error: string }>;
+  /** The `durationMs` property. */
   durationMs: number;
+  /** The `routes` property. */
   routes: string[];
 }
 
-/** @public */
+/**
+ * Represents the `PrerenderArtifacts` API type.
+ *
+ * @public
+ */
 export interface PrerenderArtifacts {
+  /** The `files` property. */
   files: Map<string, string>;
+  /** The `report` property. */
   report: PrerenderReport;
 }
 
@@ -94,8 +142,11 @@ function escapeXml(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/** #163: تولید robots.txt. */
-/** @public */
+/**
+ * #163: تولید robots.txt.
+ *
+ * @public
+ */
 export function generateRobotsTxt(
   opts: boolean | { userAgent?: string; disallow?: string[]; sitemapUrl?: string } = true,
 ): string {
@@ -109,8 +160,11 @@ export function generateRobotsTxt(
   return lines.join('\n') + '\n';
 }
 
-/** #163: تولید sitemap.xml معتبر (UTF-8) از URLهای کامل. */
-/** @public */
+/**
+ * #163: تولید sitemap.xml معتبر (UTF-8) از URLهای کامل.
+ *
+ * @public
+ */
 export function generateSitemapXml(
   urls: string[],
   opts: { changefreq?: string; priority?: number; lastmod?: string } = {},
@@ -168,8 +222,9 @@ async function resolveStaticPaths(route: StaticRouteDef): Promise<string[]> {
 /**
  * #163: prerender ایستای مسیرها. خروجی Map مسیرفایل→HTML است (fs-free)؛
  * نوشتن روی دیسک به CLI واگذار می‌شود.
+ *
+ * @public
  */
-/** @public */
 export async function prerender(options: PrerenderOptions): Promise<PrerenderArtifacts> {
   const startedAt = Date.now();
   const defs = defineStaticRoutes(options.routes);

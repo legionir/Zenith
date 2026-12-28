@@ -9,56 +9,37 @@ import { EffectContext } from '@zenith/state/internal';
 import { HeadManager } from '@zenith/head';
 import { RegistryOwner } from '@zenith/shared/internal';
 
-// @internal (undocumented)
+// @internal
 export interface AsyncContextStore<T> {
-    // (undocumented)
     getStore(): T | undefined;
-    // (undocumented)
     run<R>(store: T, callback: () => R): R;
 }
 
 // @internal
 export function createAsyncContextStore<T>(): AsyncContextStore<T>;
 
-// @internal (undocumented)
+// @internal
 export const domAls: AsyncContextStore<DOMGlobals>;
 
 // @internal
 export interface DOMGlobals {
-    // (undocumented)
     actionRegistry?: ActionRegistry;
-    // (undocumented)
     componentRegistry?: Map<string, HTMLTemplateElement>;
-    // (undocumented)
     document?: SSRDOMWindow['document'];
-    // (undocumented)
     DOMParser?: SSRDOMWindow['DOMParser'];
     effectContext?: EffectContext;
-    // (undocumented)
     Element?: SSRDOMWindow['Element'];
-    // (undocumented)
     Event?: SSRDOMWindow['Event'];
-    // (undocumented)
     head?: HeadManager;
-    // (undocumented)
     history?: SSRDOMWindow['history'];
-    // (undocumented)
     HTMLElement?: SSRDOMWindow['HTMLElement'];
-    // (undocumented)
     KeyboardEvent?: SSRDOMWindow['KeyboardEvent'];
-    // (undocumented)
     locale?: string;
-    // (undocumented)
     location?: SSRDOMWindow['location'];
-    // (undocumented)
     MouseEvent?: SSRDOMWindow['MouseEvent'];
-    // (undocumented)
     Node?: SSRDOMWindow['Node'];
-    // (undocumented)
     registryOwner?: RegistryOwner;
-    // (undocumented)
     serverComponents?: Map<string, ServerComponent>;
-    // (undocumented)
     window?: SSRDOMWindow;
 }
 
@@ -76,43 +57,28 @@ export function isAsyncLocalStorageAvailable(): boolean;
 
 // @public
 export interface ServerComponent {
-    // (undocumented)
     readonly name: string;
-    // (undocumented)
     render: (props: Record<string, unknown>) => Promise<string> | string;
 }
 
 // @public
 export interface SSRDocument extends Document {
-    // (undocumented)
     __zenithSSR__?: boolean;
-    // (undocumented)
     __zenithSSRRequest__?: object;
 }
 
 // @public
 export interface SSRDOMWindow {
-    // (undocumented)
     close?(): void;
-    // (undocumented)
     document: SSRDocument;
-    // (undocumented)
     DOMParser?: typeof DOMParser;
-    // (undocumented)
     Element?: typeof Element;
-    // (undocumented)
     Event?: typeof Event;
-    // (undocumented)
     history?: History;
-    // (undocumented)
     HTMLElement?: typeof HTMLElement;
-    // (undocumented)
     KeyboardEvent?: typeof KeyboardEvent;
-    // (undocumented)
     location?: Location;
-    // (undocumented)
     MouseEvent?: typeof MouseEvent;
-    // (undocumented)
     Node?: typeof Node;
 }
 

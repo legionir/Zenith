@@ -1,10 +1,22 @@
 // Legacy dialog names are facades over the same shared focus engine.
 import { createFocusTrap, type FocusTrap, type FocusTrapOptions } from '@zenith/a11y';
-/** @public */
+/**
+ * Represents the `DialogFocusTrap` API type.
+ *
+ * @public
+ */
 export type DialogFocusTrap = FocusTrap;
-/** @public */
+/**
+ * Represents the `DialogFocusTrapOptions` API type.
+ *
+ * @public
+ */
 export type DialogFocusTrapOptions = FocusTrapOptions;
-/** @public */
+/**
+ * Handles the `createDialogFocusTrap` operation.
+ *
+ * @public
+ */
 export function createDialogFocusTrap(
   container: HTMLElement,
   options: DialogFocusTrapOptions = {},

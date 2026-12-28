@@ -1,39 +1,78 @@
 import { effect, signal, untrack, type ReadonlySignal, type Signal } from '@zenith/state';
 import { developerError, ErrorCode } from '@zenith/errors';
 
-/** @public */
+/**
+ * Represents the `VirtualListDirection` API type.
+ *
+ * @public
+ */
 export type VirtualListDirection = 'vertical' | 'horizontal';
-/** @public */
+/**
+ * Represents the `ScrollAlignment` API type.
+ *
+ * @public
+ */
 export type ScrollAlignment = 'start' | 'center' | 'end';
-/** @public */
+/**
+ * Represents the `VirtualItemSize` API type.
+ *
+ * @public
+ */
 export type VirtualItemSize<T> = number | ((item: T, index: number) => number);
 
-/** @public */
+/**
+ * Represents the `VirtualItem` API type.
+ *
+ * @public
+ */
 export interface VirtualItem<T> {
+  /** The `item` property. */
   item: T;
+  /** The `index` property. */
   index: number;
+  /** The `offset` property. */
   offset: number;
 }
 
-/** @public */
+/**
+ * Represents the `ScrollInfo` API type.
+ *
+ * @public
+ */
 export interface ScrollInfo {
+  /** The `offset` property. */
   offset: number;
+  /** The `viewportSize` property. */
   viewportSize: number;
+  /** The `totalSize` property. */
   totalSize: number;
+  /** The `direction` property. */
   direction: VirtualListDirection;
 }
 
-/** @public */
+/**
+ * Represents the `VirtualListOptions` API type.
+ *
+ * @public
+ */
 export interface VirtualListOptions<T> {
+  /** The `items` property. */
   items: T[] | Signal<T[]>;
+  /** The `itemSize` property. */
   itemSize: VirtualItemSize<T>;
+  /** The `container` property. */
   container: HTMLElement | string;
   /** Creates the DOM node for a visible item. */
   renderItem: (item: T, index: number) => HTMLElement;
+  /** The `overscan` property. */
   overscan?: number;
+  /** The `direction` property. */
   direction?: VirtualListDirection;
+  /** The `getItemKey` property. */
   getItemKey?: (item: T, index: number) => string | number;
+  /** The `onScroll` property. */
   onScroll?: (info: ScrollInfo) => void;
+  /** The `onVisibleRangeChange` property. */
   onVisibleRangeChange?: (start: number, end: number) => void;
   /**
    * #47: درست پیش از حذف نود یک آیتم از DOM (خروج از range یا dispose)
@@ -59,20 +98,37 @@ export interface VirtualListOptions<T> {
   onItemUpdated?: (node: HTMLElement, item: T, index: number) => void;
 }
 
-/** @public */
+/**
+ * Represents the `VirtualListState` API type.
+ *
+ * @public
+ */
 export interface VirtualListState {
+  /** The `start` property. */
   start: number;
+  /** The `end` property. */
   end: number;
+  /** The `totalSize` property. */
   totalSize: number;
+  /** The `offset` property. */
   offset: number;
 }
 
-/** @public */
+/**
+ * Represents the `VirtualListApi` API type.
+ *
+ * @public
+ */
 export interface VirtualListApi<T> {
+  /** The `items` property. */
   readonly items: ReadonlySignal<T[]>;
+  /** The `visibleItems` property. */
   readonly visibleItems: ReadonlySignal<VirtualItem<T>[]>;
+  /** Handles the `scrollToIndex` operation. */
   scrollToIndex(index: number, align?: ScrollAlignment): void;
+  /** Handles the `scrollToOffset` operation. */
   scrollToOffset(offset: number): void;
+  /** Handles the `refresh` operation. */
   refresh(): void;
   /** #18: باطل کردن اندازه‌های کش‌شده (یک کلید مشخص یا تمام کلیدها) و بازمحاسبهٔ آفست‌ها. */
   invalidateMeasurements(key?: string | number): void;
@@ -80,6 +136,7 @@ export interface VirtualListApi<T> {
   remeasure(): void;
   /** #47: وضعیت جاری range/offset/totalSize — برای wrapper دایرکتیو (getRange). */
   getState(): VirtualListState;
+  /** Handles the `dispose` operation. */
   dispose(): void;
 }
 
@@ -171,8 +228,9 @@ function itemChanged(a: unknown, b: unknown): boolean {
  * Only elements inside the viewport plus overscan are mounted. The controller
  * owns a spacer and a content layer inside `container`; dispose it before
  * removing the container from the DOM.
+ *
+ * @public
  */
-/** @public */
 export function createVirtualList<T>(options: VirtualListOptions<T>): VirtualListApi<T> {
   if (typeof document === 'undefined') {
     throw developerError(

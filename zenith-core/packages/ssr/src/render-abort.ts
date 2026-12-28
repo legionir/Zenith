@@ -2,6 +2,7 @@
 //
 // خطا و abort استریم — استخراج مکانیکی از render.ts، بدون تغییر رفتار (#40).
 
+/** Handles the `createAbortError` operation. */
 export function createAbortError(): Error {
   if (typeof DOMException !== 'undefined') {
     return new DOMException('SSR streaming aborted.', 'AbortError');
@@ -11,6 +12,7 @@ export function createAbortError(): Error {
   return err;
 }
 
+/** Handles the `raceWithAbort` operation. */
 export async function raceWithAbort<T>(promise: Promise<T>, signal?: AbortSignal): Promise<T> {
   if (!signal) return promise;
   if (signal.aborted) {

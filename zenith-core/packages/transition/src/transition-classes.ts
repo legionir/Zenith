@@ -5,13 +5,20 @@
 
 import type { TransitionClasses } from './transition-types';
 
+/** The `ENTER_FROM` constant. */
 export const ENTER_FROM = 'zen-enter-from';
+/** The `ENTER_TO` constant. */
 export const ENTER_TO = 'zen-enter-to';
+/** The `LEAVE_FROM` constant. */
 export const LEAVE_FROM = 'zen-leave-from';
+/** The `LEAVE_TO` constant. */
 export const LEAVE_TO = 'zen-leave-to';
+/** The `ENTER_ACTIVE` constant. */
 export const ENTER_ACTIVE = 'zen-enter-active';
+/** The `LEAVE_ACTIVE` constant. */
 export const LEAVE_ACTIVE = 'zen-leave-active';
 
+/** The `DEFAULT_CLASSES` constant. */
 export const DEFAULT_CLASSES: Required<TransitionClasses> = {
   enterFrom: ENTER_FROM,
   enterActive: ENTER_ACTIVE,
@@ -21,6 +28,7 @@ export const DEFAULT_CLASSES: Required<TransitionClasses> = {
   leaveTo: LEAVE_TO,
 };
 
+/** Handles the `classTokens` operation. */
 export function classTokens(className: string): string[] {
   return className.split(/\s+/).filter(Boolean);
 }
@@ -53,6 +61,7 @@ function cssList(value: string): string[] {
 const MAX_COUNTED_ITERATIONS = 100;
 const SAFE_CAP_MS = 30_000;
 
+/** Handles the `measureTransitionDuration` operation. */
 export function measureTransitionDuration(el: HTMLElement): number {
   const style = el.ownerDocument.defaultView?.getComputedStyle(el);
   if (!style) return 0;
@@ -87,10 +96,12 @@ export function measureTransitionDuration(el: HTMLElement): number {
   return Math.min(longest, SAFE_CAP_MS);
 }
 
+/** Handles the `addClasses` operation. */
 export function addClasses(el: HTMLElement, className: string): void {
   el.classList.add(...classTokens(className));
 }
 
+/** Handles the `removeClasses` operation. */
 export function removeClasses(el: HTMLElement, className: string): void {
   el.classList.remove(...classTokens(className));
 }

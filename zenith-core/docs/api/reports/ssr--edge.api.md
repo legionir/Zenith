@@ -12,63 +12,41 @@ import { HeadManager } from '@zenith/head';
 // @public
 export function cloneRequestState(input: Record<string, unknown>, options: RequestStateOptions): Record<string, unknown>;
 
-// @public (undocumented)
+// @public
 export interface EdgeI18nInput {
-    // (undocumented)
     dir?: 'rtl' | 'ltr';
-    // (undocumented)
     locale: string;
-    // (undocumented)
     messages?: Record<string, unknown>;
 }
 
-// @public (undocumented)
+// @public
 export interface EdgeRenderContext {
-    // (undocumented)
     document: Document;
-    // (undocumented)
     head: HeadManager;
-    // (undocumented)
     i18n?: EdgeI18nInput;
-    // (undocumented)
     route: string;
-    // (undocumented)
     signal?: AbortSignal;
-    // (undocumented)
     state: Record<string, unknown>;
 }
 
-// @public (undocumented)
+// @public
 export interface EdgeRenderOptions {
-    // (undocumented)
     app?: (context: EdgeRenderContext) => App;
-    // (undocumented)
     document: Document;
-    // (undocumented)
     head?: HeadInput;
-    // (undocumented)
     i18n?: EdgeI18nInput;
-    // (undocumented)
     nonce?: string;
-    // (undocumented)
     root?: string;
-    // (undocumented)
     route?: string;
-    // (undocumented)
     serializeState?: boolean;
-    // (undocumented)
     signal?: AbortSignal;
 }
 
-// @public (undocumented)
+// @public
 export interface EdgeRenderResult {
-    // (undocumented)
     head: string;
-    // (undocumented)
     html: string;
-    // (undocumented)
     route: string;
-    // (undocumented)
     state: string;
 }
 
@@ -77,9 +55,7 @@ export function renderToString(state: Record<string, unknown>, options: EdgeRend
 
 // @public
 export interface RequestStateOptions {
-    // (undocumented)
     cleanup: Disposer;
-    // (undocumented)
     invalid?: () => Error;
 }
 

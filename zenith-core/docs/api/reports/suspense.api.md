@@ -10,10 +10,10 @@ import { Signal } from '@zenith/state';
 // @public
 export function createSuspense(options?: SuspenseOptions): SuspenseController;
 
-// @public (undocumented)
+// @public
 export function createSuspenseContext(options?: SuspenseContextOptions): SuspenseContext;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function createSuspenseContext(timeoutMs?: number, onSettle?: (settled: boolean) => void): SuspenseContext;
 
 // @public
@@ -25,7 +25,7 @@ export const DEFAULTS: Readonly<{
 // @public
 export function processSuspense(el: HTMLElement, processChildren: (node: HTMLElement, ctx: Record<string, unknown>, disposes: (() => void)[]) => void, context: Record<string, unknown>, disposes: (() => void)[]): () => void;
 
-// @public (undocumented)
+// @public
 export interface SuspenseContext {
     reportError(err: string): void;
     reportTimeout(): void;
@@ -35,37 +35,32 @@ export interface SuspenseContext {
     stopLoading(id: string): void;
 }
 
-// @public (undocumented)
+// @public
 export interface SuspenseContextOptions {
-    // (undocumented)
     onSettle?: (settled: boolean) => void;
-    // (undocumented)
     timeoutMs?: number;
 }
 
-// @public (undocumented)
+// @public
 export interface SuspenseController {
     dispose(): void;
-    // (undocumented)
     readonly error: ReadonlySignal<Error | null>;
-    // (undocumented)
     readonly loading: ReadonlySignal<boolean>;
     onError(callback: (error: Error) => void): () => void;
     onReady(callback: () => void): () => void;
     reset(): void;
-    // (undocumented)
     readonly signal: Signal<SuspenseState>;
     track(promise: Promise<unknown>): void;
 }
 
-// @public (undocumented)
+// @public
 export interface SuspenseOptions {
     minDelay?: number;
     onTimeout?: () => void;
     timeout?: number;
 }
 
-// @public (undocumented)
+// @public
 export interface SuspenseState {
     error: string | null;
     loading: boolean;
@@ -73,27 +68,22 @@ export interface SuspenseState {
     timedOut: boolean;
 }
 
-// @public (undocumented)
+// @public
 export function trackPromise<T>(promise: Promise<T>, options?: TrackPromiseOptions): Promise<T>;
 
-// @public (undocumented)
+// @public
 export interface TrackPromiseOptions {
-    // (undocumented)
     key?: string;
-    // (undocumented)
     suspense?: SuspenseContext | SuspenseController;
-    // (undocumented)
     timeout?: number;
 }
 
-// @public (undocumented)
+// @public
 export function withTimeout<T>(promise: Promise<T>, options: WithTimeoutOptions): Promise<T>;
 
-// @public (undocumented)
+// @public
 export interface WithTimeoutOptions {
-    // (undocumented)
     message?: string;
-    // (undocumented)
     ms: number;
 }
 

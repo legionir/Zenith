@@ -8,6 +8,8 @@ import type { VirtualItemSize, VirtualListDirection, VirtualListOptions } from '
 export { type VirtualRange, type VirtualListController } from './virtual-list-config';
 
 /**
+ * Represents the `VirtualListConfig` API type.
+ *
  * @deprecated از `VirtualListOptions<T>` API مبنا استفاده کنید (#47).
  *
  * یکی‌سازی #47: این تایپ دیگر ساختار مستقلی نیست — صرفاً نمای قدیمی
@@ -21,23 +23,29 @@ export { type VirtualRange, type VirtualListController } from './virtual-list-co
  * @public
  */
 export interface VirtualListConfig {
+  /** The `itemHeight` property. */
   itemHeight: number;
+  /** The `buffer` property. */
   buffer: number;
   /** فقط wrapper مصرف می‌کند (measure/height style) — خارج از options موتور. */
   dynamicHeights: boolean;
+  /** The `direction` property. */
   direction: 'vertical' | 'horizontal';
   /** فقط wrapper مصرف می‌کند (انیمیشن mount/unmount آیتم). */
   animateMount: string | null;
+  /** The `animateUnmount` property. */
   animateUnmount: string | null;
 }
 
 /**
+ * Handles the `virtualListConfigToOptions` operation.
+ *
  * @deprecated ترجیحاً `createVirtualList(VirtualListOptions<T>)` مستقیم؛ این
  * helper همان پل config→options است که داخل wrapper دایرکتیو هم استفاده می‌شود
  * تا فقط یک مسیر ترجمه وجود داشته باشد (#47 — «یکی کردن VirtualListConfig و
- * VirtualListOptions<T>»). فیلدهای فقط-wrapper (dynamicHeights/animateMount/
+ * VirtualListOptions\<T\>»). فیلدهای فقط-wrapper (dynamicHeights/animateMount/
  * animateUnmount) به options موتور ترجمه نمی‌شوند؛ موتور از آن‌ها بی‌خبر است.
- 
+ *
  * @public
  */
 export function virtualListConfigToOptions<

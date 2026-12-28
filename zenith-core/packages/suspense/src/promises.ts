@@ -4,8 +4,9 @@ import type { TrackPromiseOptions, WithTimeoutOptions, SuspenseContext } from '.
 
 /**
  * Track a promise inside a Suspense boundary (#55: options-object signature).
+ *
+ * @public
  */
-/** @public */
 export function trackPromise<T>(promise: Promise<T>, options?: TrackPromiseOptions): Promise<T> {
   const opts = trackPromiseOptions.resolve(options);
   const trackKey = opts.key ?? `zen-promise-${secureId(4)}`;
@@ -35,8 +36,9 @@ export function trackPromise<T>(promise: Promise<T>, options?: TrackPromiseOptio
 
 /**
  * Wrap a promise with a timeout (#55: options-object signature).
+ *
+ * @public
  */
-/** @public */
 export function withTimeout<T>(promise: Promise<T>, options: WithTimeoutOptions): Promise<T> {
   const resolved = withTimeoutOptions.resolve(options);
   const ms = resolved.ms;

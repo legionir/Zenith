@@ -69,18 +69,18 @@ const _processingStack = new Set<string>();
  *   6) فرزندان کامپوننت را با Context محلی walk می‌کند (به‌جز slot content
  *      که با Context والد walk می‌شود).
  *
- * @param el              تگ کامپوننت.
- * @param parentContext   Context والد.
- * @param processChildren callback برای walk فرزندان.
- *                        امضا: (node, context, disposes, isSlotContent) => void
+ * @param el - تگ کامپوننت.
+ * @param parentContext - Context والد.
+ * @param processChildren - callback برای walk فرزندان.
+ *                        امضا: (node, context, disposes, isSlotContent) =\> void
  *                        - isSlotContent=true: محتوا با parentContext walk می‌شود.
  *                        - isSlotContent=false: محتوا با localContext walk می‌شود.
- * @param disposes        آرایه‌ی dispose functions (برای Memory Leak Prevention).
+ * @param disposes - آرایه‌ی dispose functions (برای Memory Leak Prevention).
  *                        #116: همچنان پر می‌شود (سازگاری) و Cleanup برگردانده
  *                        می‌شود.
  * @returns Cleanup تابعی idempotent که disposeهای ثبت‌شدهٔ همین کامپوننت را
  *           اجرا می‌کند (#116: همهٔ `process*` → `Cleanup`).
- 
+ *
  * @public
  */
 export function processComponent(

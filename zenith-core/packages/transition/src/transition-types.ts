@@ -3,10 +3,18 @@
 // تایپ‌های transition — استخراج مکانیکی از transition.ts،
 // بدون تغییر رفتار (#40).
 
-/** @public */
+/**
+ * Represents the `TransitionDirection` API type.
+ *
+ * @public
+ */
 export type TransitionDirection = 'enter' | 'leave';
 
-/** @public */
+/**
+ * Represents the `TransitionClasses` API type.
+ *
+ * @public
+ */
 export interface TransitionClasses {
   /** کلاس حالت آغاز ورود. */
   enterFrom?: string;
@@ -22,7 +30,11 @@ export interface TransitionClasses {
   leaveTo?: string;
 }
 
-/** @public */
+/**
+ * Represents the `TransitionOptions` API type.
+ *
+ * @public
+ */
 export interface TransitionOptions {
   /** مدت زمان transition به میلی‌ثانیه (پیش‌فرض: 300) — فقط fallback. */
   duration?: number;
@@ -42,8 +54,11 @@ export interface TransitionOptions {
   onAfterLeave?: (el: HTMLElement) => void;
 }
 
-/** نتیجه اجرای یک transition قابل انتظار و قابل لغو. */
-/** @public */
+/**
+ * نتیجه اجرای یک transition قابل انتظار و قابل لغو.
+ *
+ * @public
+ */
 export interface TransitionRun {
   /** پس از اتمام طبیعی یا لغو transition resolve می‌شود. */
   readonly finished: Promise<void>;
@@ -56,8 +71,11 @@ export interface TransitionRun {
   cancel(): void;
 }
 
-/** کنترلر reusable برای اجرای transition روی عناصر متعدد. */
-/** @public */
+/**
+ * کنترلر reusable برای اجرای transition روی عناصر متعدد.
+ *
+ * @public
+ */
 export interface TransitionController {
   /** اجرای transition ورود. */
   enter(element: HTMLElement): TransitionRun;

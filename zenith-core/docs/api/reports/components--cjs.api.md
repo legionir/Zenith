@@ -7,34 +7,34 @@
 // @public
 export type AsyncProcessChildren = (el: HTMLElement, context: Record<string, unknown>, disposes: (() => void)[]) => void;
 
-// @public (undocumented)
+// @public
 export interface CacheEntry {
     html: string;
     storedAt: number;
     template: HTMLTemplateElement;
 }
 
-// @public (undocumented)
+// @public
 export function clearComponentCache(): void;
 
-// @public (undocumented)
+// @public
 export function clearComponents(): void;
 
-// @public (undocumented)
+// @public
 export interface ComponentCacheConfig {
     maxSize: number;
     timeout: number;
     ttl: number;
 }
 
-// @public (undocumented)
+// @public
 export interface ComponentDefinition<TProps extends object = Record<string, unknown>> {
     name: string;
     props?: TProps;
     template: HTMLTemplateElement;
 }
 
-// @public (undocumented)
+// @public
 export const componentRegistry: Map<string, HTMLTemplateElement>;
 
 // @public
@@ -48,19 +48,19 @@ export const DEFAULTS: Readonly<{
     rootMargin: "200px";
 }>;
 
-// @public (undocumented)
+// @public
 export function escapeHTML(s: string): string;
 
 // @public
 export function getComponent(name: string): HTMLTemplateElement | undefined;
 
-// @public (undocumented)
+// @public
 export function hasComponent(name: string): boolean;
 
-// @public (undocumented)
+// @public
 export function isComponent(name: string): boolean;
 
-// @public (undocumented)
+// @public
 export function listComponents(): string[];
 
 // @public
@@ -68,9 +68,7 @@ export function loadComponent(src: string, signalOrOptions?: AbortSignal | LoadC
 
 // @public
 export interface LoadComponentOptions {
-    // (undocumented)
     signal?: AbortSignal;
-    // (undocumented)
     timeout?: number;
 }
 
@@ -89,10 +87,10 @@ export function processComponent(el: HTMLElement, parentContext: Record<string, 
 // @public
 export function registerComponent(name: string, template: HTMLTemplateElement): () => void;
 
-// @public (undocumented)
+// @public
 export function setComponentRegistryStore(provider: (() => Map<string, HTMLTemplateElement> | null) | null): void;
 
-// @public (undocumented)
+// @public
 export function unregisterComponent(name: string): boolean;
 
 // (No @packageDocumentation comment for this package)

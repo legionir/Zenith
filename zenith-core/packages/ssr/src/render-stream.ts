@@ -12,18 +12,28 @@ import type { RenderOptions } from './render-context';
 import { safeScriptValue, type SSRResult } from './render-serialize';
 
 // ── Streaming SSR ──
-/** @public */
+/**
+ * Represents the `StreamChunk` API type.
+ *
+ * @public
+ */
 export interface StreamChunk {
+  /** The `html` property. */
   html: string;
+  /** The `done` property. */
   done: boolean;
 }
 
 /**
  * BUG-SSR-06 FIX (v1.3.0): گزینه‌های streaming SSR با پشتیبانی AbortSignal.
+ * Metadata available after App/head collection, before body serialization. @public
  */
-/** Metadata available after App/head collection, before body serialization. @public */
 export type StreamMetadata = Omit<SSRResult, 'html'>;
-/** @public */
+/**
+ * Represents the `StreamOptions` API type.
+ *
+ * @public
+ */
 export interface StreamOptions extends RenderOptions {
   /** محتوای head (meta, title, styles). */
   head?: RenderOptions['head'];
@@ -54,23 +64,29 @@ export interface StreamOptions extends RenderOptions {
  * 4. Closing tags آخرین chunk هستند.
  *
  * استفاده:
- *   const stream = renderToStream(html, state, { route: '/' });
- *   for await (const chunk of stream) {
+ *   const stream = renderToStream(html, state, \{ route: '/' \});
+ *   for await (const chunk of stream) \{
  *     res.write(chunk.html);
- *   }
+ *   \}
  *   res.end();
+ *
+ * @public
  */
-/** @public */
 export function renderToStream(
   html: string,
   options: StreamOptions & { state: Record<string, unknown> },
 ): AsyncGenerator<StreamChunk>;
-/** @deprecated Use renderToStream(html, { state, ...options }) (removal in 2.0).  @public */
+/**
+ * Handles the `renderToStream` operation.
+ *
+ * @deprecated Use renderToStream(html, \{ state, ...options \}) (removal in 2.0).  @public
+ */
 export function renderToStream(
   html: string,
   state: Record<string, unknown>,
   options?: StreamOptions,
 ): AsyncGenerator<StreamChunk>;
+/** Handles the `renderToStream` operation. */
 export async function* renderToStream(
   html: string,
   stateOrOptions: Record<string, unknown> | (StreamOptions & { state: Record<string, unknown> }),

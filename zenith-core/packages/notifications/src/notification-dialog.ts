@@ -9,12 +9,17 @@ import { generateId, openDialogs } from './notification-state';
 import { renderAccessibleDialog } from './notification-render';
 import type { AlertOptions, ConfirmOptions } from './notification-types';
 
-/** دستهٔ نتیجهٔ `openDialog` — دیالوگ + focus trap + بستن. */
-/** @public */
+/**
+ * دستهٔ نتیجهٔ `openDialog` — دیالوگ + focus trap + بستن.
+ *
+ * @public
+ */
 export interface DialogHandle {
   /** شناسهٔ دیالوگ. */
   id: string;
+  /** The `element` property. */
   element: HTMLElement;
+  /** The `trap` property. */
   trap: DialogFocusTrap;
   /** بستن دیالوگ و برگرداندن فوکوس به عنصر قبلی. */
   close(): void;
@@ -36,8 +41,9 @@ export interface DialogHandle {
  * نکته: پیاده‌سازی trap در `./focus-trap` است — نمای نازکی بر `createFocusTrap`
  * از `@zenith/a11y` (پکیج مستقل L2، یال L2→L2 قانونی) که فقط `escapeDeactivates`
  * را `false` قفل می‌کند، چون Esc را خود دیالوگ با `close('esc')` مدیریت می‌کند.
+ *
+ * @public
  */
-/** @public */
 export function openDialog(
   options: (AlertOptions | ConfirmOptions) & { kind?: 'alert' | 'confirm' },
   opts: { doc?: Document; idPrefix?: string; container?: HTMLElement; focusTrap?: boolean } = {},

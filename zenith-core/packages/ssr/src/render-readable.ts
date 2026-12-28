@@ -8,18 +8,24 @@ import { renderToStream, type StreamOptions } from './render-stream';
 /**
  * #91: تبدیل جریان SSR به Web `ReadableStream<Uint8Array>` واقعی با پشتیبانی
  * کامل از backpressure (`pull`) و لغو خودکار رندر در `cancel()`.
+ *
+ * @public
  */
-/** @public */
 export function renderToReadableStream(
   input: { html: string; state: Record<string, unknown> },
   options?: StreamOptions,
 ): ReadableStream<Uint8Array>;
-/** @deprecated Use `renderToReadableStream({ html, state }, options)`.  @public */
+/**
+ * Handles the `renderToReadableStream` operation.
+ *
+ * @deprecated Use `renderToReadableStream({ html, state }, options)`.  @public
+ */
 export function renderToReadableStream(
   html: string,
   state: Record<string, unknown>,
   options?: StreamOptions,
 ): ReadableStream<Uint8Array>;
+/** Handles the `renderToReadableStream` operation. */
 export function renderToReadableStream(
   htmlOrInput: string | { html: string; state: Record<string, unknown> },
   stateOrOptions?: Record<string, unknown> | StreamOptions,

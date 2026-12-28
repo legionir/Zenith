@@ -62,13 +62,13 @@ export {
  * و walker بتواند آن‌ها را تشخیص دهد.
  *
  * سینتکس تعریف:
- *   <zen-component name="app-product-card">
- *     <template>
- *       <!-- محتوای کامپوننت -->
- *     </template>
- *   </zen-component>
+ *   \<zen-component name="app-product-card"\>
+ *     \<template\>
+ *       \<!-- محتوای کامپوننت --\>
+ *     \</template\>
+ *   \</zen-component\>
  *
- * پس از ثبت، تگ <zen-component> از DOM حذف می‌شود (تعریف نباید در صفحه
+ * پس از ثبت، تگ \<zen-component\> از DOM حذف می‌شود (تعریف نباید در صفحه
  * نمایش داده شود).
  *
  * BUG-19 FIX (v1.2.2): lazy loading via `src` attribute. قبلاً چک `if (lazySrc && !template)`
@@ -77,7 +77,7 @@ export {
  * وجود داشته باشد، فایل به‌صورت async fetch و parse می‌شود و سپس کامپوننت
  * ثبت می‌گردد (نه-blocking).
  *
- * @param root عنصر ریشه که تعاریف درون آن هستند (معمولاً #app).
+ * @param root - عنصر ریشه که تعاریف درون آن هستند (معمولاً #app).
  *
  * @public
  * @returns تعداد کامپوننت‌های ثبت‌شده (برای دیباگ).
@@ -214,7 +214,7 @@ export function preloadVisibleComponents(): void {
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/components` (`LoadComponentOptions`).
  * @public
- * @default { timeout: 10000, retries: 2, retryDelay: 1000, rootMargin: '200px' }
+ * @default \{ timeout: 10000, retries: 2, retryDelay: 1000, rootMargin: '200px' \}
  * @unit ms (timeout, retryDelay)
  * @since 1.4.0
  */

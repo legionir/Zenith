@@ -1,5 +1,5 @@
 /**
- * @zenith/notifications - Standard notification system for Zenith
+ * \@zenith/notifications - Standard notification system for Zenith
  *
  * Features:
  *   - Toast notifications (success, error, warning, info)
@@ -34,8 +34,11 @@ import { clearAllNotifications } from './notification-toasts';
 // Global reset (#118) — no cross-test leaks
 // ============================================================
 
-/** #118/#132: بازنشانی کامل وضعیت ماژول (بدون هشدار) — هوک ریست سراسری. */
-/** @internal */
+/**
+ * #118/#132: بازنشانی کامل وضعیت ماژول (بدون هشدار) — هوک ریست سراسری.
+ *
+ * @internal
+ */
 export function resetNotificationsInternal(): void {
   for (const dialog of Array.from(openDialogs)) {
     try {

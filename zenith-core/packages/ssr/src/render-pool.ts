@@ -5,16 +5,24 @@
 
 import type { SSRDOMWindow } from './dom-types';
 
+/** Represents the `PooledDOMEntry` API type. */
 export interface PooledDOMEntry {
+  /** The `window` property. */
   window: SSRDOMWindow;
+  /** The `templates` property. */
   templates: Map<string, HTMLTemplateElement>;
 }
 
+/** The `MAX_DOM_POOL_SIZE` constant. */
 export const MAX_DOM_POOL_SIZE = 8;
+/** The `MAX_TEMPLATE_CACHE_ENTRIES` constant. */
 export const MAX_TEMPLATE_CACHE_ENTRIES = 128;
+/** The `_jsdomPool` constant. */
 export const _jsdomPool: PooledDOMEntry[] = [];
 const _templateParseCounts = new Map<string, number>();
+/** The `templateCacheEpoch` constant. */
 export let templateCacheEpoch = 0;
+/** Handles the `recordTemplateParse` operation. */
 export function recordTemplateParse(html: string): void {
   const count = _templateParseCounts.get(html) ?? 0;
   _templateParseCounts.delete(html);
@@ -27,8 +35,9 @@ export function recordTemplateParse(html: string): void {
 
 /**
  * #91: پاک‌سازی کش قالب‌های SSR و استخر JSDOM.
+ *
+ * @public
  */
-/** @public */
 export function clearSSRTemplateCache(): void {
   templateCacheEpoch++;
   _templateParseCounts.clear();
@@ -44,8 +53,9 @@ export function clearSSRTemplateCache(): void {
 
 /**
  * #91: آمار کش قالب‌های SSR برای تست و مانیتورینگ عملکرد.
+ *
+ * @public
  */
-/** @public */
 export function getSSRTemplateCacheStats(): {
   cachedTemplates: number;
   pooledDOMInstances: number;

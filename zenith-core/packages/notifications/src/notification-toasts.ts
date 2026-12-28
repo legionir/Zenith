@@ -64,8 +64,9 @@ function scheduleAutoDismiss(config: Notification): void {
  * زمان باقی‌مانده ذخیره می‌شود تا در `resumeAutoDismiss` ادامه یابد.
  *
  * @returns `true` اگر اعلانِ قابل‌توقف وجود داشت.
+ *
+ * @public
  */
-/** @public */
 export function pauseAutoDismiss(id: string): boolean {
   const state = dismissTimers.get(id);
   if (!state || state.paused) return false;
@@ -84,8 +85,9 @@ export function pauseAutoDismiss(id: string): boolean {
  * #132: ادامهٔ تایمر پس از پایان hover/focus.
  *
  * @returns `true` اگر تایمر ادامه یافت.
+ *
+ * @public
  */
-/** @public */
 export function resumeAutoDismiss(id: string): boolean {
   const state = dismissTimers.get(id);
   if (!state || !state.paused) return false;
@@ -103,14 +105,20 @@ export function resumeAutoDismiss(id: string): boolean {
   return true;
 }
 
-/** #132: تایمر معلق است؟ (برای UI/تست) */
-/** @public */
+/**
+ * #132: تایمر معلق است؟ (برای UI/تست)
+ *
+ * @public
+ */
 export function isAutoDismissPaused(id: string): boolean {
   return dismissTimers.get(id)?.paused === true;
 }
 
-/** #132: زمان باقی‌ماندهٔ تایمر بستن خودکار (میلی‌ثانیه؛ `null` اگر تایمری نیست). */
-/** @public */
+/**
+ * #132: زمان باقی‌ماندهٔ تایمر بستن خودکار (میلی‌ثانیه؛ `null` اگر تایمری نیست).
+ *
+ * @public
+ */
 export function autoDismissRemaining(id: string): number | null {
   const state = dismissTimers.get(id);
   if (!state) return null;
@@ -120,8 +128,9 @@ export function autoDismissRemaining(id: string): number | null {
 
 /**
  * Show a toast notification
+ *
+ * @public
  */
-/** @public */
 export function notify(message: string, options: NotifyOptions = {}): string {
   const resolvedType = options.type || defaultOptions.type || 'info';
   const deduplicate = options.deduplicate ?? defaultOptions.deduplicate ?? false;
@@ -181,8 +190,9 @@ export function notify(message: string, options: NotifyOptions = {}): string {
 
 /**
  * Dismiss a notification by ID
+ *
+ * @public
  */
-/** @public */
 export function dismissNotification(id: string): void {
   clearTimer(id);
   const nextVisible = notifications.get().filter((n) => n.id !== id);
@@ -199,8 +209,9 @@ export function dismissNotification(id: string): void {
 
 /**
  * Clear all notifications
+ *
+ * @public
  */
-/** @public */
 export function clearAllNotifications(): void {
   for (const id of Array.from(dismissTimers.keys())) clearTimer(id);
   queuedNotifications.set([]);
@@ -209,20 +220,28 @@ export function clearAllNotifications(): void {
 
 /**
  * #132: دریافت اعلان‌های منتظر در صف.
+ *
+ * @public
  */
-/** @public */
 export function getQueuedNotifications(): Notification[] {
   return queuedNotifications.get();
 }
 
-/** #132: اعلان‌های در حال نمایش. */
-/** @public */
+/**
+ * #132: اعلان‌های در حال نمایش.
+ *
+ * @public
+ */
 export function getVisibleNotifications(): Notification[] {
   return notifications.get();
 }
 
 // Convenience methods for each type
-/** @public */
+/**
+ * The `toasts` constant.
+ *
+ * @public
+ */
 export const toasts = {
   success: (message: string, options?: Omit<NotifyOptions, 'type'>) =>
     notify(message, { ...options, type: 'success' }),
@@ -244,8 +263,9 @@ export const toasts = {
 /**
  * #132: نمایش دیالوگ هشدار — نام canonical.
  * Promises resolves when the user acknowledges it.
+ *
+ * @public
  */
-/** @public */
 export function showAlert(options: AlertOptions | string): Promise<void> {
   const opts: AlertOptions = typeof options === 'string' ? { message: options } : options;
 
@@ -270,10 +290,13 @@ export function showAlert(options: AlertOptions | string): Promise<void> {
 }
 
 /**
+ * Handles the `alert` operation.
+ *
  * @deprecated #132 — نام `alert` با `window.alert` مرورگر اشتباه گرفته می‌شد؛
  * از `showAlert` استفاده کنید (ZEN-DEPR-052؛ حذف در ۲.۰).
+ *
+ * @public
  */
-/** @public */
 export function alert(options: AlertOptions | string): Promise<void> {
   deprecate('ZEN-DEPR-052', 'alert (@zenith/notifications)', 'showAlert');
   return showAlert(options);
@@ -286,8 +309,9 @@ export function alert(options: AlertOptions | string): Promise<void> {
 /**
  * #132: نمایش دیالوگ تأیید — نام canonical.
  * Resolves to `true`/`false` based on the user's choice.
+ *
+ * @public
  */
-/** @public */
 export function showConfirm(options: ConfirmOptions | string): Promise<boolean> {
   const opts: ConfirmOptions = typeof options === 'string' ? { message: options } : options;
 
@@ -313,10 +337,13 @@ export function showConfirm(options: ConfirmOptions | string): Promise<boolean> 
 }
 
 /**
+ * Handles the `confirm` operation.
+ *
  * @deprecated #132 — نام `confirm` با `window.confirm` مرورگر اشتباه گرفته
  * می‌شد؛ از `showConfirm` استفاده کنید (ZEN-DEPR-053؛ حذف در ۲.۰).
+ *
+ * @public
  */
-/** @public */
 export function confirm(options: ConfirmOptions | string): Promise<boolean> {
   deprecate('ZEN-DEPR-053', 'confirm (@zenith/notifications)', 'showConfirm');
   return showConfirm(options);
@@ -328,8 +355,9 @@ export function confirm(options: ConfirmOptions | string): Promise<boolean> {
 
 /**
  * Get all active notifications grouped by position
+ *
+ * @public
  */
-/** @public */
 export function getNotificationsByPosition(): ReadonlySignal<
   Record<NotificationPosition, Notification[]>
 > {
@@ -353,8 +381,9 @@ export function getNotificationsByPosition(): ReadonlySignal<
 
 /**
  * Public API for integration with Zen runtime
+ *
+ * @public
  */
-/** @public */
 export const notificationsAPI = {
   notify,
   dismiss: dismissNotification,
@@ -378,9 +407,10 @@ export const notificationsAPI = {
 
 /**
  * Handler for zen-notify directive
- * Usage: <button zen-notify:success="عملیات موفق بود">ذخیره</button>
+ * Usage: \<button zen-notify:success="عملیات موفق بود"\>ذخیره\</button\>
+ *
+ * @public
  */
-/** @public */
 export function handleNotifyDirective(
   element: HTMLElement,
   type: NotificationType,

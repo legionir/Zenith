@@ -21,13 +21,18 @@ import type { SSRHeadInput, SSRI18nInput } from './render-serialize';
  * effectContext روی domGlobals به‌صورت lazy ذخیره می‌شود (اولین call آن
  * را می‌سازد، callهای بعدی همان را برمی‌گرداند) تا بین effectهای یک درخواست
  * state به اشتراک گذاشته شود اما بین درخواست‌ها ایزوله بماند.
+ * Request-owned factory inputs. The signal also closes when rendering finishes. @public
  */
-/** Request-owned factory inputs. The signal also closes when rendering finishes. @public */
 export interface SSRAppContext {
+  /** The `document` property. */
   document: Document;
+  /** The `state` property. */
   state: Record<string, unknown>;
+  /** The `head` property. */
   head: HeadManager;
+  /** The `route` property. */
   route?: string;
+  /** The `signal` property. */
   signal: AbortSignal;
 }
 
@@ -35,11 +40,17 @@ export interface SSRAppContext {
 // render. Weak membership does not retain completed Apps.
 export const { factoryApps, activeApps } = getSSRAppOwnership();
 
-/** @public */
+/**
+ * Represents the `RenderOptions` API type.
+ *
+ * @public
+ */
 export interface RenderOptions {
   /** Cancel pending rendering; no DOM/App work starts after cancellation. */
   signal?: AbortSignal;
+  /** The `route` property. */
   route?: string;
+  /** The `serializeState` property. */
   serializeState?: boolean;
   /** Response-owned CSP nonce for JSON-LD and hydration output. */
   nonce?: string;

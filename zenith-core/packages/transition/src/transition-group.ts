@@ -4,7 +4,11 @@
 // بدون تغییر رفتار (#40).
 
 // ── CSS Transition Names ──
-/** @public */
+/**
+ * The `TRANSITION_NAMES` constant.
+ *
+ * @public
+ */
 export const TRANSITION_NAMES = new Set<string>(['fade', 'slide', 'scale', 'slide-fade']);
 
 /**
@@ -12,9 +16,9 @@ export const TRANSITION_NAMES = new Set<string>(['fade', 'slide', 'scale', 'slid
  *
  * IMP-TRN-02: پشتیبانی از easing سفارشی (cubic-bezier).
  *
- * @param easing رشته easing
+ * @param easing - رشته easing
  * @returns easing معتبر یا 'ease' پیش‌فرض
- 
+ *
  * @public
  */
 export function validateEasing(easing: string): EffectTiming['easing'] {

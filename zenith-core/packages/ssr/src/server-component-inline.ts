@@ -13,15 +13,15 @@ import {
 // ── INLINE PASS ──
 
 /**
- * یک pass تکی روی HTML: پیدا کردن تمام تگ‌های <zen-server-component> در
+ * یک pass تکی روی HTML: پیدا کردن تمام تگ‌های \<zen-server-component\> در
  * HTML فعلی و جایگزینی آن‌ها با HTML رندرشده‌ی کامپوننت.
  *
  * این تابع async است چون render ممکن است async باشد. تمام کامپوننت‌ها
  * به‌صورت موازی (Promise.all) رندر می‌شوند تا latency کاهش یابد.
  *
- * @param html   HTML ورودی این pass.
- * @param tags   تگ‌های پیدا شده (با findServerComponentTags).
- * @param state  آبجکت state برای resolve کردن $ expressions در props.
+ * @param html - HTML ورودی این pass.
+ * @param tags - تگ‌های پیدا شده (با findServerComponentTags).
+ * @param state - آبجکت state برای resolve کردن $ expressions در props.
  * @returns HTML با تگ‌های این pass جایگزین‌شده.
  */
 async function singlePass(
@@ -56,20 +56,20 @@ async function singlePass(
 }
 
 /**
- * پیدا کردن تمام تگ‌های <zen-server-component> در HTML و جایگزینی
+ * پیدا کردن تمام تگ‌های \<zen-server-component\> در HTML و جایگزینی
  * آن‌ها با HTML رندرشده‌ی کامپوننت.
  *
  * FEATURE (v0.5.0): Nested Server Components — اگر خروجی render یک
- * کامپوننت خودش شامل تگ‌های <zen-server-component> باشد، آن‌ها به‌صورت
+ * کامپوننت خودش شامل تگ‌های \<zen-server-component\> باشد، آن‌ها به‌صورت
  * بازگشتی رندر می‌شوند. این کار با یک حلقه انجام می‌شود که در هر pass
  * یک سطح از nesting را حل می‌کند. MAX_PASSES=10 برای جلوگیری از loop
  * بی‌نهایت (مثلاً اگر کامپوننتی خودش را فراخوانی کند).
  *
- * @param html   HTML ورودی.
- * @param state  آبجکت state برای resolve کردن $ expressions در props.
+ * @param html - HTML ورودی.
+ * @param state - آبجکت state برای resolve کردن $ expressions در props.
  * @returns HTML با تمام تگ‌های (شامل nested) جایگزین‌شده. اگر تگی پیدا
  *          نشود، html اصلی بدون تغییر برگردانده می‌شود.
- 
+ *
  * @public
  */
 export async function inlineServerComponents(

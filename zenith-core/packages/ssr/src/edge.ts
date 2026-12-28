@@ -9,38 +9,76 @@ import { flushSync } from '@zenith/scheduler';
 import { isReadable } from '@zenith/shared';
 import { createReservedError } from '@zenith/errors';
 
-/** @public */
+/**
+ * Represents the `EdgeI18nInput` API type.
+ *
+ * @public
+ */
 export interface EdgeI18nInput {
+  /** The `locale` property. */
   locale: string;
+  /** The `dir` property. */
   dir?: 'rtl' | 'ltr';
+  /** The `messages` property. */
   messages?: Record<string, unknown>;
 }
-/** @public */
+/**
+ * Represents the `EdgeRenderContext` API type.
+ *
+ * @public
+ */
 export interface EdgeRenderContext {
+  /** The `document` property. */
   document: Document;
+  /** The `state` property. */
   state: Record<string, unknown>;
+  /** The `head` property. */
   head: HeadManager;
+  /** The `route` property. */
   route: string;
+  /** The `signal` property. */
   signal?: AbortSignal;
+  /** The `i18n` property. */
   i18n?: EdgeI18nInput;
 }
-/** @public */
+/**
+ * Represents the `EdgeRenderOptions` API type.
+ *
+ * @public
+ */
 export interface EdgeRenderOptions {
+  /** The `document` property. */
   document: Document;
+  /** The `app` property. */
   app?: (context: EdgeRenderContext) => App;
+  /** The `root` property. */
   root?: string;
+  /** The `route` property. */
   route?: string;
+  /** The `nonce` property. */
   nonce?: string;
+  /** The `head` property. */
   head?: HeadInput;
+  /** The `signal` property. */
   signal?: AbortSignal;
+  /** The `serializeState` property. */
   serializeState?: boolean;
+  /** The `i18n` property. */
   i18n?: EdgeI18nInput;
 }
-/** @public */
+/**
+ * Represents the `EdgeRenderResult` API type.
+ *
+ * @public
+ */
 export interface EdgeRenderResult {
+  /** The `html` property. */
   html: string;
+  /** The `state` property. */
   state: string;
+  /** The `head` property. */
   head: string;
+  /** The `route` property. */
   route: string;
 }
 function scriptValue(value: string): string {

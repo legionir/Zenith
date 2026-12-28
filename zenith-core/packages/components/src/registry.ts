@@ -33,10 +33,11 @@ import { developerError, ErrorCode, deprecate, onGlobalReset } from '@zenith/err
  *
  * IMP-COM-01 (v1.3.0): Added TypeScript generics for strong-typed
  * component definitions. Users can now use:
- *   type ProductCardProps = { productId: number; theme?: string };
- *   const def: ComponentDefinition<ProductCardProps> = { ... };
+ *   type ProductCardProps = \{ productId: number; theme?: string \};
+ *   const def: ComponentDefinition\<ProductCardProps\> = \{ ... \};
+ *
+ * @public
  */
-/** @public */
 export interface ComponentDefinition<TProps extends object = Record<string, unknown>> {
   /** نام کامپوننت (lowercase). مثلا "app-product-card". */
   name: string;
@@ -54,7 +55,11 @@ export interface ComponentDefinition<TProps extends object = Record<string, unkn
 //   - در آینده می‌توانیم metadata بیشتری ذخیره کنیم.
 //
 // نکته (فاز ۱۰): این Map به‌صورت export شده تا DevTools بتواند آن را بازرسی کند.
-/** @public */
+/**
+ * The `componentRegistry` constant.
+ *
+ * @public
+ */
 export const componentRegistry = new Map<string, HTMLTemplateElement>();
 
 /**
@@ -66,7 +71,11 @@ export const componentRegistry = new Map<string, HTMLTemplateElement>();
  */
 let _componentStoreProvider: (() => Map<string, HTMLTemplateElement> | null) | null = null;
 
-/** @public */
+/**
+ * Handles the `setComponentRegistryStore` operation.
+ *
+ * @public
+ */
 export function setComponentRegistryStore(
   provider: (() => Map<string, HTMLTemplateElement> | null) | null,
 ): void {
@@ -118,11 +127,11 @@ function isHTMLTemplateElement(value: unknown): value is HTMLTemplateElement {
  * اگر کامپوننت با همین نام از قبل ثبت شده بود، بدون هشدار overwrite می‌شود
  * (این رفتار برای HMR مطلوب است).
  *
- * @param name     نام کامپوننت (مثلا "app-product-card").
- * @param template قالب HTML کامپوننت.
+ * @param name - نام کامپوننت (مثلا "app-product-card").
+ * @param template - قالب HTML کامپوننت.
  * @returns #116 cleanup protocol: یک `Cleanup` idempotent که فقط در صورتی
  *           نام را حذف می‌کند که همان template هنوز ثبت باشد.
- 
+ *
  * @public
  */
 export function registerComponent(name: string, template: HTMLTemplateElement): () => void {
@@ -144,8 +153,9 @@ export function registerComponent(name: string, template: HTMLTemplateElement): 
 
 /**
  * حذف یک کامپوننت از Registry.
+ *
+ * @public
  */
-/** @public */
 export function unregisterComponent(name: string): boolean {
   return scopedComponents.delete(name.toLowerCase());
 }
@@ -166,22 +176,29 @@ export function getComponent(name: string): HTMLTemplateElement | undefined {
  * بررسی اینکه آیا یک تگ به‌عنوان کامپوننت ثبت شده است.
  *
  * این تابع توسط walker استفاده می‌شود تا تشخیص دهد آیا تگ فعلی (مثلا
- * <app-product-card>) یک کامپوننت است یا یک تگ HTML معمولی.
+ * \<app-product-card\>) یک کامپوننت است یا یک تگ HTML معمولی.
+ *
+ * @public
  */
-/** @public */
 export function isComponent(name: string): boolean {
   const key = name.toLowerCase();
   return scopedComponents.has(key);
 }
 
-/** #118: بررسی وجود کامپوننت ثبت‌شده (`hasX`). */
-/** @public */
+/**
+ * #118: بررسی وجود کامپوننت ثبت‌شده (`hasX`).
+ *
+ * @public
+ */
 export function hasComponent(name: string): boolean {
   return isComponent(name);
 }
 
-/** #118: فهرست نام تمام کامپوننت‌های ثبت‌شده (`listXs`). */
-/** @public */
+/**
+ * #118: فهرست نام تمام کامپوننت‌های ثبت‌شده (`listXs`).
+ *
+ * @public
+ */
 export function listComponents(): string[] {
   return [...scopedComponents.keys()];
 }
@@ -190,8 +207,9 @@ export function listComponents(): string[] {
  * پاکسازی کل Registry (فقط برای تست‌ها و teardown کامل).
  *
  * ⚠️ در Production استفاده نکنید.
+ *
+ * @public
  */
-/** @public */
 export function clearComponents(): void {
   deprecate('ZEN-DEPR-055', 'clearComponents', 'resetForTesting() (@zenith/testing)');
   clearComponentsInternal();
@@ -230,9 +248,9 @@ let _lifecycleObserver: MutationObserver | null = null;
  * leaves the DOM. Registered via MutationObserver on document.body.
  *
  * Usage from processor.ts:
- *   trackComponentLifecycle(componentEl, () => {
+ *   trackComponentLifecycle(componentEl, () =\> \{
  *     // cleanup effects, signal subscriptions, etc.
- *   });
+ *   \});
  */
 export function trackComponentLifecycle(element: HTMLElement, dispose: () => void): void {
   componentDisposes.set(element, dispose);
@@ -296,9 +314,9 @@ export function stopComponentTracking(): void {
  * });
  * ```
  *
- * @param name     Component tag name (lowercase, e.g. "app-product-card").
- * @param template The <template> element.
- * @param options  Optional configuration (props type info, lifecycle hooks).
+ * @param name - Component tag name (lowercase, e.g. "app-product-card").
+ * @param template - The \<template\> element.
+ * @param options - Optional configuration (props type info, lifecycle hooks).
  * @returns The ComponentDefinition for chaining / introspection.
  */
 export function defineComponent<TProps extends object = Record<string, unknown>>(

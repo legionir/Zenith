@@ -6,50 +6,40 @@
 
 import { reducedMotionMatches as prefersReducedMotion } from '@zenith/a11y';
 
-// @public (undocumented)
+// @public
 export function animate(el: HTMLElement, options: AnimateCallOptions): Promise<void>;
 
-// @public (undocumented)
+// @public
 export const ANIMATE_PRESETS: Record<string, Keyframe[]>;
 
-// @public (undocumented)
+// @public
 export interface AnimateCallOptions {
-    // (undocumented)
     delay?: number;
-    // (undocumented)
     duration?: number;
-    // (undocumented)
     easing?: string;
-    // (undocumented)
     fill?: FillMode;
-    // (undocumented)
     keyframes: Keyframe[];
-    // (undocumented)
     onFinish?: () => void;
 }
 
-// @public (undocumented)
+// @public
 export interface AnimateDirectionOptions {
-    // (undocumented)
     duration?: number;
-    // (undocumented)
     easing?: string;
-    // (undocumented)
     name?: string;
-    // (undocumented)
     onFinish?: () => void;
 }
 
-// @public (undocumented)
+// @public
 export function animateEnter(el: HTMLElement, options?: AnimateDirectionOptions): TransitionRun;
 
-// @public (undocumented)
+// @public
 export function animateLeave(el: HTMLElement, options?: AnimateDirectionOptions): TransitionRun;
 
-// @public (undocumented)
+// @public
 export function cancelTransition(el: HTMLElement): void;
 
-// @public (undocumented)
+// @public
 export function createTransition(name: string, options?: TransitionOptions): TransitionController;
 
 // @public
@@ -59,13 +49,13 @@ export const DEFAULTS: Readonly<{
     delay: 0;
 }>;
 
-// @public (undocumented)
+// @public
 export function isTransitioning(el: HTMLElement): boolean;
 
 // @public
 export function parseAnimateAttr(value: string): ParsedAnimateAttr;
 
-// @public (undocumented)
+// @public
 export interface ParsedAnimateAttr {
     keyframes: Keyframe[];
     options: KeyframeAnimationOptions;
@@ -77,7 +67,7 @@ export { prefersReducedMotion }
 // @public
 export function processAnimate(el: HTMLElement, attrValue: string, _context?: Record<string, unknown>): () => void;
 
-// @public (undocumented)
+// @public
 export function runRouteTransition(elements: {
     outEl: HTMLElement | null;
     inEl: HTMLElement | null;
@@ -87,17 +77,17 @@ export function runRouteTransition(elements: {
     mode?: 'out-in' | 'in-out';
 }): Promise<void>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function runRouteTransition(outEl: HTMLElement | null, inEl: HTMLElement | null, options?: {
     name?: string;
     duration?: number;
     mode?: 'out-in' | 'in-out';
 }): Promise<void>;
 
-// @public (undocumented)
+// @public
 export const TRANSITION_NAMES: Set<string>;
 
-// @public (undocumented)
+// @public
 export interface TransitionClasses {
     enterActive?: string;
     enterFrom?: string;
@@ -107,17 +97,17 @@ export interface TransitionClasses {
     leaveTo?: string;
 }
 
-// @public (undocumented)
+// @public
 export interface TransitionController {
     dispose(): void;
     enter(element: HTMLElement): TransitionRun;
     leave(element: HTMLElement): TransitionRun;
 }
 
-// @public (undocumented)
+// @public
 export type TransitionDirection = 'enter' | 'leave';
 
-// @public (undocumented)
+// @public
 export interface TransitionOptions {
     classes?: TransitionClasses;
     duration?: number;
@@ -129,7 +119,7 @@ export interface TransitionOptions {
     onComplete?: () => void;
 }
 
-// @public (undocumented)
+// @public
 export interface TransitionRun {
     cancel(): void;
     readonly finished: Promise<void>;
@@ -138,17 +128,16 @@ export interface TransitionRun {
 // @public
 export function validateEasing(easing: string): EffectTiming['easing'];
 
-// @public (undocumented)
+// @public
 export function zenAnimate(el: HTMLElement, config: ZenAnimateConfig): Promise<void>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function zenAnimate(el: HTMLElement, keyframes: Keyframe[], options?: KeyframeAnimationOptions & {
     respectReducedMotion?: boolean;
 }): Promise<void>;
 
 // @public
 export interface ZenAnimateConfig extends KeyframeAnimationOptions {
-    // (undocumented)
     keyframes: Keyframe[];
     respectReducedMotion?: boolean;
 }

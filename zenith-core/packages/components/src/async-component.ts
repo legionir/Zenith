@@ -27,9 +27,9 @@ export type AsyncProcessChildren = (
  * cloned into the element and `processChildren` is called to bind it. On
  * failure, an error message is rendered inside the element.
  *
- * @param el              The host element.
- * @param context         The current reactive context.
- * @param processChildren Walker-supplied callback for binding the loaded subtree.
+ * @param el - The host element.
+ * @param context - The current reactive context.
+ * @param processChildren - Walker-supplied callback for binding the loaded subtree.
  * BUG-COM-02 (v1.3.0): The returned dispose function now aborts the
  * in-flight fetch via AbortController, preventing stale registrations
  * and memory leaks when the host element is removed from the DOM before

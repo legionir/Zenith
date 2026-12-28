@@ -3,7 +3,9 @@ import { signal, untrack } from '@zenith/state';
 import { createReservedError } from '@zenith/errors';
 /** Explicit ownership for signals created by the request snapshot. @public */
 export interface RequestStateOptions {
+  /** The `cleanup` property. */
   cleanup: Disposer;
+  /** The `invalid` property. */
   invalid?: () => Error;
 }
 /** Snapshot data without transferring the source signals' ownership. @public */

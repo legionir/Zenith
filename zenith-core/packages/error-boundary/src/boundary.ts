@@ -26,8 +26,9 @@ import { errorHubGeneration } from '@zenith/errors/internal';
  * `@zenith/errors`. فیلدهای مسیر (source/expression/element) همان‌جا
  * تعریف شده‌اند (element به‌صورت `unknown` تا errors DOM-free بماند؛
  * مصرف‌کننده‌های DOM آن را به HTMLElement نگاشت می‌کنند).
+ *
+ * @public
  */
-/** @public */
 export type ZenithErrorInfo = ZenithError;
 
 // #115: کلاس واحد از @zenith/errors re-export می‌شود (همان آبجکت؛ نه wrapper).
@@ -37,8 +38,9 @@ export { ZenithError };
  * Signal سراسری خطای فعلی. اگر null باشد خطایی وجود ندارد.
  * listener داخلی روی hub پرش می‌کند — یعنی هر خطایی (directive، effect،
  * scheduler، emitError مستقیم) errorSignal را آپدیت می‌کند.
+ *
+ * @public
  */
-/** @public */
 export const errorSignal: Signal<ZenithErrorInfo | null> =
   /* @__PURE__ */ signal<ZenithErrorInfo | null>(null);
 
@@ -79,8 +81,9 @@ export function onError(handler: Parameters<typeof onErrorFrom>[0]): () => void 
  * #115: دیگر listener موازی ندارد؛ دقیقاً همان مسیری که directive/effect/
  * scheduler می‌روند: hub.reportError → emitError → همهٔ onError listenerها
  * + history + (به‌واسطهٔ فید داخلی) errorSignal. همان instance کلون نمی‌شود.
+ *
+ * @public
  */
-/** @public */
 export function reportError(
   error: unknown,
   source: string,
@@ -94,8 +97,9 @@ export function reportError(
 /**
  * پاکسازی خطای فعلی (signal). تاریخچهٔ hub دست‌نخورده می‌ماند
  * (رفتار قبلی هم همین بود — `clearError` فقط signal را null می‌کرد).
+ *
+ * @public
  */
-/** @public */
 export function clearError(): void {
   errorSignal.set(null);
 }
@@ -103,8 +107,9 @@ export function clearError(): void {
 /**
  * پاکسازی کامل Error Boundary (برای تست‌ها): history + listenerهای hub
  * + signal. مصرف‌کنندهٔ production نباید صدا بزند.
+ *
+ * @public
  */
-/** @public */
 export function clearErrorBoundary(): void {
   if (hubUnsub) {
     hubUnsub();
@@ -121,22 +126,42 @@ export { getErrorHistory };
 
 // ── #93: External Error Reporters (Sentry, OpenTelemetry, etc.) with PII Redaction ──
 
-/** @public */
+/**
+ * Represents the `ExternalErrorReport` API type.
+ *
+ * @public
+ */
 export interface ExternalErrorReport {
+  /** The `code` property. */
   code: string;
+  /** The `category` property. */
   category: string;
+  /** The `message` property. */
   message: string;
+  /** The `source` property. */
   source?: string;
+  /** The `expression` property. */
   expression?: string;
+  /** The `context` property. */
   context: Record<string, unknown>;
+  /** The `timestamp` property. */
   timestamp: number;
+  /** The `error` property. */
   error: ZenithError;
 }
 
-/** @public */
+/**
+ * Represents the `ExternalErrorReporter` API type.
+ *
+ * @public
+ */
 export type ExternalErrorReporter = (report: ExternalErrorReport) => void | Promise<void>;
 
-/** @public */
+/**
+ * Represents the `ErrorReporterOptions` API type.
+ *
+ * @public
+ */
 export interface ErrorReporterOptions {
   /** Redact PII fields and patterns by default (`true`). */
   redactPII?: boolean;
@@ -169,7 +194,11 @@ const DEFAULT_SENSITIVE_KEYS = new Set([
 const EMAIL_PATTERN = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;
 const BEARER_PATTERN = /\bBearer\s+[A-Za-z0-9\-._~+/]+=*/gi;
 
-/** @public */
+/**
+ * Handles the `redactPIIValue` operation.
+ *
+ * @public
+ */
 export function redactPIIValue(
   value: unknown,
   extraKeys?: ReadonlySet<string>,

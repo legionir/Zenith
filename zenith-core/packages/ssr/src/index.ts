@@ -96,7 +96,7 @@ export {
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/ssr` (`RenderOptions` / `StreamOptions`).
  * @public
- * @default { includeHydrationData: true, timeout: 10000 }
+ * @default \{ includeHydrationData: true, timeout: 10000 \}
  * @unit ms (timeout)
  * @since 1.4.0
  */

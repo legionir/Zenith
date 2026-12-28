@@ -21,7 +21,7 @@ export {
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/virtual-list` (`VirtualListOptions`).
- * @default { itemHeight: 40, overscan: 3, direction: 'vertical' }
+ * @default \{ itemHeight: 40, overscan: 3, direction: 'vertical' \}
  * @unit px (itemHeight)
  * @since 1.4.0
  * @public

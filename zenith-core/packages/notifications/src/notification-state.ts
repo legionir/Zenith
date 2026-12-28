@@ -16,31 +16,43 @@ import {
 // Internal State
 // ============================================================
 
-/** @public */
+/**
+ * The `notifications` constant.
+ *
+ * @public
+ */
 export const notifications = signal<Notification[]>([]);
+/** The `queuedNotifications` constant. */
 export const queuedNotifications = signal<Notification[]>([]);
+/** The `activeAlerts` constant. */
 export const activeAlerts = signal<
   Array<{ id: string; options: AlertOptions; resolve: () => void }>
 >([]);
+/** The `activeConfirms` constant. */
 export const activeConfirms = signal<
   Array<{ id: string; options: ConfirmOptions; resolve: (value: boolean) => void }>
 >([]);
 
 let nextId = 1;
+/** The `generateId` constant. */
 export const generateId = () => `notif_${nextId++}_${Date.now().toString(36)}`;
 
 // Default configuration — از DEFAULTS ساخته می‌شود تا دو منبع حقیقت نداشته باشیم.
+/** The `defaultOptions` constant. */
 export let defaultOptions: NotifyOptions = { ...DEFAULTS };
 
 /** وضعیت هر تایمر auto-dismiss (برای pause/resume — #132). */
 export interface TimerState {
+  /** The `handle` property. */
   handle: ReturnType<typeof setTimeout> | null;
   /** میلی‌ثانیهٔ باقی‌ماندهٔ زمان‌بندی‌شده. */
   remaining: number;
+  /** The `startedAt` property. */
   startedAt: number;
   /** #132: تایمر روی hover/focus متوقف شده است. */
   paused: boolean;
 }
+/** The `dismissTimers` constant. */
 export const dismissTimers = new Map<string, TimerState>();
 
 /**
@@ -56,16 +68,18 @@ export let currentMaxVisible: number = DEFAULTS.maxVisible;
 
 /**
  * Set default options for all notifications
+ *
+ * @public
  */
-/** @public */
 export function setNotificationDefaults(options: Partial<NotifyOptions>): void {
   defaultOptions = { ...defaultOptions, ...options };
 }
 
 /**
  * Get current default notification options
+ *
+ * @public
  */
-/** @public */
 export function getNotificationDefaults(): NotifyOptions {
   return { ...defaultOptions };
 }

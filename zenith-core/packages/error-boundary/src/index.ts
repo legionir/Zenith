@@ -37,7 +37,7 @@ export {
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/error-boundary` (`ErrorReporterOptions`).
- * @default { redactPII: true }
+ * @default \{ redactPII: true \}
  * @since 1.4.0
  * @public
  */

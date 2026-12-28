@@ -8,52 +8,43 @@ import { FocusTrap } from '@zenith/a11y';
 import { FocusTrapOptions } from '@zenith/a11y';
 import { ReadonlySignal } from '@zenith/state';
 
-// @public (undocumented)
+// @public @deprecated
 function alert_2(options: AlertOptions | string): Promise<void>;
 export { alert_2 as alert }
 
-// @public (undocumented)
+// @public
 export interface AlertOptions {
-    // (undocumented)
     closeText?: string;
     focusTrap?: boolean;
-    // (undocumented)
     message: string;
-    // (undocumented)
     title?: string;
-    // (undocumented)
     type?: NotificationType;
 }
 
-// @public (undocumented)
+// @public
 export function autoDismissRemaining(id: string): number | null;
 
-// @public (undocumented)
+// @public
 export function clearAllNotifications(): void;
 
-// @public (undocumented)
+// @public @deprecated
 function confirm_2(options: ConfirmOptions | string): Promise<boolean>;
 export { confirm_2 as confirm }
 
-// @public (undocumented)
+// @public
 export interface ConfirmOptions {
-    // (undocumented)
     cancelText?: string;
-    // (undocumented)
     confirmText?: string;
     focusTrap?: boolean;
-    // (undocumented)
     message: string;
-    // (undocumented)
     title?: string;
-    // (undocumented)
     type?: NotificationType;
 }
 
-// @public (undocumented)
+// @public
 export function createDialogFocusTrap(container: HTMLElement, options?: DialogFocusTrapOptions): DialogFocusTrap;
 
-// @public (undocumented)
+// @public
 export const DEFAULTS: Readonly<{
     type: "info";
     duration: 3000;
@@ -63,45 +54,43 @@ export const DEFAULTS: Readonly<{
     deduplicate: false;
 }>;
 
-// @public (undocumented)
+// @public
 export type DialogFocusTrap = FocusTrap;
 
-// @public (undocumented)
+// @public
 export type DialogFocusTrapOptions = FocusTrapOptions;
 
-// @public (undocumented)
+// @public
 export interface DialogHandle {
     close(): void;
     dispose(): void;
-    // (undocumented)
     element: HTMLElement;
     id: string;
-    // (undocumented)
     trap: DialogFocusTrap;
 }
 
-// @public (undocumented)
+// @public
 export function dismissNotification(id: string): void;
 
-// @public (undocumented)
+// @public
 export function getNotificationDefaults(): NotifyOptions;
 
-// @public (undocumented)
+// @public
 export function getNotificationsByPosition(): ReadonlySignal<Record<NotificationPosition, Notification_2[]>>;
 
-// @public (undocumented)
+// @public
 export function getQueuedNotifications(): Notification_2[];
 
-// @public (undocumented)
+// @public
 export function getVisibleNotifications(): Notification_2[];
 
-// @public (undocumented)
+// @public
 export function handleNotifyDirective(element: HTMLElement, type: NotificationType, message: string, options?: NotifyOptions): void;
 
-// @public (undocumented)
+// @public
 export function isAutoDismissPaused(id: string): boolean;
 
-// @public (undocumented)
+// @public
 interface Notification_2 {
     actions?: Array<{
         label: string;
@@ -110,32 +99,25 @@ interface Notification_2 {
     ariaAtomic: boolean;
     ariaLive: 'assertive' | 'polite';
     count: number;
-    // (undocumented)
     createdAt: number;
     dismissible: boolean;
     dismissLabel?: string;
-    // (undocumented)
     duration: number;
-    // (undocumented)
     id: string;
-    // (undocumented)
     message: string;
     persistent?: boolean;
-    // (undocumented)
     position: NotificationPosition;
     reducedMotion: boolean;
     role: 'alert' | 'status';
-    // (undocumented)
     title?: string;
-    // (undocumented)
     type: NotificationType;
 }
 export { Notification_2 as Notification }
 
-// @public (undocumented)
+// @public
 export type NotificationPosition = 'top-right' | 'top-left' | 'top-center' | 'bottom-right' | 'bottom-left' | 'bottom-center';
 
-// @public (undocumented)
+// @public
 export const notificationsAPI: {
     notify: typeof notify;
     dismiss: typeof dismissNotification;
@@ -165,37 +147,30 @@ export const notificationsAPI: {
     setDefaults: typeof setNotificationDefaults;
 };
 
-// @public (undocumented)
+// @public
 export type NotificationType = 'success' | 'error' | 'warning' | 'info';
 
-// @public (undocumented)
+// @public
 export function notify(message: string, options?: NotifyOptions): string;
 
-// @public (undocumented)
+// @public
 export interface NotifyOptions {
-    // (undocumented)
     actions?: Array<{
         label: string;
         onClick: () => void;
     }>;
     deduplicate?: boolean;
-    // (undocumented)
     dismissible?: boolean;
     dismissLabel?: string;
-    // (undocumented)
     duration?: number;
     maxVisible?: number;
-    // (undocumented)
     persistent?: boolean;
-    // (undocumented)
     position?: NotificationPosition;
-    // (undocumented)
     title?: string;
-    // (undocumented)
     type?: NotificationType;
 }
 
-// @public (undocumented)
+// @public
 export function openDialog(options: (AlertOptions | ConfirmOptions) & {
     kind?: 'alert' | 'confirm';
 }, opts?: {
@@ -205,28 +180,28 @@ export function openDialog(options: (AlertOptions | ConfirmOptions) & {
     focusTrap?: boolean;
 }): DialogHandle;
 
-// @public (undocumented)
+// @public
 export function pauseAutoDismiss(id: string): boolean;
 
-// @public (undocumented)
+// @public
 export function renderAccessibleDialog(options: AlertOptions | ConfirmOptions, idPrefix?: string, doc?: Document): HTMLElement;
 
-// @public (undocumented)
+// @public
 export function renderAccessibleToast(notification: Notification_2, doc?: Document): HTMLElement;
 
-// @public (undocumented)
+// @public
 export function resumeAutoDismiss(id: string): boolean;
 
-// @public (undocumented)
+// @public
 export function setNotificationDefaults(options: Partial<NotifyOptions>): void;
 
-// @public (undocumented)
+// @public
 export function showAlert(options: AlertOptions | string): Promise<void>;
 
-// @public (undocumented)
+// @public
 export function showConfirm(options: ConfirmOptions | string): Promise<boolean>;
 
-// @public (undocumented)
+// @public
 export const toasts: {
     success: (message: string, options?: Omit<NotifyOptions, "type">) => string;
     error: (message: string, options?: Omit<NotifyOptions, "type">) => string;

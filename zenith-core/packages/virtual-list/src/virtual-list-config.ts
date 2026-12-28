@@ -21,15 +21,27 @@ const _configUnified: {
 } = { itemHeight: true, buffer: true, direction: true };
 void _configUnified;
 
-/** @public */
+/**
+ * Represents the `VirtualRange` API type.
+ *
+ * @public
+ */
 export interface VirtualRange {
+  /** The `start` property. */
   start: number;
+  /** The `end` property. */
   end: number;
+  /** The `offsetY` property. */
   offsetY: number;
+  /** The `totalHeight` property. */
   totalHeight: number;
 }
 
-/** @public */
+/**
+ * Represents the `VirtualListController` API type.
+ *
+ * @public
+ */
 export interface VirtualListController {
   /**
    * #116 cleanup protocol: controller قابل‌صدازدن است (امضای `Cleanup`) —

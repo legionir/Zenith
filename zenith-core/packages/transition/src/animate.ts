@@ -42,8 +42,9 @@ import { reducedMotionMatches as prefersReducedMotion } from '@zenith/a11y';
  * transform را قبول می‌کند (نه شیء). مقدار `'none'` برای transform معادل
  * حذف آن است و در پایان انیمیشن، استایل روی مقدار نهایی freeze می‌شود
  * (به‌خاطر `fill: 'forwards'`).
+ *
+ * @public
  */
-/** @public */
 export const ANIMATE_PRESETS: Record<string, Keyframe[]> = {
   fadeIn: [{ opacity: 0 }, { opacity: 1 }],
   fadeOut: [{ opacity: 1 }, { opacity: 0 }],
@@ -109,14 +110,15 @@ const DEFAULT_ANIMATE_OPTIONS: KeyframeAnimationOptions = {
  * SSR/older-browser safety: اگر `el.animate` تابع نبود، Promise فوراً
  * resolve می‌شود تا flow برنامه متوقف نشود.
  *
- * @param el       عنصر هدف.
- * @param keyframes آرایه‌ی Keyframeها.
- * @param options  گزینه‌های KeyframeAnimationOptions (duration, easing, …).
+ * @param el - عنصر هدف.
+ * @param keyframes - آرایه‌ی Keyframeها.
+ * @param options - گزینه‌های KeyframeAnimationOptions (duration, easing, …).
  * @returns Promise‌ای که بعد از پایان (یا لغو) انیمیشن resolve می‌شود.
- 
+ *
  * @public
  */
 export interface ZenAnimateConfig extends KeyframeAnimationOptions {
+  /** The `keyframes` property. */
   keyframes: Keyframe[];
   /** #98: رعایت تنظیم سیستم‌عامل prefers-reduced-motion (پیش‌فرض: true) */
   respectReducedMotion?: boolean;
@@ -126,14 +128,23 @@ export interface ZenAnimateConfig extends KeyframeAnimationOptions {
 // re-export می‌شود تا نام عمومی پکیج حفظ شود (بدون پیاده‌سازی تکراری).
 export { prefersReducedMotion };
 
-/** @public */
+/**
+ * Handles the `zenAnimate` operation.
+ *
+ * @public
+ */
 export function zenAnimate(el: HTMLElement, config: ZenAnimateConfig): Promise<void>;
-/** @public @deprecated Use zenAnimate(el, { keyframes, ...options }). */
+/**
+ * Handles the `zenAnimate` operation.
+ *
+ * @public @deprecated Use zenAnimate(el, \{ keyframes, ...options \}).
+ */
 export function zenAnimate(
   el: HTMLElement,
   keyframes: Keyframe[],
   options?: KeyframeAnimationOptions & { respectReducedMotion?: boolean },
 ): Promise<void>;
+/** Handles the `zenAnimate` operation. */
 export function zenAnimate(
   el: HTMLElement,
   keyframesOrConfig: Keyframe[] | ZenAnimateConfig,
@@ -205,8 +216,9 @@ export function zenAnimate(
 
 /**
  * نتیجه‌ی parse کردن مقدار attribute `zen-animate`.
+ *
+ * @public
  */
-/** @public */
 export interface ParsedAnimateAttr {
   /** نام پیش‌تنظیم (مثل 'slideUp'). */
   preset: string;
@@ -236,10 +248,10 @@ export interface ParsedAnimateAttr {
  *
  * اگر preset ناشناخته باشد، خطا پرتاب می‌شود (با پیام واضح).
  *
- * @param value مقدار attribute.
+ * @param value - مقدار attribute.
  * @returns شیء شامل preset، keyframes و options.
  * @throws Error اگر preset در ANIMATE_PRESETS نباشد.
- 
+ *
  * @public
  */
 export function parseAnimateAttr(value: string): ParsedAnimateAttr {
@@ -325,12 +337,12 @@ export function parseAnimateAttr(value: string): ParsedAnimateAttr {
  * SSR safety: اگر `el.animate` وجود نداشت، zenAnimate بلافاصله resolve
  * می‌شود و چیزی خراب نمی‌شود.
  *
- * @param el        عنصر HTML.
- * @param attrValue مقدار attribute `zen-animate`.
- * @param _context  Context (در حال حاضر استفاده‌ای ندارد ولی برای یکپارچگی
+ * @param el - عنصر HTML.
+ * @param attrValue - مقدار attribute `zen-animate`.
+ * @param _context - Context (در حال حاضر استفاده‌ای ندارد ولی برای یکپارچگی
  *                  با signature سایر directive processors نگه داشته شده).
  * @returns تابع Dispose (no-op).
- 
+ *
  * @public
  */
 export function processAnimate(

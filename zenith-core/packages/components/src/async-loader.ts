@@ -33,8 +33,9 @@ import { createCache, type Cache } from '@zenith/cache';
 
 /**
  * Cache entry for a loaded component.
+ *
+ * @public
  */
-/** @public */
 export interface CacheEntry {
   /** The fetched HTML source. */
   html: string;
@@ -46,17 +47,19 @@ export interface CacheEntry {
 
 /**
  * Cache configuration. Override via `configureComponentCache`.
+ *
+ * @public
  */
-/** @public */
 export interface ComponentCacheConfig {
   /** Time-to-live in ms. Entries older than this are evicted on read. */
   ttl: number;
   /** Maximum number of entries. LRU eviction when exceeded. */
   maxSize: number;
-  /** #15: Fetch timeout in ms (default: 10000). Set <= 0 to disable. */
+  /** #15: Fetch timeout in ms (default: 10000). Set \<= 0 to disable. */
   timeout: number;
 }
 
+/** The `cacheConfig` constant. */
 export let cacheConfig: ComponentCacheConfig = {
   ttl: 5 * 60 * 1000, // 5 minutes
   maxSize: 64,
@@ -65,11 +68,13 @@ export let cacheConfig: ComponentCacheConfig = {
 
 // #144: ttl/maxSize/LRU به @zenith/cache سپرده شده؛ storedAt صرفاً برای
 // سازگاری شکل CacheEntry (export عمومی) در entry می‌ماند.
+/** The `templateCache` constant. */
 export let templateCache: Cache<CacheEntry> = createCache<CacheEntry>({
   ttl: cacheConfig.ttl,
   maxSize: cacheConfig.maxSize,
 });
 // رجیستری dedupe (در-flight promise؛ settle ⇒ delete — مثل قبل).
+/** The `inflightCache` constant. */
 export const inflightCache = createCache<Promise<HTMLTemplateElement>>({
   ttl: 'never',
   maxSize: 64,
@@ -91,20 +96,22 @@ export const inflightCache = createCache<Promise<HTMLTemplateElement>>({
 // — e.g. a server restart). The 30s window is short enough that a real
 // fix (redeploy) takes effect quickly, but long enough to break
 // thundering herds.
+/** The `ERROR_CACHE_TTL_MS` constant. */
 export const ERROR_CACHE_TTL_MS = 30_000;
 // #144: ttl خود entry (=۳۰s) + انقضای lazy ⇒ delete دستی لازم نیست.
 interface ErrorCacheEntry {
   error: Error;
   storedAt: number;
 }
+/** The `errorCache` constant. */
 export const errorCache = createCache<ErrorCacheEntry>({ ttl: ERROR_CACHE_TTL_MS, maxSize: 64 });
 
 /**
  * Configure the component cache (TTL + maxSize).
  *
  * @example
- *   configureComponentCache({ ttl: 60_000, maxSize: 128 });
- 
+ *   configureComponentCache(\{ ttl: 60_000, maxSize: 128 \});
+ *
  * @public
  */
 export function configureComponentCache(opts: Partial<ComponentCacheConfig>): void {
@@ -127,8 +134,9 @@ export function configureComponentCache(opts: Partial<ComponentCacheConfig>): vo
 
 /**
  * Clear the entire component cache. Useful in tests and HMR.
+ *
+ * @public
  */
-/** @public */
 export function clearComponentCache(): void {
   templateCache.clear();
   inflightCache.clear();
@@ -138,15 +146,18 @@ export function clearComponentCache(): void {
 
 /** Options for `loadComponent(src, signalOrOptions?)`. @public */
 export interface LoadComponentOptions {
+  /** The `signal` property. */
   signal?: AbortSignal;
+  /** The `timeout` property. */
   timeout?: number;
 }
 
 /**
  * Escape HTML special characters for safe insertion into textContent /
  * innerHTML. Used when surfacing error messages inside elements.
+ *
+ * @public
  */
-/** @public */
 export function escapeHTML(s: string): string {
   return s
     .replace(/&/g, '&amp;')
@@ -166,10 +177,10 @@ export function escapeHTML(s: string): string {
  * (e.g. when the host element is removed from the DOM before the load
  * completes). If the signal aborts, the promise rejects with an AbortError.
  *
- * @param src    URL pointing to an HTML file containing a <template>.
- * @param signal Optional AbortSignal to cancel the fetch.
- * @returns The parsed <template> element.
- 
+ * @param src - URL pointing to an HTML file containing a \<template\>.
+ * @param signal - Optional AbortSignal to cancel the fetch.
+ * @returns The parsed \<template\> element.
+ *
  * @public
  */
 export async function loadComponent(

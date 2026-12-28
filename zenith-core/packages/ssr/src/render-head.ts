@@ -9,8 +9,8 @@ import type { SSRHeadInput, SSRI18nInput } from './render-serialize';
 
 /**
  * #152 / #174: تبدیل ساختار `SSRHeadInput` به تگ‌های امن `<head>` با پشتیبانی از JSON-LD.
+ * گزینه‌های `renderSSRHead(head?, options?)` (#55: آبجکت گزینه‌ها). @public
  */
-/** گزینه‌های `renderSSRHead(head?, options?)` (#55: آبجکت گزینه‌ها). @public */
 export interface RenderSSRHeadOptions {
   /** ورودی چندزبانگی برای `lang`/`dir` تگ `<html>`. */
   i18n?: SSRI18nInput;
@@ -18,17 +18,26 @@ export interface RenderSSRHeadOptions {
   fallbackLocale?: string;
 }
 
-/** @public */
+/**
+ * Handles the `renderSSRHead` operation.
+ *
+ * @public
+ */
 export function renderSSRHead(
   head?: SSRHeadInput | string | HeadManager,
   options?: RenderSSRHeadOptions,
 ): { headTags: string; htmlAttrs: string; bodyAttrs: string };
-/** @public @deprecated #55 — امضای positional؛ از `renderSSRHead(head, { i18n, fallbackLocale })` استفاده کنید (ZEN-DEPR-107، حذف در ۲.۰). */
+/**
+ * Handles the `renderSSRHead` operation.
+ *
+ * @public @deprecated #55 — امضای positional؛ از `renderSSRHead(head, { i18n, fallbackLocale })` استفاده کنید (ZEN-DEPR-107، حذف در ۲.۰).
+ */
 export function renderSSRHead(
   head?: SSRHeadInput | string | HeadManager,
   i18n?: SSRI18nInput,
   fallbackLocale?: string,
 ): { headTags: string; htmlAttrs: string; bodyAttrs: string };
+/** Handles the `renderSSRHead` operation. */
 export function renderSSRHead(
   head?: SSRHeadInput | string | HeadManager,
   i18nOrOptions?: SSRI18nInput | RenderSSRHeadOptions,
@@ -93,8 +102,11 @@ export function renderSSRHead(
   return result;
 }
 
-/** Legacy facade: explicit manager or the current isolated render request, never last-created global state. */
-/** @public */
+/**
+ * Legacy facade: explicit manager or the current isolated render request, never last-created global state.
+ *
+ * @public
+ */
 export function useHead(input: SSRHeadInput, head?: HeadManager) {
   const owner = head ?? domAls.getStore()?.head;
   if (!owner)

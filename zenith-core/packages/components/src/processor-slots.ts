@@ -12,15 +12,15 @@ import { logger } from '@zenith/logger';
  *   1) محتوای داخل تگ کامپوننت را به دو گروه تقسیم می‌کنیم:
  *        - عناصر با `slot="name"` → برای slot نام‌گذاری شده.
  *        - سایر عناصر → برای slot پیش‌فرض.
- *   2) داخل قالب کامپوننت، تمام <slot> را پیدا می‌کنیم.
- *   3) هر <slot> را با محتوای مربوطه جایگزین می‌کنیم.
+ *   2) داخل قالب کامپوننت، تمام \<slot\> را پیدا می‌کنیم.
+ *   3) هر \<slot\> را با محتوای مربوطه جایگزین می‌کنیم.
  *
  * نکته‌ی مهم: محتوای slot باید به همان Context والد متروج شود، نه Context
  * محلی کامپوننت. این منطق در `processChildren` callback پیاده‌سازی می‌شود
  * (walker والد آن را فراخوانی می‌کند).
  *
- * @param content      DocumentFragment کلون‌شده از قالب کامپوننت.
- * @param slotContents محتوای slotها (از buildSlotContents).
+ * @param content - DocumentFragment کلون‌شده از قالب کامپوننت.
+ * @param slotContents - محتوای slotها (از buildSlotContents).
  */
 export function fillSlots(
   content: DocumentFragment,
@@ -61,7 +61,7 @@ export function fillSlots(
  * بعداً توسط insertBefore در fillSlots انجام می‌شود (وقتی به parent جدید
  * منتقل می‌شوند، خودکار از parent قبلی detach می‌شوند).
  *
- * @param el تگ کامپوننت.
+ * @param el - تگ کامپوننت.
  * @returns Map از نام slot به آرایه‌ی عناصر.
  */
 export function buildSlotContents(el: HTMLElement): Map<string, HTMLElement[]> {

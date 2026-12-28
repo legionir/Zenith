@@ -7,20 +7,39 @@
 // Types & Interfaces
 // ============================================================
 
-/** @public */
+/**
+ * Represents the `NotificationType` API type.
+ *
+ * @public
+ */
 export type NotificationType = 'success' | 'error' | 'warning' | 'info';
-/** @public */
+/**
+ * Represents the `NotificationPosition` API type.
+ *
+ * @public
+ */
 export type NotificationPosition =
   'top-right' | 'top-left' | 'top-center' | 'bottom-right' | 'bottom-left' | 'bottom-center';
 
-/** @public */
+/**
+ * Represents the `Notification` API type.
+ *
+ * @public
+ */
 export interface Notification {
+  /** The `id` property. */
   id: string;
+  /** The `type` property. */
   type: NotificationType;
+  /** The `message` property. */
   message: string;
+  /** The `title` property. */
   title?: string;
+  /** The `duration` property. */
   duration: number;
+  /** The `position` property. */
   position: NotificationPosition;
+  /** The `createdAt` property. */
   createdAt: number;
   /** If true, notification won't auto-dismiss */
   persistent?: boolean;
@@ -42,16 +61,27 @@ export interface Notification {
   reducedMotion: boolean;
 }
 
-/** @public */
+/**
+ * Represents the `NotifyOptions` API type.
+ *
+ * @public
+ */
 export interface NotifyOptions {
+  /** The `type` property. */
   type?: NotificationType;
+  /** The `title` property. */
   title?: string;
+  /** The `duration` property. */
   duration?: number;
+  /** The `position` property. */
   position?: NotificationPosition;
+  /** The `persistent` property. */
   persistent?: boolean;
+  /** The `dismissible` property. */
   dismissible?: boolean;
   /** DEC-060: accessible name (aria-label) for the close button (default: `بستن اعلان`). */
   dismissLabel?: string;
+  /** The `actions` property. */
   actions?: Array<{ label: string; onClick: () => void }>;
   /** #132: حداکثر تعداد اعلان‌های هم‌زمان قابل‌نمایش (بقیه در صف قرار می‌گیرند) */
   maxVisible?: number;
@@ -59,22 +89,39 @@ export interface NotifyOptions {
   deduplicate?: boolean;
 }
 
-/** @public */
+/**
+ * Represents the `ConfirmOptions` API type.
+ *
+ * @public
+ */
 export interface ConfirmOptions {
+  /** The `title` property. */
   title?: string;
+  /** The `message` property. */
   message: string;
+  /** The `confirmText` property. */
   confirmText?: string;
+  /** The `cancelText` property. */
   cancelText?: string;
+  /** The `type` property. */
   type?: NotificationType;
   /** #132: فعال‌سازی focus trap داخل دیالوگ (پیش‌فرض: `true` در مسیر DOM). */
   focusTrap?: boolean;
 }
 
-/** @public */
+/**
+ * Represents the `AlertOptions` API type.
+ *
+ * @public
+ */
 export interface AlertOptions {
+  /** The `title` property. */
   title?: string;
+  /** The `message` property. */
   message: string;
+  /** The `type` property. */
   type?: NotificationType;
+  /** The `closeText` property. */
   closeText?: string;
   /** #132: فعال‌سازی focus trap داخل دیالوگ (پیش‌فرض: `true` در مسیر DOM). */
   focusTrap?: boolean;
@@ -83,11 +130,12 @@ export interface AlertOptions {
 /**
  * #53/#132: پیش‌فرض‌های منجمد — **منبع یکتا** برای `defaultOptions` داخلی.
  *
- * @default { type: 'info', duration: 3000, position: 'top-left', dismissible: true, maxVisible: 5, deduplicate: false }
+ * @default \{ type: 'info', duration: 3000, position: 'top-left', dismissible: true, maxVisible: 5, deduplicate: false \}
  * @unit ms (duration)
  * @since 1.4.0
+ *
+ * @public
  */
-/** @public */
 export const DEFAULTS = /* @__PURE__ */ Object.freeze({
   type: 'info' as const,
   duration: 3_000,

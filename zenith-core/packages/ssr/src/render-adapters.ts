@@ -14,21 +14,33 @@ import type { SSRHeadInput, SSRI18nInput } from './render-serialize';
 // #156 & #157 — Node & Edge SSR Adapters (createNodeHandler, createFetchHandler)
 // ═══════════════════════════════════════════════════════════════════════════
 
-/** @public */
+/**
+ * Represents the `SSRAdapterOptions` API type.
+ *
+ * @public
+ */
 export interface SSRAdapterOptions {
   /** Observe a handled adapter failure without bypassing safe response cleanup. */
   onError?: (error: unknown) => void;
+  /** The `template` property. */
   template: string;
+  /** The `app` property. */
   app?: () => App;
+  /** The `state` property. */
   state?:
     | Record<string, unknown>
     | ((url: string) => Record<string, unknown> | Promise<Record<string, unknown>>);
+  /** The `timeout` property. */
   timeout?: number;
+  /** The `health` property. */
   health?: string | false;
+  /** The `cacheControl` property. */
   cacheControl?: string;
-  /** Use {{nonce}} in a custom policy to reference the per-response nonce. */
+  /** Use \{\{nonce\}\} in a custom policy to reference the per-response nonce. */
   csp?: { nonce?: boolean; policy?: string };
+  /** The `head` property. */
   head?: SSRHeadInput | ((url: string) => SSRHeadInput);
+  /** The `i18n` property. */
   i18n?: SSRI18nInput | ((url: string) => SSRI18nInput);
 }
 
@@ -36,8 +48,9 @@ export interface SSRAdapterOptions {
  * #156: ساخت handler سازگار با Node `http` / Express / Connect / Fastify.
  * #116/DEC-032: شکل `res` آینهٔ API گرهٔ Node است (`destroyed`/`destroy`)؛
  * عضو چرخهٔ عمر Zenith نیست — در گیت cleanup-hygiene allowlist شده.
+ *
+ * @public
  */
-/** @public */
 export function createNodeHandler(options: SSRAdapterOptions) {
   const healthPath = options.health === undefined ? '/healthz' : options.health;
   const cacheControl = options.cacheControl ?? 'no-store';
@@ -150,8 +163,9 @@ export function createNodeHandler(options: SSRAdapterOptions) {
 
 /**
  * #157: ساخت handler استاندارد WinterCG / Edge (`Request => Promise<Response>`) برای Cloudflare/Deno/Bun/Vercel Edge.
+ *
+ * @public
  */
-/** @public */
 export function createFetchHandler(options: SSRAdapterOptions) {
   const healthPath = options.health === undefined ? '/healthz' : options.health;
   const cacheControl = options.cacheControl ?? 'no-store';
@@ -226,7 +240,15 @@ export function createFetchHandler(options: SSRAdapterOptions) {
   };
 }
 
-/** @public */
+/**
+ * The `createCloudflareHandler` constant.
+ *
+ * @public
+ */
 export const createCloudflareHandler = createFetchHandler;
-/** @public */
+/**
+ * The `createDenoHandler` constant.
+ *
+ * @public
+ */
 export const createDenoHandler = createFetchHandler;
