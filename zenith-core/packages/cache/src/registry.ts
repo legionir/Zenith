@@ -34,8 +34,11 @@ export function registerCache(name: string, cache: Cache<unknown, string>): Clea
   };
 }
 
-/** حذف رکورد رجیستری (خروجی auto-register در dispose). */
-/** @public */
+/**
+ * حذف رکورد رجیستری (خروجی auto-register در dispose).
+ *
+ * @public
+ */
 export function unregisterCache(name: string): boolean {
   return registry.delete(name);
 }
@@ -57,8 +60,11 @@ export function hasCache(name: string): boolean {
   return registry.has(name);
 }
 
-/** فهرست کش‌های ثبت‌شده با آمار لحظه‌ای (SPEC §۲.۴ listCaches). */
-/** @public */
+/**
+ * فهرست کش‌های ثبت‌شده با آمار لحظه‌ای (SPEC §۲.۴ listCaches).
+ *
+ * @public
+ */
 export function listCaches(): Array<{ name: string; stats: ReturnType<Cache['stats']> }> {
   return [...registry.entries()].map(([name, cache]) => ({ name, stats: cache.stats() }));
 }
@@ -92,8 +98,9 @@ export function getSignalAdapter<V = unknown, K = string>(): SignalAdapter<V, K>
 /**
  * #118: بازنشانی رجیستری نام‌به‌کش (بدون هشدار) — هوک ریست سراسری.
  * آداپتور سیگنال (تزریق state) دست نمی‌خورد: وضعیت تزریق است نه رجیستری.
+ *
+ * @internal
  */
-/** @internal */
 export function resetCachesInternal(): void {
   registry.clear();
 }

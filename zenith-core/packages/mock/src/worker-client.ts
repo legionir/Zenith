@@ -2,20 +2,32 @@ import { developerError } from '@zenith/errors';
 import type { Cleanup } from '@zenith/shared';
 import type { MockServer } from './index';
 import { PASSTHROUGH, raceAbort } from './http';
-/** @public */
+/**
+ * Represents the `MockWorkerOptions` API type.
+ *
+ * @public
+ */
 export interface MockWorkerOptions {
+  /** The `url` property. */
   url?: string;
+  /** The `scope` property. */
   scope?: string;
+  /** The `serviceWorker` property. */
   serviceWorker?: ServiceWorkerContainer;
   /** Bounds each activation, client-claim and handshake wait. @default 5000 @unit ms */
   activationTimeout?: number;
+  /** The `signal` property. */
   signal?: AbortSignal;
 }
-/** No page fetch patch, no unregister of a registration shared with another owner. @internal */
-/** Options for `installWorker(server, options)`; `register` wires the worker cleanup into the caller-owned registry. @internal */
+/**
+ * No page fetch patch, no unregister of a registration shared with another owner. @internal
+ * Options for `installWorker(server, options)`; `register` wires the worker cleanup into the caller-owned registry. @internal
+ */
 export interface InstallWorkerOptions extends MockWorkerOptions {
+  /** The `register` property. */
   register: (cleanup: Cleanup) => Cleanup;
 }
+/** Handles the `installWorker` operation. */
 export async function installWorker(
   server: MockServer,
   options: InstallWorkerOptions,

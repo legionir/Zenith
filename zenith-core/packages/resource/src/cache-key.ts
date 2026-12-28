@@ -9,8 +9,11 @@ function canonicalize(value: unknown): unknown {
 }
 /** Internal request-key operands. @internal */
 export interface CacheKeyInput {
+  /** The `method` property. */
   method: string;
+  /** The `url` property. */
   url: string;
+  /** The `body` property. */
   body?: unknown;
 }
 /** Keep the historical canonicalization and missing-body distinction. @internal */

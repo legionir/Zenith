@@ -7,16 +7,16 @@
 import { Schema } from '@zenith/schema';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export const CACHE_STRATEGIES: readonly ["cacheFirst", "networkFirst", "staleWhileRevalidate", "networkOnly", "cacheOnly", "cacheThenNetwork"];
 
-// @public (undocumented)
+// @public
 export type CacheStrategyName = 'cacheFirst' | 'networkFirst' | 'staleWhileRevalidate' | 'networkOnly' | 'cacheOnly' | 'cacheThenNetwork';
 
 // @public
 export function createKillSwitchScript(): string;
 
-// @public (undocumented)
+// @public
 export const REGISTER_SW_OPTIONS_DEFAULTS: Readonly<RegisterSWOptions>;
 
 // @public
@@ -30,25 +30,25 @@ export interface RegisterSWOptions {
     scope?: string;
 }
 
-// @public (undocumented)
+// @public
 export const registerSWOptions: _zenith_schema.DefinedOptions<RegisterSWOptions>;
 
-// @public (undocumented)
+// @public
 export const registerSWOptionsSchema: Schema<RegisterSWOptions>;
 
-// @public (undocumented)
+// @public
 export const resolveRegisterSWOptions: (cfg?: unknown) => RegisterSWOptions;
 
-// @public (undocumented)
+// @public
 export const resolveRouteConfig: (cfg?: unknown) => RouteConfig;
 
-// @public (undocumented)
+// @public
 export const resolveSWConfig: (cfg?: unknown) => Required<SWConfig>;
 
-// @public (undocumented)
+// @public
 export const resolveSWRuntimeConfig: (cfg?: unknown) => SWRuntimeConfig;
 
-// @public (undocumented)
+// @public
 export const ROUTE_CONFIG_DEFAULTS: Readonly<RouteConfig>;
 
 // @public
@@ -60,13 +60,13 @@ export interface RouteConfig {
     urlPattern: RegExp | string;
 }
 
-// @public (undocumented)
+// @public
 export const routeConfigOptions: _zenith_schema.DefinedOptions<RouteConfig>;
 
-// @public (undocumented)
+// @public
 export const routeConfigSchema: Schema<RouteConfig>;
 
-// @public (undocumented)
+// @public
 export interface RouteMatcher {
     cacheName?: string;
     method?: string;
@@ -78,10 +78,10 @@ export interface RouteMatcher {
 // @public
 export const routeMatcherOptions: _zenith_schema.DefinedOptions<RouteMatcher>;
 
-// @public (undocumented)
+// @public
 export const SW_CONFIG_DEFAULTS: Readonly<Required<SWConfig>>;
 
-// @public (undocumented)
+// @public
 export const SW_RUNTIME_CONFIG_DEFAULTS: Readonly<SWRuntimeConfig>;
 
 // @public
@@ -95,29 +95,23 @@ export interface SWConfig {
     swUrl?: string;
 }
 
-// @public (undocumented)
+// @public
 export const swConfigOptions: _zenith_schema.DefinedOptions<Required<SWConfig>>;
 
-// @public (undocumented)
+// @public
 export const swConfigSchema: Schema<Required<SWConfig>>;
 
 // @public
 export interface SWController {
-    // (undocumented)
     dispose(): void;
-    // (undocumented)
     readonly registration: ServiceWorkerRegistration | null;
-    // (undocumented)
     skipWaiting(): void;
-    // (undocumented)
     readonly supported: boolean;
-    // (undocumented)
     unregister(): Promise<boolean>;
-    // (undocumented)
     update(): Promise<boolean>;
 }
 
-// @public (undocumented)
+// @public
 export interface SWRuntimeConfig {
     backgroundSyncQueueName?: string;
     cachePrefix?: string;
@@ -130,16 +124,16 @@ export interface SWRuntimeConfig {
     skipWaiting?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export const swRuntimeConfigOptions: _zenith_schema.DefinedOptions<SWRuntimeConfig>;
 
-// @public (undocumented)
+// @public
 export const swRuntimeConfigSchema: Schema<SWRuntimeConfig>;
 
 // @public
 export function unregisterSW(options?: UnregisterSWOptions): Promise<boolean>;
 
-// @public (undocumented)
+// @public
 export interface UnregisterSWOptions {
     clearCaches?: boolean;
 }
@@ -149,9 +143,7 @@ export function updateSW(): Promise<boolean>;
 
 // @public
 export interface ZenithPluginStructural {
-    // (undocumented)
     install: (zen: ZenLikeForSW, options?: unknown) => void;
-    // (undocumented)
     name: string;
 }
 
@@ -160,9 +152,7 @@ export const zenithSWPlugin: ZenithPluginStructural;
 
 // @public
 export interface ZenLikeForSW {
-    // (undocumented)
     action?: (name: string, handler: () => void | Promise<void>) => void;
-    // (undocumented)
     sw?: SWController;
 }
 

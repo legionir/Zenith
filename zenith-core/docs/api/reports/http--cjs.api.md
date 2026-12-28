@@ -14,38 +14,38 @@ import { Schema } from '@zenith/schema';
 import { Signal } from '@zenith/state';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export function addErrorInterceptor(interceptor: ErrorInterceptor): () => void;
 
-// @public (undocumented)
+// @public
 export function addRequestInterceptor(interceptor: RequestInterceptor): () => void;
 
-// @public (undocumented)
+// @public
 export function addResponseInterceptor(interceptor: ResponseInterceptor): () => void;
 
-// @public (undocumented)
+// @public
 export const CACHE_CONFIG_DEFAULTS: Readonly<CacheConfig>;
 
-// @public (undocumented)
+// @public
 export interface CacheConfig {
     enabled?: boolean;
     key?: string;
     ttl?: number;
 }
 
-// @public (undocumented)
+// @public
 export const cacheConfigOptions: _zenith_schema.DefinedOptions<CacheConfig>;
 
-// @public (undocumented)
+// @public
 export const cacheConfigSchema: Schema<CacheConfig>;
 
-// @public (undocumented)
+// @public
 export function cancelAllRequests(): void;
 
-// @public (undocumented)
+// @public
 export function cancelRequest(key: string): void;
 
-// @public (undocumented)
+// @public
 export function clearHttpCache(tags?: string[]): void;
 
 export { createRealtime }
@@ -54,41 +54,36 @@ export { createSSE }
 
 export { createWebSocket }
 
-// @public (undocumented)
+// @public
 export type ErrorInterceptor = (error: HttpError) => void | Promise<void>;
 
-// @public (undocumented)
+// @public
 export function getHttpConfig(): HttpRequestOptions;
 
-// @public (undocumented)
+// @public
 export const http: HttpClient;
 
-// @public (undocumented)
+// @public
 export const HTTP_REQUEST_OPTIONS_DEFAULTS: Readonly<HttpRequestOptions>;
 
 // @public
 export interface HttpClient {
-    // (undocumented)
     delete<T = unknown>(url: string, options?: HttpRequestOptions): Promise<HttpResponse<T>>;
-    // (undocumented)
     get<T = unknown>(url: string, options?: HttpRequestOptions): Promise<HttpResponse<T>>;
-    // (undocumented)
     patch<T = unknown>(url: string, options?: HttpRequestOptions & {
         data?: unknown;
     }): Promise<HttpResponse<T>>;
-    // @deprecated (undocumented)
+    // @deprecated
     patch<T = unknown>(url: string, data?: unknown, options?: HttpRequestOptions): Promise<HttpResponse<T>>;
-    // (undocumented)
     post<T = unknown>(url: string, options?: HttpRequestOptions & {
         data?: unknown;
     }): Promise<HttpResponse<T>>;
-    // @deprecated (undocumented)
+    // @deprecated
     post<T = unknown>(url: string, data?: unknown, options?: HttpRequestOptions): Promise<HttpResponse<T>>;
-    // (undocumented)
     put<T = unknown>(url: string, options?: HttpRequestOptions & {
         data?: unknown;
     }): Promise<HttpResponse<T>>;
-    // @deprecated (undocumented)
+    // @deprecated
     put<T = unknown>(url: string, data?: unknown, options?: HttpRequestOptions): Promise<HttpResponse<T>>;
     resource<T = unknown>(url: string, options?: HttpRequestOptions): {
         data: Signal<T | null>;
@@ -98,64 +93,52 @@ export interface HttpClient {
     };
 }
 
-// @public (undocumented)
+// @public
 export interface HttpError extends Error {
-    // (undocumented)
     config?: HttpRequestOptions;
-    // (undocumented)
     data?: unknown;
-    // (undocumented)
     status?: number;
-    // (undocumented)
     statusText?: string;
 }
 
-// @public (undocumented)
+// @public
 export interface HttpProgressEvent {
-    // (undocumented)
     loaded: number;
-    // (undocumented)
     percent: number;
-    // (undocumented)
     total: number;
 }
 
-// @public (undocumented)
+// @public
 export interface HttpRequestOptions extends Omit<RequestInit, 'cache'> {
-    // @deprecated (undocumented)
+    // @deprecated
     baseURL?: string;
     cache?: CacheConfig | RequestCache;
     fetchImpl?: typeof fetch;
     onDownloadProgress?: (event: HttpProgressEvent) => void;
     onUploadProgress?: (event: HttpProgressEvent) => void;
-    // @deprecated (undocumented)
+    // @deprecated
     retry?: RetryConfig;
-    // @deprecated (undocumented)
+    // @deprecated
     skipInterceptors?: boolean;
-    // @deprecated (undocumented)
+    // @deprecated
     tags?: string[];
-    // @deprecated (undocumented)
+    // @deprecated
     timeout?: number;
     zenith?: ZenithHttpOptions;
 }
 
-// @public (undocumented)
+// @public
 export const httpRequestOptions: _zenith_schema.DefinedOptions<HttpRequestOptions>;
 
-// @public (undocumented)
+// @public
 export const httpRequestOptionsSchema: Schema<HttpRequestOptions>;
 
-// @public (undocumented)
+// @public
 export interface HttpResponse<T = unknown> {
-    // (undocumented)
     config: HttpRequestOptions;
-    // (undocumented)
     data: T;
-    // (undocumented)
     headers: Headers;
-    // (undocumented)
     status: number;
-    // (undocumented)
     statusText: string;
 }
 
@@ -172,30 +155,30 @@ export { RealtimeOptions }
 
 export { RealtimeStatus }
 
-// @public (undocumented)
+// @public
 function request<T = unknown>(url: string, options?: HttpRequestOptions): Promise<HttpResponse<T>>;
 export { request as httpRequest }
 export { request }
 
-// @public (undocumented)
+// @public
 export type RequestInterceptor = (config: HttpRequestOptions) => HttpRequestOptions | Promise<HttpRequestOptions>;
 
-// @public (undocumented)
+// @public
 export const resolveCacheConfig: (cfg?: unknown) => CacheConfig;
 
-// @public (undocumented)
+// @public
 export const resolveHttpRequestOptions: (opts?: unknown) => HttpRequestOptions;
 
-// @public (undocumented)
+// @public
 export const resolveRetryConfig: (cfg?: unknown) => Required<RetryConfig>;
 
-// @public (undocumented)
+// @public
 export type ResponseInterceptor = (response: HttpResponse) => HttpResponse | Promise<HttpResponse>;
 
-// @public (undocumented)
+// @public
 export const RETRY_CONFIG_DEFAULTS: Readonly<Required<RetryConfig>>;
 
-// @public (undocumented)
+// @public
 export interface RetryConfig {
     backoffMultiplier?: number;
     initialDelay?: number;
@@ -203,16 +186,16 @@ export interface RetryConfig {
     retryOn?: number[];
 }
 
-// @public (undocumented)
+// @public
 export const retryConfigOptions: _zenith_schema.DefinedOptions<Required<RetryConfig>>;
 
-// @public (undocumented)
+// @public
 export const retryConfigSchema: Schema<Required<RetryConfig>>;
 
-// @public (undocumented)
+// @public
 export function setHttpConfig(config: Partial<HttpRequestOptions>): () => void;
 
-// @public (undocumented)
+// @public
 export interface ZenithHttpOptions {
     baseURL?: string;
     cache?: CacheConfig;
@@ -225,7 +208,7 @@ export interface ZenithHttpOptions {
     timeout?: number;
 }
 
-// @public (undocumented)
+// @public
 export const zenithHttpOptionsSchema: Schema<_zenith_schema.ShapeOf<{
     baseURL: Schema<string | undefined>;
     timeout: Schema<number | undefined>;

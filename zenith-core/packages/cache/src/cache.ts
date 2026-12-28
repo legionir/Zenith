@@ -50,7 +50,11 @@ function toEntryTtl(ttl: number | 'never' | undefined): EntryTtl | undefined {
   return ttl;
 }
 
-/** @public */
+/**
+ * Handles the `createCache` operation.
+ *
+ * @public
+ */
 export function createCache<V = unknown, K = string>(
   options: CacheOptions<V, K> = {},
 ): Cache<V, K> {

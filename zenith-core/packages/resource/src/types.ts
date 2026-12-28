@@ -69,7 +69,10 @@ export type CrudOperation = 'list' | 'create' | 'read' | 'update' | 'delete';
  * @public
  */
 export interface CrudResult<T = unknown> {
+  /** The `success` property. */
   success: boolean;
+  /** The `data` property. */
   data?: T;
+  /** The `error` property. */
   error?: string;
 }

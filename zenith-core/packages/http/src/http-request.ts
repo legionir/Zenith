@@ -31,8 +31,9 @@ import { httpCache } from './http-state';
 
 /**
  * Make an HTTP request with full feature support
+ *
+ * @public
  */
-/** @public */
 export async function request<T = unknown>(
   url: string,
   options: HttpRequestOptions = {},
@@ -423,7 +424,11 @@ function httpPatch<T = unknown>(
   return request<T>(url, { ...rest, method: 'PATCH', body: JSON.stringify(data) });
 }
 
-/** @public */
+/**
+ * The `http` constant.
+ *
+ * @public
+ */
 export const http: HttpClient = {
   get: <T = unknown>(url: string, options?: HttpRequestOptions) =>
     request<T>(url, { ...options, method: 'GET' }),

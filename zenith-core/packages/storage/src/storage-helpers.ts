@@ -8,8 +8,11 @@ import { defineDefaults, isServer } from '@zenith/shared';
 import { driverByName } from './drivers';
 import type { DataValidator, DriverName, Serializer, StorageDriver, SyncBus } from './types';
 
-/** پیش‌فرض‌های فریزشده (SPEC §۰.۲). */
-/** @public */
+/**
+ * پیش‌فرض‌های فریزشده (SPEC §۰.۲).
+ *
+ * @public
+ */
 export const DEFAULTS = defineDefaults({
   namespace: 'zen',
   version: 1,
@@ -21,17 +24,20 @@ export const DEFAULTS = defineDefaults({
   cookie: { path: '/', sameSite: 'Strict' as const, secure: true },
 });
 
+/** Handles the `isQuotaError` operation. */
 export function isQuotaError(err: unknown): boolean {
   const name = (err as { name?: string })?.name ?? '';
   return /quota|exceed|full/i.test(name);
 }
 
+/** Handles the `runValidate` operation. */
 export function runValidate(validate: DataValidator | undefined, value: unknown): unknown {
   if (!validate) return value;
   return typeof validate === 'function' ? validate(value) : validate.validate(value);
 }
 
 // باس پیش‌فرض: رویداد StorageEvent مرورگر (فقط DOM؛ publish no-op).
+/** Handles the `defaultSyncBus` operation. */
 export function defaultSyncBus(): SyncBus {
   const cbs = new Set<(key: string, removed: boolean, localWrite: boolean) => void>();
   // storage event هرگز در تبِ ناشر fire نمی‌شود ⇒ localWrite=false
@@ -63,7 +69,11 @@ export function defaultSyncBus(): SyncBus {
 /** نام درایور قابل‌شناسایی؛ هر چیز ناشناخته مثل «bogus» غیرمجاز است. */
 export const KNOWN_DRIVERS = ['local', 'session', 'memory', 'cookie', 'indexeddb'];
 
-/** @public */
+/**
+ * Handles the `isStorageAvailable` operation.
+ *
+ * @public
+ */
 export function isStorageAvailable(driver: DriverName | StorageDriver): boolean {
   try {
     if (typeof driver === 'string') {
@@ -76,6 +86,7 @@ export function isStorageAvailable(driver: DriverName | StorageDriver): boolean 
   }
 }
 
+/** Handles the `validateTtl` operation. */
 export function validateTtl(ttl: number): number | null {
   if (ttl === 0) return null;
   if (!Number.isFinite(ttl) || ttl < 0) {

@@ -8,7 +8,7 @@ import { Cleanup } from '@zenith/shared';
 import { Disposable as Disposable_2 } from '@zenith/shared';
 import { Signal } from '@zenith/state';
 
-// @public (undocumented)
+// @public
 export function clearResources(): void;
 
 // @public
@@ -19,11 +19,8 @@ export type CrudOperation = 'list' | 'create' | 'read' | 'update' | 'delete';
 
 // @public
 export interface CrudResult<T = unknown> {
-    // (undocumented)
     data?: T;
-    // (undocumented)
     error?: string;
-    // (undocumented)
     success: boolean;
 }
 
@@ -45,7 +42,7 @@ export function listResources(): string[];
 // @public
 export function processResource(el: HTMLElement, ctx: ResourceBindContext): Cleanup;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function processResource(el: HTMLElement, expr: string, context: Record<string, unknown>, processChildren: (node: HTMLElement, context: Record<string, unknown>, disposes: Cleanup[]) => void, disposes: Cleanup[]): Cleanup;
 
 // @public
@@ -68,14 +65,12 @@ export class Resource<T = unknown> implements Disposable_2 {
     invalidate(): void;
     list(force?: boolean): Promise<CrudResult<T>>;
     get loading(): boolean;
-    // (undocumented)
     read(id: string | number, force?: boolean): Promise<CrudResult<T>>;
     registerDOMCleanup(cb: () => void): () => void;
     reset(): void;
     setData(updater: (old: T | null) => T | null): void;
     get signal(): Signal<ResourceState<T>>;
     startAutoRefresh(intervalMs?: number): void;
-    // (undocumented)
     stopAutoRefresh(): void;
     unregisterDOMCleanup(cb: () => void): void;
     update(id: string | number, body: unknown): Promise<CrudResult<T>>;
@@ -84,18 +79,13 @@ export class Resource<T = unknown> implements Disposable_2 {
 
 // @public
 export interface ResourceBindContext {
-    // (undocumented)
     context: Record<string, unknown>;
-    // (undocumented)
     disposes: {
         add(cleanup: Cleanup): void;
         isDisposed?(): boolean;
     };
-    // (undocumented)
     expr: string;
-    // (undocumented)
     processChildren(node: HTMLElement, extraContext?: Record<string, unknown>): Cleanup | void;
-    // (undocumented)
     state?: Record<string, unknown>;
 }
 

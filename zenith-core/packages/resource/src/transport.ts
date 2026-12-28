@@ -3,10 +3,15 @@ import type { CrudResult, ResourceConfig } from './types';
 
 /** Private transport request. @internal */
 export interface TransportRequest {
+  /** The `config` property. */
   config: Required<ResourceConfig>;
+  /** The `method` property. */
   method: string;
+  /** The `url` property. */
   url: string;
+  /** The `body` property. */
   body: string | undefined;
+  /** The `signal` property. */
   signal: AbortSignal;
 }
 

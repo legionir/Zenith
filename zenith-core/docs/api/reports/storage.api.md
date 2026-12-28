@@ -8,34 +8,30 @@ import { Cleanup } from '@zenith/shared';
 import { Disposable as Disposable_2 } from '@zenith/shared';
 import { Readable } from '@zenith/shared';
 
-// @public (undocumented)
+// @public
 export function buildCookieString(key: string, value: string, opts: Partial<CookieOptions> | undefined): string;
 
-// @public (undocumented)
+// @public
 export function cookieDriver(opts?: CookieOptions): StorageDriver;
 
-// @public (undocumented)
+// @public
 export interface CookieOptions {
-    // (undocumented)
     domain?: string;
     maxAge?: number;
-    // (undocumented)
     path?: string;
-    // (undocumented)
     sameSite?: 'Strict' | 'Lax' | 'None';
-    // (undocumented)
     secure?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export function createStorage(options?: StorageOptions): ZenithStorage;
 
-// @public (undocumented)
+// @public
 export type DataValidator = ((value: unknown) => unknown) | {
     validate(value: unknown): unknown;
 };
 
-// @public (undocumented)
+// @public
 export const DEFAULTS: Readonly<{
     namespace: string;
     version: number;
@@ -54,7 +50,7 @@ export const DEFAULTS: Readonly<{
 // @public
 export function driverByName(name: DriverName, options?: DriverByNameOptions): StorageDriver;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function driverByName(name: DriverName, cookieOpts?: CookieOptions, idbOpts?: IDBOptions): StorageDriver;
 
 // @public
@@ -63,36 +59,36 @@ export interface DriverByNameOptions {
     indexedDB?: IDBOptions;
 }
 
-// @public (undocumented)
+// @public
 export type DriverName = 'local' | 'session' | 'memory' | 'indexeddb' | 'cookie';
 
-// @public (undocumented)
+// @public
 export function getDefaultStorage(): ZenithStorage;
 
-// @public (undocumented)
+// @public
 export interface IDBOptions {
     db?: string;
     store?: string;
 }
 
-// @public (undocumented)
+// @public
 export interface IndexedDBDriver extends StorageDriver {
     onWriteError(cb: (err: unknown) => void): void;
 }
 
-// @public (undocumented)
+// @public
 export function indexedDBDriver(options?: IDBOptions): IndexedDBDriver;
 
-// @public (undocumented)
+// @public
 export function isStorageAvailable(driver: DriverName | StorageDriver): boolean;
 
-// @public (undocumented)
+// @public
 export const localDriver: StorageDriver;
 
-// @public (undocumented)
+// @public
 export function memoryDriver(): StorageDriver;
 
-// @public (undocumented)
+// @public
 export function parsePersistAttr(key: string, attrs?: {
     driver?: string | null;
     ttl?: string | null;
@@ -100,22 +96,17 @@ export function parsePersistAttr(key: string, attrs?: {
     debounce?: string | null;
 }): PersistConfig;
 
-// @public (undocumented)
+// @public
 export interface PersistConfig {
-    // (undocumented)
     debounce?: number;
-    // (undocumented)
     driver?: DriverName;
     invalid?: boolean;
-    // (undocumented)
     key: string;
-    // (undocumented)
     ttl?: number | 'never';
-    // (undocumented)
     version?: number;
 }
 
-// @public (undocumented)
+// @public
 export interface PersistOptions<S = unknown> {
     debounce?: number;
     key: string;
@@ -123,65 +114,56 @@ export interface PersistOptions<S = unknown> {
     storage?: ZenithStorage;
 }
 
-// @public (undocumented)
+// @public
 export function persistStore<S extends object>(store: PersistTarget<S>, options: PersistOptions<S>): Cleanup;
 
-// @public (undocumented)
+// @public
 export interface PersistTarget<S = unknown> {
     $patch(partial: Partial<S>): void;
     $subscribe(cb: (state: S) => void): Cleanup;
-    // (undocumented)
     readonly state: S;
 }
 
 // @public
 export type QuotaPolicy = 'throw' | 'evict-oldest' | 'ignore';
 
-// @public (undocumented)
+// @public
 export function resetDefaultStorage(): void;
 
 // @public
 export interface Serializer {
-    // (undocumented)
     parse(text: string): unknown;
-    // (undocumented)
     stringify(value: unknown): string;
 }
 
-// @public (undocumented)
+// @public
 export const sessionDriver: StorageDriver;
 
-// @public (undocumented)
+// @public
 export interface SetOptions {
     ttl?: number | 'never';
 }
 
-// @public (undocumented)
+// @public
 export interface StorageDriver {
     available(): boolean;
-    // (undocumented)
     clear(): void;
-    // (undocumented)
     get(key: string): string | undefined;
     keys(): string[];
     readonly name: DriverName | string;
     ready?(): Promise<void>;
-    // (undocumented)
     remove(key: string): void;
-    // (undocumented)
     set(key: string, value: string): void;
 }
 
-// @public (undocumented)
+// @public
 export interface StorageEventPayload<T = unknown> {
-    // (undocumented)
     key: string;
     origin: 'local' | 'tab' | 'remove';
-    // (undocumented)
     value: T | undefined;
 }
 
-// @public (undocumented)
+// @public
 export interface StorageOptions {
     clock?: () => number;
     cookie?: CookieOptions;
@@ -192,7 +174,6 @@ export interface StorageOptions {
     onQuotaExceeded?: QuotaPolicy;
     seed?: Record<string, unknown>;
     sensitive?: boolean;
-    // (undocumented)
     serializer?: Serializer;
     sync?: boolean;
     syncBus?: () => SyncBus;
@@ -201,59 +182,43 @@ export interface StorageOptions {
     version?: number;
 }
 
-// @public (undocumented)
+// @public
 export interface StorageRecord {
-    // (undocumented)
     d: unknown;
-    // (undocumented)
     e: number | null;
-    // (undocumented)
     t: number;
-    // (undocumented)
     v: number;
 }
 
-// @public (undocumented)
+// @public
 export interface StorageSignal<T = unknown> extends Readable<T>, Disposable_2 {
-    // (undocumented)
     set(value: T): void;
-    // (undocumented)
     subscribe(cb: (value: T) => void): Cleanup;
 }
 
-// @public (undocumented)
+// @public
 export interface SyncBus {
-    // (undocumented)
     close(): void;
-    // (undocumented)
     publish(key: string, removed: boolean): void;
-    // (undocumented)
     subscribe(onMessage: (key: string, removed: boolean, localWrite: boolean) => void): Cleanup;
 }
 
-// @public (undocumented)
+// @public
 export interface ZenithStorage extends Disposable_2 {
-    // (undocumented)
     clear(): void;
     readonly driverName: string;
-    // (undocumented)
     get<T = unknown>(key: string, def?: T): T | undefined;
-    // (undocumented)
     has(key: string): boolean;
-    // (undocumented)
     keys(): string[];
     ready: Promise<void>;
-    // (undocumented)
     remove(key: string): boolean;
-    // (undocumented)
     set<T = unknown>(key: string, options: {
         value: T;
         opts?: SetOptions;
     }): void;
-    // @deprecated (undocumented)
+    // @deprecated
     set<T = unknown>(key: string, value: T, opts?: SetOptions): void;
     signal<T = unknown>(key: string, initial: T): StorageSignal<T>;
-    // (undocumented)
     subscribe<T = unknown>(key: string, cb: (payload: StorageEventPayload<T>) => void): Cleanup;
 }
 

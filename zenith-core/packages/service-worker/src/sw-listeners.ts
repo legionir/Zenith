@@ -8,9 +8,6 @@
  * در SW واقعی global scope با هر restart دوباره ساخته می‌شود و cleanup دستی
  * لازم نیست؛ این رجیستری برای تست (mock self) و سناریوهای register مجدد در
  * همان صفحه استفاده می‌شود.
- */
-
-/**
  * #38: شکل ساختاری رویدادهای service-worker که handlerهای zenith به آن
  * نیاز دارند. `Event` خالیِ DOM متدهای `waitUntil`/`respondWith` و
  * فیلدهای `request`/`tag`/`data`/`source` را ندارد و lib فعلی تایپ‌های
@@ -18,16 +15,23 @@
  * همین اعضای استفاده‌شده — همه optional — تایپ می‌شوند.
  */
 export type ServiceWorkerEvent = Event & {
+  /** The `waitUntil` property. */
   waitUntil?: (promise: Promise<unknown>) => void;
+  /** The `request` property. */
   request?: Request;
+  /** The `respondWith` property. */
   respondWith?: (response: Promise<Response> | Response) => void;
+  /** The `tag` property. */
   tag?: string;
+  /** The `data` property. */
   data?: unknown;
+  /** The `source` property. */
   source?: { postMessage?: (message: unknown) => void } | null;
 };
 
 const swHandlers: Array<{ type: string; handler: EventListener }> = [];
 
+/** Handles the `addSWListener` operation. */
 export function addSWListener(type: string, handler: EventListener) {
   swHandlers.push({ type, handler });
   self.addEventListener(type, handler);

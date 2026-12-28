@@ -5,7 +5,11 @@
 
 import type { CacheStrategyName } from './strategies.js';
 
-/** @public */
+/**
+ * The `CACHE_STRATEGIES` constant.
+ *
+ * @public
+ */
 export const CACHE_STRATEGIES = [
   'cacheFirst',
   'networkFirst',
@@ -24,8 +28,9 @@ export const CACHE_STRATEGIES = [
  * تطبیق داد و به آن یک استراتژی اختصاص داد.
  *
  * اگر چند route match شوند، اولین match برنده است.
+ *
+ * @public
  */
-/** @public */
 export interface RouteMatcher {
   /**
    * الگوی URL. می‌تواند regex یا string باشد. در صورت string، با `includes` بررسی می‌شود.
@@ -48,8 +53,9 @@ export interface RouteMatcher {
  * این شیء در main thread ساخته می‌شود و به `setupSW` در SW پاس داده می‌شود.
  * در عمل، کاربر این پیکربندی را inline در فایل sw.js (که import می‌کند `./sw.js`)
  * به `setupSW` می‌دهد.
+ *
+ * @public
  */
-/** @public */
 export interface SWRuntimeConfig {
   /** لیست URLهایی که در install event باید pre-cache شوند. */
   precache: string[];
@@ -80,11 +86,17 @@ export interface SWRuntimeConfig {
 export interface QueuedMutation {
   /** کلیدِ autoIncrement در IndexedDB (بعد از ذخیره‌سازی ست می‌شود). */
   id?: number;
+  /** The `url` property. */
   url: string;
+  /** The `method` property. */
   method: string;
+  /** The `headers` property. */
   headers?: Record<string, string>;
+  /** The `body` property. */
   body?: string;
+  /** The `timestamp` property. */
   timestamp: number;
+  /** The `retryCount` property. */
   retryCount: number;
 }
 
@@ -110,19 +122,47 @@ export interface RouteConfig {
  * @public
  */
 export interface SWConfig {
-  /** @default '/sw.js' */
+  /**
+   * The `swUrl` property.
+   *
+   * @default '/sw.js'
+   */
   swUrl?: string;
-  /** @default '/' */
+  /**
+   * The `scope` property.
+   *
+   * @default '/'
+   */
   scope?: string;
-  /** @default [] */
+  /**
+   * The `routes` property.
+   *
+   * @default []
+   */
   routes?: RouteConfig[];
-  /** @default [] */
+  /**
+   * The `precache` property.
+   *
+   * @default []
+   */
   precache?: string[];
-  /** @default 'networkOnly' */
+  /**
+   * The `defaultStrategy` property.
+   *
+   * @default 'networkOnly'
+   */
   defaultStrategy?: CacheStrategyName;
-  /** @default false */
+  /**
+   * The `skipWaiting` property.
+   *
+   * @default false
+   */
   skipWaiting?: boolean;
-  /** @default false */
+  /**
+   * The `clientsClaim` property.
+   *
+   * @default false
+   */
   clientsClaim?: boolean;
 }
 
@@ -131,7 +171,11 @@ export interface SWConfig {
  * @public
  */
 export interface RegisterSWOptions {
-  /** @default '/' */
+  /**
+   * The `scope` property.
+   *
+   * @default '/'
+   */
   scope?: string;
   /** وقتی SW جدیدی در حال نصب است. */
   onUpdateFound?: (registration: ServiceWorkerRegistration) => void;
@@ -146,23 +190,35 @@ export interface RegisterSWOptions {
  * @public
  */
 export interface SWController {
+  /** The `registration` property. */
   readonly registration: ServiceWorkerRegistration | null;
+  /** The `supported` property. */
   readonly supported: boolean;
+  /** Handles the `update` operation. */
   update(): Promise<boolean>;
+  /** Handles the `unregister` operation. */
   unregister(): Promise<boolean>;
+  /** Handles the `skipWaiting` operation. */
   skipWaiting(): void;
+  /** Handles the `dispose` operation. */
   dispose(): void;
 }
 
-/** ساختار حداقلی `Zen` که پلاگین SW به آن نیاز دارد. */
-/** ساختار حداقلی پلاگین Zenith (بدون وابستگی به @zenith/runtime). @public */
+/**
+ * ساختار حداقلی `Zen` که پلاگین SW به آن نیاز دارد.
+ * ساختار حداقلی پلاگین Zenith (بدون وابستگی به \@zenith/runtime). @public
+ */
 export interface ZenLikeForSW {
+  /** The `sw` property. */
   sw?: SWController;
+  /** The `action` property. */
   action?: (name: string, handler: () => void | Promise<void>) => void;
 }
 
-/** ساختار حداقلی پلاگین Zenith (بدون وابستگی به @zenith/runtime). @public */
+/** ساختار حداقلی پلاگین Zenith (بدون وابستگی به \@zenith/runtime). @public */
 export interface ZenithPluginStructural {
+  /** The `name` property. */
   name: string;
+  /** The `install` property. */
   install: (zen: ZenLikeForSW, options?: unknown) => void;
 }

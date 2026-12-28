@@ -10,28 +10,42 @@
 import type { Cleanup } from '@zenith/shared';
 import type { SetOptions, StorageSignal, ZenithStorage } from './types';
 
-/** گزینه‌های signal (SPEC §۲.۵: `signal(key, initial, o?)`) = SetOptions. */
-/** @public */
+/**
+ * گزینه‌های signal (SPEC §۲.۵: `signal(key, initial, o?)`) = SetOptions.
+ *
+ * @public
+ */
 export type StoredSignalOptions = SetOptions;
 
 /** Options for `createStorageSignal(storage, options)`. @public */
 export interface CreateStorageSignalOptions<T = unknown> extends StoredSignalOptions {
+  /** The `key` property. */
   key: string;
+  /** The `initial` property. */
   initial: T;
 }
 
-/** @public */
+/**
+ * Handles the `createStorageSignal` operation.
+ *
+ * @public
+ */
 export function createStorageSignal<T>(
   storage: Pick<ZenithStorage, 'get' | 'set' | 'subscribe'>,
   options: CreateStorageSignalOptions<T>,
 ): StorageSignal<T>;
-/** @deprecated Use `createStorageSignal(storage, { key, initial, ...options })` instead.  @public */
+/**
+ * Handles the `createStorageSignal` operation.
+ *
+ * @deprecated Use `createStorageSignal(storage, { key, initial, ...options })` instead.  @public
+ */
 export function createStorageSignal<T>(
   storage: Pick<ZenithStorage, 'get' | 'set' | 'subscribe'>,
   key: string,
   initial: T,
   options?: StoredSignalOptions,
 ): StorageSignal<T>;
+/** Handles the `createStorageSignal` operation. */
 export function createStorageSignal<T>(
   storage: Pick<ZenithStorage, 'get' | 'set' | 'subscribe'>,
   keyOrOptions: string | CreateStorageSignalOptions<T>,

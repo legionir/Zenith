@@ -24,21 +24,26 @@ import type { FetchState } from './fetch-helpers';
  * BUG-DAT-02: HTTP 429 با Retry-After مدیریت می‌شود (حداکثر ۳ بار تلاش).
  * BUG-DAT-03: متد و بدنه درخواست قابل تنظیم است.
  *
- * @param url             URL درخواست.
- * @param signal          Signal وضعیت fetch.
- * @param fetchId         ID این fetch (برای race condition check).
- * @param getCurrentFetchId  ID آخرین fetch (برای مقایسه).
- * @param abortController AbortController برای لغو این fetch.
- * @param method          متد HTTP (GET, POST, PUT, DELETE). پیش‌فرض: GET.
- * @param body            بدنه درخواست (برای POST/PUT).
- * @param retryCount      تعداد تلاش مجدد (برای 429).
- * @returns Promise<void>.
+ * @param url - URL درخواست.
+ * @param signal - Signal وضعیت fetch.
+ * @param fetchId - ID این fetch (برای race condition check).
+ * @param getCurrentFetchId - ID آخرین fetch (برای مقایسه).
+ * @param abortController - AbortController برای لغو این fetch.
+ * @param method - متد HTTP (GET, POST, PUT, DELETE). پیش‌فرض: GET.
+ * @param body - بدنه درخواست (برای POST/PUT).
+ * @param retryCount - تعداد تلاش مجدد (برای 429).
+ * @returns Promise\<void\>.
  */
 export interface PerformFetchOptions {
+  /** The `url` property. */
   url: string;
+  /** The `signal` property. */
   signal: Signal<FetchState>;
+  /** The `fetchId` property. */
   fetchId: number;
+  /** The `getCurrentFetchId` property. */
   getCurrentFetchId: () => number;
+  /** The `abortController` property. */
   abortController: AbortController;
   /** متد HTTP. @default 'GET' */
   method?: string;
@@ -49,6 +54,7 @@ export interface PerformFetchOptions {
 }
 
 // #55: امضای داخلی هم options-object است (هیچ پارامتر positional پیکربندی نمی‌ماند).
+/** Handles the `performFetch` operation. */
 export async function performFetch(options: PerformFetchOptions): Promise<void> {
   const {
     url,

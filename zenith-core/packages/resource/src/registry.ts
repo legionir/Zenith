@@ -7,8 +7,8 @@ import { resourceRegistry, resourceRegistrations } from './registry-state';
 /**
  * ساخت یا دریافت یک Resource.
  *
- * @param name  نام Resource (مثل 'users').
- * @param config پیکربندی.
+ * @param name - نام Resource (مثل 'users').
+ * @param config - پیکربندی.
  * @returns Resource.
  * @public
  */
@@ -97,7 +97,11 @@ export function resetResourceRegistry(): void {
   }
 }
 
-/** @public */
+/**
+ * Handles the `clearResources` operation.
+ *
+ * @public
+ */
 export function clearResources(): void {
   deprecate('ZEN-DEPR-058', 'clearResources', 'resetForTesting() (@zenith/testing)');
   clearResourcesInternal();

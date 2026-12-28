@@ -7,22 +7,22 @@
 import { Schema } from '@zenith/schema';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export type CacheStrategyName = 'cacheFirst' | 'networkFirst' | 'staleWhileRevalidate' | 'networkOnly' | 'cacheOnly' | 'cacheThenNetwork';
 
 // @public
 export function cleanupSWListeners(): void;
 
-// @public (undocumented)
+// @public
 export function getConfig(): SWRuntimeConfig | null;
 
-// @public (undocumented)
+// @public
 export function getQueueSize(): number;
 
-// @public (undocumented)
+// @public
 export const resolveSWRuntimeConfig: (cfg?: unknown) => SWRuntimeConfig;
 
-// @public (undocumented)
+// @public
 export interface RouteMatcher {
     cacheName?: string;
     method?: string;
@@ -34,16 +34,16 @@ export interface RouteMatcher {
 // @public
 export const routeMatcherOptions: _zenith_schema.DefinedOptions<RouteMatcher>;
 
-// @public (undocumented)
+// @public
 export function setupKillSwitchSW(): void;
 
-// @public (undocumented)
+// @public
 export function setupSW(config: SWRuntimeConfig): void;
 
-// @public (undocumented)
+// @public
 export const SW_RUNTIME_CONFIG_DEFAULTS: Readonly<SWRuntimeConfig>;
 
-// @public (undocumented)
+// @public
 export interface SWRuntimeConfig {
     backgroundSyncQueueName?: string;
     cachePrefix?: string;
@@ -56,10 +56,10 @@ export interface SWRuntimeConfig {
     skipWaiting?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export const swRuntimeConfigOptions: _zenith_schema.DefinedOptions<SWRuntimeConfig>;
 
-// @public (undocumented)
+// @public
 export const swRuntimeConfigSchema: Schema<SWRuntimeConfig>;
 
 // (No @packageDocumentation comment for this package)

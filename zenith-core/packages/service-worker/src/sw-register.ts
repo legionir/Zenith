@@ -18,8 +18,8 @@ import { registerSWOptions } from './sw-options';
  * (جایی که `window` تعریف نشده است) تابع فوراً `return` می‌کند تا از crash
  * جلوگیری شود. در مرورگر بدون SW پشتیبانی، یک پیام هشدار چاپ می‌کند.
  *
- * @param swUrl   URL فایل SW (مثل '/sw.js').
- * @param options گزینه‌های ثبت.
+ * @param swUrl - URL فایل SW (مثل '/sw.js').
+ * @param options - گزینه‌های ثبت.
  * @returns Controller برای کنترل SW (یا `undefined` در SSR).
  * @public
  */

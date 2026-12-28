@@ -10,7 +10,11 @@ export { type CreateStorageSignalOptions } from './signal-core';
 export type { SetOptions, StorageSignal, ZenithStorage } from './types';
 export type { StorageEventPayload } from './types';
 
-/** @public */
+/**
+ * Handles the `signal` operation.
+ *
+ * @public
+ */
 export function signal<T>(key: string, initial: T, options?: StoredSignalOptions) {
   return createStorageSignal(getDefaultStorage(), key, initial, options);
 }

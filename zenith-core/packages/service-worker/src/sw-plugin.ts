@@ -11,13 +11,13 @@ import { registerSW } from './sw-register';
  * FEATURE (v0.4.0): پلاگین Zenith برای نصب SW.
  *
  * استفاده:
- *   import { Zen } from '@zenith/runtime';
- *   import { zenithSWPlugin } from '@zenith/service-worker';
- *   Zen.use(zenithSWPlugin, {
+ *   import \{ Zen \} from '\@zenith/runtime';
+ *   import \{ zenithSWPlugin \} from '\@zenith/service-worker';
+ *   Zen.use(zenithSWPlugin, \{
  *     swUrl: '/sw.js',
  *     precache: ['/'],
- *     routes: [ { urlPattern: '/api', strategy: 'networkFirst' } ],
- *   });
+ *     routes: [ \{ urlPattern: '/api', strategy: 'networkFirst' \} ],
+ *   \});
  *
  * `install` یک Controller برمی‌دارد و روی `Zen` به‌عنوان `Zen.sw` قرار می‌دهد.
  * علاوه بر این، در محیط‌های غیر مرورگری no-op است.

@@ -6,63 +6,60 @@
 
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export function applyStrategy(strategyName: CacheStrategyName, request: Request, options: CacheStrategyOptions): Promise<Response>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function applyStrategy(strategyName: CacheStrategyName, request: Request, cacheName: string, timeout?: number): Promise<Response>;
 
-// @public (undocumented)
+// @public
 export function cacheFirst(request: Request, options: CacheStrategyOptions): Promise<Response>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function cacheFirst(request: Request, cacheName: string): Promise<Response>;
 
-// @public (undocumented)
+// @public
 export function cacheOnly(request: Request, options: CacheStrategyOptions): Promise<Response>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function cacheOnly(request: Request, cacheName: string): Promise<Response>;
 
-// @public (undocumented)
+// @public
 export type CacheStrategyName = 'cacheFirst' | 'networkFirst' | 'staleWhileRevalidate' | 'networkOnly' | 'cacheOnly' | 'cacheThenNetwork';
 
 // @public
 export interface CacheStrategyOptions {
-    // (undocumented)
     cacheName: string;
-    // (undocumented)
     onUpdate?: (fresh: Response) => void;
-    // (undocumented)
     timeout?: number;
 }
 
-// @public (undocumented)
+// @public
 export const cacheStrategyOptionsSchema: _zenith_schema.Schema<_zenith_schema.ShapeOf<{
     cacheName: _zenith_schema.Schema<string>;
     timeout: _zenith_schema.Schema<number | undefined>;
     onUpdate: _zenith_schema.Schema<((fresh: Response) => void) | undefined>;
 }>>;
 
-// @public (undocumented)
+// @public
 export function cacheThenNetwork(request: Request, options: CacheStrategyOptions): Promise<Response>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function cacheThenNetwork(request: Request, cacheName: string, onUpdate?: (fresh: Response) => void): Promise<Response>;
 
-// @public (undocumented)
+// @public
 export function networkFirst(request: Request, options: CacheStrategyOptions): Promise<Response>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function networkFirst(request: Request, cacheName: string, timeout?: number): Promise<Response>;
 
 // @public
 export function networkOnly(request: Request): Promise<Response>;
 
-// @public (undocumented)
+// @public
 export function staleWhileRevalidate(request: Request, options: CacheStrategyOptions): Promise<Response>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function staleWhileRevalidate(request: Request, cacheName: string): Promise<Response>;
 
 // (No @packageDocumentation comment for this package)

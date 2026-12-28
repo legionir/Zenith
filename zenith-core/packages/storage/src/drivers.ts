@@ -12,8 +12,11 @@ import { hasDOM, hasWindow } from '@zenith/shared';
 import { deprecate } from '@zenith/errors';
 import type { CookieOptions, DriverName, IDBOptions, StorageDriver } from './types';
 
-/** درایور حافظه‌ای فرّار (پیش‌فرض SSR و fallback). */
-/** @public */
+/**
+ * درایور حافظه‌ای فرّار (پیش‌فرض SSR و fallback).
+ *
+ * @public
+ */
 export function memoryDriver(): StorageDriver {
   const map = new Map<string, string>();
   return {
@@ -75,13 +78,24 @@ function webDriver(name: 'local' | 'session'): StorageDriver {
   };
 }
 
-/** @public */
+/**
+ * The `localDriver` constant.
+ *
+ * @public
+ */
 export const localDriver: StorageDriver = webDriver('local');
-/** @public */
+/**
+ * The `sessionDriver` constant.
+ *
+ * @public
+ */
 export const sessionDriver: StorageDriver = webDriver('session');
 
-/** ساخت رشتهٔ کوکی از گزینه‌ها (SPEC: sameSite Strict، secure true، path /). */
-/** @public */
+/**
+ * ساخت رشتهٔ کوکی از گزینه‌ها (SPEC: sameSite Strict، secure true، path /).
+ *
+ * @public
+ */
 export function buildCookieString(
   key: string,
   value: string,
@@ -101,8 +115,9 @@ export function buildCookieString(
  * درایور کوکی (SPEC §۲.۵).
  * هشدار امنیتی: کوکی‌نویسی کلاینت هرگز HttpOnly نمی‌تواند باشد — توکن
  * sessions هرگز به این درایور سپرده نمی‌شود (docs/security/auth.md، #62).
+ *
+ * @public
  */
-/** @public */
 export function cookieDriver(opts?: CookieOptions): StorageDriver {
   const readAll = (): Map<string, string> => {
     const map = new Map<string, string>();
@@ -170,13 +185,21 @@ function reqAsPromise(req: IdbReq): Promise<unknown> {
   });
 }
 
-/** @public */
+/**
+ * Represents the `IndexedDBDriver` API type.
+ *
+ * @public
+ */
 export interface IndexedDBDriver extends StorageDriver {
   /** subscribe به خطاهای نوشتن/تراکنش (createStorage به logger وصل می‌کند). */
   onWriteError(cb: (err: unknown) => void): void;
 }
 
-/** @public */
+/**
+ * Handles the `indexedDBDriver` operation.
+ *
+ * @public
+ */
 export function indexedDBDriver(options: IDBOptions = {}): IndexedDBDriver {
   const dbName = options.db ?? 'zenith-storage';
   const storeName = options.store ?? 'kv';
@@ -284,12 +307,17 @@ export interface DriverByNameOptions {
 
 /** درایور نام‌دار (SPEC: گزینهٔ `driver` می‌تواند رشته باشد). @public */
 export function driverByName(name: DriverName, options?: DriverByNameOptions): StorageDriver;
-/** @public @deprecated #55 — امضای positional؛ از `driverByName(name, { cookie, indexedDB })` استفاده کنید (ZEN-DEPR-106، حذف در ۲.۰). */
+/**
+ * Handles the `driverByName` operation.
+ *
+ * @public @deprecated #55 — امضای positional؛ از `driverByName(name, { cookie, indexedDB })` استفاده کنید (ZEN-DEPR-106، حذف در ۲.۰).
+ */
 export function driverByName(
   name: DriverName,
   cookieOpts?: CookieOptions,
   idbOpts?: IDBOptions,
 ): StorageDriver;
+/** Handles the `driverByName` operation. */
 export function driverByName(
   name: DriverName,
   cookieOptsOrOptions?: CookieOptions | DriverByNameOptions,

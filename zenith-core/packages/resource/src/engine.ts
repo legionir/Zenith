@@ -84,9 +84,9 @@ export class Resource<T = unknown> implements Disposable {
   /**
    * GET — لیست یا تک آیتم.
    *
-   * @param id اگر مشخص باشد، تک آیتم fetch می‌شود (GET /api/users/:id).
+   * @param id - اگر مشخص باشد، تک آیتم fetch می‌شود (GET /api/users/:id).
    *           اگر null باشد، لیست fetch می‌شود (GET /api/users).
-   * @param force اگر true باشد، cache نادیده گرفته می‌شود.
+   * @param force - اگر true باشد، cache نادیده گرفته می‌شود.
    */
   async list(force = false): Promise<CrudResult<T>> {
     // FEATURE (v1.0.0): پیام خطای بهبودیافته با stack trace.
@@ -102,6 +102,7 @@ export class Resource<T = unknown> implements Disposable {
     return this._request('GET', null, undefined, force);
   }
 
+  /** Handles the `read` operation. */
   async read(id: string | number, force = false): Promise<CrudResult<T>> {
     // FEATURE (v1.0.0): پیام خطای بهبودیافته با stack trace.
     if (this._destroyed) {
@@ -195,10 +196,10 @@ export class Resource<T = unknown> implements Disposable {
    * When dispose() is called, all registered DOM cleanup functions are invoked
    * to remove element references, preventing memory leaks.
    *
-   * Usage from @zenith/resource/directive:
-   *   resource.registerDOMElement(el, () => { el.removeAttribute('zen-state'); });
+   * Usage from \@zenith/resource/directive:
+   *   resource.registerDOMElement(el, () =\> \{ el.removeAttribute('zen-state'); \});
    *
-   * @param cb A cleanup function that removes DOM references.
+   * @param cb - A cleanup function that removes DOM references.
    */
   registerDOMCleanup(cb: () => void): () => void {
     return registerDOMCleanup(this.helperScope, cb);
@@ -235,6 +236,7 @@ export class Resource<T = unknown> implements Disposable {
     }, interval);
   }
 
+  /** Handles the `stopAutoRefresh` operation. */
   stopAutoRefresh(): void {
     if (this._refreshTimer) {
       clearInterval(this._refreshTimer);

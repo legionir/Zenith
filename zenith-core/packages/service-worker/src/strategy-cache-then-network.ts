@@ -28,22 +28,28 @@ import { getCaches, offlineResponse } from './strategy-types';
  * notification در main thread، این استراتژی را مستقیماً با callback صدا بزنید
  * یا از `clients.matchAll` + `postMessage` در callback استفاده کنید.
  *
- * @param request   درخواست.
- * @param cacheName نام cache.
- * @param onUpdate  callback اختیاری که با response تازه صدا زده می‌شود.
- * @returns Promise<Response>.
+ * @param request - درخواست.
+ * @param cacheName - نام cache.
+ * @param onUpdate - callback اختیاری که با response تازه صدا زده می‌شود.
+ * @returns Promise\<Response\>.
+ *
+ * @public
  */
-/** @public */
 export function cacheThenNetwork(
   request: Request,
   options: CacheStrategyOptions,
 ): Promise<Response>;
-/** @public @deprecated Use cacheThenNetwork(request, { cacheName, onUpdate }). */
+/**
+ * Handles the `cacheThenNetwork` operation.
+ *
+ * @public @deprecated Use cacheThenNetwork(request, \{ cacheName, onUpdate \}).
+ */
 export function cacheThenNetwork(
   request: Request,
   cacheName: string,
   onUpdate?: (fresh: Response) => void,
 ): Promise<Response>;
+/** Handles the `cacheThenNetwork` operation. */
 export async function cacheThenNetwork(
   request: Request,
   options: CacheStrategyOptions | string,

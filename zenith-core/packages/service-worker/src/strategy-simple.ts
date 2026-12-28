@@ -18,7 +18,7 @@ import { getCaches, offlineResponse } from './strategy-types';
  * mutationها (POST/PUT/DELETE) یا endpointهای حساس.
  *
  * @public
- * @param request درخواست.
+ * @param request - درخواست.
  */
 export async function networkOnly(request: Request): Promise<Response> {
   try {
@@ -35,13 +35,19 @@ export async function networkOnly(request: Request): Promise<Response> {
  *
  * بهترین برای: منابعی که فقط از cache خوانده می‌شوند (مثل pre-critical assets).
  *
- * @param request   درخواست.
- * @param cacheName نام cache.
+ * @param request - درخواست.
+ * @param cacheName - نام cache.
+ *
+ * @public
  */
-/** @public */
 export function cacheOnly(request: Request, options: CacheStrategyOptions): Promise<Response>;
-/** @public @deprecated Use cacheOnly(request, { cacheName }). */
+/**
+ * Handles the `cacheOnly` operation.
+ *
+ * @public @deprecated Use cacheOnly(request, \{ cacheName \}).
+ */
 export function cacheOnly(request: Request, cacheName: string): Promise<Response>;
+/** Handles the `cacheOnly` operation. */
 export async function cacheOnly(
   request: Request,
   options: CacheStrategyOptions | string,

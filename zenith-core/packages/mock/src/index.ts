@@ -29,38 +29,74 @@ export {
   type MockClock,
 } from './http';
 export { ws, type SocketHandler, type MockSocketClient } from './socket';
-/** @public */
+/**
+ * Represents the `MockHandler` API type.
+ *
+ * @public
+ */
 export type MockHandler = RestHandler | SocketHandler;
-/** @public */
+/**
+ * Represents the `MockOptions` API type.
+ *
+ * @public
+ */
 export interface MockOptions {
+  /** The `onUnhandledRequest` property. */
   onUnhandledRequest?: 'error' | 'warn' | 'bypass';
+  /** The `baseURL` property. */
   baseURL?: string;
+  /** The `latency` property. */
   latency?: number | readonly [number, number];
+  /** The `record` property. */
   record?: boolean;
+  /** The `maxCalls` property. */
   maxCalls?: number;
+  /** The `random` property. */
   random?: () => number;
+  /** The `clock` property. */
   clock?: MockClock;
+  /** The `onWarning` property. */
   onWarning?: (message: string) => void;
 }
 /** Request recording never contains headers, query strings, params, bodies or response payloads. @public */
 export interface MockCall {
+  /** The `method` property. */
   readonly method: string;
+  /** The `route` property. */
   readonly route: string;
+  /** The `status` property. */
   readonly status?: number;
 }
-/** @public */
+/**
+ * Represents the `MockServer` API type.
+ *
+ * @public
+ */
 export interface MockServer extends Disposable {
+  /** The `baseURL` property. */
   readonly baseURL: string;
+  /** Handles the `listen` operation. */
   listen(): Cleanup;
+  /** Handles the `close` operation. */
   close(): void;
+  /** Handles the `use` operation. */
   use(...handlers: MockHandler[]): void;
+  /** Handles the `reset` operation. */
   reset(): void;
+  /** The `calls` property. */
   readonly calls: readonly MockCall[];
+  /** Handles the `dispatch` operation. */
   dispatch(request: Request): Promise<Response | typeof PASSTHROUGH>;
+  /** Handles the `handle` operation. */
   handle(request: Request, fallback?: typeof fetch): Promise<Response>;
+  /** Handles the `installSockets` operation. */
   installSockets(target?: typeof globalThis): Cleanup;
 }
-/** @public */
+/**
+ * Handles the `createMockServer` operation.
+ *
+ * @public
+ */
 export function createMockServer(
   initial: readonly MockHandler[] = [],
   rawOptions: MockOptions = {},
@@ -294,18 +330,35 @@ export function createMockServer(
   return server;
 }
 const fetchOwners = new WeakMap<MockServer, (cleanup: Cleanup) => Cleanup>();
-/** Nested/out-of-order installations never clobber an unrelated global fetch. @public */
-/** @public */
+/**
+ * Nested/out-of-order installations never clobber an unrelated global fetch. @public
+ *
+ * @public
+ */
 export type FetchMockOnRequest = (
   request: Request,
-  options: { input: RequestInfo | URL; init?: RequestInit },
+  options: {
+    /** The `input` property. */
+    input: RequestInfo | URL; /** The `init` property. */
+    init?: RequestInit;
+  },
 ) => void;
-/** @public */
+/**
+ * Represents the `FetchMockOptions` API type.
+ *
+ * @public
+ */
 export interface FetchMockOptions {
+  /** The `target` property. */
   target?: typeof globalThis;
+  /** The `onRequest` property. */
   onRequest?: FetchMockOnRequest;
 }
-/** @public */
+/**
+ * Handles the `installFetchMock` operation.
+ *
+ * @public
+ */
 export function installFetchMock(server: MockServer, options: FetchMockOptions = {}): Cleanup {
   const target = options.target ?? globalThis;
   const release = patch(target, 'fetch', (original) => {

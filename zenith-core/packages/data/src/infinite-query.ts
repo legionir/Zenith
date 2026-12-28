@@ -4,25 +4,47 @@
 
 import { signal, type Signal } from '@zenith/state';
 
-/** @public */
+/**
+ * Represents the `InfiniteQueryOptions` API type.
+ *
+ * @public
+ */
 export interface InfiniteQueryOptions<TPage = unknown, TPageParam = number> {
+  /** The `key` property. */
   key: string;
+  /** The `fn` property. */
   fn: (pageParam: TPageParam) => Promise<TPage>;
+  /** The `initialPageParam` property. */
   initialPageParam?: TPageParam;
+  /** The `getNextPageParam` property. */
   getNextPageParam: (lastPage: TPage, allPages: TPage[]) => TPageParam | undefined | null;
 }
 
-/** @public */
+/**
+ * Represents the `InfiniteQueryController` API type.
+ *
+ * @public
+ */
 export interface InfiniteQueryController<TPage = unknown> {
+  /** The `pages` property. */
   pages: Signal<TPage[]>;
+  /** The `loading` property. */
   loading: Signal<boolean>;
+  /** The `error` property. */
   error: Signal<Error | null>;
+  /** The `hasNextPage` property. */
   hasNextPage: Signal<boolean>;
+  /** The `fetchNextPage` property. */
   fetchNextPage: () => Promise<TPage | undefined>;
+  /** The `reset` property. */
   reset: () => void;
 }
 
-/** @public */
+/**
+ * Handles the `createInfiniteQuery` operation.
+ *
+ * @public
+ */
 export function createInfiniteQuery<TPage = unknown, TPageParam = number>(
   resolved: InfiniteQueryOptions<TPage, TPageParam>,
 ): InfiniteQueryController<TPage> {

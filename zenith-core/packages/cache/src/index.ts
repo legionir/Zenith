@@ -39,7 +39,7 @@ export {
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/cache`.
  * @public
- * @default { maxEntries: 500, defaultTtl: 300000, policy: 'lru', staleWhileRevalidate: false }
+ * @default \{ maxEntries: 500, defaultTtl: 300000, policy: 'lru', staleWhileRevalidate: false \}
  * @unit ms (defaultTtl)
  * @since 1.4.0
  */

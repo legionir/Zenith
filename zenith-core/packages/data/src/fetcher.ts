@@ -67,24 +67,31 @@ const _fetchCache = createCache<CacheEntry>({ ttl: 'never', maxSize: _CACHE_MAX_
 /**
  * دریافت داده از کش در صورت معتبر بودن (داخل TTL).
  *
- * @param url کلید کش (معمولاً URL کامل).
- * @param ttl  زمان اعتبار به میلی‌ثانیه.
+ * @param url - کلید کش (معمولاً URL کامل).
+ * @param ttl - زمان اعتبار به میلی‌ثانیه.
  * @returns داده‌ی کش‌شده یا `null`.
+ * Cache age limit in milliseconds. @public
  */
-/** Cache age limit in milliseconds. @public */
 export interface FetchCacheReadOptions {
+  /** The `ttl` property. */
   ttl: number;
 }
 /** Cache invalidation tags; omitted tags derive from URL segments. @public */
 export interface FetchCacheWriteOptions {
+  /** The `tags` property. */
   tags?: string[];
 }
 const readSchema = s.object({ ttl: s.number({ min: 0 }) });
 const writeSchema = s.object({ tags: s.optional(s.array(s.string())) });
 /** Read an untyped cache value; narrow or decode at the consumer boundary. @public */
 export function getCachedData(url: string, options: FetchCacheReadOptions): unknown | null;
-/** @public @deprecated Use getCachedData(url, { ttl }). */
+/**
+ * Handles the `getCachedData` operation.
+ *
+ * @public @deprecated Use getCachedData(url, \{ ttl \}).
+ */
 export function getCachedData(url: string, ttl: number): unknown | null;
+/** Handles the `getCachedData` operation. */
 export function getCachedData(
   url: string,
   options: FetchCacheReadOptions | number,
@@ -104,8 +111,13 @@ export function getCachedData(
 }
 /** Raw age-based lookup for existing engine configuration, without legacy warnings. @internal */
 export function readFetchCache(url: string, options: FetchCacheReadOptions): unknown | null;
-/** @internal @deprecated #55 — امضای positional؛ از `readFetchCache(url, { ttl })` استفاده کنید (ZEN-DEPR-070، حذف در ۲.۰). */
+/**
+ * Handles the `readFetchCache` operation.
+ *
+ * @internal @deprecated #55 — امضای positional؛ از `readFetchCache(url, { ttl })` استفاده کنید (ZEN-DEPR-070، حذف در ۲.۰).
+ */
 export function readFetchCache(url: string, ttl: number): unknown | null;
+/** Handles the `readFetchCache` operation. */
 export function readFetchCache(
   url: string,
   ttlOrOptions: number | FetchCacheReadOptions,
@@ -124,15 +136,21 @@ export function readFetchCache(
 
 /**
  * ذخیره‌سازی داده در کش.
- * اگر کش از حداکثر ظرفیت بیشتر شود، @zenith/cache قدیمی‌ترین را حذف می‌کند.
+ * اگر کش از حداکثر ظرفیت بیشتر شود، \@zenith/cache قدیمی‌ترین را حذف می‌کند.
  *
- * @param url  کلید کش.
- * @param data داده‌ای که کش می‌شود.
+ * @param url - کلید کش.
+ * @param data - داده‌ای که کش می‌شود.
+ *
+ * @public
  */
-/** @public */
 export function setCachedData(url: string, data: unknown, options?: FetchCacheWriteOptions): void;
-/** @public @deprecated Use setCachedData(url, data, { tags }). */
+/**
+ * Handles the `setCachedData` operation.
+ *
+ * @public @deprecated Use setCachedData(url, data, \{ tags \}).
+ */
 export function setCachedData(url: string, data: unknown, tags?: string[]): void;
+/** Handles the `setCachedData` operation. */
 export function setCachedData(
   url: string,
   data: unknown,
@@ -158,8 +176,9 @@ export function setCachedData(
 
 /**
  * پاک کردن کامل کش.
+ *
+ * @public
  */
-/** @public */
 export function clearFetchCache(): void {
   _fetchCache.clear();
 }
@@ -168,8 +187,9 @@ const _invalidateHooks = new Set<(tags: string[]) => void>();
 
 /**
  * #130: ثبت یک قلاب باطل‌سازی سراسری برای هماهنگ‌سازی کش‌های `data`، `resource` و `http`.
+ *
+ * @public
  */
-/** @public */
 export function registerInvalidateHook(fn: (tags: string[]) => void): () => void {
   _invalidateHooks.add(fn);
   let removed = false;
@@ -182,8 +202,9 @@ export function registerInvalidateHook(fn: (tags: string[]) => void): () => void
 
 /**
  * #130: باطل‌سازی سراسری کش بر اساس تگ‌ها (`invalidate(tags)`).
+ *
+ * @public
  */
-/** @public */
 export function invalidateFetchCache(tags?: string | string[]): void {
   if (!tags) {
     _fetchCache.clear();
@@ -206,10 +227,10 @@ export function invalidateFetchCache(tags?: string | string[]): void {
  * اگر در TTL داده موجود باشد، بلافاصله Promise.resolve برمی‌گرداند و هم‌زمان
  * یک درخواست مجدد در پس‌زمینه انجام می‌دهد (stale-while-revalidate).
  *
- * @param url URL درخواست.
- * @param ttl زمان اعتبار کش به میلی‌ثانیه (پیش‌فرض: ۳۰ ثانیه).
+ * @param url - URL درخواست.
+ * @param ttl - زمان اعتبار کش به میلی‌ثانیه (پیش‌فرض: ۳۰ ثانیه).
  * @returns Promise داده.
- 
+ *
  * @public
  */
 export interface ProcessFetchWithCacheOptions {
@@ -220,13 +241,22 @@ export interface ProcessFetchWithCacheOptions {
 // #116: نام process* گمراه‌کننده است — این یک utility داده است که Promise
 // برمی‌گرداند، نه ثبت cleanup؛ در PROCESS_NAME_ALLOWLIST گیت cleanup-hygiene
 // ثبت شده است.
-/** @public */
+/**
+ * Handles the `processFetchWithCache` operation.
+ *
+ * @public
+ */
 export function processFetchWithCache(
   url: string,
   options?: ProcessFetchWithCacheOptions,
 ): Promise<unknown>;
-/** @deprecated #55 — امضای positional؛ از `processFetchWithCache(url, { ttl })` استفاده کنید (ZEN-DEPR-066).  @public */
+/**
+ * Handles the `processFetchWithCache` operation.
+ *
+ * @deprecated #55 — امضای positional؛ از `processFetchWithCache(url, { ttl })` استفاده کنید (ZEN-DEPR-066).  @public
+ */
 export function processFetchWithCache(url: string, ttl?: number): Promise<unknown>;
+/** Handles the `processFetchWithCache` operation. */
 export function processFetchWithCache(
   url: string,
   ttlOrOptions: number | ProcessFetchWithCacheOptions = {},
@@ -275,14 +305,14 @@ export type { FetchState };
  *   4) فرزندان را با Context محلی process می‌کند.
  *   5) یک Effect ایجاد می‌کند که URL را watch می‌کند و fetch را انجام می‌دهد.
  *
- * @param el              عنصری که zen-fetch روی آن است.
- * @param expr            Expression URL (مثلا `"/api/users"` یا `"/api/products/${$route.params.id}"`).
- * @param context         Context والد.
- * @param processChildren callback برای walk فرزندان.
- *                        امضا: (node, context, disposes) => void
- * @param disposes        آرایه‌ی dispose functions والد (سازگاری — #116).
+ * @param el - عنصری که zen-fetch روی آن است.
+ * @param expr - Expression URL (مثلا `"/api/users"` یا `"/api/products/${$route.params.id}"`).
+ * @param context - Context والد.
+ * @param processChildren - callback برای walk فرزندان.
+ *                        امضا: (node, context, disposes) =\> void
+ * @param disposes - آرایه‌ی dispose functions والد (سازگاری — #116).
  * @returns Cleanup تابعی idempotent (#116: همهٔ `process*` → `Cleanup`).
- 
+ *
  * @public
  */
 export function processFetch(
@@ -479,10 +509,12 @@ export function processFetch(
 }
 
 /**
+ * Handles the `invalidate` operation.
+ *
  * @deprecated #119 — نام `invalidate` با `@zenith/resource.invalidate`
  * (باطل‌سازی Resourceها) هم‌نام و مبهم بود. از `invalidateFetchCache`
  * استفاده کنید (ZEN-DEPR-046؛ حذف در ۲.۰).
- 
+ *
  * @public
  */
 export function invalidate(tags?: string | string[]): void {

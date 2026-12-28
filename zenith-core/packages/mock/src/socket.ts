@@ -3,24 +3,44 @@ import { createReservedError } from '@zenith/errors';
 import type { Cleanup } from '@zenith/shared';
 import { matchURL } from './http';
 import { patch } from './patch';
-/** @public */
+/**
+ * Represents the `MockSocketClient` API type.
+ *
+ * @public
+ */
 export interface MockSocketClient {
+  /** Handles the `send` operation. */
   send(data: string): void;
+  /** Handles the `close` operation. */
   close(code?: number, reason?: string): void;
+  /** Handles the `addEventListener` operation. */
   addEventListener(type: 'message', listener: (event: MessageEvent) => void): void;
+  /** Handles the `removeEventListener` operation. */
   removeEventListener(type: 'message', listener: (event: MessageEvent) => void): void;
 }
-/** @public */
+/**
+ * Represents the `SocketHandler` API type.
+ *
+ * @public
+ */
 export interface SocketHandler {
+  /** The `kind` property. */
   readonly kind: 'ws';
+  /** The `url` property. */
   readonly url: string | RegExp;
+  /** Handles the `on` operation. */
   on(
     type: 'connection',
     listener: (context: { client: MockSocketClient; url: URL }) => void,
   ): Cleanup;
+  /** The `listeners` property. */
   readonly listeners: ReadonlySet<(context: { client: MockSocketClient; url: URL }) => void>;
 }
-/** @public */
+/**
+ * The `ws` constant.
+ *
+ * @public
+ */
 export const ws = {
   link(url: string | RegExp): SocketHandler {
     const listeners = new Set<(context: { client: MockSocketClient; url: URL }) => void>();
@@ -39,7 +59,11 @@ export const ws = {
     };
   },
 };
-/** @internal */
+/**
+ * Handles the `socketPatch` operation.
+ *
+ * @internal
+ */
 export function socketPatch(
   handlers: () => readonly SocketHandler[],
   options: {
@@ -49,7 +73,11 @@ export function socketPatch(
     onWarning?: () => void;
   },
 ): Cleanup;
-/** @deprecated Use `socketPatch(handlers, { sockets, onUnhandled, target, onWarning })`. */
+/**
+ * Handles the `socketPatch` operation.
+ *
+ * @deprecated Use `socketPatch(handlers, { sockets, onUnhandled, target, onWarning })`.
+ */
 export function socketPatch(
   handlers: () => readonly SocketHandler[],
   sockets: Set<() => void>,
@@ -57,6 +85,7 @@ export function socketPatch(
   target?: typeof globalThis,
   onWarning?: () => void,
 ): Cleanup;
+/** Handles the `socketPatch` operation. */
 export function socketPatch(
   handlers: () => readonly SocketHandler[],
   socketsOrOptions:

@@ -23,16 +23,22 @@ import { getCaches, offlineResponse } from './strategy-types';
  * نکته: این تابع response را فوراً برمی‌گرداند؛ revalidation به‌صورت fire-and-forget
  * در پس‌زمینه انجام می‌شود و خطاهایش نادیده گرفته می‌شوند.
  *
- * @param request   درخواست.
- * @param cacheName نام cache.
+ * @param request - درخواست.
+ * @param cacheName - نام cache.
+ *
+ * @public
  */
-/** @public */
 export function staleWhileRevalidate(
   request: Request,
   options: CacheStrategyOptions,
 ): Promise<Response>;
-/** @public @deprecated Use staleWhileRevalidate(request, { cacheName }). */
+/**
+ * Handles the `staleWhileRevalidate` operation.
+ *
+ * @public @deprecated Use staleWhileRevalidate(request, \{ cacheName \}).
+ */
 export function staleWhileRevalidate(request: Request, cacheName: string): Promise<Response>;
+/** Handles the `staleWhileRevalidate` operation. */
 export async function staleWhileRevalidate(
   request: Request,
   options: CacheStrategyOptions | string,

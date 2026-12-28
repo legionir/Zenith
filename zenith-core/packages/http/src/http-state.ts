@@ -17,10 +17,15 @@ import { createCache, type Cache } from '@zenith/cache';
 // Internal State
 // ============================================================
 
+/** The `requestInterceptors` constant. */
 export const requestInterceptors: RequestInterceptor[] = [];
+/** The `responseInterceptors` constant. */
 export const responseInterceptors: ResponseInterceptor[] = [];
+/** The `errorInterceptors` constant. */
 export const errorInterceptors: ErrorInterceptor[] = [];
+/** The `pendingRequests` constant. */
 export const pendingRequests = new Map<string, AbortController>();
+/** The `_mockFetchImpl` constant. */
 export let _mockFetchImpl: typeof fetch | null = null;
 
 // #144: کش پاسخ‌ها از Map دستی به @zenith/cache منتقل شد — TTL به‌ازای هر
@@ -29,6 +34,7 @@ export let _mockFetchImpl: typeof fetch | null = null;
 // با «نبود entry» اشتباه گرفته نشود.
 // #49: اینجا زندگی می‌کند (نه در barrel http.ts) تا http-request.ts بدون
 // چرخهٔ import به آن دسترسی داشته باشد.
+/** The `httpCache` constant. */
 export const httpCache: Cache<{ data: unknown }> = createCache<{ data: unknown }>({
   ttl: 'never',
   maxSize: 200,
@@ -38,8 +44,9 @@ export const httpCache: Cache<{ data: unknown }> = createCache<{ data: unknown }
  * Clear cached responses, optionally filtered by tags.
  *
  * نام یکتا طبق کار #3 از #144 (issue نام‌های تکراری): `clearHttpCache`.
+ *
+ * @public
  */
-/** @public */
 export function clearHttpCache(tags?: string[]): void {
   if (!tags) {
     httpCache.clear();
@@ -93,12 +100,14 @@ export function mockHttp(
   };
 }
 
+/** The `defaultConfig` constant. */
 export let defaultConfig: HttpRequestOptions = httpRequestOptions.resolve();
 
 /**
  * Add a request interceptor (runs before each request)
+ *
+ * @public
  */
-/** @public */
 export function addRequestInterceptor(interceptor: RequestInterceptor): () => void {
   requestInterceptors.push(interceptor);
   return () => {
@@ -109,8 +118,9 @@ export function addRequestInterceptor(interceptor: RequestInterceptor): () => vo
 
 /**
  * Add a response interceptor (runs after each successful response)
+ *
+ * @public
  */
-/** @public */
 export function addResponseInterceptor(interceptor: ResponseInterceptor): () => void {
   responseInterceptors.push(interceptor);
   return () => {
@@ -121,8 +131,9 @@ export function addResponseInterceptor(interceptor: ResponseInterceptor): () => 
 
 /**
  * Add an error interceptor (runs on each failed request)
+ *
+ * @public
  */
-/** @public */
 export function addErrorInterceptor(interceptor: ErrorInterceptor): () => void {
   errorInterceptors.push(interceptor);
   return () => {
@@ -137,8 +148,9 @@ export function addErrorInterceptor(interceptor: ErrorInterceptor): () => void {
 
 /**
  * Cancel a pending request by URL or cache key
+ *
+ * @public
  */
-/** @public */
 export function cancelRequest(key: string): void {
   const controller = pendingRequests.get(key);
   if (controller) controller.abort();
@@ -146,8 +158,9 @@ export function cancelRequest(key: string): void {
 
 /**
  * Cancel all pending requests
+ *
+ * @public
  */
-/** @public */
 export function cancelAllRequests(): void {
   for (const controller of pendingRequests.values()) {
     controller.abort();

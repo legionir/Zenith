@@ -1,11 +1,18 @@
 import { s, validate } from '@zenith/schema';
 /** Cache strategy configuration; timeout is milliseconds. @public */
 export interface CacheStrategyOptions {
+  /** The `cacheName` property. */
   cacheName: string;
+  /** The `timeout` property. */
   timeout?: number;
+  /** The `onUpdate` property. */
   onUpdate?: (fresh: Response) => void;
 }
-/** @public */
+/**
+ * The `cacheStrategyOptionsSchema` constant.
+ *
+ * @public
+ */
 export const cacheStrategyOptionsSchema = s.object({
   cacheName: s.string({ min: 1 }),
   timeout: s.optional(s.duration({ min: 0, max: 2_147_483_647 })),
@@ -19,12 +26,20 @@ export const cacheStrategyOptionsSchema = s.object({
 // Legacy operands retain historical Cache API/timer behavior. A private lease
 // follows internal dispatch so applyStrategy does not revalidate or warn twice.
 const legacyConfigurations = new WeakSet<object>();
-/** @internal */
+/**
+ * Handles the `legacyStrategyOptions` operation.
+ *
+ * @internal
+ */
 export function legacyStrategyOptions(options: CacheStrategyOptions): CacheStrategyOptions {
   legacyConfigurations.add(options);
   return options;
 }
-/** @internal */
+/**
+ * Handles the `resolveStrategyOptions` operation.
+ *
+ * @internal
+ */
 export function resolveStrategyOptions(options: CacheStrategyOptions): CacheStrategyOptions {
   if (legacyConfigurations.has(options)) return options;
   return validate<CacheStrategyOptions>(cacheStrategyOptionsSchema, options, {

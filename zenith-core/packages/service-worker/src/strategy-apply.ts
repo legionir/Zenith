@@ -24,24 +24,30 @@ import type { CacheStrategyName } from './strategy-types';
  * نکته: برای `cacheThenNetwork`، `onUpdate` در این مسیر ست نمی‌شود (تنها cache در
  * پس‌زمینه به‌روز می‌شود). برای callback، استراتژی را مستقیماً صدا بزنید.
  *
- * @param strategyName نام استراتژی.
- * @param request      درخواست.
- * @param cacheName    نام cache.
- * @param timeout      timeout برای networkFirst.
+ * @param strategyName - نام استراتژی.
+ * @param request - درخواست.
+ * @param cacheName - نام cache.
+ * @param timeout - timeout برای networkFirst.
+ *
+ * @public
  */
-/** @public */
 export function applyStrategy(
   strategyName: CacheStrategyName,
   request: Request,
   options: CacheStrategyOptions,
 ): Promise<Response>;
-/** @public @deprecated Use applyStrategy(strategyName, request, { cacheName, timeout }). */
+/**
+ * Handles the `applyStrategy` operation.
+ *
+ * @public @deprecated Use applyStrategy(strategyName, request, \{ cacheName, timeout \}).
+ */
 export function applyStrategy(
   strategyName: CacheStrategyName,
   request: Request,
   cacheName: string,
   timeout?: number,
 ): Promise<Response>;
+/** Handles the `applyStrategy` operation. */
 export async function applyStrategy(
   strategyName: CacheStrategyName,
   request: Request,

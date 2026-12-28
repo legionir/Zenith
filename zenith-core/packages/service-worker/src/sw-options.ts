@@ -18,15 +18,15 @@ import { CACHE_VERSION } from './sw-state';
  *
  * این تابع در فایل sw.js توسط کاربر صدا زده می‌شود:
  *
- *   import { setupSW } from '@zenith/service-worker/sw';
- *   setupSW({
+ *   import \{ setupSW \} from '\@zenith/service-worker/sw';
+ *   setupSW(\{
  *     precache: ['/index.html', '/app.js'],
  *     routes: [
- *       { urlPattern: '/api/users', strategy: 'networkFirst', cacheName: 'users' },
- *       { urlPattern: /\/assets\//,  strategy: 'cacheFirst',  cacheName: 'assets' },
+ *       \{ urlPattern: '/api/users', strategy: 'networkFirst', cacheName: 'users' \},
+ *       \{ urlPattern: /\/assets\//,  strategy: 'cacheFirst',  cacheName: 'assets' \},
  *     ],
  *     defaultStrategy: 'networkOnly',
- *   });
+ *   \});
  *
  * بعد از این، event listenerهای install/activate/fetch/sync ثبت می‌شوند.
  *
@@ -46,7 +46,11 @@ export const routeMatcherOptions = defineOptions<RouteMatcher>(
   }),
 );
 
-/** @public */
+/**
+ * The `swRuntimeConfigOptions` constant.
+ *
+ * @public
+ */
 export const swRuntimeConfigOptions = defineOptions<SWRuntimeConfig>(
   'SWRuntimeConfig',
   s.object({
@@ -62,17 +66,33 @@ export const swRuntimeConfigOptions = defineOptions<SWRuntimeConfig>(
   }),
 );
 
-/** @public */
+/**
+ * The `SW_RUNTIME_CONFIG_DEFAULTS` constant.
+ *
+ * @public
+ */
 export const SW_RUNTIME_CONFIG_DEFAULTS = swRuntimeConfigOptions.DEFAULTS;
-/** @public */
+/**
+ * The `swRuntimeConfigSchema` constant.
+ *
+ * @public
+ */
 export const swRuntimeConfigSchema = swRuntimeConfigOptions.schema;
-/** @public */
+/**
+ * The `resolveSWRuntimeConfig` constant.
+ *
+ * @public
+ */
 export const resolveSWRuntimeConfig = (cfg?: unknown): SWRuntimeConfig =>
   swRuntimeConfigOptions.resolve(cfg);
 
 // ── #52: گزینه‌های main-thread (RouteConfig / SWConfig / RegisterSWOptions) ──
 
-/** @public */
+/**
+ * The `routeConfigOptions` constant.
+ *
+ * @public
+ */
 export const routeConfigOptions = defineOptions<RouteConfig>(
   'RouteConfig',
   s.object({
@@ -86,14 +106,30 @@ export const routeConfigOptions = defineOptions<RouteConfig>(
     timeout: s.optional(s.duration({ min: 0 })),
   }),
 );
-/** @public */
+/**
+ * The `ROUTE_CONFIG_DEFAULTS` constant.
+ *
+ * @public
+ */
 export const ROUTE_CONFIG_DEFAULTS = routeConfigOptions.DEFAULTS;
-/** @public */
+/**
+ * The `routeConfigSchema` constant.
+ *
+ * @public
+ */
 export const routeConfigSchema = routeConfigOptions.schema;
-/** @public */
+/**
+ * The `resolveRouteConfig` constant.
+ *
+ * @public
+ */
 export const resolveRouteConfig = (cfg?: unknown): RouteConfig => routeConfigOptions.resolve(cfg);
 
-/** @public */
+/**
+ * The `swConfigOptions` constant.
+ *
+ * @public
+ */
 export const swConfigOptions = defineOptions<Required<SWConfig>>(
   'SWConfig',
   s.object({
@@ -106,14 +142,30 @@ export const swConfigOptions = defineOptions<Required<SWConfig>>(
     clientsClaim: s.default(s.boolean(), false),
   }),
 );
-/** @public */
+/**
+ * The `SW_CONFIG_DEFAULTS` constant.
+ *
+ * @public
+ */
 export const SW_CONFIG_DEFAULTS = swConfigOptions.DEFAULTS;
-/** @public */
+/**
+ * The `swConfigSchema` constant.
+ *
+ * @public
+ */
 export const swConfigSchema = swConfigOptions.schema;
-/** @public */
+/**
+ * The `resolveSWConfig` constant.
+ *
+ * @public
+ */
 export const resolveSWConfig = (cfg?: unknown): Required<SWConfig> => swConfigOptions.resolve(cfg);
 
-/** @public */
+/**
+ * The `registerSWOptions` constant.
+ *
+ * @public
+ */
 export const registerSWOptions = defineOptions<RegisterSWOptions>(
   'RegisterSWOptions',
   s.object({
@@ -127,10 +179,22 @@ export const registerSWOptions = defineOptions<RegisterSWOptions>(
     onError: s.optional(s.fn() as unknown as Schema<(error: Error) => void>),
   }),
 );
-/** @public */
+/**
+ * The `REGISTER_SW_OPTIONS_DEFAULTS` constant.
+ *
+ * @public
+ */
 export const REGISTER_SW_OPTIONS_DEFAULTS = registerSWOptions.DEFAULTS;
-/** @public */
+/**
+ * The `registerSWOptionsSchema` constant.
+ *
+ * @public
+ */
 export const registerSWOptionsSchema = registerSWOptions.schema;
-/** @public */
+/**
+ * The `resolveRegisterSWOptions` constant.
+ *
+ * @public
+ */
 export const resolveRegisterSWOptions = (cfg?: unknown): RegisterSWOptions =>
   registerSWOptions.resolve(cfg);

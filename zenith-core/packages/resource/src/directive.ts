@@ -5,15 +5,24 @@ import { logger } from '@zenith/logger';
 import { Resource } from './resource';
 /** Structural subset of Core's BindContext; no lower-layer dependency on Core. @public */
 export interface ResourceBindContext {
+  /** The `expr` property. */
   expr: string;
+  /** The `context` property. */
   context: Record<string, unknown>;
+  /** The `state` property. */
   state?: Record<string, unknown>;
+  /** Handles the `processChildren` operation. */
   processChildren(node: HTMLElement, extraContext?: Record<string, unknown>): Cleanup | void;
+  /** The `disposes` property. */
   disposes: { add(cleanup: Cleanup): void; isDisposed?(): boolean };
 }
 /** Bind owned Resource and children through the uniform context contract. @public */
 export function processResource(el: HTMLElement, ctx: ResourceBindContext): Cleanup;
-/** @deprecated Pass (element, BindContext); positional support is transitional.  @public */
+/**
+ * Handles the `processResource` operation.
+ *
+ * @deprecated Pass (element, BindContext); positional support is transitional.  @public
+ */
 export function processResource(
   el: HTMLElement,
   expr: string,
@@ -25,6 +34,7 @@ export function processResource(
   ) => void,
   disposes: Cleanup[],
 ): Cleanup;
+/** Handles the `processResource` operation. */
 export function processResource(
   el: HTMLElement,
   input: string | ResourceBindContext,

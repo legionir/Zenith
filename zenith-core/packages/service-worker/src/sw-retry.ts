@@ -31,26 +31,36 @@ async function retryMutation(mutation: QueuedMutation): Promise<boolean> {
  *
  * تاخیرها: 1s, 2s, 4s, 8s, ... (با cap روی 30s) + jitter تا 20%.
  *
- * @param mutation   mutation برای retry.
- * @param options    گزینه‌ها (`{ maxRetries }`) یا — قدیمی — تعداد retryها.
+ * @param mutation - mutation برای retry.
+ * @param options - گزینه‌ها (`{ maxRetries }`) یا — قدیمی — تعداد retryها.
  * @returns true اگر حداقل یک تلاش موفق بود.
+ *
+ * @public
  */
-/** @public */
 export interface RetryWithBackoffOptions {
   /** تعداد retryهای داخلی. @default 3 */
   maxRetries?: number;
 }
 
-/** @public */
+/**
+ * Handles the `retryWithBackoff` operation.
+ *
+ * @public
+ */
 export async function retryWithBackoff(
   mutation: QueuedMutation,
   options?: RetryWithBackoffOptions,
 ): Promise<boolean>;
-/** @public @deprecated #55 — امضای positional؛ از `retryWithBackoff(mutation, { maxRetries })` استفاده کنید (ZEN-DEPR-067، حذف در ۲.۰). */
+/**
+ * Handles the `retryWithBackoff` operation.
+ *
+ * @public @deprecated #55 — امضای positional؛ از `retryWithBackoff(mutation, { maxRetries })` استفاده کنید (ZEN-DEPR-067، حذف در ۲.۰).
+ */
 export async function retryWithBackoff(
   mutation: QueuedMutation,
   maxRetries?: number,
 ): Promise<boolean>;
+/** Handles the `retryWithBackoff` operation. */
 export async function retryWithBackoff(
   mutation: QueuedMutation,
   maxRetriesOrOptions?: number | RetryWithBackoffOptions,

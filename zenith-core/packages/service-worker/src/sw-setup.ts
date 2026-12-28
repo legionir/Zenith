@@ -14,7 +14,11 @@ import { handleMutation } from './sw-mutations';
 import { addSWListener, type ServiceWorkerEvent } from './sw-listeners';
 import type { SWRuntimeConfig, QueuedMutation } from './sw-types';
 
-/** @public */
+/**
+ * Handles the `setupSW` operation.
+ *
+ * @public
+ */
 export function setupSW(config: SWRuntimeConfig): void {
   // #52 — اعتبارسنجی در مرز ورودی پیش از guard محیط
   setSWConfig(swRuntimeConfigOptions.resolve(config));

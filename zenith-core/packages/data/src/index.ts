@@ -36,7 +36,7 @@ export {
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/data`.
- * @default { retryCount: 0, retryDelay: 1000, initialPage: 1, pageSize: 20 }
+ * @default \{ retryCount: 0, retryDelay: 1000, initialPage: 1, pageSize: 20 \}
  * @unit ms (retryDelay)
  * @since 1.4.0
  * @public

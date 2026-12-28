@@ -8,71 +8,58 @@ import { Cleanup } from '@zenith/shared';
 import { Disposable as Disposable_2 } from '@zenith/shared';
 import { Readable } from '@zenith/shared';
 
-// @public (undocumented)
+// @public
 export function createStorageSignal<T>(storage: Pick<ZenithStorage, 'get' | 'set' | 'subscribe'>, options: CreateStorageSignalOptions<T>): StorageSignal<T>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function createStorageSignal<T>(storage: Pick<ZenithStorage, 'get' | 'set' | 'subscribe'>, key: string, initial: T, options?: StoredSignalOptions): StorageSignal<T>;
 
 // @public
 export interface CreateStorageSignalOptions<T = unknown> extends StoredSignalOptions {
-    // (undocumented)
     initial: T;
-    // (undocumented)
     key: string;
 }
 
-// @public (undocumented)
+// @public
 export interface SetOptions {
     ttl?: number | 'never';
 }
 
-// @public (undocumented)
+// @public
 export function signal<T>(key: string, initial: T, options?: StoredSignalOptions): StorageSignal<T>;
 
-// @public (undocumented)
+// @public
 export interface StorageEventPayload<T = unknown> {
-    // (undocumented)
     key: string;
     origin: 'local' | 'tab' | 'remove';
-    // (undocumented)
     value: T | undefined;
 }
 
-// @public (undocumented)
+// @public
 export interface StorageSignal<T = unknown> extends Readable<T>, Disposable_2 {
-    // (undocumented)
     set(value: T): void;
-    // (undocumented)
     subscribe(cb: (value: T) => void): Cleanup;
 }
 
-// @public (undocumented)
+// @public
 export type StoredSignalOptions = SetOptions;
 
-// @public (undocumented)
+// @public
 export interface ZenithStorage extends Disposable_2 {
-    // (undocumented)
     clear(): void;
     readonly driverName: string;
-    // (undocumented)
     get<T = unknown>(key: string, def?: T): T | undefined;
-    // (undocumented)
     has(key: string): boolean;
-    // (undocumented)
     keys(): string[];
     ready: Promise<void>;
-    // (undocumented)
     remove(key: string): boolean;
-    // (undocumented)
     set<T = unknown>(key: string, options: {
         value: T;
         opts?: SetOptions;
     }): void;
-    // @deprecated (undocumented)
+    // @deprecated
     set<T = unknown>(key: string, value: T, opts?: SetOptions): void;
     signal<T = unknown>(key: string, initial: T): StorageSignal<T>;
-    // (undocumented)
     subscribe<T = unknown>(key: string, cb: (payload: StorageEventPayload<T>) => void): Cleanup;
 }
 

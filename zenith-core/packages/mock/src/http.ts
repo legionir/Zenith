@@ -1,7 +1,13 @@
 import { createReservedError } from '@zenith/errors';
-/** @public */
+/**
+ * Represents the `MockClock` API type.
+ *
+ * @public
+ */
 export interface MockClock {
+  /** Handles the `setTimeout` operation. */
   setTimeout(callback: () => void, ms: number): ReturnType<typeof setTimeout>;
+  /** Handles the `clearTimeout` operation. */
   clearTimeout(id: ReturnType<typeof setTimeout>): void;
 }
 /** Abortable delay, without a module-level timer or random source. @public */
@@ -30,14 +36,26 @@ export function delay(
     if (options.signal?.aborted) abort();
   });
 }
-/** @public */
+/**
+ * Represents the `MockResponseOptions` API type.
+ *
+ * @public
+ */
 export interface MockResponseOptions {
+  /** The `status` property. */
   status?: number;
+  /** The `headers` property. */
   headers?: HeadersInit;
+  /** The `json` property. */
   json?: unknown;
+  /** The `text` property. */
   text?: string;
 }
-/** @public */
+/**
+ * Handles the `respond` operation.
+ *
+ * @public
+ */
 export function respond(options: MockResponseOptions = {}): Response {
   if (options.json !== undefined && options.text !== undefined)
     throw new TypeError('Choose json or text, not both.');
@@ -50,29 +68,58 @@ export function respond(options: MockResponseOptions = {}): Response {
   }
   return new Response(body, { status: options.status ?? 200, headers });
 }
-/** @public */
+/**
+ * The `PASSTHROUGH` constant.
+ *
+ * @public
+ */
 export const PASSTHROUGH = Symbol.for('zenith.mock.passthrough');
-/** @public */
+/**
+ * Handles the `passthrough` operation.
+ *
+ * @public
+ */
 export function passthrough(): typeof PASSTHROUGH {
   return PASSTHROUGH;
 }
-/** @public */
+/**
+ * Represents the `MockRequestContext` API type.
+ *
+ * @public
+ */
 export interface MockRequestContext {
+  /** The `request` property. */
   request: Request;
+  /** The `params` property. */
   params: Readonly<Record<string, string>>;
+  /** The `url` property. */
   url: URL;
+  /** The `signal` property. */
   signal: AbortSignal;
+  /** Handles the `respond` operation. */
   respond(options?: MockResponseOptions): Response;
 }
-/** @public */
+/**
+ * Represents the `MockResolver` API type.
+ *
+ * @public
+ */
 export type MockResolver = (
   context: MockRequestContext,
 ) => Response | typeof PASSTHROUGH | void | Promise<Response | typeof PASSTHROUGH | void>;
-/** @public */
+/**
+ * Represents the `RestHandler` API type.
+ *
+ * @public
+ */
 export interface RestHandler {
+  /** The `kind` property. */
   readonly kind: 'rest';
+  /** The `method` property. */
   readonly method: string;
+  /** The `url` property. */
   readonly url: string | RegExp;
+  /** The `resolver` property. */
   readonly resolver: MockResolver;
 }
 const method =
@@ -83,7 +130,11 @@ const method =
     url,
     resolver,
   });
-/** @public */
+/**
+ * The `rest` constant.
+ *
+ * @public
+ */
 export const rest = {
   get: method('GET'),
   post: method('POST'),
@@ -94,7 +145,11 @@ export const rest = {
   options: method('OPTIONS'),
   all: method('*'),
 };
-/** @internal */
+/**
+ * Handles the `matchURL` operation.
+ *
+ * @internal
+ */
 export function matchURL(pattern: string | RegExp, url: URL): Record<string, string> | undefined {
   if (pattern instanceof RegExp) {
     const previous = pattern.lastIndex;
@@ -166,13 +221,18 @@ export async function resolveRequest(
   handler: RestHandler,
   options: { request: Request; params: Record<string, string>; signal?: AbortSignal },
 ): Promise<Response | typeof PASSTHROUGH>;
-/** @deprecated #55 — positional form; use `resolveRequest(handler, { request, params, signal })`. @internal */
+/**
+ * Handles the `resolveRequest` operation.
+ *
+ * @deprecated #55 — positional form; use `resolveRequest(handler, { request, params, signal })`. @internal
+ */
 export async function resolveRequest(
   handler: RestHandler,
   request: Request,
   params: Record<string, string>,
   signal?: AbortSignal,
 ): Promise<Response | typeof PASSTHROUGH>;
+/** Handles the `resolveRequest` operation. */
 export async function resolveRequest(
   handler: RestHandler,
   requestOrOptions:

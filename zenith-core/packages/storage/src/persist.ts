@@ -9,7 +9,11 @@ import type { Cleanup } from '@zenith/shared';
 import { getDefaultStorage } from './singleton';
 import type { PersistOptions, PersistTarget, ZenithStorage } from './types';
 
-/** @public */
+/**
+ * Handles the `persistStore` operation.
+ *
+ * @public
+ */
 export function persistStore<S extends object>(
   store: PersistTarget<S>,
   options: PersistOptions<S>,

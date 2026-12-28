@@ -23,12 +23,17 @@ export function patch(
   target: object,
   options: { key: PropertyKey; create: (original: unknown) => unknown },
 ): Cleanup;
-/** @deprecated Use patch(target, { key, create }) (removal in 2.0). @internal */
+/**
+ * Handles the `patch` operation.
+ *
+ * @deprecated Use patch(target, \{ key, create \}) (removal in 2.0). @internal
+ */
 export function patch(
   target: object,
   key: PropertyKey,
   create: (original: unknown) => unknown,
 ): Cleanup;
+/** Handles the `patch` operation. */
 export function patch(
   target: object,
   keyOrOptions: PropertyKey | { key: PropertyKey; create: (original: unknown) => unknown },

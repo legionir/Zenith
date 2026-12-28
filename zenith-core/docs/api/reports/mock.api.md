@@ -8,7 +8,7 @@ import { Cleanup } from '@zenith/shared';
 import { Disposable as Disposable_2 } from '@zenith/shared';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export function createMockServer(initial?: readonly MockHandler[], rawOptions?: MockOptions): MockServer;
 
 // @public
@@ -26,61 +26,46 @@ export function delay(ms: number, options?: {
     clock?: MockClock;
 }): Promise<void>;
 
-// @public (undocumented)
+// @public
 export type FetchMockOnRequest = (request: Request, options: {
-    input: RequestInfo | URL;
+    input: RequestInfo | URL; /** The `init` property. */
     init?: RequestInit;
 }) => void;
 
-// @public (undocumented)
+// @public
 export interface FetchMockOptions {
-    // (undocumented)
     onRequest?: FetchMockOnRequest;
-    // (undocumented)
     target?: typeof globalThis;
 }
 
-// @public (undocumented)
+// @public
 export function installFetchMock(server: MockServer, options?: FetchMockOptions): Cleanup;
 
 // @public
 export interface MockCall {
-    // (undocumented)
     readonly method: string;
-    // (undocumented)
     readonly route: string;
-    // (undocumented)
     readonly status?: number;
 }
 
-// @public (undocumented)
+// @public
 export interface MockClock {
-    // (undocumented)
     clearTimeout(id: ReturnType<typeof setTimeout>): void;
-    // (undocumented)
     setTimeout(callback: () => void, ms: number): ReturnType<typeof setTimeout>;
 }
 
-// @public (undocumented)
+// @public
 export type MockHandler = RestHandler | SocketHandler;
 
-// @public (undocumented)
+// @public
 export interface MockOptions {
-    // (undocumented)
     baseURL?: string;
-    // (undocumented)
     clock?: MockClock;
-    // (undocumented)
     latency?: number | readonly [number, number];
-    // (undocumented)
     maxCalls?: number;
-    // (undocumented)
     onUnhandledRequest?: 'error' | 'warn' | 'bypass';
-    // (undocumented)
     onWarning?: (message: string) => void;
-    // (undocumented)
     random?: () => number;
-    // (undocumented)
     record?: boolean;
 }
 
@@ -103,92 +88,66 @@ export const mockOptionsSchema: _zenith_schema.Schema<_zenith_schema.ShapeOf<{
     clock: _zenith_schema.Schema<MockClock | undefined>;
 }>>;
 
-// @public (undocumented)
+// @public
 export interface MockRequestContext {
-    // (undocumented)
     params: Readonly<Record<string, string>>;
-    // (undocumented)
     request: Request;
-    // (undocumented)
     respond(options?: MockResponseOptions): Response;
-    // (undocumented)
     signal: AbortSignal;
-    // (undocumented)
     url: URL;
 }
 
-// @public (undocumented)
+// @public
 export type MockResolver = (context: MockRequestContext) => Response | typeof PASSTHROUGH | void | Promise<Response | typeof PASSTHROUGH | void>;
 
-// @public (undocumented)
+// @public
 export interface MockResponseOptions {
-    // (undocumented)
     headers?: HeadersInit;
-    // (undocumented)
     json?: unknown;
-    // (undocumented)
     status?: number;
-    // (undocumented)
     text?: string;
 }
 
-// @public (undocumented)
+// @public
 export interface MockServer extends Disposable_2 {
-    // (undocumented)
     readonly baseURL: string;
-    // (undocumented)
     readonly calls: readonly MockCall[];
-    // (undocumented)
     close(): void;
-    // (undocumented)
     dispatch(request: Request): Promise<Response | typeof PASSTHROUGH>;
-    // (undocumented)
     handle(request: Request, fallback?: typeof fetch): Promise<Response>;
-    // (undocumented)
     installSockets(target?: typeof globalThis): Cleanup;
-    // (undocumented)
     listen(): Cleanup;
-    // (undocumented)
     reset(): void;
-    // (undocumented)
     use(...handlers: MockHandler[]): void;
 }
 
-// @public (undocumented)
+// @public
 export interface MockSocketClient {
-    // (undocumented)
     addEventListener(type: 'message', listener: (event: MessageEvent) => void): void;
-    // (undocumented)
     close(code?: number, reason?: string): void;
-    // (undocumented)
     removeEventListener(type: 'message', listener: (event: MessageEvent) => void): void;
-    // (undocumented)
     send(data: string): void;
 }
 
-// @public (undocumented)
+// @public
 export interface MockWorkerOptions {
     activationTimeout?: number;
-    // (undocumented)
     scope?: string;
-    // (undocumented)
     serviceWorker?: ServiceWorkerContainer;
-    // (undocumented)
     signal?: AbortSignal;
-    // (undocumented)
     url?: string;
 }
 
-// @public (undocumented)
+// @public
 export const PASSTHROUGH: unique symbol;
 
-// @public (undocumented)
+// @public
 export function passthrough(): typeof PASSTHROUGH;
 
-// @public (undocumented)
+// @public
 export function respond(options?: MockResponseOptions): Response;
 
-// @public (undocumented)
+// @public
 export const rest: {
     get: (url: string | RegExp, resolver: MockResolver) => RestHandler;
     post: (url: string | RegExp, resolver: MockResolver) => RestHandler;
@@ -200,40 +159,32 @@ export const rest: {
     all: (url: string | RegExp, resolver: MockResolver) => RestHandler;
 };
 
-// @public (undocumented)
+// @public
 export interface RestHandler {
-    // (undocumented)
     readonly kind: 'rest';
-    // (undocumented)
     readonly method: string;
-    // (undocumented)
     readonly resolver: MockResolver;
-    // (undocumented)
     readonly url: string | RegExp;
 }
 
 // @public
 export function setupWorker(server: MockServer, options?: MockWorkerOptions): Promise<Cleanup>;
 
-// @public (undocumented)
+// @public
 export interface SocketHandler {
-    // (undocumented)
     readonly kind: 'ws';
-    // (undocumented)
     readonly listeners: ReadonlySet<(context: {
         client: MockSocketClient;
         url: URL;
     }) => void>;
-    // (undocumented)
     on(type: 'connection', listener: (context: {
         client: MockSocketClient;
         url: URL;
     }) => void): Cleanup;
-    // (undocumented)
     readonly url: string | RegExp;
 }
 
-// @public (undocumented)
+// @public
 export const ws: {
     link(url: string | RegExp): SocketHandler;
 };

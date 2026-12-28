@@ -1,10 +1,10 @@
 /**
- * @zenith/http - Advanced HTTP integration for Zenith
+ * \@zenith/http - Advanced HTTP integration for Zenith
  *
  * Features:
  *   - Request/response interceptors
  *   - Smart retry with exponential backoff
- *   - Response caching (memory + TTL) — از #144 روی @zenith/cache
+ *   - Response caching (memory + TTL) — از #144 روی \@zenith/cache
  *   - Request timeout & cancellation
  *   - Centralized error handling
  */
@@ -22,6 +22,6 @@ export * from './http-request';
 // #154 — Realtime Transport (createRealtime, createWebSocket, createSSE)
 // ============================================================
 
-/** @deprecated Use @zenith/realtime; compatibility strings/testing bridge preserved. */
+/** @deprecated Use \@zenith/realtime; compatibility strings/testing bridge preserved. */
 export { createRealtime, createWebSocket, createSSE } from '@zenith/realtime/legacy';
 export type { RealtimeStatus, RealtimeOptions, RealtimeClient } from '@zenith/realtime/legacy';

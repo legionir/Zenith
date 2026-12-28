@@ -5,7 +5,11 @@
 
 import { logger } from '@zenith/logger';
 
-/** @public */
+/**
+ * Represents the `UnregisterSWOptions` API type.
+ *
+ * @public
+ */
 export interface UnregisterSWOptions {
   /** #96: آیا تمام کش‌های CacheStorage همزمان با لغو ثبت پاک شوند؟ (پیش‌فرض: true) */
   clearCaches?: boolean;

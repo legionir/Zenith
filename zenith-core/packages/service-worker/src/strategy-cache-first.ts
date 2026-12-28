@@ -21,14 +21,20 @@ import { getCaches, offlineResponse } from './strategy-types';
  *
  * بهترین برای: assets استاتیک با hash (JS/CSS/Images/Fonts).
  *
- * @param request   درخواست.
- * @param cacheName نام cache.
- * @returns Promise<Response>.
+ * @param request - درخواست.
+ * @param cacheName - نام cache.
+ * @returns Promise\<Response\>.
+ *
+ * @public
  */
-/** @public */
 export function cacheFirst(request: Request, options: CacheStrategyOptions): Promise<Response>;
-/** @public @deprecated Use cacheFirst(request, { cacheName }). */
+/**
+ * Handles the `cacheFirst` operation.
+ *
+ * @public @deprecated Use cacheFirst(request, \{ cacheName \}).
+ */
 export function cacheFirst(request: Request, cacheName: string): Promise<Response>;
+/** Handles the `cacheFirst` operation. */
 export async function cacheFirst(
   request: Request,
   options: CacheStrategyOptions | string,

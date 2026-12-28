@@ -7,15 +7,25 @@
 // Types & Interfaces
 // ============================================================
 
-/** #129: رویداد پیشرفت آپلود یا دانلود HTTP. */
-/** @public */
+/**
+ * #129: رویداد پیشرفت آپلود یا دانلود HTTP.
+ *
+ * @public
+ */
 export interface HttpProgressEvent {
+  /** The `loaded` property. */
   loaded: number;
+  /** The `total` property. */
   total: number;
+  /** The `percent` property. */
   percent: number;
 }
 
-/** @public */
+/**
+ * Represents the `ZenithHttpOptions` API type.
+ *
+ * @public
+ */
 export interface ZenithHttpOptions {
   /** Base URL prepended to relative paths */
   baseURL?: string;
@@ -37,6 +47,7 @@ export interface ZenithHttpOptions {
   fetchImpl?: typeof fetch;
 }
 
+/** The `REQUEST_CACHE_VALUES` constant. */
 export const REQUEST_CACHE_VALUES = [
   'default',
   'no-store',
@@ -46,6 +57,7 @@ export const REQUEST_CACHE_VALUES = [
   'only-if-cached',
 ] as const;
 
+/** The `REQUEST_INIT_ALLOWLIST` constant. */
 export const REQUEST_INIT_ALLOWLIST: ReadonlyArray<keyof RequestInit> = Object.freeze([
   'method',
   'headers',
@@ -66,7 +78,11 @@ export const REQUEST_INIT_ALLOWLIST: ReadonlyArray<keyof RequestInit> = Object.f
 // #54: Zenith-specific options live under `zenith?: ZenithHttpOptions` so standard
 // `RequestInit['cache']` (`RequestCache`) and `zenith.cache` (`CacheConfig`) do not collide.
 // Top-level Zenith fields remain supported as deprecated aliases for backward compatibility.
-/** @public */
+/**
+ * Represents the `HttpRequestOptions` API type.
+ *
+ * @public
+ */
 export interface HttpRequestOptions extends Omit<RequestInit, 'cache'> {
   /** #54: Namespace for Zenith-specific HTTP options */
   zenith?: ZenithHttpOptions;
@@ -75,15 +91,35 @@ export interface HttpRequestOptions extends Omit<RequestInit, 'cache'> {
    * legacy Zenith `CacheConfig` object (prefer `zenith: { cache: ... }`).
    */
   cache?: CacheConfig | RequestCache;
-  /** @deprecated Prefer `zenith.baseURL` (#54) */
+  /**
+   * The `baseURL` property.
+   *
+   * @deprecated Prefer `zenith.baseURL` (#54)
+   */
   baseURL?: string;
-  /** @deprecated Prefer `zenith.timeout` (#54) */
+  /**
+   * The `timeout` property.
+   *
+   * @deprecated Prefer `zenith.timeout` (#54)
+   */
   timeout?: number;
-  /** @deprecated Prefer `zenith.retry` (#54) */
+  /**
+   * The `retry` property.
+   *
+   * @deprecated Prefer `zenith.retry` (#54)
+   */
   retry?: RetryConfig;
-  /** @deprecated Prefer `zenith.tags` (#54) */
+  /**
+   * The `tags` property.
+   *
+   * @deprecated Prefer `zenith.tags` (#54)
+   */
   tags?: string[];
-  /** @deprecated Prefer `zenith.skipInterceptors` (#54) */
+  /**
+   * The `skipInterceptors` property.
+   *
+   * @deprecated Prefer `zenith.skipInterceptors` (#54)
+   */
   skipInterceptors?: boolean;
   /** #129: قلاب گزارش پیشرفت آپلود */
   onUploadProgress?: (event: HttpProgressEvent) => void;
@@ -93,7 +129,11 @@ export interface HttpRequestOptions extends Omit<RequestInit, 'cache'> {
   fetchImpl?: typeof fetch;
 }
 
-/** @public */
+/**
+ * Represents the `RetryConfig` API type.
+ *
+ * @public
+ */
 export interface RetryConfig {
   /** Maximum number of retry attempts */
   maxAttempts?: number;
@@ -105,7 +145,11 @@ export interface RetryConfig {
   retryOn?: number[];
 }
 
-/** @public */
+/**
+ * Represents the `CacheConfig` API type.
+ *
+ * @public
+ */
 export interface CacheConfig {
   /** Enable caching for this request */
   enabled?: boolean;
@@ -115,20 +159,37 @@ export interface CacheConfig {
   key?: string;
 }
 
-/** @public */
+/**
+ * Represents the `HttpResponse` API type.
+ *
+ * @public
+ */
 export interface HttpResponse<T = unknown> {
+  /** The `data` property. */
   data: T;
+  /** The `status` property. */
   status: number;
+  /** The `statusText` property. */
   statusText: string;
+  /** The `headers` property. */
   headers: Headers;
+  /** The `config` property. */
   config: HttpRequestOptions;
 }
 
-/** @public */
+/**
+ * Represents the `HttpError` API type.
+ *
+ * @public
+ */
 export interface HttpError extends Error {
+  /** The `status` property. */
   status?: number;
+  /** The `statusText` property. */
   statusText?: string;
+  /** The `data` property. */
   data?: unknown;
+  /** The `config` property. */
   config?: HttpRequestOptions;
 }
 
@@ -142,37 +203,54 @@ import type { Signal } from '@zenith/state';
  * @public
  */
 export interface HttpClient {
+  /** Handles the `get` operation. */
   get<T = unknown>(url: string, options?: HttpRequestOptions): Promise<HttpResponse<T>>;
+  /** Handles the `post` operation. */
   post<T = unknown>(
     url: string,
     options?: HttpRequestOptions & { data?: unknown },
   ): Promise<HttpResponse<T>>;
-  /** @deprecated #55 — positional form; use `http.post(url, { data, ...options })`. */
+  /**
+   * Handles the `post` operation.
+   *
+   * @deprecated #55 — positional form; use `http.post(url, { data, ...options })`.
+   */
   post<T = unknown>(
     url: string,
     data?: unknown,
     options?: HttpRequestOptions,
   ): Promise<HttpResponse<T>>;
+  /** Handles the `put` operation. */
   put<T = unknown>(
     url: string,
     options?: HttpRequestOptions & { data?: unknown },
   ): Promise<HttpResponse<T>>;
-  /** @deprecated #55 — positional form; use `http.put(url, { data, ...options })`. */
+  /**
+   * Handles the `put` operation.
+   *
+   * @deprecated #55 — positional form; use `http.put(url, { data, ...options })`.
+   */
   put<T = unknown>(
     url: string,
     data?: unknown,
     options?: HttpRequestOptions,
   ): Promise<HttpResponse<T>>;
+  /** Handles the `patch` operation. */
   patch<T = unknown>(
     url: string,
     options?: HttpRequestOptions & { data?: unknown },
   ): Promise<HttpResponse<T>>;
-  /** @deprecated #55 — positional form; use `http.patch(url, { data, ...options })`. */
+  /**
+   * Handles the `patch` operation.
+   *
+   * @deprecated #55 — positional form; use `http.patch(url, { data, ...options })`.
+   */
   patch<T = unknown>(
     url: string,
     data?: unknown,
     options?: HttpRequestOptions,
   ): Promise<HttpResponse<T>>;
+  /** Handles the `delete` operation. */
   delete<T = unknown>(url: string, options?: HttpRequestOptions): Promise<HttpResponse<T>>;
   /** Create a reactive resource that auto-updates on refetch. */
   resource<T = unknown>(
@@ -186,13 +264,25 @@ export interface HttpClient {
   };
 }
 
-/** @public */
+/**
+ * Represents the `RequestInterceptor` API type.
+ *
+ * @public
+ */
 export type RequestInterceptor = (
   config: HttpRequestOptions,
 ) => HttpRequestOptions | Promise<HttpRequestOptions>;
 
-/** @public */
+/**
+ * Represents the `ResponseInterceptor` API type.
+ *
+ * @public
+ */
 export type ResponseInterceptor = (response: HttpResponse) => HttpResponse | Promise<HttpResponse>;
 
-/** @public */
+/**
+ * Represents the `ErrorInterceptor` API type.
+ *
+ * @public
+ */
 export type ErrorInterceptor = (error: HttpError) => void | Promise<void>;

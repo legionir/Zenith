@@ -1,8 +1,8 @@
 /**
- * @zenith/http - Advanced HTTP integration
+ * \@zenith/http - Advanced HTTP integration
+ *
+ * @public
  */
-
-/** @public */
 export {
   http,
   request,

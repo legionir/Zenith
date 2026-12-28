@@ -21,18 +21,24 @@ import { getCaches, offlineResponse } from './strategy-types';
  *
  * بهترین برای: APIهای دیتا که داده‌ی تازه مهم است (مثل /api/users).
  *
- * @param request   درخواست.
- * @param cacheName نام cache.
- * @param timeout   مدت timeout به میلی‌ثانیه (پیش‌فرض: 3000).
+ * @param request - درخواست.
+ * @param cacheName - نام cache.
+ * @param timeout - مدت timeout به میلی‌ثانیه (پیش‌فرض: 3000).
+ *
+ * @public
  */
-/** @public */
 export function networkFirst(request: Request, options: CacheStrategyOptions): Promise<Response>;
-/** @public @deprecated Use networkFirst(request, { cacheName, timeout }). */
+/**
+ * Handles the `networkFirst` operation.
+ *
+ * @public @deprecated Use networkFirst(request, \{ cacheName, timeout \}).
+ */
 export function networkFirst(
   request: Request,
   cacheName: string,
   timeout?: number,
 ): Promise<Response>;
+/** Handles the `networkFirst` operation. */
 export async function networkFirst(
   request: Request,
   options: CacheStrategyOptions | string,

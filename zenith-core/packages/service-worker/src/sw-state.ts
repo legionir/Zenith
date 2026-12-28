@@ -9,7 +9,9 @@ import type { SWRuntimeConfig, QueuedMutation } from './sw-types';
  * FEATURE (v0.5.0): نام‌گذاریِ ثابت برای IndexedDB.
  */
 export const SYNC_DB_NAME = 'zenith-sw-sync';
+/** The `SYNC_DB_VERSION` constant. */
 export const SYNC_DB_VERSION = 1;
+/** The `SYNC_STORE` constant. */
 export const SYNC_STORE = 'mutations';
 
 /**
@@ -27,14 +29,17 @@ export const CACHE_VERSION = 1;
 /**
  * BUG-SW-04 FIX: تولید نام cache با version prefix.
  *
- * نام نهایی: {cachePrefix}v{CACHE_VERSION}-{baseName}
+ * نام نهایی: \{cachePrefix\}v\{CACHE_VERSION\}-\{baseName\}
  * مثال: 'zenith-v1-precache', 'zenith-v1-api-cache'
+ * Options for `versionedCacheName(cachePrefix, options)`.
  */
-/** Options for `versionedCacheName(cachePrefix, options)`. */
 export interface VersionedCacheNameOptions {
+  /** The `baseName` property. */
   baseName: string;
+  /** The `version` property. */
   version?: number;
 }
+/** Handles the `versionedCacheName` operation. */
 export function versionedCacheName(
   cachePrefix: string,
   options: VersionedCacheNameOptions,
@@ -50,6 +55,7 @@ export function versionedCacheName(
  * lazy لود می‌شود. منبعِ حقیقت IndexedDB است.
  */
 export let _config: SWRuntimeConfig | null = null;
+/** The `_queue` constant. */
 export let _queue: QueuedMutation[] = [];
 
 /**
@@ -58,16 +64,18 @@ export let _queue: QueuedMutation[] = [];
  * FEATURE (v0.5.0): این تابع synchronous است و مقدار cache حافظه‌ای را برمی‌گرداند.
  * مقدار دقیق در IndexedDB است و ممکن است در لحظه کمی متفاوت باشد. برای مقدار دقیق
  * از `loadQueue()` استفاده کنید.
+ *
+ * @public
  */
-/** @public */
 export function getQueueSize(): number {
   return _queue.length;
 }
 
 /**
  * FEATURE (v0.4.0): دریافت پیکربندی فعلی (برای تست و DevTools).
+ *
+ * @public
  */
-/** @public */
 export function getConfig(): SWRuntimeConfig | null {
   return _config;
 }

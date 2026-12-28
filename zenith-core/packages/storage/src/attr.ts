@@ -16,7 +16,11 @@ const DRIVERS = ['local', 'session', 'indexeddb'];
 const given = (s: string | null | undefined): s is string =>
   s !== undefined && s !== null && s !== '';
 
-/** @public */
+/**
+ * Handles the `parsePersistAttr` operation.
+ *
+ * @public
+ */
 export function parsePersistAttr(
   key: string,
   attrs: {

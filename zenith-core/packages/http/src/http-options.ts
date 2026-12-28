@@ -10,7 +10,11 @@ import type { CacheConfig, HttpProgressEvent, HttpRequestOptions, RetryConfig } 
 // Options Schemas & Defaults (#52)
 // ============================================================
 
-/** @public */
+/**
+ * The `retryConfigOptions` constant.
+ *
+ * @public
+ */
 export const retryConfigOptions = defineOptions<Required<RetryConfig>>(
   'RetryConfig',
   s.object({
@@ -24,15 +28,31 @@ export const retryConfigOptions = defineOptions<Required<RetryConfig>>(
   }),
 );
 
-/** @public */
+/**
+ * The `RETRY_CONFIG_DEFAULTS` constant.
+ *
+ * @public
+ */
 export const RETRY_CONFIG_DEFAULTS = retryConfigOptions.DEFAULTS;
-/** @public */
+/**
+ * The `retryConfigSchema` constant.
+ *
+ * @public
+ */
 export const retryConfigSchema = retryConfigOptions.schema;
-/** @public */
+/**
+ * The `resolveRetryConfig` constant.
+ *
+ * @public
+ */
 export const resolveRetryConfig = (cfg?: unknown): Required<RetryConfig> =>
   retryConfigOptions.resolve(cfg);
 
-/** @public */
+/**
+ * The `cacheConfigOptions` constant.
+ *
+ * @public
+ */
 export const cacheConfigOptions = defineOptions<CacheConfig>(
   'CacheConfig',
   s.object({
@@ -42,14 +62,30 @@ export const cacheConfigOptions = defineOptions<CacheConfig>(
   }),
 );
 
-/** @public */
+/**
+ * The `CACHE_CONFIG_DEFAULTS` constant.
+ *
+ * @public
+ */
 export const CACHE_CONFIG_DEFAULTS = cacheConfigOptions.DEFAULTS;
-/** @public */
+/**
+ * The `cacheConfigSchema` constant.
+ *
+ * @public
+ */
 export const cacheConfigSchema = cacheConfigOptions.schema;
-/** @public */
+/**
+ * The `resolveCacheConfig` constant.
+ *
+ * @public
+ */
 export const resolveCacheConfig = (cfg?: unknown): CacheConfig => cacheConfigOptions.resolve(cfg);
 
-/** @public */
+/**
+ * The `zenithHttpOptionsSchema` constant.
+ *
+ * @public
+ */
 export const zenithHttpOptionsSchema = s.object({
   baseURL: s.optional(s.string()),
   timeout: s.optional(s.duration({ min: 0 })),
@@ -62,7 +98,11 @@ export const zenithHttpOptionsSchema = s.object({
   fetchImpl: s.optional(s.fn() as unknown as Schema<typeof fetch>),
 });
 
-/** @public */
+/**
+ * The `httpRequestOptions` constant.
+ *
+ * @public
+ */
 export const httpRequestOptions = defineOptions<HttpRequestOptions>(
   'HttpRequestOptions',
   s.object({
@@ -108,10 +148,22 @@ export const httpRequestOptions = defineOptions<HttpRequestOptions>(
   }),
 );
 
-/** @public */
+/**
+ * The `HTTP_REQUEST_OPTIONS_DEFAULTS` constant.
+ *
+ * @public
+ */
 export const HTTP_REQUEST_OPTIONS_DEFAULTS = httpRequestOptions.DEFAULTS;
-/** @public */
+/**
+ * The `httpRequestOptionsSchema` constant.
+ *
+ * @public
+ */
 export const httpRequestOptionsSchema = httpRequestOptions.schema;
-/** @public */
+/**
+ * The `resolveHttpRequestOptions` constant.
+ *
+ * @public
+ */
 export const resolveHttpRequestOptions = (opts?: unknown): HttpRequestOptions =>
   httpRequestOptions.resolve(opts);

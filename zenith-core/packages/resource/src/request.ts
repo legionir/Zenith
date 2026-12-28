@@ -4,16 +4,20 @@ import type { CrudResult } from './types';
 import type { ResourceScope } from './scope';
 /** Private request identity and cancellation inputs. @internal */
 export interface RequestOptions {
+  /** The `method` property. */
   method: string;
+  /** The `id` property. */
   id: string | number | null;
+  /** The `body` property. */
   body?: unknown;
+  /** The `force` property. */
   force?: boolean;
 }
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/resource` (`RequestOptions`).
  * `method`/`id` اجباری‌اند و پیش‌فرض ندارند.
- * @default { force: false }
+ * @default \{ force: false \}
  * @since 1.5.0
  * @internal
  */

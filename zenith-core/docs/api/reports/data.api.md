@@ -6,13 +6,13 @@
 
 import { Signal } from '@zenith/state';
 
-// @public (undocumented)
+// @public
 export function clearFetchCache(): void;
 
-// @public (undocumented)
+// @public
 export function createInfiniteQuery<TPage = unknown, TPageParam = number>(resolved: InfiniteQueryOptions<TPage, TPageParam>): InfiniteQueryController<TPage>;
 
-// @public (undocumented)
+// @public
 export function createMutation<TData = unknown, TVariables = void, TError = Error>(resolved: MutationOptions<TData, TVariables, TError>): MutationController<TData, TVariables, TError>;
 
 // @public
@@ -25,99 +25,75 @@ export const DEFAULTS: Readonly<{
 
 // @public
 export interface FetchCacheReadOptions {
-    // (undocumented)
     ttl: number;
 }
 
 // @public
 export interface FetchCacheWriteOptions {
-    // (undocumented)
     tags?: string[];
 }
 
 // @public
 export interface FetchState<T = unknown> {
-    // (undocumented)
     data: T | null;
-    // (undocumented)
     error: string | null;
-    // (undocumented)
     loading: boolean;
 }
 
 // @public
 export function getCachedData(url: string, options: FetchCacheReadOptions): unknown | null;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function getCachedData(url: string, ttl: number): unknown | null;
 
-// @public (undocumented)
+// @public
 export interface InfiniteQueryController<TPage = unknown> {
-    // (undocumented)
     error: Signal<Error | null>;
-    // (undocumented)
     fetchNextPage: () => Promise<TPage | undefined>;
-    // (undocumented)
     hasNextPage: Signal<boolean>;
-    // (undocumented)
     loading: Signal<boolean>;
-    // (undocumented)
     pages: Signal<TPage[]>;
-    // (undocumented)
     reset: () => void;
 }
 
-// @public (undocumented)
+// @public
 export interface InfiniteQueryOptions<TPage = unknown, TPageParam = number> {
-    // (undocumented)
     fn: (pageParam: TPageParam) => Promise<TPage>;
-    // (undocumented)
     getNextPageParam: (lastPage: TPage, allPages: TPage[]) => TPageParam | undefined | null;
-    // (undocumented)
     initialPageParam?: TPageParam;
-    // (undocumented)
     key: string;
 }
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function invalidate(tags?: string | string[]): void;
 
-// @public (undocumented)
+// @public
 export function invalidateFetchCache(tags?: string | string[]): void;
 
-// @public (undocumented)
+// @public
 export interface MutationController<TData = unknown, TVariables = void, TError = Error> {
-    // (undocumented)
     data: Signal<TData | undefined>;
-    // (undocumented)
     error: Signal<TError | null>;
-    // (undocumented)
     loading: Signal<boolean>;
-    // (undocumented)
     mutate: (variables: TVariables) => Promise<TData>;
-    // (undocumented)
     reset: () => void;
 }
 
-// @public (undocumented)
+// @public
 export interface MutationOptions<TData = unknown, TVariables = void, TError = Error> {
-    // (undocumented)
     fn: (variables: TVariables) => Promise<TData>;
-    // (undocumented)
     onError?: (error: TError, variables: TVariables) => void | Promise<void>;
-    // (undocumented)
     onSettled?: (data: TData | undefined, error: TError | null, variables: TVariables) => void | Promise<void>;
-    // (undocumented)
     onSuccess?: (data: TData, variables: TVariables) => void | Promise<void>;
 }
 
 // @public
 export function processFetch(el: HTMLElement, expr: string, context: Record<string, unknown>, processChildren: (node: HTMLElement, context: Record<string, unknown>, disposes: (() => void)[]) => void, disposes: (() => void)[]): () => void;
 
-// @public (undocumented)
+// @public
 export function processFetchWithCache(url: string, options?: ProcessFetchWithCacheOptions): Promise<unknown>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function processFetchWithCache(url: string, ttl?: number): Promise<unknown>;
 
 // @public
@@ -125,13 +101,13 @@ export interface ProcessFetchWithCacheOptions {
     ttl?: number;
 }
 
-// @public (undocumented)
+// @public
 export function registerInvalidateHook(fn: (tags: string[]) => void): () => void;
 
-// @public (undocumented)
+// @public
 export function setCachedData(url: string, data: unknown, options?: FetchCacheWriteOptions): void;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function setCachedData(url: string, data: unknown, tags?: string[]): void;
 
 // (No @packageDocumentation comment for this package)

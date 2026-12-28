@@ -8,48 +8,35 @@ import { Cleanup } from '@zenith/shared';
 import { Disposable as Disposable_2 } from '@zenith/shared';
 import { Readable } from '@zenith/shared';
 
-// @public (undocumented)
+// @public
 interface Cache_2<V = unknown, K = string> extends Disposable_2 {
-    // (undocumented)
     clear(): void;
-    // (undocumented)
     delete(key: K): boolean;
     get(key: K): V | undefined;
-    // (undocumented)
     getOrLoad(key: K, options: CacheLoadOptions<V>): Promise<V>;
-    // @deprecated (undocumented)
+    // @deprecated
     getOrLoad(key: K, loader: () => V | Promise<V>, opts?: EntryOptions): Promise<V>;
-    // (undocumented)
     has(key: K): boolean;
-    // (undocumented)
     invalidate(tagsOrPredicate: string | string[] | CachePredicate<V, K>): K[];
     isStale(key: K): boolean;
-    // (undocumented)
     keys(): K[];
-    // (undocumented)
     readonly name?: string;
-    // (undocumented)
     onEvict(cb: (key: K, value: V | undefined, reason: EvictReason) => void): Cleanup;
     peek(key: K): V | undefined;
     revalidate(key: K, value: V): boolean;
-    // (undocumented)
     set(key: K, value: V, opts?: EntryOptions): V;
-    // (undocumented)
     signal(key: K): Readable<V | undefined>;
-    // (undocumented)
     readonly size: number;
-    // (undocumented)
     stats(): CacheStats;
 }
 export { Cache_2 as Cache }
 
 // @public
 export interface CacheLoadOptions<V = unknown> extends EntryOptions {
-    // (undocumented)
     loader: () => V | Promise<V>;
 }
 
-// @public (undocumented)
+// @public
 export interface CacheOptions<V = unknown, K = string> {
     clock?: () => number;
     maxBytes?: number;
@@ -62,42 +49,32 @@ export interface CacheOptions<V = unknown, K = string> {
     ttl?: number | 'never';
 }
 
-// @public (undocumented)
+// @public
 export interface CachePolicy {
-    // (undocumented)
     disabled?: boolean;
-    // (undocumented)
     staleWhileRevalidate?: number;
-    // (undocumented)
     tags?: string[];
     ttl?: number | 'never';
 }
 
-// @public (undocumented)
+// @public
 export type CachePredicate<V = unknown, K = string> = (key: K, value: V | undefined) => boolean;
 
-// @public (undocumented)
+// @public
 export interface CacheStats {
     bytes?: number;
-    // (undocumented)
     evictions: number;
-    // (undocumented)
     hitRatio: number;
-    // (undocumented)
     hits: number;
-    // (undocumented)
     maxSize: number;
-    // (undocumented)
     misses: number;
     pending: number;
-    // (undocumented)
     size: number;
-    // (undocumented)
     staleHits: number;
     tagKeys: number;
 }
 
-// @public (undocumented)
+// @public
 export function createCache<V = unknown, K = string>(options?: CacheOptions<V, K>): Cache_2<V, K>;
 
 // @public
@@ -108,18 +85,16 @@ export const DEFAULTS: Readonly<{
     staleWhileRevalidate: false;
 }>;
 
-// @public (undocumented)
+// @public
 export interface EntryOptions {
-    // (undocumented)
     tags?: string[];
-    // (undocumented)
     ttl?: number | 'never';
 }
 
-// @public (undocumented)
+// @public
 export type EntryTtl = number | null;
 
-// @public (undocumented)
+// @public
 export type EvictReason = 'ttl' | 'size' | 'manual';
 
 // @public
@@ -128,13 +103,13 @@ export function getCache(name: string): Cache_2<unknown, string> | undefined;
 // @public
 export function hasCache(name: string): boolean;
 
-// @public (undocumented)
+// @public
 export function listCaches(): Array<{
     name: string;
     stats: ReturnType<Cache_2['stats']>;
 }>;
 
-// @public (undocumented)
+// @public
 export function parseCacheAttr(value: string): CachePolicy;
 
 // @public
@@ -143,10 +118,10 @@ export function registerCache(name: string, cache: Cache_2<unknown, string>): Cl
 // @public
 export function setSignalAdapter(adapter: SignalAdapter<unknown, string>): Cleanup;
 
-// @public (undocumented)
+// @public
 export type SignalAdapter<V = unknown, K = string> = (key: K, cache: Cache_2<V, K>) => Readable<V | undefined>;
 
-// @public (undocumented)
+// @public
 export function unregisterCache(name: string): boolean;
 
 // (No @packageDocumentation comment for this package)

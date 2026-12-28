@@ -15,6 +15,7 @@ const fetchRequestCacheOptions = defineOptions<{ cache?: RequestCache }>(
   }),
 );
 
+/** Handles the `mergeAndValidateHttpOptions` operation. */
 export function mergeAndValidateHttpOptions(
   base: HttpRequestOptions,
   override: unknown,
@@ -111,8 +112,9 @@ export function mergeAndValidateHttpOptions(
  * #116 cleanup protocol: تنظیمات «ثبت» محسوب می‌شود؛ خروجی یک `Cleanup`
  * idempotent است که مقدار قبلی defaultConfig را بازمی‌گرداند.
  * #52: اعتبارسنجی در مرز ورودی با `httpRequestOptions`.
+ *
+ * @public
  */
-/** @public */
 export function setHttpConfig(config: Partial<HttpRequestOptions>): () => void {
   const next = mergeAndValidateHttpOptions(defaultConfig, config);
   const previous = defaultConfig;
@@ -127,8 +129,9 @@ export function setHttpConfig(config: Partial<HttpRequestOptions>): () => void {
 
 /**
  * Get current default HTTP configuration
+ *
+ * @public
  */
-/** @public */
 export function getHttpConfig(): HttpRequestOptions {
   return { ...defaultConfig };
 }

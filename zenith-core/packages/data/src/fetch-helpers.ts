@@ -16,8 +16,11 @@ import type { Signal } from '@zenith/state';
  * @public
  */
 export interface FetchState<T = unknown> {
+  /** The `loading` property. */
   loading: boolean;
+  /** The `error` property. */
   error: string | null;
+  /** The `data` property. */
   data: T | null;
 }
 
@@ -37,7 +40,7 @@ export function initialFetchState(): FetchState {
  * از `new URL()` برای اعتبارسنجی استفاده می‌کند و origin پیش‌فرض را
  * به `window.location.origin` تنظیم می‌کند تا URLهای نسبی هم قبول شوند.
  *
- * @param urlStr رشته URL برای اعتبارسنجی.
+ * @param urlStr - رشته URL برای اعتبارسنجی.
  * @returns `true` اگر URL معتبر است.
  */
 export function isValidUrl(urlStr: string): boolean {
@@ -67,12 +70,17 @@ export function buildFetchContext(
   parentContext: Record<string, unknown>,
   options: { stateName: string; fetchStateSignal: Signal<FetchState> },
 ): Record<string, unknown>;
-/** @deprecated Use `buildFetchContext(parentContext, { stateName, fetchStateSignal })`. */
+/**
+ * Handles the `buildFetchContext` operation.
+ *
+ * @deprecated Use `buildFetchContext(parentContext, { stateName, fetchStateSignal })`.
+ */
 export function buildFetchContext(
   parentContext: Record<string, unknown>,
   stateName: string,
   fetchStateSignal: Signal<FetchState>,
 ): Record<string, unknown>;
+/** Handles the `buildFetchContext` operation. */
 export function buildFetchContext(
   parentContext: Record<string, unknown>,
   stateNameOrOptions: string | { stateName: string; fetchStateSignal: Signal<FetchState> },

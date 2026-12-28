@@ -5,8 +5,9 @@
 
 /**
  * نوع استراتژی کش.
+ *
+ * @public
  */
-/** @public */
 export type CacheStrategyName =
   | 'cacheFirst'
   | 'networkFirst'

@@ -40,7 +40,11 @@ import type {
 } from './types';
 
 export { DEFAULTS, isStorageAvailable };
-/** @public */
+/**
+ * Handles the `createStorage` operation.
+ *
+ * @public
+ */
 export function createStorage(options: StorageOptions = {}): ZenithStorage {
   const namespace = options.namespace ?? DEFAULTS.namespace;
   // namespace '' ⇒ بدون پیشوند (کلیدهای دقیق میراث مثل zenith_auth_tokens).
