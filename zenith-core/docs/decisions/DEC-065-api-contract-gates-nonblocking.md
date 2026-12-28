@@ -1,7 +1,8 @@
 # DEC-065: گیت‌های قرارداد API: ثبت بدهی و باقی‌ماندن غیربلوکه تا رفع
 
-- **وضعیت:** غیربلوکه تا رفع
+- **وضعیت:** بسته‌شده
 - **تاریخ:** 2026-12-27
+- **تاریخ بستن:** 2026-12-28
 - **مرتبط:** review:Z-25، Z-21
 
 ## زمینه
@@ -195,3 +196,14 @@
 - رفع `check:positional-config:published`: مهاجرت ۱۱۰ امضای چندآرگومانی به الگوی options-object (DEC-036).
 - پس از سبز شدن هر دو گام، `continue-on-error` و کامنت‌های `TEMP` از `zenith-core.yml` حذف می‌شوند.
 - برای بازتولید شمارش‌ها: `npm run api:strict` و `npm run check:positional-config:published` (یا `-- --json` برای خروجی ساخت‌یافته).
+
+## بستن بدهی (Z-28..Z-47)
+
+در 2026-12-28 بدهی ثبت‌شدهٔ هر دو گیت به‌طور کامل رفع شد (Z-28..Z-45: مستندسازی TSDoc، هم‌راستاسازی برچسب‌های انتشار و `@internal`، حذف `ae-forgotten-export`/`ae-missing-release-tag`/`ae-internal-missing-underscore`، و مهاجرت ۷ اعلان positional باقی‌مانده به options-object با overload `@deprecated` و هشدار runtime `ZEN-DEPR-109..115`). نتیجهٔ اجراهای لوکال روی HEAD پس از Z-45:
+
+- `npm run api:report` → exit 0: `{"failed":0,"entries":161,"publicAny":0,"unclassified":0}`.
+- `npm run api:strict` → exit 0: `{"failed":0,"entries":161,"publicAny":0,"unclassified":0}`.
+- `npm run check:positional-config:published` → exit 0: `9334 published signatures; 0 positional configuration violations.`
+- `npm run check:positional-config` (منبع) → exit 0: `2376` امضا، `115` ردیف allowlist مستند.
+
+در Z-46 گام‌های `api:strict` و `check:positional-config:published` در `.github/workflows/zenith-core.yml` بدون `continue-on-error: true` و بدون کامنت `TEMP` به‌صورت بلوکه‌کننده اجرا می‌شوند. هیچ آستانه، قاعده، تست یا allowlistی تضعیف نشد.

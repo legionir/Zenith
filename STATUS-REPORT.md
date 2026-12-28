@@ -33,13 +33,15 @@ done
 | `zenith-demo.yml` | [52134645800](https://github.com/legionir/Zenith/actions/runs/52134645800) | `defb5a0` | 2026-12-27 16:04:00 | ✅ success |
 | `zenith-demo.yml` | [52127677799](https://github.com/legionir/Zenith/actions/runs/52127677799) | `be6486e` | 2026-12-27 15:07:56 | ✅ success (workflow_dispatch) |
 
-## گیت‌های قرارداد API (Z-25)
+## گیت‌های قرارداد API (Z-25 / DEC-065)
 
-- **وضعیت: غیربلوکه تا رفع** (DEC-065، `zenith-core/docs/decisions/DEC-065-api-contract-gates-nonblocking.md`).
-- `npm run api:strict` → exit 1: `{"failed":153,"entries":161,"publicAny":0,"unclassified":9}`. از ۱۶۱ ورودی، ۱۵۲ ورودی تشخیص API Extractor داشتند (۶٬۵۰۴ warning + ۱۱ error) و یک شکست سطح surface وجود دارد: ۳٬۷۵۳ اعلان (۳٬۶۶۵ public، ۷۹ internal، ۹ unclassified) با ۳۱ مورد `tag != releaseLevel`؛ `publicAny=0`.
-- `npm run check:positional-config:published` → exit 1: `9294 published signatures; 110 positional configuration violations.` (جزئیات گروه‌بندی و فهرست کامل در DEC-065).
-- `npm run api:check` → exit 0: `{"failed":0,"entries":161,"publicAny":0,"unclassified":9}`.
-- هر دو گام سخت‌گیرانه در `.github/workflows/zenith-core.yml` با `continue-on-error: true` و کامنت `TEMP` مانده‌اند؛ هیچ گیت/allowlistی تضعیف نشد.
+- **وضعیت: بسته‌شده** (DEC-065، `zenith-core/docs/decisions/DEC-065-api-contract-gates-nonblocking.md`).
+- وضعیت اولیه (پیش از فاز ۹، روی `58fe0c5`): `api:strict` → exit 1 با `{"failed":153,"entries":161,"publicAny":0,"unclassified":9}` (۶٬۵۰۴ warning + ۱۱ error API Extractor، ۳۱ mismatch، ۹ unclassified)؛ `check:positional-config:published` → exit 1 با `9294 published signatures; 110 positional configuration violations.`
+- وضعیت پس از Z-28..Z-45 (اجرای لوکال روی HEAD پس از `b93004f`):
+  - `npm run api:strict` → exit 0: `{"failed":0,"entries":161,"publicAny":0,"unclassified":0}`.
+  - `npm run check:positional-config:published` → exit 0: `9334 published signatures; 0 positional configuration violations.`
+  - `npm run check:positional-config` → exit 0: `2376` امضا، `115` ردیف allowlist مستند.
+- در Z-46 گام‌های `api:strict` و `check:positional-config:published` در `.github/workflows/zenith-core.yml` بدون `continue-on-error: true` و کامنت `TEMP` و به‌صورت بلوکه‌کننده اجرا می‌شوند؛ هیچ گیت/allowlist/آستانه‌ای تضعیف نشد.
 
 ## کامیت‌های فاز ۷ و ۸ (Z-23..Z-26)
 
@@ -56,5 +58,5 @@ done
 
 - روی کامیت `a72bee4`، آخرین اجرای هر سه workflow موفق است: Core `52252304095`، UI Kit `52252304006` و Demo `52252304008`.
 - فاز ۷ کامل و push شده است؛ کامیت این گزارش فقط `STATUS-REPORT.md` ریشه را تغییر می‌دهد و در path filterهای CI نیست. برای تأیید روی HEAD نهایی، هر سه workflow با `workflow_dispatch` روی `main` اجرا می‌شوند.
-- تسک مسدود: موردی وجود ندارد. بدهی غیربلوکهٔ گیت‌های API در DEC-065 ثبت شده است.
+- تسک مسدود: موردی وجود ندارد. بدهی گیت‌های API در DEC-065 ثبت و در فاز ۹ بسته شد.
 - این گزارش فقط اجراهای واقعی GitHub Actions را ثبت می‌کند؛ نتیجهٔ تست‌ها و گیت‌های لوکال در این فایل ادعا نشده است.
