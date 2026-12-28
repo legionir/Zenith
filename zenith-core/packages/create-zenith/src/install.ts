@@ -8,10 +8,18 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-/** @public Package managers the scaffolder can install with. */
+/**
+ * Represents the `CreatePackageManager` API type.
+ *
+ * @public Package managers the scaffolder can install with.
+ */
 export type CreatePackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun';
 
-/** @public */
+/**
+ * The `CREATE_PACKAGE_MANAGERS` constant.
+ *
+ * @public
+ */
 export const CREATE_PACKAGE_MANAGERS: readonly CreatePackageManager[] = [
   'npm',
   'pnpm',
@@ -19,10 +27,19 @@ export const CREATE_PACKAGE_MANAGERS: readonly CreatePackageManager[] = [
   'bun',
 ];
 
-/** @public Spawn surface (injectable for tests; production uses `execFile`). */
+/**
+ * Represents the `SpawnHost` API type.
+ *
+ * @public Spawn surface (injectable for tests; production uses `execFile`).
+ */
 export interface SpawnHost {
+  /** Handles the `run` operation. */
   run(cmd: string, options: { args: readonly string[]; cwd: string }): { status: number };
-  /** @deprecated Use `run(cmd, { args, cwd })`. */
+  /**
+   * Handles the `run` operation.
+   *
+   * @deprecated Use `run(cmd, { args, cwd })`.
+   */
   run(cmd: string, args: readonly string[], cwd: string): { status: number };
 }
 
@@ -88,8 +105,13 @@ export function runInstall(
   pm: CreatePackageManager,
   options: { cwd: string; spawn?: SpawnHost },
 ): number;
-/** @deprecated Use `runInstall(pm, { cwd, spawn })`.  @public */
+/**
+ * Handles the `runInstall` operation.
+ *
+ * @deprecated Use `runInstall(pm, { cwd, spawn })`.  @public
+ */
 export function runInstall(pm: CreatePackageManager, cwd: string, spawn?: SpawnHost): number;
+/** Handles the `runInstall` operation. */
 export function runInstall(
   pm: CreatePackageManager,
   cwdOrOptions: string | { cwd: string; spawn?: SpawnHost },

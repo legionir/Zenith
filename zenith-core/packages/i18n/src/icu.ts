@@ -12,8 +12,11 @@
 import { createReservedError, type ZenithError } from '@zenith/errors';
 import type { I18nParams } from './types';
 
-/** API کوچک فرمت‌کننده که core در اختیار icu می‌گذارد (جداکردن Intl از parse). */
-/** @public */
+/**
+ * API کوچک فرمت‌کننده که core در اختیار icu می‌گذارد (جداکردن Intl از parse).
+ *
+ * @public
+ */
 export interface FormatHooks {
   /** فرمت عدد با fmt نام‌دار یا undefined (پیش‌فرض). */
   n(value: number, fmt?: string): string;
@@ -32,12 +35,16 @@ export interface FormatHooks {
   onInvalid(message: string, err?: unknown): string;
 }
 
-/** @public */
+/**
+ * Handles the `icuInvalid` operation.
+ *
+ * @public
+ */
 export function icuInvalid(formatProblem: string, details?: Record<string, unknown>): ZenithError {
   return createReservedError('ZEN-1312', { details: { problem: formatProblem, ...details } });
 }
 
-/** تقسیم رشتهٔ style در اولین کامای سطح بالا (داخل {…} شمرده نمی‌شود). */
+/** تقسیم رشتهٔ style در اولین کامای سطح بالا (داخل \{…\} شمرده نمی‌شود). */
 function splitTopLevel(s: string, maxParts = 3): string[] {
   const out: string[] = [];
   let depth = 0;
@@ -56,7 +63,7 @@ function splitTopLevel(s: string, maxParts = 3): string[] {
   return out;
 }
 
-/** استخراج متن متوازن از بعد از اولین '{' (index برگشتی: بعد از '}'). */
+/** استخراج متن متوازن از بعد از اولین '\{' (index برگشتی: بعد از '\}'). */
 function readBalanced(src: string, from: number): { body: string; end: number } | null {
   let depth = 0;
   for (let i = from; i < src.length; i++) {
@@ -94,8 +101,11 @@ function parseCases(style: string): Array<{ key: string; body: string }> | null 
   return cases.length > 0 ? cases : null;
 }
 
-/** رندر یک قالب ICU-subset. */
-/** @public */
+/**
+ * رندر یک قالب ICU-subset.
+ *
+ * @public
+ */
 export function formatTemplate(template: string, params: I18nParams, hooks: FormatHooks): string {
   let out = '';
   let i = 0;

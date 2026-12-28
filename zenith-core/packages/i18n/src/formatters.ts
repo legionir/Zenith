@@ -3,11 +3,18 @@ import { deprecate } from '@zenith/errors';
 import { DEFAULTS } from './defaults';
 /** Locale and native Intl configuration, without positional configuration. @public */
 export interface LocaleFormatOptions<T> {
+  /** The `locale` property. */
   locale?: string;
+  /** The `intl` property. */
   intl?: T;
 }
-/** @public */
+/**
+ * Represents the `CurrencyFormatOptions` API type.
+ *
+ * @public
+ */
 export interface CurrencyFormatOptions extends LocaleFormatOptions<Intl.NumberFormatOptions> {
+  /** The `currency` property. */
   currency?: string;
 }
 const intlOptions = s.custom(
@@ -48,12 +55,17 @@ export function formatLocaleNumber(
   value: number,
   options?: LocaleFormatOptions<Intl.NumberFormatOptions>,
 ): string;
-/** @public @deprecated Use formatLocaleNumber(value, { locale, intl }). */
+/**
+ * Handles the `formatLocaleNumber` operation.
+ *
+ * @public @deprecated Use formatLocaleNumber(value, \{ locale, intl \}).
+ */
 export function formatLocaleNumber(
   value: number,
   locale?: string,
   options?: Intl.NumberFormatOptions,
 ): string;
+/** Handles the `formatLocaleNumber` operation. */
 export function formatLocaleNumber(
   value: number,
   options?: LocaleFormatOptions<Intl.NumberFormatOptions> | string,
@@ -64,13 +76,18 @@ export function formatLocaleNumber(
 }
 /** Native currency formatting with the legacy IRT/toman convention. @public */
 export function formatCurrency(value: number, options?: CurrencyFormatOptions): string;
-/** @public @deprecated Use formatCurrency(value, { locale, currency, intl }). */
+/**
+ * Handles the `formatCurrency` operation.
+ *
+ * @public @deprecated Use formatCurrency(value, \{ locale, currency, intl \}).
+ */
 export function formatCurrency(
   value: number,
   locale?: string,
   currency?: string,
   options?: Intl.NumberFormatOptions,
 ): string;
+/** Handles the `formatCurrency` operation. */
 export function formatCurrency(
   value: number,
   options?: CurrencyFormatOptions | string,
@@ -105,19 +122,28 @@ export function formatCurrency(
   }
   return new Intl.NumberFormat(locale, { style: 'currency', currency, ...intl }).format(value);
 }
-/** @public */
+/**
+ * Handles the `formatRelativeTime` operation.
+ *
+ * @public
+ */
 export function formatRelativeTime(
   value: number,
   unit: Intl.RelativeTimeFormatUnit,
   options?: LocaleFormatOptions<Intl.RelativeTimeFormatOptions>,
 ): string;
-/** @public @deprecated Use formatRelativeTime(value, unit, { locale, intl }). */
+/**
+ * Handles the `formatRelativeTime` operation.
+ *
+ * @public @deprecated Use formatRelativeTime(value, unit, \{ locale, intl \}).
+ */
 export function formatRelativeTime(
   value: number,
   unit: Intl.RelativeTimeFormatUnit,
   locale?: string,
   options?: Intl.RelativeTimeFormatOptions,
 ): string;
+/** Handles the `formatRelativeTime` operation. */
 export function formatRelativeTime(
   value: number,
   unit: Intl.RelativeTimeFormatUnit,
@@ -130,17 +156,26 @@ export function formatRelativeTime(
     unit,
   );
 }
-/** @public */
+/**
+ * Handles the `formatDateTime` operation.
+ *
+ * @public
+ */
 export function formatDateTime(
   value: Date | number,
   options?: LocaleFormatOptions<Intl.DateTimeFormatOptions>,
 ): string;
-/** @public @deprecated Use formatDateTime(value, { locale, intl }). */
+/**
+ * Handles the `formatDateTime` operation.
+ *
+ * @public @deprecated Use formatDateTime(value, \{ locale, intl \}).
+ */
 export function formatDateTime(
   value: Date | number,
   locale?: string,
   options?: Intl.DateTimeFormatOptions,
 ): string;
+/** Handles the `formatDateTime` operation. */
 export function formatDateTime(
   value: Date | number,
   options?: LocaleFormatOptions<Intl.DateTimeFormatOptions> | string,
@@ -149,17 +184,26 @@ export function formatDateTime(
   const config = resolve(options, legacy, 'formatDateTime', 'ZEN-DEPR-077');
   return new Intl.DateTimeFormat(config.locale, config.intl).format(value);
 }
-/** @public */
+/**
+ * Handles the `formatList` operation.
+ *
+ * @public
+ */
 export function formatList(
   value: readonly string[],
   options?: LocaleFormatOptions<Intl.ListFormatOptions>,
 ): string;
-/** @public @deprecated Use formatList(value, { locale, intl }). */
+/**
+ * Handles the `formatList` operation.
+ *
+ * @public @deprecated Use formatList(value, \{ locale, intl \}).
+ */
 export function formatList(
   value: readonly string[],
   locale?: string,
   options?: Intl.ListFormatOptions,
 ): string;
+/** Handles the `formatList` operation. */
 export function formatList(
   value: readonly string[],
   options?: LocaleFormatOptions<Intl.ListFormatOptions> | string,

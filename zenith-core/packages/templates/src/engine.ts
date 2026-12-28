@@ -15,10 +15,18 @@ import { fileURLToPath } from 'node:url';
 import { dependencyVersion } from './versions';
 import { validateProjectName } from './validate-project-name';
 
-/** @public Project template kinds. */
+/**
+ * Represents the `ZenithTemplateKind` API type.
+ *
+ * @public Project template kinds.
+ */
 export type ZenithTemplateKind = 'spa' | 'ssr' | 'pwa' | 'dashboard' | 'minimal';
 
-/** @public All template kinds in manifest order. */
+/**
+ * The `TEMPLATE_KINDS` constant.
+ *
+ * @public All template kinds in manifest order.
+ */
 export const TEMPLATE_KINDS: readonly ZenithTemplateKind[] = [
   'spa',
   'ssr',
@@ -27,11 +35,19 @@ export const TEMPLATE_KINDS: readonly ZenithTemplateKind[] = [
   'minimal',
 ];
 
-/** @public Frozen default scaffold options. */
+/**
+ * The `DEFAULTS` constant.
+ *
+ * @public Frozen default scaffold options.
+ */
 export const DEFAULTS: Readonly<{ kind: ZenithTemplateKind; force: boolean; dryRun: boolean }> =
   Object.freeze({ kind: 'spa', force: false, dryRun: false });
 
-/** @public Options for {@link scaffoldProject}. */
+/**
+ * Represents the `ScaffoldOptions` API type.
+ *
+ * @public Options for {@link scaffoldProject}.
+ */
 export interface ScaffoldOptions {
   /** Project directory name (validated with {@link validateProjectName}). */
   readonly name: string;
@@ -45,7 +61,11 @@ export interface ScaffoldOptions {
   readonly dryRun?: boolean;
 }
 
-/** @public Result of {@link scaffoldProject}. */
+/**
+ * Represents the `ScaffoldResult` API type.
+ *
+ * @public Result of {@link scaffoldProject}.
+ */
 export interface ScaffoldResult {
   /** Absolute destination directory. */
   readonly destination: string;
@@ -55,12 +75,23 @@ export interface ScaffoldResult {
   readonly written: readonly string[];
 }
 
-/** @public Minimal filesystem surface {@link scaffoldProject} needs (injectable for tests). */
+/**
+ * Represents the `ScaffoldHost` API type.
+ *
+ * @public Minimal filesystem surface {@link scaffoldProject} needs (injectable for tests).
+ */
 export interface ScaffoldHost {
+  /** Handles the `existsSync` operation. */
   existsSync(path: string): boolean;
+  /** Handles the `mkdirSync` operation. */
   mkdirSync(path: string): void;
+  /** Handles the `writeFileSync` operation. */
   writeFileSync(path: string, options: { content: string; flag: 'w' | 'wx' }): void;
-  /** @deprecated Use `writeFileSync(path, { content, flag })`. */
+  /**
+   * Handles the `writeFileSync` operation.
+   *
+   * @deprecated Use `writeFileSync(path, { content, flag })`.
+   */
   writeFileSync(path: string, content: string, flag: 'w' | 'wx'): void;
 }
 
@@ -87,9 +118,17 @@ const nodeHost: ScaffoldHost = {
  * @public
  */
 export class ScaffoldError extends Error {
-  /** @public */
+  /**
+   * The `code` property.
+   *
+   * @public
+   */
   readonly code: 'INVALID_NAME' | 'DEST_EXISTS' | 'PATH_ESCAPE' | 'WRITE_FAILED';
-  /** @public CLI exit code: 1 = usage/validation, 2 = operational failure. */
+  /**
+   * The `exitCode` property.
+   *
+   * @public CLI exit code: 1 = usage/validation, 2 = operational failure.
+   */
   readonly exitCode: 1 | 2;
   /** @public */
   constructor(options: {
@@ -158,6 +197,7 @@ function listDiskFiles(root: string): string[] {
 
 /** Variables substituted into template files (`__PROJECT_NAME_*__` tokens). @public */
 export interface TemplateVars {
+  /** The `projectName` property. */
   readonly projectName: string;
 }
 
@@ -207,12 +247,17 @@ export function renderTemplateFile(
   kind: ZenithTemplateKind,
   options: { relative: string; vars: TemplateVars },
 ): string;
-/** @deprecated Use `renderTemplateFile(kind, { relative, vars })`.  @public */
+/**
+ * Handles the `renderTemplateFile` operation.
+ *
+ * @deprecated Use `renderTemplateFile(kind, { relative, vars })`.  @public
+ */
 export function renderTemplateFile(
   kind: ZenithTemplateKind,
   relative: string,
   vars: TemplateVars,
 ): string;
+/** Handles the `renderTemplateFile` operation. */
 export function renderTemplateFile(
   kind: ZenithTemplateKind,
   relativeOrOptions: string | { relative: string; vars: TemplateVars },
@@ -337,62 +382,110 @@ export function getTemplateManifest(
 // ── Legacy per-file builders (compatibility facades for `@zenith/cli` tests;
 // identical output to the historic literal templates). ──
 
-/** @public */
+/**
+ * Handles the `indexHtmlTemplate` operation.
+ *
+ * @public
+ */
 export function indexHtmlTemplate(projectName: string): string {
   return renderTemplateFile('spa', 'index.html', { projectName });
 }
 
-/** @public */
+/**
+ * Handles the `mainTsTemplate` operation.
+ *
+ * @public
+ */
 export function mainTsTemplate(): string {
   return renderTemplateFile('spa', 'src/main.ts', { projectName: 'app' });
 }
 
-/** @public */
+/**
+ * Handles the `viteConfigTemplate` operation.
+ *
+ * @public
+ */
 export function viteConfigTemplate(): string {
   return renderTemplateFile('spa', 'vite.config.ts', { projectName: 'app' });
 }
 
-/** @public */
+/**
+ * Handles the `tsConfigTemplate` operation.
+ *
+ * @public
+ */
 export function tsConfigTemplate(): string {
   return renderTemplateFile('spa', 'tsconfig.json', { projectName: 'app' });
 }
 
-/** @public */
+/**
+ * Handles the `readmeTemplate` operation.
+ *
+ * @public
+ */
 export function readmeTemplate(projectName: string): string {
   return renderTemplateFile('spa', 'README.md', { projectName });
 }
 
-/** @public */
+/**
+ * Handles the `gitignoreTemplate` operation.
+ *
+ * @public
+ */
 export function gitignoreTemplate(): string {
   return GITIGNORE_TEMPLATE;
 }
 
-/** @public */
+/**
+ * Handles the `pwaManifestTemplate` operation.
+ *
+ * @public
+ */
 export function pwaManifestTemplate(projectName: string): string {
   return renderTemplateFile('pwa', 'public/manifest.json', { projectName }).replace(/\n$/, '');
 }
 
-/** @public */
+/**
+ * Handles the `pwaMainTsTemplate` operation.
+ *
+ * @public
+ */
 export function pwaMainTsTemplate(): string {
   return renderTemplateFile('pwa', 'src/main.ts', { projectName: 'app' });
 }
 
-/** @public */
+/**
+ * Handles the `pwaViteConfigTemplate` operation.
+ *
+ * @public
+ */
 export function pwaViteConfigTemplate(): string {
   return renderTemplateFile('pwa', 'vite.config.ts', { projectName: 'app' });
 }
 
-/** @public */
+/**
+ * Handles the `pwaReadmeTemplate` operation.
+ *
+ * @public
+ */
 export function pwaReadmeTemplate(projectName: string): string {
   return renderTemplateFile('pwa', 'README.md', { projectName });
 }
 
-/** @public */
+/**
+ * Handles the `pwaServiceWorkerTemplate` operation.
+ *
+ * @public
+ */
 export function pwaServiceWorkerTemplate(): string {
   return renderTemplateFile('pwa', 'public/sw.js', { projectName: 'app' });
 }
 
-/** @public */
+/**
+ * Handles the `packageJsonTemplate` operation.
+ *
+ * @public
+ */
 export function packageJsonTemplate(projectName: string): string {
   return getTemplateManifest(projectName, 'spa')['package.json'] as string;
 }

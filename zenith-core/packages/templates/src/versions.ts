@@ -7,9 +7,9 @@
  * `__ZENITH_PACKAGE_VERSIONS__` esbuild define, which does not exist for
  * consumers of this published package. The CLI table remains the authority
  * that is refreshed at release time; #109 unifies the two.
+ *
+ * @public
  */
-
-/** @public */
 export const TEMPLATE_PACKAGE_VERSIONS: Readonly<Record<string, string>> = {
   '@zenith/actions': '2.0.0-rc.1',
   '@zenith/auth-oauth': '2.0.0-rc.1',

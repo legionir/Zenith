@@ -9,23 +9,19 @@ import { ZenithTemplateKind } from '@zenith/templates';
 // @public
 export function buildInstallArgs(_pm: CreatePackageManager): readonly string[];
 
-// @public (undocumented)
+// @public
 export const CREATE_PACKAGE_MANAGERS: readonly CreatePackageManager[];
 
 // @public
 export class CreateCLIError extends Error {
     constructor(message: string, exitCode?: 1 | 2);
-    // (undocumented)
     readonly exitCode: 1 | 2;
 }
 
 // @public
 export interface CreateHost {
-    // (undocumented)
     readonly err: (line: string) => void;
-    // (undocumented)
     readonly out: (line: string) => void;
-    // (undocumented)
     readonly spawn: SpawnHost;
 }
 
@@ -34,47 +30,28 @@ export type CreatePackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun';
 
 // @public
 export interface CreatePlan {
-    // (undocumented)
     readonly cwd: string;
-    // (undocumented)
     readonly dryRun: boolean;
-    // (undocumented)
     readonly force: boolean;
-    // (undocumented)
     readonly git: boolean;
-    // (undocumented)
     readonly install: boolean;
-    // (undocumented)
     readonly json: boolean;
-    // (undocumented)
     readonly kind: ZenithTemplateKind;
-    // (undocumented)
     readonly name: string;
-    // (undocumented)
     readonly pm: CreatePackageManager;
-    // (undocumented)
     readonly pmExplicit: boolean;
-    // (undocumented)
     readonly yes: boolean;
 }
 
 // @public
 export interface CreateResult {
-    // (undocumented)
     readonly destination: string;
-    // (undocumented)
     readonly dryRun: boolean;
-    // (undocumented)
     readonly files: readonly string[];
-    // (undocumented)
     readonly git: boolean;
-    // (undocumented)
     readonly installed: boolean;
-    // (undocumented)
     readonly name: string;
-    // (undocumented)
     readonly pm: CreatePackageManager;
-    // (undocumented)
     readonly template: ZenithTemplateKind;
 }
 
@@ -116,19 +93,18 @@ export function runInstall(pm: CreatePackageManager, options: {
     spawn?: SpawnHost;
 }): number;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function runInstall(pm: CreatePackageManager, cwd: string, spawn?: SpawnHost): number;
 
 // @public
 export interface SpawnHost {
-    // (undocumented)
     run(cmd: string, options: {
         args: readonly string[];
         cwd: string;
     }): {
         status: number;
     };
-    // @deprecated (undocumented)
+    // @deprecated
     run(cmd: string, args: readonly string[], cwd: string): {
         status: number;
     };

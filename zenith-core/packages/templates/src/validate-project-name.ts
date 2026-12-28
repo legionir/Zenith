@@ -6,7 +6,11 @@
 
 import path from 'node:path';
 
-/** @public Maximum allowed project-name length (common filesystems allow 255 bytes). */
+/**
+ * The `MAX_PROJECT_NAME_LENGTH` constant.
+ *
+ * @public Maximum allowed project-name length (common filesystems allow 255 bytes).
+ */
 export const MAX_PROJECT_NAME_LENGTH = 100;
 
 /** Windows-reserved device names (case-insensitive; with extension still reserved). */
@@ -23,8 +27,8 @@ const VALID_NAME = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
  * Validate a scaffold project name.
  *
  * @public
- * @param name Raw user input (before any normalize).
- * @param cwd Reference directory; the resolved path must stay inside it.
+ * @param name - Raw user input (before any normalize).
+ * @param cwd - Reference directory; the resolved path must stay inside it.
  * @returns `null` when valid, otherwise a clear actionable error message.
  */
 export function validateProjectName(name: string, cwd: string = process.cwd()): string | null {

@@ -5,32 +5,47 @@
 
 import { toPersianDigits } from '@zenith/jalali';
 
-/** تبدیل اعداد انگلیسی به فارسی. */
-/** @public */
+/**
+ * تبدیل اعداد انگلیسی به فارسی.
+ *
+ * @public
+ */
 export function toPersianNums(n: number | string): string {
   return toPersianDigits(n);
 }
 
-/** تبدیل اعداد انگلیسی به عربی. */
-/** @public */
+/**
+ * تبدیل اعداد انگلیسی به عربی.
+ *
+ * @public
+ */
 export function toArabicNums(n: number | string): string {
   return String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.charAt(+d));
 }
 
-/** فرمت‌بندی عدد با جداکننده هزارگان (فارسی). */
-/** @public */
+/**
+ * فرمت‌بندی عدد با جداکننده هزارگان (فارسی).
+ *
+ * @public
+ */
 export function formatNumber(n: number): string {
   return toPersianNums(n.toLocaleString('en-US').replace(/,/g, '٬'));
 }
 
-/** فرمت‌بندی قیمت به تومان. */
-/** @public */
+/**
+ * فرمت‌بندی قیمت به تومان.
+ *
+ * @public
+ */
 export function formatPrice(n: number): string {
   return formatNumber(n) + ' تومان';
 }
 
-/** RTL direction helper. */
-/** @public */
+/**
+ * RTL direction helper.
+ *
+ * @public
+ */
 export function isRTL(text?: string): boolean {
   if (typeof document === 'undefined') return false;
   if (document.dir === 'rtl') return true;

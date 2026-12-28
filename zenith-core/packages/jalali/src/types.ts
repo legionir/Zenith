@@ -1,8 +1,11 @@
 // #146 — تایپ‌ها و DEFAULTS (SPEC §۰.۲/§۲.۶).
 import { defineDefaults } from '@zenith/shared';
 
-/** اجزای تاریخ جلالی. */
-/** @public */
+/**
+ * اجزای تاریخ جلالی.
+ *
+ * @public
+ */
 export interface JalaliParts {
   /** سال جلالی (۱۰۰۰..۳۰۰۰ پیش‌فرض). */
   y: number;
@@ -12,8 +15,11 @@ export interface JalaliParts {
   d: number;
 }
 
-/** سبک نام ماه/روز. */
-/** @public */
+/**
+ * سبک نام ماه/روز.
+ *
+ * @public
+ */
 export type JalaliNameStyle = 'long' | 'short';
 
 /**
@@ -21,12 +27,16 @@ export type JalaliNameStyle = 'long' | 'short';
  * - `'utc'` (پیش‌فرض): deterministic — خروجی سرور و کلاینت یکسان (SSR).
  * - `'local'`: فیلدهای منطبق بر منطقهٔ زمانی سیستم (رفتار legacy `new Date()`).
  * - رشتهٔ IANA (مثل `'Asia/Tehran'`): از `Intl.DateTimeFormat` استفاده می‌شود.
+ *
+ * @public
  */
-/** @public */
 export type JalaliTimeZone = 'utc' | 'local' | (string & {});
 
-/** گزینه‌های مشترک (SPEC §۲.۶). */
-/** @public */
+/**
+ * گزینه‌های مشترک (SPEC §۲.۶).
+ *
+ * @public
+ */
 export interface JalaliOptions {
   /** رقم‌های خروج فرمت‌شده. @default 'latin' */
   digits?: 'latin' | 'persian' | 'arabic';
@@ -38,7 +48,7 @@ export interface JalaliOptions {
    * @default false
    */
   useIntl?: boolean;
-  /** بازهٔ سال جلالی مجاز. خارج از آن `ZEN-1301`. @default {min:1000,max:3000} */
+  /** بازهٔ سال جلالی مجاز. خارج از آن `ZEN-1301`. @default \{min:1000,max:3000\} */
   range?: { min: number; max: number };
   /** منطقهٔ زمانی استخراج. @default 'utc' */
   timeZone?: JalaliTimeZone;
@@ -46,7 +56,11 @@ export interface JalaliOptions {
   clock?: () => Date;
 }
 
-/** @public */
+/**
+ * The `DEFAULTS` constant.
+ *
+ * @public
+ */
 export const DEFAULTS = defineDefaults({
   digits: 'latin' as const,
   locale: 'fa' as const,
@@ -55,8 +69,11 @@ export const DEFAULTS = defineDefaults({
   timeZone: 'utc' as JalaliTimeZone,
 });
 
-/** نام کامل ماه‌های جلالی (fa). */
-/** @public */
+/**
+ * نام کامل ماه‌های جلالی (fa).
+ *
+ * @public
+ */
 export const MONTH_NAMES_FA = [
   'فروردین',
   'اردیبهشت',
@@ -72,8 +89,11 @@ export const MONTH_NAMES_FA = [
   'اسفند',
 ] as const;
 
-/** نام کامل ماه‌ها (en، آوانگاری رایج). */
-/** @public */
+/**
+ * نام کامل ماه‌ها (en، آوانگاری رایج).
+ *
+ * @public
+ */
 export const MONTH_NAMES_EN = [
   'Farvardin',
   'Ordibehesht',
@@ -89,8 +109,11 @@ export const MONTH_NAMES_EN = [
   'Esfand',
 ] as const;
 
-/** نام کامل روزهای هفته؛ ایندکس ۰ = شنبه. */
-/** @public */
+/**
+ * نام کامل روزهای هفته؛ ایندکس ۰ = شنبه.
+ *
+ * @public
+ */
 export const WEEKDAY_NAMES_FA = [
   'شنبه',
   'یکشنبه',
@@ -101,7 +124,11 @@ export const WEEKDAY_NAMES_FA = [
   'جمعه',
 ] as const;
 
-/** @public */
+/**
+ * The `WEEKDAY_NAMES_EN` constant.
+ *
+ * @public
+ */
 export const WEEKDAY_NAMES_EN = [
   'Saturday',
   'Sunday',
@@ -112,7 +139,15 @@ export const WEEKDAY_NAMES_EN = [
   'Friday',
 ] as const;
 
-/** @public */
+/**
+ * The `WEEKDAY_SHORT_FA` constant.
+ *
+ * @public
+ */
 export const WEEKDAY_SHORT_FA = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'] as const;
-/** @public */
+/**
+ * The `WEEKDAY_SHORT_EN` constant.
+ *
+ * @public
+ */
 export const WEEKDAY_SHORT_EN = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'] as const;

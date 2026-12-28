@@ -13,7 +13,7 @@ import { PrerenderReport } from '@zenith/ssr';
 import { RouterLikeRoute } from '@zenith/ssr';
 import { StaticRouteDef } from '@zenith/ssr';
 
-// @public (undocumented)
+// @public
 export const DEFAULTS: Readonly<{
     crawl: false;
     maxRoutes: 200;
@@ -37,7 +37,7 @@ export { PrerenderReport }
 
 export { RouterLikeRoute }
 
-// @public (undocumented)
+// @public
 export interface SsgOptions extends PrerenderOptions {
     crawl?: boolean;
     maxCrawlPasses?: number;

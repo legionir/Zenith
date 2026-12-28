@@ -17,40 +17,40 @@ export function dependencyVersion(name: string): string;
 // @public
 export function getTemplateManifest(projectName: string, kind?: ZenithTemplateKind): Record<string, string>;
 
-// @public (undocumented)
+// @public
 export function gitignoreTemplate(): string;
 
-// @public (undocumented)
+// @public
 export function indexHtmlTemplate(projectName: string): string;
 
 // @public
 export function listTemplateFiles(kind: ZenithTemplateKind): string[];
 
-// @public (undocumented)
+// @public
 export function mainTsTemplate(): string;
 
 // @public
 export const MAX_PROJECT_NAME_LENGTH = 100;
 
-// @public (undocumented)
+// @public
 export function packageJsonTemplate(projectName: string): string;
 
-// @public (undocumented)
+// @public
 export function pwaMainTsTemplate(): string;
 
-// @public (undocumented)
+// @public
 export function pwaManifestTemplate(projectName: string): string;
 
-// @public (undocumented)
+// @public
 export function pwaReadmeTemplate(projectName: string): string;
 
-// @public (undocumented)
+// @public
 export function pwaServiceWorkerTemplate(): string;
 
-// @public (undocumented)
+// @public
 export function pwaViteConfigTemplate(): string;
 
-// @public (undocumented)
+// @public
 export function readmeTemplate(projectName: string): string;
 
 // @public
@@ -59,7 +59,7 @@ export function renderTemplateFile(kind: ZenithTemplateKind, options: {
     vars: TemplateVars;
 }): string;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function renderTemplateFile(kind: ZenithTemplateKind, relative: string, vars: TemplateVars): string;
 
 // @public
@@ -71,23 +71,19 @@ export class ScaffoldError extends Error {
     });
     // @deprecated
     constructor(code: ScaffoldError['code'], message: string, exitCode: ScaffoldError['exitCode']);
-    // (undocumented)
     readonly code: 'INVALID_NAME' | 'DEST_EXISTS' | 'PATH_ESCAPE' | 'WRITE_FAILED';
     readonly exitCode: 1 | 2;
 }
 
 // @public
 export interface ScaffoldHost {
-    // (undocumented)
     existsSync(path: string): boolean;
-    // (undocumented)
     mkdirSync(path: string): void;
-    // (undocumented)
     writeFileSync(path: string, options: {
         content: string;
         flag: 'w' | 'wx';
     }): void;
-    // @deprecated (undocumented)
+    // @deprecated
     writeFileSync(path: string, content: string, flag: 'w' | 'wx'): void;
 }
 
@@ -113,22 +109,21 @@ export interface ScaffoldResult {
 // @public
 export const TEMPLATE_KINDS: readonly ZenithTemplateKind[];
 
-// @public (undocumented)
+// @public
 export const TEMPLATE_PACKAGE_VERSIONS: Readonly<Record<string, string>>;
 
 // @public
 export interface TemplateVars {
-    // (undocumented)
     readonly projectName: string;
 }
 
-// @public (undocumented)
+// @public
 export function tsConfigTemplate(): string;
 
 // @public
 export function validateProjectName(name: string, cwd?: string): string | null;
 
-// @public (undocumented)
+// @public
 export function viteConfigTemplate(): string;
 
 // @public

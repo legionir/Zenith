@@ -10,24 +10,20 @@ import { Disposable as Disposable_2 } from '@zenith/shared';
 // @internal
 export function __resetActiveI18n(next: I18n | null): void;
 
-// @public (undocumented)
+// @public
 export interface DetectContext {
-    // (undocumented)
     cookies?: Record<string, string | undefined>;
-    // (undocumented)
     headers?: Record<string, string | undefined>;
-    // (undocumented)
     pathname?: string;
-    // (undocumented)
     query?: Record<string, string | undefined>;
 }
 
-// @public (undocumented)
+// @public
 export interface I18n extends Disposable_2 {
     addMessages(locale: string, options: Messages & {
         merge?: boolean;
     }): Cleanup;
-    // @deprecated (undocumented)
+    // @deprecated
     addMessages(locale: string, messages: Messages, o?: {
         merge?: boolean;
     }): Cleanup;
@@ -43,47 +39,43 @@ export interface I18n extends Disposable_2 {
     t(key: string, options?: TCallOptions & {
         params?: I18nParams;
     }): string;
-    // @deprecated (undocumented)
+    // @deprecated
     t(key: string, params?: I18nParams, o?: TCallOptions): string;
     te(key: string, options?: {
         locale?: string;
     }): boolean;
-    // @deprecated (undocumented)
+    // @deprecated
     te(key: string, locale?: string): boolean;
     tm(key: string, options?: {
         locale?: string;
     }): string | undefined;
-    // @deprecated (undocumented)
+    // @deprecated
     tm(key: string, locale?: string): string | undefined;
 }
 
-// @public (undocumented)
+// @public
 export type I18nParams = {
     readonly [key: string]: string | number | boolean | Date | null | undefined;
 };
 
 // @public
 export interface I18nReadonlySignal<T> {
-    // (undocumented)
     get(): T;
-    // (undocumented)
     peek(): T;
-    // (undocumented)
     subscribe(fn: (value: T) => void): Cleanup;
 }
 
 // @public
 export interface I18nSignal<T> extends I18nReadonlySignal<T> {
-    // (undocumented)
     set(value: T): void;
 }
 
-// @public (undocumented)
+// @public
 export type Messages = {
     readonly [key: string]: string | Messages;
 };
 
-// @public (undocumented)
+// @public
 export interface TCallOptions {
     count?: number;
     default?: string;

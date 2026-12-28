@@ -21,8 +21,11 @@ const isStringArray = (v: unknown): boolean =>
 
 const isPersist = (v: unknown): boolean => v === false || (typeof v === 'string' && v.length > 0);
 
-/** پیش‌فرض‌های spec (§۳.۱) — فریز؛ قرارداد «پیش‌فرض‌ها تغییر نمی‌کنند» (SPEC §۴.۳). */
-/** @public */
+/**
+ * پیش‌فرض‌های spec (§۳.۱) — فریز؛ قرارداد «پیش‌فرض‌ها تغییر نمی‌کنند» (SPEC §۴.۳).
+ *
+ * @public
+ */
 export const I18N_DEFAULTS = /* @__PURE__ */ Object.freeze({
   locale: 'en',
   fallbackLocale: 'en',
@@ -43,7 +46,11 @@ export const I18N_DEFAULTS = /* @__PURE__ */ Object.freeze({
   defaultCurrency: 'USD',
 });
 
-/** @public */
+/**
+ * The `i18nOptionsSchema` constant.
+ *
+ * @public
+ */
 export const i18nOptionsSchema = defineOptions<I18nOptions>(
   'I18nOptions',
   s.object({
@@ -79,14 +86,20 @@ export const i18nOptionsSchema = defineOptions<I18nOptions>(
   }),
 );
 
-/** language tag اصلی (fa-IR ⇒ fa). */
-/** @public */
+/**
+ * language tag اصلی (fa-IR ⇒ fa).
+ *
+ * @public
+ */
 export function languageOf(locale: string): string {
   return locale.split('-')[0] ?? locale;
 }
 
-/** region tag (fa-IR ⇒ IR ؛ بدون region ⇒ ''). */
-/** @public */
+/**
+ * region tag (fa-IR ⇒ IR ؛ بدون region ⇒ '').
+ *
+ * @public
+ */
 export function regionOf(locale: string): string {
   const parts = locale.split('-');
   return parts.length >= 2 && parts[1]!.length === 2 ? parts[1]! : '';
@@ -94,7 +107,9 @@ export function regionOf(locale: string): string {
 
 /** خروجی نهایی resolver — همه‌فیلدها معین (به‌جز لودر آپشنال). @public */
 export type ResolvedI18nOptions = Required<Omit<I18nOptions, 'loadMessages' | 'sanitizeHtml'>> & {
+  /** The `loadMessages` property. */
   loadMessages?: I18nOptions['loadMessages'];
+  /** The `sanitizeHtml` property. */
   sanitizeHtml?: I18nOptions['sanitizeHtml'];
 };
 
@@ -102,8 +117,9 @@ export type ResolvedI18nOptions = Required<Omit<I18nOptions, 'loadMessages' | 's
  * حل نهایی: پیش‌فرض‌ها + مقادیر وابسته به locale
  * (fa ⇒ calendar:'persian'، numberingSystem:'arabext'؛ region IR ⇒ 'IRR').
  * timeZone پیش‌فرض 'UTC' برای هم‌خوانی SSR/CSR است.
+ *
+ * @public
  */
-/** @public */
 export function resolveI18nOptions(input: I18nOptions = {}): ResolvedI18nOptions {
   const base = { ...I18N_DEFAULTS, ...input } as unknown as ResolvedI18nOptions;
   const lang = languageOf(base.locale);

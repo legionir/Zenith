@@ -31,17 +31,22 @@ export type {
 /**
  * #163: پیش‌فرض‌های منجمد پکیج — منبع یکتا برای مقادیر پیش‌فرض `SsgOptions`.
  *
- * @default { crawl: false, maxRoutes: 200, maxCrawlPasses: 5 }
+ * @default \{ crawl: false, maxRoutes: 200, maxCrawlPasses: 5 \}
  * @since 1.5.0
+ *
+ * @public
  */
-/** @public */
 export const DEFAULTS = /* @__PURE__ */ Object.freeze({
   crawl: false,
   maxRoutes: 200,
   maxCrawlPasses: 5,
 });
 
-/** @public */
+/**
+ * Represents the `SsgOptions` API type.
+ *
+ * @public
+ */
 export interface SsgOptions extends PrerenderOptions {
   /**
    * #163: کشف مسیرهای بیشتر با دنبال‌کردن لینک‌های داخلی صفحه‌های رندرشده.

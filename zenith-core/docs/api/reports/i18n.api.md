@@ -9,27 +9,26 @@ import { Disposable as Disposable_2 } from '@zenith/shared';
 import * as _zenith_schema from '@zenith/schema';
 import { ZenithError } from '@zenith/errors';
 
-// @public (undocumented)
+// @public
 export function applyDocumentDirection(locale: string, doc?: Document): 'rtl' | 'ltr';
 
-// @public (undocumented)
+// @public
 export function bindI18nToApp(app: object, i18n: I18n): void;
 
-// @public (undocumented)
+// @public
 export type CalendarName = 'gregory' | 'persian';
 
-// @public (undocumented)
+// @public
 export function clearSsrI18nData(): void;
 
-// @public (undocumented)
+// @public
 export function createI18n(input?: I18nOptions): I18n;
 
-// @public (undocumented)
+// @public
 export function createI18nDirectives(i18n: I18n, options?: I18nDirectiveOptions): I18nDirectiveDefinition[];
 
-// @public (undocumented)
+// @public
 export interface CurrencyFormatOptions extends LocaleFormatOptions<Intl.NumberFormatOptions> {
-    // (undocumented)
     currency?: string;
 }
 
@@ -40,43 +39,39 @@ export const DEFAULTS: Readonly<{
     currency: "IRT";
 }>;
 
-// @public (undocumented)
+// @public
 export interface DetectContext {
-    // (undocumented)
     cookies?: Record<string, string | undefined>;
-    // (undocumented)
     headers?: Record<string, string | undefined>;
-    // (undocumented)
     pathname?: string;
-    // (undocumented)
     query?: Record<string, string | undefined>;
 }
 
 // @public
 export function detectLocale(opts?: I18nOptions, ctx?: DetectContext): string | undefined;
 
-// @public (undocumented)
+// @public
 export type DetectSource = 'query' | 'cookie' | 'storage' | 'navigator' | 'path';
 
-// @public (undocumented)
+// @public
 export function detectTextDirection(text: string): 'rtl' | 'ltr' | 'auto';
 
-// @public (undocumented)
+// @public
 export function escapeHtmlStrict(html: string): string;
 
 // @public
 export function formatCurrency(value: number, options?: CurrencyFormatOptions): string;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function formatCurrency(value: number, locale?: string, currency?: string, options?: Intl.NumberFormatOptions): string;
 
-// @public (undocumented)
+// @public
 export function formatDateTime(value: Date | number, options?: LocaleFormatOptions<Intl.DateTimeFormatOptions>): string;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function formatDateTime(value: Date | number, locale?: string, options?: Intl.DateTimeFormatOptions): string;
 
-// @public (undocumented)
+// @public
 export interface FormatHooks {
     d(value: Date | number, fmt?: string): string;
     formatCount(count: number): string;
@@ -86,42 +81,42 @@ export interface FormatHooks {
     plural(count: number): string;
 }
 
-// @public (undocumented)
+// @public
 export function formatList(value: readonly string[], options?: LocaleFormatOptions<Intl.ListFormatOptions>): string;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function formatList(value: readonly string[], locale?: string, options?: Intl.ListFormatOptions): string;
 
 // @public
 export function formatLocaleNumber(value: number, options?: LocaleFormatOptions<Intl.NumberFormatOptions>): string;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function formatLocaleNumber(value: number, locale?: string, options?: Intl.NumberFormatOptions): string;
 
-// @public (undocumented)
+// @public
 export function formatNumber(n: number): string;
 
-// @public (undocumented)
+// @public
 export function formatPrice(n: number): string;
 
-// @public (undocumented)
+// @public
 export function formatRelativeTime(value: number, unit: Intl.RelativeTimeFormatUnit, options?: LocaleFormatOptions<Intl.RelativeTimeFormatOptions>): string;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function formatRelativeTime(value: number, unit: Intl.RelativeTimeFormatUnit, locale?: string, options?: Intl.RelativeTimeFormatOptions): string;
 
-// @public (undocumented)
+// @public
 export function formatTemplate(template: string, params: I18nParams, hooks: FormatHooks): string;
 
-// @public (undocumented)
+// @public
 export function getDirection(localeOrText?: string): 'rtl' | 'ltr';
 
-// @public (undocumented)
+// @public
 export interface I18n extends Disposable_2 {
     addMessages(locale: string, options: Messages & {
         merge?: boolean;
     }): Cleanup;
-    // @deprecated (undocumented)
+    // @deprecated
     addMessages(locale: string, messages: Messages, o?: {
         merge?: boolean;
     }): Cleanup;
@@ -137,21 +132,21 @@ export interface I18n extends Disposable_2 {
     t(key: string, options?: TCallOptions & {
         params?: I18nParams;
     }): string;
-    // @deprecated (undocumented)
+    // @deprecated
     t(key: string, params?: I18nParams, o?: TCallOptions): string;
     te(key: string, options?: {
         locale?: string;
     }): boolean;
-    // @deprecated (undocumented)
+    // @deprecated
     te(key: string, locale?: string): boolean;
     tm(key: string, options?: {
         locale?: string;
     }): string | undefined;
-    // @deprecated (undocumented)
+    // @deprecated
     tm(key: string, locale?: string): string | undefined;
 }
 
-// @public (undocumented)
+// @public
 export const I18N_DEFAULTS: Readonly<{
     locale: "en";
     fallbackLocale: "en";
@@ -172,32 +167,27 @@ export const I18N_DEFAULTS: Readonly<{
     defaultCurrency: "USD";
 }>;
 
-// @public (undocumented)
+// @public
 export interface I18nDirectiveBindContext {
     readonly attrName: string;
     readonly expr: string;
 }
 
-// @public (undocumented)
+// @public
 export interface I18nDirectiveDefinition {
-    // (undocumented)
     bind(el: HTMLElement, ctx: I18nDirectiveBindContext): (() => void) | void;
-    // (undocumented)
     name: string;
-    // (undocumented)
     prefixMatch?: boolean;
-    // (undocumented)
     priority?: number;
-    // (undocumented)
     structural?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export interface I18nDirectiveOptions {
     sanitizeHtml?: (html: string) => string;
 }
 
-// @public (undocumented)
+// @public
 export interface I18nOptions {
     calendar?: CalendarName;
     dateFormats?: Record<string, Intl.DateTimeFormatOptions>;
@@ -220,15 +210,15 @@ export interface I18nOptions {
     warnOnMissing?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export const i18nOptionsSchema: _zenith_schema.DefinedOptions<I18nOptions>;
 
-// @public (undocumented)
+// @public
 export type I18nParams = {
     readonly [key: string]: string | number | boolean | Date | null | undefined;
 };
 
-// @public (undocumented)
+// @public
 export function i18nPlugin(opts?: I18nOptions): {
     name: string;
     install(app: {
@@ -243,61 +233,55 @@ export function i18nPlugin(opts?: I18nOptions): {
 
 // @public
 export interface I18nReadonlySignal<T> {
-    // (undocumented)
     get(): T;
-    // (undocumented)
     peek(): T;
-    // (undocumented)
     subscribe(fn: (value: T) => void): Cleanup;
 }
 
 // @public
 export interface I18nSignal<T> extends I18nReadonlySignal<T> {
-    // (undocumented)
     set(value: T): void;
 }
 
-// @public (undocumented)
+// @public
 export function i18nStateGlobals(i18n: I18n): Record<string, unknown>;
 
-// @public (undocumented)
+// @public
 export function icuInvalid(formatProblem: string, details?: Record<string, unknown>): ZenithError;
 
-// @public (undocumented)
+// @public
 export function isolateBidi(text: string, dir?: 'rtl' | 'ltr' | 'auto'): string;
 
-// @public (undocumented)
+// @public
 export function isRTL(text?: string): boolean;
 
-// @public (undocumented)
+// @public
 export function languageOf(locale: string): string;
 
 // @public
 export interface LocaleFormatOptions<T> {
-    // (undocumented)
     intl?: T;
-    // (undocumented)
     locale?: string;
 }
 
-// @public (undocumented)
+// @public
 export const LOGICAL_CSS_MAP: Readonly<Record<string, string>>;
 
-// @public (undocumented)
+// @public
 export type Messages = {
     readonly [key: string]: string | Messages;
 };
 
-// @public (undocumented)
+// @public
 export type MissingStrategy = 'key' | 'empty' | 'throw';
 
-// @public (undocumented)
+// @public
 export type NumberingSystem = 'latn' | 'arab' | 'arabext';
 
-// @public (undocumented)
+// @public
 export function readSsrI18nData(): SsrI18nData | null;
 
-// @public (undocumented)
+// @public
 export function regionOf(locale: string): string;
 
 // @public
@@ -306,42 +290,39 @@ export type ResolvedI18nOptions = Required<Omit<I18nOptions, 'loadMessages' | 's
     sanitizeHtml?: I18nOptions['sanitizeHtml'];
 };
 
-// @public (undocumented)
+// @public
 export function resolveHorizontalStep(key: string, dir?: 'rtl' | 'ltr'): -1 | 0 | 1;
 
-// @public (undocumented)
+// @public
 export function resolveI18nOptions(input?: I18nOptions): ResolvedI18nOptions;
 
-// @public (undocumented)
+// @public
 export const RTL_LOCALES: readonly string[];
 
-// @public (undocumented)
+// @public
 export interface SsrI18nData {
-    // (undocumented)
     dir?: 'rtl' | 'ltr';
-    // (undocumented)
     locale?: string;
-    // (undocumented)
     messages?: Record<string, Messages>;
 }
 
-// @public (undocumented)
+// @public
 export interface TCallOptions {
     count?: number;
     default?: string;
     locale?: string;
 }
 
-// @public (undocumented)
+// @public
 export function toArabicNums(n: number | string): string;
 
-// @public (undocumented)
+// @public
 export function toLogicalCss(cssText: string): string;
 
-// @public (undocumented)
+// @public
 export function toPersianNums(n: number | string): string;
 
-// @public (undocumented)
+// @public
 export function useI18n(): I18n;
 
 // (No @packageDocumentation comment for this package)

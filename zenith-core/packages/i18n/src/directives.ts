@@ -36,7 +36,11 @@ import type { I18n, I18nParams, TCallOptions } from './types';
 // تایپ‌های ساختاری (subset ـ DirectiveDefinition/BindContext ـ runtime-core).
 // ─────────────────────────────────────────────────────────────
 
-/** @public */
+/**
+ * Represents the `I18nDirectiveBindContext` API type.
+ *
+ * @public
+ */
 export interface I18nDirectiveBindContext {
   /** مقدار خام attribute */
   readonly expr: string;
@@ -44,20 +48,32 @@ export interface I18nDirectiveBindContext {
   readonly attrName: string;
 }
 
-/** @public */
+/**
+ * Represents the `I18nDirectiveDefinition` API type.
+ *
+ * @public
+ */
 export interface I18nDirectiveDefinition {
+  /** The `name` property. */
   name: string;
+  /** The `priority` property. */
   priority?: number;
+  /** The `structural` property. */
   structural?: boolean;
+  /** The `prefixMatch` property. */
   prefixMatch?: boolean;
+  /** Handles the `bind` operation. */
   bind(el: HTMLElement, ctx: I18nDirectiveBindContext): (() => void) | void;
 }
 
-/** ورودی ساختراهای دایرکتیو — sanitizeHtml اختیاری برای zen-t-html. */
-/** @public */
+/**
+ * ورودی ساختراهای دایرکتیو — sanitizeHtml اختیاری برای zen-t-html.
+ *
+ * @public
+ */
 export interface I18nDirectiveOptions {
   /**
-   * sanitizer سفارشی برای zen-t-html (مثلاً sanitizeHTML از @zenith/security).
+   * sanitizer سفارشی برای zen-t-html (مثلاً sanitizeHTML از \@zenith/security).
    * پیش‌فرض: escape کامل — بدون سانتیزر هیچ HTML‌ای رندر نمی‌شود (امن‌به‌پیش‌فرض).
    */
   sanitizeHtml?: (html: string) => string;
@@ -67,8 +83,11 @@ export interface I18nDirectiveOptions {
 // Helpers
 // ─────────────────────────────────────────────────────────────
 
-/** Escape کامل محتوای HTML (پیش‌فرض امن برای zen-t-html). */
-/** @public */
+/**
+ * Escape کامل محتوای HTML (پیش‌فرض امن برای zen-t-html).
+ *
+ * @public
+ */
 export function escapeHtmlStrict(html: string): string {
   return html
     .replace(/&/g, '&amp;')
@@ -100,7 +119,7 @@ function readJsonAttr<T>(el: HTMLElement, attrName: string, fallback: T): T {
 
 /**
  * ورودی‌های مشترک zen-t را از attributeها می‌خواند:
- *   - zen-t-params: JSON آبجکت پیش‌فرض {}
+ *   - zen-t-params: JSON آبجکت پیش‌فرض \{\}
  *   - zen-t-count:  JSON عدد|رشتهٔ عددی ⇒ params.count و TCallOptions.count
  *   - zen-t-default: رشته ⇒ TCallOptions.default
  */
@@ -141,8 +160,9 @@ function readTranslationInputs(el: HTMLElement): {
 /**
  * ساخت تعریف‌های دایرکتیو zen-t* برای یک نمونهٔ I18n.
  * پلاگین (install) آن‌ها را با `app.directive(def)` ثبت و cleanupها را نگه می‌دارد.
+ *
+ * @public
  */
-/** @public */
 export function createI18nDirectives(
   i18n: I18n,
   options: I18nDirectiveOptions = {},
@@ -273,8 +293,9 @@ export function createI18nDirectives(
  * trend مقداردهی: t/te/n/d/rt/list = تابع بسته بر i18n؛ locale/dir = signal-box
  * (با برند ZENITH_READABLE، پس createEvalContext آن‌ها را .get() unwrap می‌کند
  * و reactive می‌شوند).
+ *
+ * @public
  */
-/** @public */
 export function i18nStateGlobals(i18n: I18n): Record<string, unknown> {
   return {
     t: (key: string, params?: I18nParams, o?: TCallOptions) => i18n.t(key, params, o),

@@ -4,19 +4,19 @@
 
 ```ts
 
-// @public (undocumented)
+// @public
 export function addDays(date: Date, days: number): Date;
 
-// @public (undocumented)
+// @public
 export function addMonths(from: JalaliParts, months: number): JalaliParts;
 
-// @public (undocumented)
+// @public
 export function addYears(from: JalaliParts, years: number): JalaliParts;
 
-// @public (undocumented)
+// @public
 export function compareJalali(a: JalaliParts, b: JalaliParts): number;
 
-// @public (undocumented)
+// @public
 export const DEFAULTS: Readonly<{
     digits: "latin";
     locale: "fa";
@@ -28,7 +28,7 @@ export const DEFAULTS: Readonly<{
     timeZone: JalaliTimeZone;
 }>;
 
-// @public (undocumented)
+// @public
 export function diffDays(a: Date | JalaliParts, b: Date | JalaliParts): number;
 
 // @public
@@ -37,22 +37,22 @@ export function formatJalali(date: Date | string | JalaliParts, fmt?: string, op
 // @public
 export function fromJalaliParts(y: number, m: number, d: number, options?: JalaliOptions): Date;
 
-// @public (undocumented)
+// @public
 export function gregorianToJalali(gy: number, gm: number, gd: number): JalaliParts;
 
-// @public (undocumented)
+// @public
 export function isLeap(jy: number): boolean;
 
-// @public (undocumented)
+// @public
 export function isValidJalali(y: number, m: number, d: number): boolean;
 
-// @public (undocumented)
+// @public
 export type JalaliNameStyle = 'long' | 'short';
 
-// @public (undocumented)
+// @public
 export function jalaliNow(options?: JalaliOptions): JalaliParts;
 
-// @public (undocumented)
+// @public
 export interface JalaliOptions {
     clock?: () => Date;
     digits?: 'latin' | 'persian' | 'arabic';
@@ -65,69 +65,69 @@ export interface JalaliOptions {
     useIntl?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export interface JalaliParts {
     d: number;
     m: number;
     y: number;
 }
 
-// @public (undocumented)
+// @public
 export type JalaliTimeZone = 'utc' | 'local' | (string & {});
 
-// @public (undocumented)
+// @public
 export function jalaliToGregorian(y: number, m: number, d: number): {
     gy: number;
     gm: number;
     gd: number;
 };
 
-// @public (undocumented)
+// @public
 export const MONTH_NAMES_EN: readonly ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"];
 
-// @public (undocumented)
+// @public
 export const MONTH_NAMES_FA: readonly ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
 
-// @public (undocumented)
+// @public
 export function monthDays(jy: number, jm: number): number;
 
-// @public (undocumented)
+// @public
 export function monthName(jm: number, options?: {
     locale?: 'fa' | 'en';
     style?: 'long' | 'short';
 }): string;
 
-// @public (undocumented)
+// @public
 export function parseJalali(str: string, fmt?: string, options?: JalaliOptions): JalaliParts;
 
-// @public (undocumented)
+// @public
 export function toArabicDigits(v: number | string): string;
 
 // @public
 export function toJalaliParts(input: Date | string, options?: JalaliOptions): JalaliParts;
 
-// @public (undocumented)
+// @public
 export function toLatinDigits(v: number | string): string;
 
-// @public (undocumented)
+// @public
 export function toPersianDigits(v: number | string): string;
 
-// @public (undocumented)
+// @public
 export const WEEKDAY_NAMES_EN: readonly ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 
-// @public (undocumented)
+// @public
 export const WEEKDAY_NAMES_FA: readonly ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"];
 
-// @public (undocumented)
+// @public
 export const WEEKDAY_SHORT_EN: readonly ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
 
-// @public (undocumented)
+// @public
 export const WEEKDAY_SHORT_FA: readonly ["ش", "ی", "د", "س", "چ", "پ", "ج"];
 
-// @public (undocumented)
+// @public
 export function weekdayIndexFromJdn(jdn: number): number;
 
-// @public (undocumented)
+// @public
 export function weekdayName(i: number, options?: {
     locale?: 'fa' | 'en';
     style?: 'long' | 'short';

@@ -7,52 +7,79 @@
 import type { Disposable, Cleanup } from '@zenith/shared';
 
 /**
- * شکل عمومی سیگنال i18n — ساختاری با @zenith/state سازگار (get/peek/set)
+ * شکل عمومی سیگنال i18n — ساختاری با \@zenith/state سازگار (get/peek/set)
  * و با `subscribe(fn)` برای نمایش پایدار تغییر locale/dir بدون وابستگی اجباری
  * به effect-tracking (معیار spec: «تغییر locale واکنشی بدون rerender کامل»).
  * @public
  */
 export interface I18nReadonlySignal<T> {
+  /** Handles the `get` operation. */
   get(): T;
+  /** Handles the `peek` operation. */
   peek(): T;
+  /** Handles the `subscribe` operation. */
   subscribe(fn: (value: T) => void): Cleanup;
 }
 
 /** نسخهٔ writable (locale). @public */
 export interface I18nSignal<T> extends I18nReadonlySignal<T> {
+  /** Handles the `set` operation. */
   set(value: T): void;
 }
 
-/** درختی از پیام‌ها: هر برگ رشتهٔ قالب (ICU-subset) است. */
-/** @public */
+/**
+ * درختی از پیام‌ها: هر برگ رشتهٔ قالب (ICU-subset) است.
+ *
+ * @public
+ */
 export type Messages = {
+  /** Additional indexed entries. */
   readonly [key: string]: string | Messages;
 };
 
-/** پارامترهای قالب: رشته/عدد/تاریخ برای جایگذاری در placeholderها. */
-/** @public */
+/**
+ * پارامترهای قالب: رشته/عدد/تاریخ برای جایگذاری در placeholderها.
+ *
+ * @public
+ */
 export type I18nParams = {
+  /** Additional indexed entries. */
   readonly [key: string]: string | number | boolean | Date | null | undefined;
 };
 
-/** سیاست مدیریت کلید ناموجود. */
-/** @public */
+/**
+ * سیاست مدیریت کلید ناموجود.
+ *
+ * @public
+ */
 export type MissingStrategy = 'key' | 'empty' | 'throw';
 
-/** منبع تشخیص locale. */
-/** @public */
+/**
+ * منبع تشخیص locale.
+ *
+ * @public
+ */
 export type DetectSource = 'query' | 'cookie' | 'storage' | 'navigator' | 'path';
 
-/** نام تقویم. fa ⇒ 'persian' به‌صورت خودکار مگر خلافش گفته شود. */
-/** @public */
+/**
+ * نام تقویم. fa ⇒ 'persian' به‌صورت خودکار مگر خلافش گفته شود.
+ *
+ * @public
+ */
 export type CalendarName = 'gregory' | 'persian';
 
-/** سیستم ارقام: latn (لاتین)، arab (۱۲۳ عربی-هندی)، arabext (۱۲۳ فارسی). */
-/** @public */
+/**
+ * سیستم ارقام: latn (لاتین)، arab (۱۲۳ عربی-هندی)، arabext (۱۲۳ فارسی).
+ *
+ * @public
+ */
 export type NumberingSystem = 'latn' | 'arab' | 'arabext';
 
-/** گزینه‌های ایجاد i18n (SPEC §۳.۱، جدول گزینه‌ها). */
-/** @public */
+/**
+ * گزینه‌های ایجاد i18n (SPEC §۳.۱، جدول گزینه‌ها).
+ *
+ * @public
+ */
 export interface I18nOptions {
   /** locale آغازین. پیش‌فرض 'en'. */
   locale?: string;
@@ -84,7 +111,7 @@ export interface I18nOptions {
   timeZone?: string;
   /** escape HTML در پارامترهای رشته‌ای. پیش‌فرض true. */
   escapeParams?: boolean;
-  /** همگام‌سازی lang/dir روی <html>. پیش‌فرض true. */
+  /** همگام‌سازی lang/dir روی \<html\>. پیش‌فرض true. */
   syncDocument?: boolean;
   /** localeهای راست‌به‌چپ. پیش‌فرض ['fa','ar','he','ur']. */
   rtlLocales?: readonly string[];
@@ -95,31 +122,47 @@ export interface I18nOptions {
   defaultCurrency?: string;
   /**
    * موج ۲ — sanitizer سفارشی برای دایرکتیو zen-t-html (مثلاً sanitizeHTML از
-   * @zenith/security). پیش‌فرض در دایرکتیوها escapeِ کامل است (امن‌به‌پیش‌فرض).
-   * @zenith/security طبق قرارداد #150 جزو وابستگی‌های i18n نیست؛ تزریق می‌شود.
+   * \@zenith/security). پیش‌فرض در دایرکتیوها escapeِ کامل است (امن‌به‌پیش‌فرض).
+   * \@zenith/security طبق قرارداد #150 جزو وابستگی‌های i18n نیست؛ تزریق می‌شود.
    */
   sanitizeHtml?: (html: string) => string;
 }
 
-/** payload سریال‌شدهٔ SSR در `window.__ZENITH_I18N__` (#174). */
-/** @public */
+/**
+ * payload سریال‌شدهٔ SSR در `window.__ZENITH_I18N__` (#174).
+ *
+ * @public
+ */
 export interface SsrI18nData {
+  /** The `locale` property. */
   locale?: string;
+  /** The `dir` property. */
   dir?: 'rtl' | 'ltr';
+  /** The `messages` property. */
   messages?: Record<string, Messages>;
 }
 
-/** کانتکست درخواست SSR برای detectLocale (اختیاری). */
-/** @public */
+/**
+ * کانتکست درخواست SSR برای detectLocale (اختیاری).
+ *
+ * @public
+ */
 export interface DetectContext {
+  /** The `query` property. */
   query?: Record<string, string | undefined>;
+  /** The `cookies` property. */
   cookies?: Record<string, string | undefined>;
+  /** The `pathname` property. */
   pathname?: string;
+  /** The `headers` property. */
   headers?: Record<string, string | undefined>;
 }
 
-/** گزینه‌های per-call برای t(). */
-/** @public */
+/**
+ * گزینه‌های per-call برای t().
+ *
+ * @public
+ */
 export interface TCallOptions {
   /** locale مستقیم برای این فراخوان (بدون setLocale سراسری). */
   locale?: string;
@@ -129,8 +172,11 @@ export interface TCallOptions {
   count?: number;
 }
 
-/** API عمومی i18n (SPEC §۳.۱). */
-/** @public */
+/**
+ * API عمومی i18n (SPEC §۳.۱).
+ *
+ * @public
+ */
 export interface I18n extends Disposable {
   /** locale جاری (Signal: خواندنی/نوشتنی + subscribe). */
   readonly locale: I18nSignal<string>;
@@ -140,15 +186,27 @@ export interface I18n extends Disposable {
   readonly availableLocales: I18nReadonlySignal<readonly string[]>;
   /** ترجمهٔ کلید با پارامتر؛ مسیر کامل fallback + ICU-subset اعمال می‌شود. */
   t(key: string, options?: TCallOptions & { params?: I18nParams }): string;
-  /** @deprecated #55 — امضای positional؛ از `t(key, { params, ...o })` استفاده کنید (حذف در ۲.۰). */
+  /**
+   * Handles the `t` operation.
+   *
+   * @deprecated #55 — امضای positional؛ از `t(key, { params, ...o })` استفاده کنید (حذف در ۲.۰).
+   */
   t(key: string, params?: I18nParams, o?: TCallOptions): string;
   /** آیا کلید در locale جاری (یا fallbackها) وجود دارد؟ */
   te(key: string, options?: { locale?: string }): boolean;
-  /** @deprecated #55 — امضای positional؛ از `te(key, { locale })` استفاده کنید (ZEN-DEPR-069، حذف در ۲.۰). */
+  /**
+   * Handles the `te` operation.
+   *
+   * @deprecated #55 — امضای positional؛ از `te(key, { locale })` استفاده کنید (ZEN-DEPR-069، حذف در ۲.۰).
+   */
   te(key: string, locale?: string): boolean;
-  /** پیام خام (قالب) کلید پس از حل fallback و لینک‌های @: — بدون فرمت. */
+  /** پیام خام (قالب) کلید پس از حل fallback و لینک‌های \@: — بدون فرمت. */
   tm(key: string, options?: { locale?: string }): string | undefined;
-  /** @deprecated #55 — امضای positional؛ از `tm(key, { locale })` استفاده کنید (ZEN-DEPR-069، حذف در ۲.۰). */
+  /**
+   * Handles the `tm` operation.
+   *
+   * @deprecated #55 — امضای positional؛ از `tm(key, { locale })` استفاده کنید (ZEN-DEPR-069، حذف در ۲.۰).
+   */
   tm(key: string, locale?: string): string | undefined;
   /** قالب‌بندی عدد بر اساس locale/calendar/numberingSystem جاری. */
   n(value: number, fmt?: string | Intl.NumberFormatOptions): string;
@@ -162,7 +220,11 @@ export interface I18n extends Disposable {
   setLocale(locale: string): Promise<void>;
   /** افزودن پیام‌ها (ادغام پیش‌فرض؛ با merge=false جایگزینی کامل locale). */
   addMessages(locale: string, options: Messages & { merge?: boolean }): Cleanup;
-  /** @deprecated #55 — امضای positional؛ از `addMessages(locale, { ...messages, merge })` استفاده کنید (حذف در ۲.۰). */
+  /**
+   * Handles the `addMessages` operation.
+   *
+   * @deprecated #55 — امضای positional؛ از `addMessages(locale, { ...messages, merge })` استفاده کنید (حذف در ۲.۰).
+   */
   addMessages(locale: string, messages: Messages, o?: { merge?: boolean }): Cleanup;
   /** تغییر تهاجمی locale بدون await کردن بارگذاری (وقتی پیام‌ها از قبل هست). */
   detectLocale(ctx?: DetectContext): string | undefined;

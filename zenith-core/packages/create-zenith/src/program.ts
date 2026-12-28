@@ -55,7 +55,11 @@ export function getCreateVersion(): string {
   return '2.0.0-rc.1';
 }
 
-/** @public Frozen default CLI flags. */
+/**
+ * The `DEFAULTS` constant.
+ *
+ * @public Frozen default CLI flags.
+ */
 export const DEFAULTS: Readonly<{
   template: ZenithTemplateKind;
   install: boolean;
@@ -81,7 +85,11 @@ export const DEFAULTS: Readonly<{
  * @public
  */
 export class CreateCLIError extends Error {
-  /** @public */
+  /**
+   * The `exitCode` property.
+   *
+   * @public
+   */
   readonly exitCode: 1 | 2;
   /** @public */
   constructor(message: string, exitCode: 1 | 2 = 1) {
@@ -91,30 +99,57 @@ export class CreateCLIError extends Error {
   }
 }
 
-/** @public Parsed `create-zenith` invocation. */
+/**
+ * Represents the `CreatePlan` API type.
+ *
+ * @public Parsed `create-zenith` invocation.
+ */
 export interface CreatePlan {
+  /** The `name` property. */
   readonly name: string;
+  /** The `kind` property. */
   readonly kind: ZenithTemplateKind;
+  /** The `pm` property. */
   readonly pm: CreatePackageManager;
+  /** The `pmExplicit` property. */
   readonly pmExplicit: boolean;
+  /** The `install` property. */
   readonly install: boolean;
+  /** The `git` property. */
   readonly git: boolean;
+  /** The `force` property. */
   readonly force: boolean;
+  /** The `dryRun` property. */
   readonly dryRun: boolean;
+  /** The `yes` property. */
   readonly yes: boolean;
+  /** The `json` property. */
   readonly json: boolean;
+  /** The `cwd` property. */
   readonly cwd: string;
 }
 
-/** @public Machine-readable result printed by `--json` and returned by {@link runCreate}. */
+/**
+ * Represents the `CreateResult` API type.
+ *
+ * @public Machine-readable result printed by `--json` and returned by {@link runCreate}.
+ */
 export interface CreateResult {
+  /** The `name` property. */
   readonly name: string;
+  /** The `template` property. */
   readonly template: ZenithTemplateKind;
+  /** The `destination` property. */
   readonly destination: string;
+  /** The `files` property. */
   readonly files: readonly string[];
+  /** The `pm` property. */
   readonly pm: CreatePackageManager;
+  /** The `installed` property. */
   readonly installed: boolean;
+  /** The `git` property. */
   readonly git: boolean;
+  /** The `dryRun` property. */
   readonly dryRun: boolean;
 }
 
@@ -243,10 +278,17 @@ export function parseCreateArgs(argv: readonly string[], cwd: string = process.c
   };
 }
 
-/** @public Host surface {@link runCreate} needs (injectable for tests). */
+/**
+ * Represents the `CreateHost` API type.
+ *
+ * @public Host surface {@link runCreate} needs (injectable for tests).
+ */
 export interface CreateHost {
+  /** The `spawn` property. */
   readonly spawn: SpawnHost;
+  /** The `out` property. */
   readonly out: (line: string) => void;
+  /** The `err` property. */
   readonly err: (line: string) => void;
 }
 

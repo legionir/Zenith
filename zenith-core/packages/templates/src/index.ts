@@ -5,9 +5,9 @@
  * literals); see `./engine.ts`. All exports are public API (#158).
  *
  * @packageDocumentation
+ *
+ * @public
  */
-
-/** @public */
 export {
   DEFAULTS,
   ScaffoldError,

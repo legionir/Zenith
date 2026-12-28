@@ -77,8 +77,9 @@ const i18nByApp = new WeakMap<object, I18n>();
 /**
  * دسترسی آخر به instance فعلی — از context برنامه (app.use(i18nPlugin))
  * یا آخرین createI18n. هدف: در directive/expression بتوان instance یافت.
+ *
+ * @public
  */
-/** @public */
 export function useI18n(): I18n {
   if (!activeI18n) {
     throw createReservedError('ZEN-1313', { details: { locale: '(none — no instance)' } });
@@ -86,13 +87,20 @@ export function useI18n(): I18n {
   return activeI18n;
 }
 
-/** صرفاً برای plugin ثبت خودکار — app و instance را گره می‌زند. */
-/** @public */
+/**
+ * صرفاً برای plugin ثبت خودکار — app و instance را گره می‌زند.
+ *
+ * @public
+ */
 export function bindI18nToApp(app: object, i18n: I18n): void {
   i18nByApp.set(app, i18n);
 }
 
-/** @internal برای تست‌ها: خنثی‌سازی ثبت سطح-ماژول. */
+/**
+ * Handles the `__resetActiveI18n` operation.
+ *
+ * @internal برای تست‌ها: خنثی‌سازی ثبت سطح-ماژول.
+ */
 export function __resetActiveI18n(next: I18n | null): void {
   activeI18n = next;
 }
@@ -106,8 +114,9 @@ export function __resetActiveI18n(next: I18n | null): void {
  * - preload: detect + messages.first? locale شروع همان opts.locale است، مگر
  *   از طریق detectLocale بعداً تعویض شود (در plugin or user call).
  * - timeZone: ثابت از options (SSR: 'UTC').
+ *
+ * @public
  */
-/** @public */
 export function createI18n(input: I18nOptions = {}): I18n {
   // #52: مرز اعتبارسنجی با schema (ورودی نامعتبر ⇒ ZEN-1100 category validation)
   i18nOptionsSchema.resolve(input);
@@ -202,7 +211,7 @@ export function createI18n(input: I18nOptions = {}): I18n {
     for (const fn of [...availableSubs]) fn(v);
   }
 
-  /** مکان‌یاب پیام در fallback چزنز (با @: link). */
+  /** مکان‌یاب پیام در fallback چزنز (با \@: link). */
   function resolveTemplate(key: string, localeCode: string, seen: Set<string>): string | undefined {
     if (seen.has(`${localeCode}:${key}`)) return undefined; // چرخهٔ لینک‌ها
     seen.add(`${localeCode}:${key}`);
@@ -700,8 +709,9 @@ function pathLocale(ctx?: DetectContext): string | undefined {
  * برای پاک‌سازی «بعد از مصرف» به‌صورت اختیاری `clearSsrI18nData` را صدا بزنید
  * (مانند الگوی hydrate.ts؛ پلاگین به‌صورت پیش‌فرض پس از مصرف پاک می‌کند).
  * در محیط غیر-Browser یا وقتی payload نامعتبر باشد null برمی‌گرداند (SSR-safe).
+ *
+ * @public
  */
-/** @public */
 export function readSsrI18nData(): SsrI18nData | null {
   if (typeof window === 'undefined') return null;
   const raw = (window as unknown as Record<string, unknown>)['__ZENITH_I18N__'];
@@ -715,8 +725,11 @@ export function readSsrI18nData(): SsrI18nData | null {
   return localeValid || dirValid || messagesValid ? data : null;
 }
 
-/** پاک‌سازی `window.__ZENITH_I18N__` پس از مصرف (جلوگیری از رشد حافظه/replay). */
-/** @public */
+/**
+ * پاک‌سازی `window.__ZENITH_I18N__` پس از مصرف (جلوگیری از رشد حافظه/replay).
+ *
+ * @public
+ */
 export function clearSsrI18nData(): void {
   if (typeof window === 'undefined') return;
   delete (window as unknown as Record<string, unknown>)['__ZENITH_I18N__'];
@@ -737,8 +750,9 @@ export function clearSsrI18nData(): void {
  *   5. detectLocale خودکار (اگر payload SSR نخورد باشد).
  *
  * Cleanup: دایرکتیوها unregister و موتور dispose می‌شود.
+ *
+ * @public
  */
-/** @public */
 export function i18nPlugin(opts: I18nOptions = {}) {
   return {
     name: 'zenith:i18n',
