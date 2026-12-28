@@ -14,8 +14,8 @@ export type { CompileOptions, VitePluginCompileOptions } from './compile-types';
  *
  * استفاده:
  *   // rollup.config.js
- *   import { zenithRollup } from '@zenith/unplugin-zenith/rollup';
- *   export default { plugins: [zenithRollup()] };
+ *   import \{ zenithRollup \} from '\@zenith/unplugin-zenith/rollup';
+ *   export default \{ plugins: [zenithRollup()] \};
  *
  * @public
  */

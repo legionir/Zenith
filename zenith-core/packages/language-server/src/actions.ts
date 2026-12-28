@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — quick-fix code actions (#160, SPEC §3.11).
+ * \@zenith/language-server — quick-fix code actions (#160, SPEC §3.11).
  *
  * Actions are derived from the machine-readable `data` on diagnostics, so
  * the editor only ever offers a fix the diagnostic itself justifies:
@@ -33,12 +33,17 @@ export function codeActionsFor(
   text: string,
   options: { uri: LspDocumentUri; diagnostics: readonly LspDiagnostic[] },
 ): LspCodeAction[];
-/** @deprecated #55 — positional form; use `codeActionsFor(text, { uri, diagnostics })`.  @public */
+/**
+ * Handles the `codeActionsFor` operation.
+ *
+ * @deprecated #55 — positional form; use `codeActionsFor(text, { uri, diagnostics })`.  @public
+ */
 export function codeActionsFor(
   text: string,
   uri: LspDocumentUri,
   diagnostics: readonly LspDiagnostic[],
 ): LspCodeAction[];
+/** Handles the `codeActionsFor` operation. */
 export function codeActionsFor(
   text: string,
   uriOrOptions: LspDocumentUri | { uri: LspDocumentUri; diagnostics: readonly LspDiagnostic[] },

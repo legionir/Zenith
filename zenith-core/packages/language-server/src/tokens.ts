@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — semantic tokens (#160).
+ * \@zenith/language-server — semantic tokens (#160).
  *
  * Two token types, no modifiers: directive attribute names (`decorator`) and
  * `$signal` references (`variable`). The encoding is the standard LSP
@@ -18,9 +18,13 @@ export const LSP_SEMANTIC_TOKENS_LEGEND: LspSemanticTokensLegend = {
 
 /** One decoded token. @public */
 export interface ZenithDecodedSemanticToken {
+  /** The `line` property. */
   line: number;
+  /** The `character` property. */
   character: number;
+  /** The `length` property. */
   length: number;
+  /** The `tokenType` property. */
   tokenType: number;
 }
 

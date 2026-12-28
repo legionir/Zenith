@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — the known-directive registry (#160).
+ * \@zenith/language-server — the known-directive registry (#160).
  *
  * Freshness without a new dependency: the lookup names come from
  * `@zenith/compiler` (`COMPILABLE_DIRECTIVES`, `RUNTIME_DIRECTIVES`,
@@ -24,10 +24,15 @@ export type ZenithDirectiveKind = 'compilable' | 'runtime' | 'core' | 'registere
 
 /** Curated documentation for one directive. @public */
 export interface ZenithDirectiveInfo {
+  /** The `name` property. */
   name: string;
+  /** The `kind` property. */
   kind: ZenithDirectiveKind;
+  /** The `description` property. */
   description: string;
+  /** The `syntax` property. */
   syntax?: string;
+  /** The `docs` property. */
   docs?: string;
 }
 
@@ -171,7 +176,7 @@ export function isKnownDirective(raw: string): boolean {
 }
 
 /**
- * Which set a base name is known from (`compilable` > `runtime` > `core` >
+ * Which set a base name is known from (`compilable` \> `runtime` \> `core` \>
  * `registered`). Unknown names report `registered` — callers must check
  * `isKnownDirective` first when the distinction matters.
  *

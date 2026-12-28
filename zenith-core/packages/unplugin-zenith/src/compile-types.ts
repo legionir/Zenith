@@ -3,8 +3,9 @@ import { s, defineOptions } from '@zenith/schema';
 
 /**
  * گزینه‌های compile در پلاگین Vite (#50: نام یکتای `VitePluginCompileOptions`).
+ *
+ * @public
  */
-/** @public */
 export interface VitePluginCompileOptions {
   /**
    * آیا compile در build time فعال باشد؟
@@ -34,8 +35,7 @@ export interface VitePluginCompileOptions {
    * - `'hydrate'` (default): the authored DOM is kept exactly as written and
    *   bound in place. Directives are validated at build time (expression
    *   syntax, `stateTypes`, `strict`), never stripped or re-rendered. A page
-   *   that loads its own module script owns the runtime (`Zen.start(root,
-   *   state)`) and gets no extra module; a page without one gets a small
+   *   that loads its own module script owns the runtime (`Zen.start(root, state)`) and gets no extra module; a page without one gets a small
    *   bootstrap that starts Zenith on `document.body` with
    *   `window.__ZENITH_STATE__`.
    * - `'render'`: the compiler owns the page. The body markup is replaced by a
@@ -48,16 +48,19 @@ export interface VitePluginCompileOptions {
 }
 
 /**
+ * Represents the `CompileOptions` API type.
+ *
  * @deprecated از `VitePluginCompileOptions` استفاده کنید (#50: رفع ابهام با `CompilerOptions`).
- 
+ *
  * @public
  */
 export type CompileOptions = VitePluginCompileOptions;
 
 /**
  * #52 — Schema و پیش‌فرض‌های فریزشده برای `CompileOptions`.
+ *
+ * @public
  */
-/** @public */
 export const compileOptions = defineOptions<Required<CompileOptions>>(
   'CompileOptions',
   s.object({
@@ -69,11 +72,23 @@ export const compileOptions = defineOptions<Required<CompileOptions>>(
   }),
 );
 
-/** @public */
+/**
+ * The `COMPILE_OPTIONS_DEFAULTS` constant.
+ *
+ * @public
+ */
 export const COMPILE_OPTIONS_DEFAULTS = compileOptions.DEFAULTS;
-/** @public */
+/**
+ * The `compileOptionsSchema` constant.
+ *
+ * @public
+ */
 export const compileOptionsSchema = compileOptions.schema;
-/** @public */
+/**
+ * The `resolveCompileOptions` constant.
+ *
+ * @public
+ */
 export const resolveCompileOptions = (opts?: unknown): Required<CompileOptions> =>
   compileOptions.resolve(opts);
 
@@ -86,17 +101,23 @@ export const resolveCompileOptions = (opts?: unknown): Required<CompileOptions> 
  * @public
  */
 export interface HtmlSourceMap {
+  /** The `version` property. */
   version: 3;
+  /** The `sources` property. */
   sources: [string];
+  /** The `sourcesContent` property. */
   sourcesContent: [string];
+  /** The `names` property. */
   names: [];
+  /** The `mappings` property. */
   mappings: string;
 }
 
 /**
  * نتیجه‌ی transform یک فایل HTML.
+ *
+ * @public
  */
-/** @public */
 export interface TransformResult {
   /** HTML تغییر یافته (بدون directiveها، با script tag اضافه‌شده). */
   html: string;

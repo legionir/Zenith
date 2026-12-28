@@ -6,10 +6,17 @@
 import ts from 'typescript';
 import type { ManualItem, TransformId } from './types';
 
-/** @public یک ویرایش متنی روی بازهٔ مطلق. */
+/**
+ * Represents the `TextEdit` API type.
+ *
+ * @public یک ویرایش متنی روی بازهٔ مطلق.
+ */
 export interface TextEdit {
+  /** The `start` property. */
   readonly start: number;
+  /** The `end` property. */
   readonly end: number;
+  /** The `text` property. */
   readonly text: string;
 }
 
@@ -48,7 +55,11 @@ export function applyEdits(
   return { text: out, dropped };
 }
 
-/** @public یک specifier ایمپورت نام‌دارِ غیر-type. */
+/**
+ * Represents the `NamedImport` API type.
+ *
+ * @public یک specifier ایمپورت نام‌دارِ غیر-type.
+ */
 export interface NamedImport {
   /** نام واردشده (`propertyName ?? name`). */
   readonly imported: string;
@@ -120,8 +131,13 @@ export function resolvesTo(
   id: ts.Identifier,
   options: { checker: ts.TypeChecker; target: ts.Node },
 ): boolean;
-/** @deprecated #55 — positional form; use `resolvesTo(id, { checker, target })`. */
+/**
+ * Handles the `resolvesTo` operation.
+ *
+ * @deprecated #55 — positional form; use `resolvesTo(id, { checker, target })`.
+ */
 export function resolvesTo(checker: ts.TypeChecker, id: ts.Identifier, target: ts.Node): boolean;
+/** Handles the `resolvesTo` operation. */
 export function resolvesTo(
   checkerOrId: ts.TypeChecker | ts.Identifier,
   idOrOptions: ts.Identifier | { checker: ts.TypeChecker; target: ts.Node },
@@ -160,13 +176,18 @@ export function ensureNamedImports(
     wants: ReadonlyArray<{ imported: string; local: string }>;
   },
 ): TextEdit[];
-/** @deprecated #55 — positional form; use `ensureNamedImports(source, { text, module, wants })`. */
+/**
+ * Handles the `ensureNamedImports` operation.
+ *
+ * @deprecated #55 — positional form; use `ensureNamedImports(source, { text, module, wants })`.
+ */
 export function ensureNamedImports(
   source: ts.SourceFile,
   text: string,
   module: string,
   wants: ReadonlyArray<{ imported: string; local: string }>,
 ): TextEdit[];
+/** Handles the `ensureNamedImports` operation. */
 export function ensureNamedImports(
   source: ts.SourceFile,
   textOrOptions:
@@ -208,7 +229,11 @@ export function ensureNamedImport(
   source: ts.SourceFile,
   options: { text: string; module: string; name: string; local?: string },
 ): TextEdit[];
-/** @deprecated #55 — positional form; use `ensureNamedImport(source, { text, module, name, local })`. */
+/**
+ * Handles the `ensureNamedImport` operation.
+ *
+ * @deprecated #55 — positional form; use `ensureNamedImport(source, { text, module, name, local })`.
+ */
 export function ensureNamedImport(
   source: ts.SourceFile,
   text: string,
@@ -216,6 +241,7 @@ export function ensureNamedImport(
   name: string,
   local?: string,
 ): TextEdit[];
+/** Handles the `ensureNamedImport` operation. */
 export function ensureNamedImport(
   source: ts.SourceFile,
   textOrOptions: string | { text: string; module: string; name: string; local?: string },
@@ -245,13 +271,18 @@ export function removeImportSpecifier(
   source: ts.SourceFile,
   options: { text: string; spec: ts.ImportSpecifier; parent: ts.ImportDeclaration },
 ): TextEdit[];
-/** @deprecated #55 — positional form; use `removeImportSpecifier(source, { text, spec, parent })`. */
+/**
+ * Handles the `removeImportSpecifier` operation.
+ *
+ * @deprecated #55 — positional form; use `removeImportSpecifier(source, { text, spec, parent })`.
+ */
 export function removeImportSpecifier(
   source: ts.SourceFile,
   text: string,
   spec: ts.ImportSpecifier,
   parent: ts.ImportDeclaration,
 ): TextEdit[];
+/** Handles the `removeImportSpecifier` operation. */
 export function removeImportSpecifier(
   source: ts.SourceFile,
   textOrOptions: string | { text: string; spec: ts.ImportSpecifier; parent: ts.ImportDeclaration },
@@ -303,12 +334,17 @@ export function removeSpecifiers(
     items: ReadonlyArray<{ element: ts.ImportSpecifier; parent: ts.ImportDeclaration }>;
   },
 ): TextEdit[];
-/** @deprecated #55 — positional form; use `removeSpecifiers(source, { text, items })`. */
+/**
+ * Handles the `removeSpecifiers` operation.
+ *
+ * @deprecated #55 — positional form; use `removeSpecifiers(source, { text, items })`.
+ */
 export function removeSpecifiers(
   source: ts.SourceFile,
   text: string,
   items: ReadonlyArray<{ element: ts.ImportSpecifier; parent: ts.ImportDeclaration }>,
 ): TextEdit[];
+/** Handles the `removeSpecifiers` operation. */
 export function removeSpecifiers(
   source: ts.SourceFile,
   textOrOptions:
@@ -355,7 +391,11 @@ export function manual(
   file: string,
   options: { source: ts.SourceFile; pos: number; transform: TransformId; message: string },
 ): ManualItem;
-/** @deprecated #55 — positional form; use `manual(file, { source, pos, transform, message })`. */
+/**
+ * Handles the `manual` operation.
+ *
+ * @deprecated #55 — positional form; use `manual(file, { source, pos, transform, message })`.
+ */
 export function manual(
   file: string,
   source: ts.SourceFile,
@@ -363,6 +403,7 @@ export function manual(
   transform: TransformId,
   message: string,
 ): ManualItem;
+/** Handles the `manual` operation. */
 export function manual(
   file: string,
   sourceOrOptions:

@@ -9,7 +9,11 @@ import { manual, namedImportsFrom, resolvesTo, type TextEdit } from '../edits';
 import type { ManualItem } from '../types';
 import type { Transform, TransformContext } from '../transform';
 
-/** @public */
+/**
+ * The `cacheUnify` constant.
+ *
+ * @public
+ */
 export const cacheUnify: Transform = {
   id: 'cache-unify',
   description:

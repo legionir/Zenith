@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server (Tooling, node) — real LSP 3.17 server (#160).
+ * \@zenith/language-server (Tooling, node) — real LSP 3.17 server (#160).
  *
  * Thin-client contract: `vscode-extension` (and any other editor) speaks
  * JSON-RPC over stdio via `attachStdioTransport`, or drives

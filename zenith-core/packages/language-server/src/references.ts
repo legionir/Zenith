@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — go-to-definition, references and rename for
+ * \@zenith/language-server — go-to-definition, references and rename for
  * `$signal` names (#160).
  *
  * One document has no declaration syntax for signals, so "definition" is the
@@ -30,12 +30,17 @@ export function findSignalReferences(
   text: string,
   options: { uri: LspDocumentUri; name: string },
 ): LspLocation[];
-/** @deprecated Use `findSignalReferences(text, { uri, name })`.  @public */
+/**
+ * Handles the `findSignalReferences` operation.
+ *
+ * @deprecated Use `findSignalReferences(text, { uri, name })`.  @public
+ */
 export function findSignalReferences(
   text: string,
   uri: LspDocumentUri,
   name: string,
 ): LspLocation[];
+/** Handles the `findSignalReferences` operation. */
 export function findSignalReferences(
   text: string,
   uriOrOptions: LspDocumentUri | { uri: LspDocumentUri; name: string },
@@ -77,12 +82,17 @@ export function findSignalDefinition(
   text: string,
   options: { uri: LspDocumentUri; name: string },
 ): LspLocation | null;
-/** @deprecated Use `findSignalDefinition(text, { uri, name })`.  @public */
+/**
+ * Handles the `findSignalDefinition` operation.
+ *
+ * @deprecated Use `findSignalDefinition(text, { uri, name })`.  @public
+ */
 export function findSignalDefinition(
   text: string,
   uri: LspDocumentUri,
   name: string,
 ): LspLocation | null;
+/** Handles the `findSignalDefinition` operation. */
 export function findSignalDefinition(
   text: string,
   uriOrOptions: LspDocumentUri | { uri: LspDocumentUri; name: string },
@@ -94,7 +104,17 @@ export function findSignalDefinition(
 }
 
 /** Rename outcome: edits, or a validation error. @public */
-export type ZenithRenameOutcome = { ok: true; edits: LspTextEdit[] } | { ok: false; error: string };
+export type ZenithRenameOutcome =
+  | {
+      /** The `ok` property. */
+      ok: true; /** The `edits` property. */
+      edits: LspTextEdit[];
+    }
+  | {
+      /** The `ok` property. */
+      ok: false; /** The `error` property. */
+      error: string;
+    };
 
 /**
  * Compute the edits renaming `$name` to `$newName` in one document.
@@ -107,8 +127,13 @@ export function renameSignal(
   text: string,
   options: { name: string; newName: string },
 ): ZenithRenameOutcome;
-/** @deprecated Use `renameSignal(text, { name, newName })`.  @public */
+/**
+ * Handles the `renameSignal` operation.
+ *
+ * @deprecated Use `renameSignal(text, { name, newName })`.  @public
+ */
 export function renameSignal(text: string, name: string, newName: string): ZenithRenameOutcome;
+/** Handles the `renameSignal` operation. */
 export function renameSignal(
   text: string,
   nameOrOptions: string | { name: string; newName: string },

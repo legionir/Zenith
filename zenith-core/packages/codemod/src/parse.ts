@@ -6,9 +6,15 @@
 import ts from 'typescript';
 import type { ManualItem, TransformId } from './types';
 
-/** @public خروجی تجزیهٔ یک فایل. */
+/**
+ * Represents the `ParsedFile` API type.
+ *
+ * @public خروجی تجزیهٔ یک فایل.
+ */
 export interface ParsedFile {
+  /** The `source` property. */
   readonly source: ts.SourceFile;
+  /** The `checker` property. */
   readonly checker: ts.TypeChecker;
 }
 

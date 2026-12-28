@@ -11,22 +11,18 @@ import { Rule } from 'eslint';
 // @public
 export function createOptionsObjectRule(options?: RuleOptions): eslint.Rule.RuleModule;
 
-// @public (undocumented)
+// @public
 export const htmlProcessor: Linter.Processor;
 
 // @public
 export interface LegacySignature {
-    // (undocumented)
     file?: string;
-    // (undocumented)
     name: string;
-    // (undocumented)
     params?: string[];
-    // (undocumented)
     pkg: string;
 }
 
-// @public (undocumented)
+// @public
 export const optionsObjectRule: eslint.Rule.RuleModule;
 
 // @public
@@ -47,9 +43,7 @@ export const ruleContracts: Readonly<Record<string, string>>;
 
 // @public
 export interface RuleOptions {
-    // (undocumented)
     allowlist?: LegacySignature[];
-    // (undocumented)
     workspaceOnly?: boolean;
 }
 

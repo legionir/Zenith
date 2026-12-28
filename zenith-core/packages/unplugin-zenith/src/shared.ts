@@ -19,7 +19,11 @@ import type { TemplateStateTypes } from '@zenith/compiler';
 import { hasZenithDirectives, transformHtml } from './compile';
 import { globToRegex } from './plugin-glob';
 
-/** @public Unified plugin options for every bundler adapter. */
+/**
+ * Represents the `ZenithUnpluginOptions` API type.
+ *
+ * @public Unified plugin options for every bundler adapter.
+ */
 export interface ZenithUnpluginOptions {
   /**
    * Globs compiled by the shared transform.
@@ -91,13 +95,25 @@ export const unpluginOptions = defineOptions<Required<ZenithUnpluginOptions>>(
   }),
 );
 
-/** @public */
+/**
+ * The `DEFAULTS` constant.
+ *
+ * @public
+ */
 export const DEFAULTS = unpluginOptions.DEFAULTS;
 
-/** @public */
+/**
+ * The `unpluginOptionsSchema` constant.
+ *
+ * @public
+ */
 export const unpluginOptionsSchema = unpluginOptions.schema;
 
-/** @public */
+/**
+ * Handles the `resolveUnpluginOptions` operation.
+ *
+ * @public
+ */
 export function resolveUnpluginOptions(opts?: unknown): Required<ZenithUnpluginOptions> {
   return unpluginOptions.resolve(opts);
 }
@@ -126,7 +142,11 @@ export function assertPortableOptions(
   }
 }
 
-/** @public One compiled module in the per-build manifest. */
+/**
+ * Represents the `ZenithMetaRecord` API type.
+ *
+ * @public One compiled module in the per-build manifest.
+ */
 export interface ZenithMetaRecord {
   /** Source file as seen by the bundler. */
   readonly file: string;
@@ -138,17 +158,28 @@ export interface ZenithMetaRecord {
   readonly warnings: readonly string[];
 }
 
-/** @public Portable hook implementation plus metadata access. */
+/**
+ * Represents the `CoreHooks` API type.
+ *
+ * @public Portable hook implementation plus metadata access.
+ */
 export interface CoreHooks {
+  /** Handles the `transformInclude` operation. */
   transformInclude(id: string): boolean;
+  /** Handles the `transform` operation. */
   transform(
     code: string,
     id: string,
   ): Promise<{ code: string; map: HtmlSourceMap | null } | undefined>;
+  /** Handles the `resolveId` operation. */
   resolveId(source: string): string | null;
+  /** Handles the `load` operation. */
   load(id: string): string | null;
+  /** Handles the `buildStart` operation. */
   buildStart(): void;
+  /** Handles the `buildEnd` operation. */
   buildEnd(): void;
+  /** Handles the `getMeta` operation. */
   getMeta(): readonly ZenithMetaRecord[];
 }
 

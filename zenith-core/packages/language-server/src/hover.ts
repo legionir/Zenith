@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — hover (#160).
+ * \@zenith/language-server — hover (#160).
  *
  * Directives hover from the curated `describeDirective` prose (seed registry
  * first, kind-grounded core notes where the seed is silent); `$signal` hover

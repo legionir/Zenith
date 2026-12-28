@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — safe document formatting (#160).
+ * \@zenith/language-server — safe document formatting (#160).
  *
  * Deliberately minimal: trailing-whitespace trimming plus exactly one
  * trailing newline. No re-indentation, no attribute sorting — the server has
@@ -29,7 +29,7 @@ export interface ZenithFormatOptions {
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/language-server`
  * (`ZenithFormatOptions`).
- * @default { trimTrailingWhitespace: true, insertFinalNewline: true }
+ * @default \{ trimTrailingWhitespace: true, insertFinalNewline: true \}
  * @since 1.5.0
  * @public
  */

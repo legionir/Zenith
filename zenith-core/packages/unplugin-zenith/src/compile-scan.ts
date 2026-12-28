@@ -27,14 +27,19 @@ export const EXPRESSION_DIRECTIVES = new Set([
  * اما این تابع با escape کردن regex special characters و استفاده از `g` flag
  * همه‌ی occurrenceها را جایگزین می‌کند.
  *
- * @param input متن اصلی
- * @param search رشته‌ای که باید جایگزین شود
- * @param replacement رشته جایگزین
+ * @param input - متن اصلی
+ * @param search - رشته‌ای که باید جایگزین شود
+ * @param replacement - رشته جایگزین
  * @returns متن با همه‌ی occurrences جایگزین شده
  */
 export function replaceAll(input: string, options: { search: string; replacement: string }): string;
-/** @deprecated Use `replaceAll(input, { search, replacement })`. */
+/**
+ * Handles the `replaceAll` operation.
+ *
+ * @deprecated Use `replaceAll(input, { search, replacement })`.
+ */
 export function replaceAll(input: string, search: string, replacement: string): string;
+/** Handles the `replaceAll` operation. */
 export function replaceAll(
   input: string,
   searchOrOptions: string | { search: string; replacement: string },
@@ -56,8 +61,6 @@ export function replaceAll(
  * IMPROVEMENT (I-2): از WeakMap استفاده می‌کنیم که با GC جمع‌آوری می‌شود
  * وقتی HTML string از حافظه خارج شود. این از محاسبه مجدد regex برای
  * فایل‌های بزرگ بدون directive جلوگیری می‌کند.
- */
-/**
  * Cache ساده (Map) برای نتیجه hasZenithDirectives.
  * از Map استفاده می‌شود چون WeakMap فقط object به عنوان کلید قبول می‌کند
  * و string (که primitive است) نمی‌تواند کلید WeakMap باشد.
@@ -71,12 +74,18 @@ const transformCache = new Map<string, TransformResult>();
 let transformCacheHits = 0;
 let transformCacheMisses = 0;
 
+/** Handles the `setLruEntry` operation. */
 export function setLruEntry<K, V>(
   map: Map<K, V>,
   options: { key: K; value: V; maxSize?: number },
 ): void;
-/** @deprecated Use `setLruEntry(map, { key, value, maxSize })`. */
+/**
+ * Handles the `setLruEntry` operation.
+ *
+ * @deprecated Use `setLruEntry(map, { key, value, maxSize })`.
+ */
 export function setLruEntry<K, V>(map: Map<K, V>, key: K, value: V, maxSize?: number): void;
+/** Handles the `setLruEntry` operation. */
 export function setLruEntry<K, V>(
   map: Map<K, V>,
   keyOrOptions: K | { key: K; value: V; maxSize?: number },
@@ -99,7 +108,11 @@ export function setLruEntry<K, V>(
   map.set(key, value);
 }
 
-/** @public */
+/**
+ * Handles the `clearCompileCache` operation.
+ *
+ * @public
+ */
 export function clearCompileCache(): void {
   directiveCache.clear();
   transformCache.clear();
@@ -107,7 +120,11 @@ export function clearCompileCache(): void {
   transformCacheMisses = 0;
 }
 
-/** @public */
+/**
+ * Handles the `getCompileCacheStats` operation.
+ *
+ * @public
+ */
 export function getCompileCacheStats(): {
   directiveEntries: number;
   transformEntries: number;
@@ -128,8 +145,9 @@ export function getCompileCacheStats(): {
  * IMPROVEMENT (I-2): بهبود عملکرد با:
  *   1. early exit با includes('zen-') — بسیار سریع‌تر از regex
  *   2. cache برای جلوگیری از اسکن مجدد فایل‌های بزرگ
+ *
+ * @public
  */
-/** @public */
 export function hasZenithDirectives(html: string): boolean {
   // بررسی از cache
   const cached = directiveCache.get(html);
@@ -156,8 +174,9 @@ export function hasZenithDirectives(html: string): boolean {
 /**
  * استخراج نام فایل ماژول از مسیر HTML.
  * مثال: src/pages/home.html → home.zenith.js
+ *
+ * @public
  */
-/** @public */
 export function getModuleName(htmlPath: string): string {
   const base = htmlPath.split('/').pop() || 'app';
   const name = base.replace(/\.(html?|htm)$/i, '');

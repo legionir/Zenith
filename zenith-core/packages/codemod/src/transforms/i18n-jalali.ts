@@ -48,7 +48,11 @@ const MAPPINGS: Readonly<Record<string, JalaliMapping>> = {
   jalaliNow: { to: 'jalaliNow' },
 };
 
-/** @public */
+/**
+ * The `i18nJalali` constant.
+ *
+ * @public
+ */
 export const i18nJalali: Transform = {
   id: 'i18n-jalali',
   description: 'Move jalali helpers from `@zenith/i18n` to `@zenith/jalali` with renames.',

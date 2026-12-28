@@ -12,7 +12,7 @@ import * as unplugin_2 from 'unplugin';
 import * as webpack from 'webpack';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export function analyzeHtml(html: string, htmlPath?: string): {
     directiveCount: number;
     warnings: string[];
@@ -22,39 +22,32 @@ export function analyzeHtml(html: string, htmlPath?: string): {
 // @public
 export function assertPortableOptions(raw: ZenithUnpluginOptions | undefined, bundler: string): void;
 
-// @public (undocumented)
+// @public
 export function clearCompileCache(): void;
 
-// @public (undocumented)
+// @public
 export const COMPILE_OPTIONS_DEFAULTS: Readonly<Required<VitePluginCompileOptions>>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export type CompileOptions = VitePluginCompileOptions;
 
-// @public (undocumented)
+// @public
 export const compileOptions: _zenith_schema.DefinedOptions<Required<VitePluginCompileOptions>>;
 
-// @public (undocumented)
+// @public
 export const compileOptionsSchema: _zenith_schema.Schema<Required<VitePluginCompileOptions>>;
 
 // @public
 export interface CoreHooks {
-    // (undocumented)
     buildEnd(): void;
-    // (undocumented)
     buildStart(): void;
-    // (undocumented)
     getMeta(): readonly ZenithMetaRecord[];
-    // (undocumented)
     load(id: string): string | null;
-    // (undocumented)
     resolveId(source: string): string | null;
-    // (undocumented)
     transform(code: string, id: string): Promise<{
         code: string;
         map: HtmlSourceMap | null;
     } | undefined>;
-    // (undocumented)
     transformInclude(id: string): boolean;
 }
 
@@ -64,7 +57,7 @@ export function createCoreHooks(raw?: unknown): {
     hooks: CoreHooks;
 };
 
-// @public (undocumented)
+// @public
 export function getCompileCacheStats(): {
     directiveEntries: number;
     transformEntries: number;
@@ -72,55 +65,48 @@ export function getCompileCacheStats(): {
     misses: number;
 };
 
-// @public (undocumented)
+// @public
 export function getModuleName(htmlPath: string): string;
 
-// @public (undocumented)
+// @public
 export function globToRegex(pattern: string): RegExp;
 
-// @public (undocumented)
+// @public
 export function hasZenithDirectives(html: string): boolean;
 
 // @public
 export interface HtmlSourceMap {
-    // (undocumented)
     mappings: string;
-    // (undocumented)
     names: [];
-    // (undocumented)
     sources: [string];
-    // (undocumented)
     sourcesContent: [string];
-    // (undocumented)
     version: 3;
 }
 
 // @public
 export const PLUGIN_VERSION = "2.0.0-rc.1";
 
-// @public (undocumented)
+// @public
 export const resolveCompileOptions: (opts?: unknown) => Required<CompileOptions>;
 
-// @public (undocumented)
+// @public
 export function resolveUnpluginOptions(opts?: unknown): Required<ZenithUnpluginOptions>;
 
-// @public (undocumented)
+// @public
 export function transformHtml(html: string, options: TransformHtmlOptions): Promise<TransformResult>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function transformHtml(html: string, htmlPath: string, options?: CompileOptions & {
     stateTypes?: TemplateStateTypes;
 }): Promise<TransformResult>;
 
 // @public
 export interface TransformHtmlOptions extends CompileOptions {
-    // (undocumented)
     htmlPath: string;
-    // (undocumented)
     stateTypes?: TemplateStateTypes;
 }
 
-// @public (undocumented)
+// @public
 export interface TransformResult {
     directiveCount: number;
     html: string;
@@ -130,16 +116,16 @@ export interface TransformResult {
     warnings: string[];
 }
 
-// @public (undocumented)
+// @public
 export const UNPLUGIN_OPTIONS_DEFAULTS: Readonly<Required<ZenithUnpluginOptions>>;
 
 // @public
 export const unpluginOptions: _zenith_schema.DefinedOptions<Required<ZenithUnpluginOptions>>;
 
-// @public (undocumented)
+// @public
 export const unpluginOptionsSchema: _zenith_schema.Schema<Required<ZenithUnpluginOptions>>;
 
-// @public (undocumented)
+// @public
 export interface VitePluginCompileOptions {
     enabled?: boolean;
     exclude?: string[];

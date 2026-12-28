@@ -3,7 +3,11 @@
 // هر transform جدا اجرا می‌شود (SPEC §۴.۷)؛ گزارش JSON-serializable است تا
 // دستور `upgrade --report json` در #109 همان را چاپ کند.
 
-/** @public شناسهٔ یک transform (SPEC §۴.۷، جدول تبدیل‌ها). */
+/**
+ * Represents the `TransformId` API type.
+ *
+ * @public شناسهٔ یک transform (SPEC §۴.۷، جدول تبدیل‌ها).
+ */
 export type TransformId =
   | 'destroy-to-dispose'
   | 'process-to-bind'
@@ -15,7 +19,11 @@ export type TransformId =
   | 'i18n-jalali'
   | 'runtime-imports';
 
-/** @public یک مورد نیازمند بازبینی دستی (همیشه با شمارهٔ خط). */
+/**
+ * Represents the `ManualItem` API type.
+ *
+ * @public یک مورد نیازمند بازبینی دستی (همیشه با شمارهٔ خط).
+ */
 export interface ManualItem {
   /** مسیر فایل (نسبی به root اجرا). */
   readonly file: string;
@@ -27,7 +35,11 @@ export interface ManualItem {
   readonly message: string;
 }
 
-/** @public نتیجهٔ اعمال transformها روی یک متن (خالص؛ بدون fs). */
+/**
+ * Represents the `TextResult` API type.
+ *
+ * @public نتیجهٔ اعمال transformها روی یک متن (خالص؛ بدون fs).
+ */
 export interface TextResult {
   /** متن پس از اعمال همهٔ ویرایش‌ها. */
   readonly text: string;
@@ -37,7 +49,11 @@ export interface TextResult {
   readonly manual: readonly ManualItem[];
 }
 
-/** @public نتیجهٔ یک فایل در اجرای دیسکی. */
+/**
+ * Represents the `FileResult` API type.
+ *
+ * @public نتیجهٔ یک فایل در اجرای دیسکی.
+ */
 export interface FileResult {
   /** مسیر فایل (نسبی به root). */
   readonly path: string;
@@ -49,7 +65,11 @@ export interface FileResult {
   readonly manual: readonly ManualItem[];
 }
 
-/** @public گزارش کامل یک اجرا (JSON-serializable؛ قرارداد `--report json`). */
+/**
+ * Represents the `CodemodReport` API type.
+ *
+ * @public گزارش کامل یک اجرا (JSON-serializable؛ قرارداد `--report json`).
+ */
 export interface CodemodReport {
   /** فایل‌های اسکن‌شده (به‌ترتیب الفبا). */
   readonly files: readonly FileResult[];
@@ -61,7 +81,11 @@ export interface CodemodReport {
   readonly checkFailed: boolean;
 }
 
-/** @public گزینه‌های اجرای دیسکی. */
+/**
+ * Represents the `RunCodemodsOptions` API type.
+ *
+ * @public گزینه‌های اجرای دیسکی.
+ */
 export interface RunCodemodsOptions {
   /** ریشهٔ اسکن (پیش‌فرض: cwd). */
   readonly root?: string;
@@ -77,7 +101,7 @@ export interface RunCodemodsOptions {
  * #53: پیش‌فرض‌های منجمد برای `@zenith/codemod` (`RunCodemodsOptions`).
  * `transforms` پیش‌فرض ندارد که ثابت باشد (همهٔ transformها — پویا) و
  * `files` غایب یعنی اسکن root.
- * @default { root: '.', write: false }
+ * @default \{ root: '.', write: false \}
  * @since 1.5.0
  * @public
  */

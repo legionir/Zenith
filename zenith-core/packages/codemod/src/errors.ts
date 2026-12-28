@@ -3,7 +3,11 @@
 // عمداً خارج از کاتالوگ ZEN: مثل `CliFailure` در CLI، خطای ابزار توسعه است
 // (فایل/خط + پیام قابل‌اقدام) نه خطای زمان‌اجرای برنامه؛ ثبت تصمیم در changeset.
 
-/** @public خطای مهلک codemod (I/O یا پیکربندی؛ خطای سینتکس فایل مهلک نیست). */
+/**
+ * Represents the `CodemodError` API type.
+ *
+ * @public خطای مهلک codemod (I/O یا پیکربندی؛ خطای سینتکس فایل مهلک نیست).
+ */
 export class CodemodError extends Error {
   /** فایل مرتبط (در صورت وجود). */
   readonly file?: string;

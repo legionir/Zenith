@@ -12,8 +12,8 @@ export type { CompileOptions, VitePluginCompileOptions } from './compile-types';
  *
  * استفاده:
  *   // build.mjs
- *   import { zenithEsbuild } from '@zenith/unplugin-zenith/esbuild';
- *   await esbuild.build({ plugins: [zenithEsbuild()] });
+ *   import \{ zenithEsbuild \} from '\@zenith/unplugin-zenith/esbuild';
+ *   await esbuild.build(\{ plugins: [zenithEsbuild()] \});
  *
  * @public
  */

@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — document analysis (#160).
+ * \@zenith/language-server — document analysis (#160).
  *
  * `analyzeZenithDocument` is the byte-compatible core introduced with the
  * package skeleton (pinned by `scripts/test/wave5-batch1.test.mjs`): a grep
@@ -12,15 +12,21 @@ import { lspPositionAt } from './documents.js';
 
 /** Grep-style document match for directives/signals. @public */
 export interface ZenithGrepMatch {
+  /** The `line` property. */
   line: number;
+  /** The `character` property. */
   character: number;
+  /** The `length` property. */
   length: number;
+  /** The `name` property. */
   name: string;
 }
 
 /** Document analysis result (directives + signals). @public */
 export interface ZenithDocumentAnalysis {
+  /** The `directives` property. */
   directives: ZenithGrepMatch[];
+  /** The `signals` property. */
   signals: ZenithGrepMatch[];
 }
 
@@ -70,14 +76,23 @@ export function analyzeZenithDocument(text: string): ZenithDocumentAnalysis {
  * @public
  */
 export interface ZenithAttributeScan {
+  /** The `raw` property. */
   raw: string;
+  /** The `base` property. */
   base: string;
+  /** The `value` property. */
   value: string | null;
+  /** The `nameStart` property. */
   nameStart: number;
+  /** The `nameEnd` property. */
   nameEnd: number;
+  /** The `valueStart` property. */
   valueStart: number | null;
+  /** The `valueEnd` property. */
   valueEnd: number | null;
+  /** The `line` property. */
   line: number;
+  /** The `character` property. */
   character: number;
 }
 
@@ -144,10 +159,15 @@ export function scanZenithAttributes(text: string): ZenithAttributeScan[] {
 
 /** One `$signal` occurrence with offsets. @public */
 export interface ZenithSignalOccurrence {
+  /** The `name` property. */
   name: string;
+  /** The `start` property. */
   start: number;
+  /** The `end` property. */
   end: number;
+  /** The `line` property. */
   line: number;
+  /** The `character` property. */
   character: number;
 }
 

@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — document symbols and folding (#160).
+ * \@zenith/language-server — document symbols and folding (#160).
  *
  * A tiny dependency-free tag walk (no HTML parser): elements carrying at
  * least one `zen-*` attribute become symbols, nested by tag balance.

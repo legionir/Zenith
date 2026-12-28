@@ -26,7 +26,11 @@ const CLEAR_NAMES = new Set([
 /** `clearRegistry` فقط از این ماژول‌ها (DEPR-034/064)؛ بقیهٔ منابع نادیده. */
 const CLEAR_REGISTRY_MODULES = new Set(['@zenith/devtools-core', '@zenith/state']);
 
-/** @public آیا این مسیر فایل تست است؟ */
+/**
+ * Handles the `isTestFile` operation.
+ *
+ * @public آیا این مسیر فایل تست است؟
+ */
 export function isTestFile(filename: string): boolean {
   return (
     /\.test\.[cm]?[jt]sx?$/.test(filename) ||
@@ -42,7 +46,11 @@ interface ClearSpec {
   readonly imported: string;
 }
 
-/** @public */
+/**
+ * The `clearToReset` constant.
+ *
+ * @public
+ */
 export const clearToReset: Transform = {
   id: 'clear-to-reset',
   description:

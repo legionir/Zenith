@@ -6,13 +6,13 @@
 
 import { Plugin as Plugin_2 } from 'vite';
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export type CompileOptions = VitePluginCompileOptions;
 
 // @public
 export const PLUGIN_VERSION = "2.0.0-rc.1";
 
-// @public (undocumented)
+// @public
 export interface VitePluginCompileOptions {
     enabled?: boolean;
     exclude?: string[];

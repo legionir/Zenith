@@ -248,6 +248,38 @@ async function buildInto(pkgName, pkgPath, srcPath, outDir, finalDir) {
     }
   }
 
+  /** Normalize legacy JSDoc type annotations emitted from allowJs sources into TSDoc syntax. */
+  function sanitizeDeclarationJsDoc(dir) {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const file = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        sanitizeDeclarationJsDoc(file);
+        continue;
+      }
+      if (!entry.name.endsWith('.d.ts')) continue;
+      const text = readFileSync(file, 'utf8');
+      const next = text.replace(/^(\s*(?:\*\s*)?@(?:param|returns|throws)\b.*)$/gm, (line) => {
+        let m = line.match(/^(\s*(?:\*\s*)?@param)\s+\{[^}]*\}\s+\[?([A-Za-z_$][\w$]*)\]?(.*)$/);
+        if (m) {
+          let desc = m[3].trim();
+          if (!desc) desc = '- The ' + m[2] + ' parameter.';
+          else if (desc.startsWith('-')) desc = ' ' + desc;
+          else desc = ' - ' + desc;
+          return (m[1] + ' ' + m[2] + ' ' + desc).replace(/\s+$/, '');
+        }
+        m = line.match(/^(\s*(?:\*\s*)?@(returns|throws))\s+\{[^}]*\}\s*(.*)$/);
+        if (m) {
+          const desc =
+            m[3].trim() ||
+            (m[2] === 'returns' ? 'The operation result.' : 'Throws when the operation fails.');
+          return m[1] + ' ' + desc;
+        }
+        return line;
+      });
+      if (next !== text) writeFileSync(file, next);
+    }
+  }
+
   // Type declarations (#74): tsc emits per-module declarations into a scratch dir, then every
   // public entry is bundled into ONE self-contained file with rollup-plugin-dts. Per-module
   // `.d.ts` files import each other without extensions (`./async`), which Node16/NodeNext
@@ -285,6 +317,7 @@ async function buildInto(pkgName, pkgPath, srcPath, outDir, finalDir) {
         `tsc failed to emit declarations for @zenith/${pkgName}` + (details ? `:\n${details}` : ''),
       );
     }
+    sanitizeDeclarationJsDoc(scratch);
 
     const entries = new Map(); // dist-relative name → needs .d.cts?
     for (const [key, val] of Object.entries(pkgJson?.exports ?? {})) {

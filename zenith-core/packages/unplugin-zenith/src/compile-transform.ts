@@ -50,10 +50,14 @@ function vlq(value: number): string {
 }
 /** Options for `htmlSourceMap(original, options)`. */
 export interface HtmlSourceMapOptions {
+  /** The `generated` property. */
   generated: string;
+  /** The `source` property. */
   source: string;
+  /** The `moduleName` property. */
   moduleName: string;
 }
+/** Handles the `htmlSourceMap` operation. */
 export function htmlSourceMap(original: string, options: HtmlSourceMapOptions): HtmlSourceMap {
   const { generated, source, moduleName } = options;
   const injectedMarker = `src="/${moduleName}"`;
@@ -86,30 +90,41 @@ export function htmlSourceMap(original: string, options: HtmlSourceMapOptions): 
 /**
  * Transform یک فایل HTML: compile directiveها به JS و حذف آن‌ها از HTML.
  *
- * @param html محتوای HTML.
- * @param options.htmlPath مسیر فایل (برای نام‌گذاری ماژول).
- * @param options گزینه‌های compile. `#111`: کلید `stateTypes` (قرارداد
+ * @param html - محتوای HTML.
+ * @param options - .htmlPath مسیر فایل (برای نام‌گذاری ماژول).
+ * @param options - گزینه‌های compile. `#111`: کلید `stateTypes` (قرارداد
  *   `TemplateStateTypes` از `@zenith/compiler`) خارج از schema منجمد #52
  *   پذیرفته می‌شود — قبل از resolve جدا و مستقیم به `compileTemplate`
  *   داده می‌شود (با `strict` build را می‌شکند، وگرنه warning).
  * @returns نتیجه‌ی transform.
+ * Options for `transformHtml(html, options)` — `htmlPath` moves into the options bag. @public
  */
-/** Options for `transformHtml(html, options)` — `htmlPath` moves into the options bag. @public */
 export interface TransformHtmlOptions extends CompileOptions {
+  /** The `htmlPath` property. */
   htmlPath: string;
+  /** The `stateTypes` property. */
   stateTypes?: TemplateStateTypes;
 }
-/** @public */
+/**
+ * Handles the `transformHtml` operation.
+ *
+ * @public
+ */
 export async function transformHtml(
   html: string,
   options: TransformHtmlOptions,
 ): Promise<TransformResult>;
-/** @deprecated Use `transformHtml(html, { htmlPath, ...options })` instead.  @public */
+/**
+ * Handles the `transformHtml` operation.
+ *
+ * @deprecated Use `transformHtml(html, { htmlPath, ...options })` instead.  @public
+ */
 export async function transformHtml(
   html: string,
   htmlPath: string,
   options?: CompileOptions & { stateTypes?: TemplateStateTypes },
 ): Promise<TransformResult>;
+/** Handles the `transformHtml` operation. */
 export async function transformHtml(
   html: string,
   htmlPathOrOptions: string | TransformHtmlOptions,
@@ -371,21 +386,21 @@ function generateHydrateModule(moduleName: string, directiveCount: number): stri
  * تولید کد ماژول JavaScript از CompiledTemplate.
  *
  * ساختار خروجی:
- *   import { effect } from '@zenith/state';
- *   import { evaluateExpression } from '@zenith/expressions';
+ *   import \{ effect \} from '\@zenith/state';
+ *   import \{ evaluateExpression \} from '\@zenith/expressions';
  *
- *   const renderFn = function render(root, ctx, effect, signal) {
+ *   const renderFn = function render(root, ctx, effect, signal) \{
  *     // ... compiled code ...
- *   };
+ *   \};
  *
  *   // Auto-execute on DOMContentLoaded
- *   if (document.readyState === 'loading') {
- *     document.addEventListener('DOMContentLoaded', () => {
- *       renderFn(document.body, window.__ZENITH_CONTEXT__ || {}, effect, signal);
- *     });
- *   } else {
- *     renderFn(document.body, window.__ZENITH_CONTEXT__ || {}, effect, signal);
- *   }
+ *   if (document.readyState === 'loading') \{
+ *     document.addEventListener('DOMContentLoaded', () =\> \{
+ *       renderFn(document.body, window.__ZENITH_CONTEXT__ || \{\}, effect, signal);
+ *     \});
+ *   \} else \{
+ *     renderFn(document.body, window.__ZENITH_CONTEXT__ || \{\}, effect, signal);
+ *   \}
  *
  *   export default renderFn;
  *

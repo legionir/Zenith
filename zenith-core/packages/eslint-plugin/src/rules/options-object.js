@@ -1,4 +1,6 @@
 /**
+ * Handles the `isOptionsParamText` operation.
+ *
  * @param {string} paramText
  * @returns {boolean}
  */
@@ -252,5 +254,9 @@ export function createOptionsObjectRule(options = {}) {
   };
 }
 
-/** @public */
+/**
+ * The `optionsObjectRule` constant.
+ *
+ * @public
+ */
 export const optionsObjectRule = createOptionsObjectRule();

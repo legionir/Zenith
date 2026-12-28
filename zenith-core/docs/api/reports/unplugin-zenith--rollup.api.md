@@ -6,10 +6,10 @@
 
 import { Plugin as Plugin_2 } from 'rollup';
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export type CompileOptions = VitePluginCompileOptions;
 
-// @public (undocumented)
+// @public
 export interface VitePluginCompileOptions {
     enabled?: boolean;
     exclude?: string[];

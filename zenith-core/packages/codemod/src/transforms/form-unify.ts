@@ -10,14 +10,22 @@ import { isNameTaken, manual, namedImportsFrom, resolvesTo, type TextEdit } from
 import type { ManualItem } from '../types';
 import type { Transform, TransformContext } from '../transform';
 
-/** @public */
+/**
+ * The `FORM_CREATORS` constant.
+ *
+ * @public
+ */
 export const FORM_CREATORS = new Set([
   'createReactiveForm',
   'createAdvancedForm',
   'createWizardForm',
 ]);
 
-/** @public */
+/**
+ * The `formUnify` constant.
+ *
+ * @public
+ */
 export const formUnify: Transform = {
   id: 'form-unify',
   description: 'Rewrite legacy form creators to `createForm` with the same arguments.',

@@ -17,7 +17,11 @@ const LEVELS: Readonly<Record<string, string>> = {
   debug: 'debug',
 };
 
-/** @public */
+/**
+ * The `consoleToLogger` constant.
+ *
+ * @public
+ */
 export const consoleToLogger: Transform = {
   id: 'console-to-logger',
   description: 'Rewrite single-argument `console.*` calls to `logger.*` from `@zenith/logger`.',

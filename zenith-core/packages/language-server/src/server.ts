@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — the real LSP 3.17 server (#160, SPEC §3.11).
+ * \@zenith/language-server — the real LSP 3.17 server (#160, SPEC §3.11).
  *
  * A dependency-free dispatcher over the versioned document store: every
  * request handler is a pure feature function (`diagnostics.ts`,
@@ -77,7 +77,7 @@ export interface ZenithLanguageServerOptions {
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/language-server`
  * (`ZenithLanguageServerOptions`).
- * @default { strict: false, maxFileSizeKb: 1024 }
+ * @default \{ strict: false, maxFileSizeKb: 1024 \}
  * @unit KB (maxFileSizeKb)
  * @since 1.5.0
  * @public
@@ -89,63 +89,94 @@ export const DEFAULTS = /* @__PURE__ */ Object.freeze({
 
 /** One document change (full text, or a single range replacement). @public */
 export interface ZenithTextDocumentChange {
+  /** The `text` property. */
   text: string;
+  /** The `range` property. */
   range?: LspRange;
 }
 
 /** The language server handle. @public */
 export interface ZenithLanguageServer {
+  /** Handles the `openDocument` operation. */
   openDocument(document: {
     uri: LspDocumentUri;
     text: string;
     version: number;
     languageId?: string;
   }): void;
+  /** Handles the `changeDocument` operation. */
   changeDocument(
     uri: LspDocumentUri,
     options: { changes: readonly ZenithTextDocumentChange[]; version: number },
   ): boolean;
-  /** @deprecated Use `changeDocument(uri, { changes, version })` instead. */
+  /**
+   * Handles the `changeDocument` operation.
+   *
+   * @deprecated Use `changeDocument(uri, { changes, version })` instead.
+   */
   changeDocument(
     uri: LspDocumentUri,
     changes: readonly ZenithTextDocumentChange[],
     version: number,
   ): boolean;
+  /** Handles the `closeDocument` operation. */
   closeDocument(uri: LspDocumentUri): void;
+  /** Handles the `diagnosticsFor` operation. */
   diagnosticsFor(uri: LspDocumentUri): LspDiagnostic[];
+  /** Handles the `completionFor` operation. */
   completionFor(uri: LspDocumentUri, position: LspPosition): LspCompletionItem[];
+  /** Handles the `hoverFor` operation. */
   hoverFor(uri: LspDocumentUri, position: LspPosition): LspHover | null;
+  /** Handles the `definitionFor` operation. */
   definitionFor(uri: LspDocumentUri, position: LspPosition): LspLocation | null;
+  /** Handles the `referencesFor` operation. */
   referencesFor(
     uri: LspDocumentUri,
     options: { position: LspPosition; includeDeclaration?: boolean },
   ): LspLocation[];
-  /** @deprecated Use `referencesFor(uri, { position, includeDeclaration })` instead. */
+  /**
+   * Handles the `referencesFor` operation.
+   *
+   * @deprecated Use `referencesFor(uri, { position, includeDeclaration })` instead.
+   */
   referencesFor(
     uri: LspDocumentUri,
     position: LspPosition,
     includeDeclaration?: boolean,
   ): LspLocation[];
+  /** Handles the `renameFor` operation. */
   renameFor(
     uri: LspDocumentUri,
     options: { position: LspPosition; newName: string },
   ): { changes: Record<string, { range: LspRange; newText: string }[]> } | { error: string };
-  /** @deprecated Use `renameFor(uri, { position, newName })` instead. */
+  /**
+   * Handles the `renameFor` operation.
+   *
+   * @deprecated Use `renameFor(uri, { position, newName })` instead.
+   */
   renameFor(
     uri: LspDocumentUri,
     position: LspPosition,
     newName: string,
   ): { changes: Record<string, { range: LspRange; newText: string }[]> } | { error: string };
+  /** Handles the `formatFor` operation. */
   formatFor(
     uri: LspDocumentUri,
     options?: LspFormattingOptions,
   ): { range: LspRange; newText: string }[];
+  /** Handles the `symbolsFor` operation. */
   symbolsFor(uri: LspDocumentUri): LspDocumentSymbol[];
+  /** Handles the `foldingFor` operation. */
   foldingFor(uri: LspDocumentUri): LspFoldingRange[];
+  /** Handles the `linksFor` operation. */
   linksFor(uri: LspDocumentUri): LspDocumentLink[];
+  /** Handles the `tokensFor` operation. */
   tokensFor(uri: LspDocumentUri): LspSemanticTokens;
+  /** Handles the `actionsFor` operation. */
   actionsFor(uri: LspDocumentUri, diagnostics: readonly LspDiagnostic[]): LspCodeAction[];
+  /** Handles the `handleMessage` operation. */
   handleMessage(message: unknown): JsonRpcResponse | null;
+  /** Handles the `dispose` operation. */
   dispose(): void;
 }
 

@@ -3,8 +3,9 @@
  * تبدیل یک glob pattern ساده به RegExp.
  * از `**` (recursive), `*` (single-segment), `?` (single char) پشتیبانی می‌کند.
  * برای watchPatterns استفاده می‌شود تا کاربر بتواند از glob pattern استفاده کند.
+ *
+ * @public
  */
-/** @public */
 export function globToRegex(pattern: string): RegExp {
   let escaped = '';
   for (let i = 0; i < pattern.length; i++) {

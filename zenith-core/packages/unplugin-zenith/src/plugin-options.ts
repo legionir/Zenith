@@ -29,9 +29,9 @@ export interface ZenithPluginOptions {
    * در production build فعال می‌شود تا directiveها به JS compile شوند.
    *
    * مثال:
-   *   zenithPlugin({
-   *     compile: { enabled: true, strict: true }
-   *   })
+   *   zenithPlugin(\{
+   *     compile: \{ enabled: true, strict: true \}
+   *   \})
    */
   compile?: CompileOptions;
 }
@@ -55,7 +55,10 @@ export const zenithPluginOptions = defineOptions<ZenithPluginOptions>(
   }),
 );
 
+/** The `ZENITH_PLUGIN_OPTIONS_DEFAULTS` constant. */
 export const ZENITH_PLUGIN_OPTIONS_DEFAULTS = zenithPluginOptions.DEFAULTS;
+/** The `zenithPluginOptionsSchema` constant. */
 export const zenithPluginOptionsSchema = zenithPluginOptions.schema;
+/** The `resolveZenithPluginOptions` constant. */
 export const resolveZenithPluginOptions = (opts?: unknown): ZenithPluginOptions =>
   zenithPluginOptions.resolve(opts);

@@ -7,7 +7,11 @@ import { manual, namedImportsFrom, resolvesTo } from '../edits';
 import type { ManualItem } from '../types';
 import type { Transform, TransformContext } from '../transform';
 
-/** @public */
+/**
+ * The `processToBind` constant.
+ *
+ * @public
+ */
 export const processToBind: Transform = {
   id: 'process-to-bind',
   description:

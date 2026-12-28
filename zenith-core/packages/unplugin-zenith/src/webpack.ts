@@ -12,8 +12,8 @@ export type { CompileOptions, VitePluginCompileOptions } from './compile-types';
  *
  * استفاده:
  *   // webpack.config.js
- *   import { zenithWebpack } from '@zenith/unplugin-zenith/webpack';
- *   export default { plugins: [zenithWebpack()] };
+ *   import \{ zenithWebpack \} from '\@zenith/unplugin-zenith/webpack';
+ *   export default \{ plugins: [zenithWebpack()] \};
  *
  * @public
  */

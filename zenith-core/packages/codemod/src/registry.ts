@@ -28,7 +28,11 @@ export const TRANSFORMS: readonly Transform[] = [
   runtimeImports,
 ];
 
-/** @public یافتن transform با شناسه (ناشناس ⇒ undefined). */
+/**
+ * Handles the `transformById` operation.
+ *
+ * @public یافتن transform با شناسه (ناشناس ⇒ undefined).
+ */
 export function transformById(id: TransformId): Transform | undefined {
   return TRANSFORMS.find((transform) => transform.id === id);
 }

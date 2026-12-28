@@ -7,7 +7,11 @@ import { ensureNamedImport, isNameTaken, manual, type TextEdit } from '../edits'
 import type { ManualItem } from '../types';
 import type { Transform, TransformContext } from '../transform';
 
-/** @public */
+/**
+ * The `errorClass` constant.
+ *
+ * @public
+ */
 export const errorClass: Transform = {
   id: 'error-class',
   description:

@@ -24,18 +24,18 @@ import { globToRegex } from './plugin-glob';
  *
  * استفاده:
  *   // vite.config.ts
- *   import { defineConfig } from 'vite';
- *   import { zenithVite } from '@zenith/unplugin-zenith/vite';
+ *   import \{ defineConfig \} from 'vite';
+ *   import \{ zenithVite \} from '\@zenith/unplugin-zenith/vite';
  *
- *   export default defineConfig({
+ *   export default defineConfig(\{
  *     plugins: [zenithVite()],
- *   });
+ *   \});
  *
  * سازگاری: `@zenith/vite-plugin` همین تابع را با نام `zenithPlugin` صادر
  * می‌کند (facade؛ بدون تغییر رفتار).
  *
  * @public
- * @param options گزینه‌های یکپارچهٔ پلاگین (کلیدهای Vite-only روی bundlerهای
+ * @param options - گزینه‌های یکپارچهٔ پلاگین (کلیدهای Vite-only روی bundlerهای
  * دیگر با `ZEN-2520`/`ZEN-2521` رد می‌شوند).
  * @returns Plugin object برای Vite.
  */

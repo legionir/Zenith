@@ -29,7 +29,11 @@ const EXCLUDED_DIRS = new Set([
   '.cache',
 ]);
 
-/** @public حل شناسه‌ها به transform (ناشناس ⇒ CodemodError). */
+/**
+ * Handles the `resolveTransforms` operation.
+ *
+ * @public حل شناسه‌ها به transform (ناشناس ⇒ CodemodError).
+ */
 export function resolveTransforms(ids?: readonly TransformId[]): readonly Transform[] {
   if (!ids) return TRANSFORMS;
   return ids.map((id) => {
@@ -49,8 +53,13 @@ export function transformText(
   path: string,
   options: { text: string; transforms?: readonly TransformId[] },
 ): TextResult;
-/** @deprecated #55 — positional form; use `transformText(path, { text, transforms })`.  @public */
+/**
+ * Handles the `transformText` operation.
+ *
+ * @deprecated #55 — positional form; use `transformText(path, { text, transforms })`.  @public
+ */
 export function transformText(path: string, text: string, ids?: readonly TransformId[]): TextResult;
+/** Handles the `transformText` operation. */
 export function transformText(
   path: string,
   textOrOptions: string | { text: string; transforms?: readonly TransformId[] },

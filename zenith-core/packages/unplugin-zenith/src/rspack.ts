@@ -12,8 +12,8 @@ export type { CompileOptions, VitePluginCompileOptions } from './compile-types';
  *
  * استفاده:
  *   // rspack.config.js
- *   import { zenithRspack } from '@zenith/unplugin-zenith/rspack';
- *   export default { plugins: [zenithRspack()] };
+ *   import \{ zenithRspack \} from '\@zenith/unplugin-zenith/rspack';
+ *   export default \{ plugins: [zenithRspack()] \};
  *
  * @public
  */

@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — completion (directives, signals) (#160).
+ * \@zenith/language-server — completion (directives, signals) (#160).
  *
  * Directives complete from the compiler-fresh `KNOWN_DIRECTIVES` set with the
  * curated `describeDirective` prose; `$signal` names complete from the

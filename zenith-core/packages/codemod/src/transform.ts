@@ -3,7 +3,11 @@ import type ts from 'typescript';
 import type { ManualItem, TransformId } from './types';
 import type { TextEdit } from './edits';
 
-/** @public ورودی اجرای یک transform روی یک فایل. */
+/**
+ * Represents the `TransformContext` API type.
+ *
+ * @public ورودی اجرای یک transform روی یک فایل.
+ */
 export interface TransformContext {
   /** مسیر فایل (نسبی به root اجرا؛ برای manualها). */
   readonly file: string;
@@ -15,7 +19,11 @@ export interface TransformContext {
   readonly checker: ts.TypeChecker;
 }
 
-/** @public خروجی اجرای یک transform روی یک فایل. */
+/**
+ * Represents the `TransformOutput` API type.
+ *
+ * @public خروجی اجرای یک transform روی یک فایل.
+ */
 export interface TransformOutput {
   /** ویرایش‌های متنی (نباید هم‌پوشان باشند). */
   readonly edits: readonly TextEdit[];
@@ -25,9 +33,16 @@ export interface TransformOutput {
   readonly changes: readonly string[];
 }
 
-/** @public یک transform جداگانه‌اجراشونده (SPEC §۴.۷). */
+/**
+ * Represents the `Transform` API type.
+ *
+ * @public یک transform جداگانه‌اجراشونده (SPEC §۴.۷).
+ */
 export interface Transform {
+  /** The `id` property. */
   readonly id: TransformId;
+  /** The `description` property. */
   readonly description: string;
+  /** Handles the `run` operation. */
   run(ctx: TransformContext): TransformOutput;
 }

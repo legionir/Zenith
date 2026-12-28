@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — diagnostics with `ZEN-xxx` codes (#160).
+ * \@zenith/language-server — diagnostics with `ZEN-xxx` codes (#160).
  *
  * Two diagnostic families, both grounded in shipped catalogs:
  *
@@ -54,6 +54,7 @@ export interface ZenithDiagnosticsOptions {
  * @public
  */
 export interface ZenithDiagnosticData {
+  /** The `kind` property. */
   kind: 'unknown-directive' | 'deprecated-api' | 'unknown-identifier' | 'incompatible-type';
   /** The unknown base name, or the deprecated identifier. */
   from: string;
@@ -94,12 +95,17 @@ export function computeDiagnostics(
   text: string,
   options?: ZenithDiagnosticsOptions & { uri?: LspDocumentUri },
 ): LspDiagnostic[];
-/** @deprecated Use computeDiagnostics(text, { ...options, uri }) (removal in 2.0).  @public */
+/**
+ * Handles the `computeDiagnostics` operation.
+ *
+ * @deprecated Use computeDiagnostics(text, \{ ...options, uri \}) (removal in 2.0).  @public
+ */
 export function computeDiagnostics(
   text: string,
   uri?: LspDocumentUri,
   options?: ZenithDiagnosticsOptions,
 ): LspDiagnostic[];
+/** Handles the `computeDiagnostics` operation. */
 export function computeDiagnostics(
   text: string,
   uriOrOptions?: LspDocumentUri | (ZenithDiagnosticsOptions & { uri?: LspDocumentUri }),

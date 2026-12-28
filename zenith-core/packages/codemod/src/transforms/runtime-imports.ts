@@ -101,7 +101,11 @@ const ORIGINS: Readonly<Record<string, string>> = {
   InjectionKey: '@zenith/runtime-core',
 };
 
-/** @public */
+/**
+ * The `runtimeImports` constant.
+ *
+ * @public
+ */
 export const runtimeImports: Transform = {
   id: 'runtime-imports',
   description: 'Split `@zenith/runtime` imports into their origin packages.',

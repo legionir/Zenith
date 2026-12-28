@@ -8,7 +8,7 @@ import ts from 'typescript';
 import type { TextEdit } from '../edits';
 import type { Transform, TransformContext } from '../transform';
 
-/** کلاس ⇒ ماژول @zenithای که از آن وارد می‌شود (رونوشت نگاشت CLI؛ #109 یکتا می‌کند). */
+/** کلاس ⇒ ماژول \@zenithای که از آن وارد می‌شود (رونوشت نگاشت CLI؛ #109 یکتا می‌کند). */
 const CLASSES: Readonly<Record<string, string>> = {
   Resource: '@zenith/resource',
   FormStore: '@zenith/form',
@@ -18,7 +18,11 @@ const CLASSES: Readonly<Record<string, string>> = {
   SWController: '@zenith/service-worker',
 };
 
-/** @public */
+/**
+ * The `destroyToDispose` constant.
+ *
+ * @public
+ */
 export const destroyToDispose: Transform = {
   id: 'destroy-to-dispose',
   description: 'Rewrite `.destroy()` to `.dispose()` on tracked Zenith owned instances.',

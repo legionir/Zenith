@@ -11,6 +11,7 @@ interface Issue {
   offset: number;
   endOffset: number;
 }
+/** The `templateRuleNames` constant. */
 export const templateRuleNames = [
   'valid-directive',
   'no-unknown-directive',
@@ -228,7 +229,11 @@ interface Mapping {
   lines: number[];
 }
 const mappings = new Map<string, Mapping>();
-/** @public */
+/**
+ * The `htmlProcessor` constant.
+ *
+ * @public
+ */
 export const htmlProcessor: Linter.Processor = {
   meta: { name: 'zenith/html', version: '1.5.0' },
   supportsAutofix: false,
@@ -341,6 +346,7 @@ function ruleFor(ruleName: string): Rule.RuleModule {
     },
   };
 }
+/** The `templateRules` constant. */
 export const templateRules: Record<string, Rule.RuleModule> = Object.fromEntries(
   templateRuleNames.map((name) => [`template/${name}`, ruleFor(name)]),
 );

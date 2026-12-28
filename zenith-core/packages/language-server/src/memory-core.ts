@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — the original in-memory core (#160).
+ * \@zenith/language-server — the original in-memory core (#160).
  *
  * Kept byte-compatible for the thin `vscode-extension` client and its tests:
  * a string document map with grep analysis plus the minimal
@@ -11,10 +11,15 @@ import { LSP_METHODS } from './types.js';
 
 /** In-memory/stdio server core shape. @public */
 export interface ZenithLanguageServerCore {
+  /** The `type` property. */
   type: 'in-memory' | 'stdio';
+  /** The `documents` property. */
   documents: Map<string, string>;
+  /** Handles the `getAnalysis` operation. */
   getAnalysis(uri: string): ZenithDocumentAnalysis | null;
+  /** Handles the `setDocument` operation. */
   setDocument(uri: string, text: string): void;
+  /** Handles the `removeDocument` operation. */
   removeDocument(uri: string): void;
 }
 

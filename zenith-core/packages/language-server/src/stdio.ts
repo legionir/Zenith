@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — stdio transport with LSP framing (#160).
+ * \@zenith/language-server — stdio transport with LSP framing (#160).
  *
  * `Content-Length` framing over byte counts (multibyte-safe via
  * `TextEncoder`), so Persian template text survives the pipe. The framing
@@ -67,6 +67,7 @@ export function decodeLspMessages(buffer: string): { messages: string[]; rest: s
 
 /** Incremental framing buffer. @public */
 export interface LspMessageBuffer {
+  /** Handles the `push` operation. */
   push(chunk: string): string[];
 }
 
@@ -96,6 +97,7 @@ export interface ZenithStdioTransportOptions {
 
 /** An attached stdio transport. @public */
 export interface LspStdioTransport {
+  /** Handles the `dispose` operation. */
   dispose(): void;
 }
 
@@ -110,13 +112,18 @@ export function attachStdioTransport(
   server: ZenithLanguageServer,
   options: ZenithStdioTransportOptions & { stdin: Readable; stdout: Writable },
 ): LspStdioTransport;
-/** @deprecated Use `attachStdioTransport(server, { stdin, stdout, ...options })` instead.  @public */
+/**
+ * Handles the `attachStdioTransport` operation.
+ *
+ * @deprecated Use `attachStdioTransport(server, { stdin, stdout, ...options })` instead.  @public
+ */
 export function attachStdioTransport(
   server: ZenithLanguageServer,
   stdin: Readable,
   stdout: Writable,
   options?: ZenithStdioTransportOptions,
 ): LspStdioTransport;
+/** Handles the `attachStdioTransport` operation. */
 export function attachStdioTransport(
   server: ZenithLanguageServer,
   stdinOrOptions: Readable | (ZenithStdioTransportOptions & { stdin: Readable; stdout: Writable }),

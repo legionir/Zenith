@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — versioned document store + offset math (#160).
+ * \@zenith/language-server — versioned document store + offset math (#160).
  *
  * The store is a plain factory (no module-level `let`, per the `no-module-state`
  * lint contract); offset helpers are total functions (clamped, never throwing)
@@ -9,20 +9,33 @@ import type { LspDocumentUri, LspPosition } from './types.js';
 
 /** An open document snapshot. @public */
 export interface ZenithTextDocument {
+  /** The `uri` property. */
   uri: LspDocumentUri;
+  /** The `languageId` property. */
   languageId: string;
+  /** The `version` property. */
   version: number;
+  /** The `text` property. */
   text: string;
 }
 
 /** Versioned in-memory document store. @public */
 export interface ZenithDocumentStore {
+  /** Handles the `open` operation. */
   open(document: { uri: LspDocumentUri; text: string; version: number; languageId?: string }): void;
+  /** Handles the `change` operation. */
   change(uri: LspDocumentUri, options: { text: string; version: number }): boolean;
-  /** @deprecated Use `change(uri, { text, version })`. */
+  /**
+   * Handles the `change` operation.
+   *
+   * @deprecated Use `change(uri, { text, version })`.
+   */
   change(uri: LspDocumentUri, text: string, version: number): boolean;
+  /** Handles the `close` operation. */
   close(uri: LspDocumentUri): boolean;
+  /** Handles the `get` operation. */
   get(uri: LspDocumentUri): ZenithTextDocument | undefined;
+  /** Handles the `uris` operation. */
   uris(): LspDocumentUri[];
 }
 

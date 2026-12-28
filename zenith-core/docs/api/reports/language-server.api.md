@@ -17,7 +17,7 @@ export function attachStdioTransport(server: ZenithLanguageServer, options: Zeni
     stdout: Writable;
 }): LspStdioTransport;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function attachStdioTransport(server: ZenithLanguageServer, stdin: Readable, stdout: Writable, options?: ZenithStdioTransportOptions): LspStdioTransport;
 
 // @public
@@ -29,7 +29,7 @@ export function codeActionsFor(text: string, options: {
     diagnostics: readonly LspDiagnostic[];
 }): LspCodeAction[];
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function codeActionsFor(text: string, uri: LspDocumentUri, diagnostics: readonly LspDiagnostic[]): LspCodeAction[];
 
 // @public
@@ -46,7 +46,7 @@ export function computeDiagnostics(text: string, options?: ZenithDiagnosticsOpti
     uri?: LspDocumentUri;
 }): LspDiagnostic[];
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function computeDiagnostics(text: string, uri?: LspDocumentUri, options?: ZenithDiagnosticsOptions): LspDiagnostic[];
 
 // @public
@@ -114,7 +114,7 @@ export function findSignalDefinition(text: string, options: {
     name: string;
 }): LspLocation | null;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function findSignalDefinition(text: string, uri: LspDocumentUri, name: string): LspLocation | null;
 
 // @public
@@ -123,7 +123,7 @@ export function findSignalReferences(text: string, options: {
     name: string;
 }): LspLocation[];
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function findSignalReferences(text: string, uri: LspDocumentUri, name: string): LspLocation[];
 
 // @public
@@ -152,39 +152,28 @@ export function isKnownDirective(raw: string): boolean;
 
 // @public
 export interface JsonRpcNotification {
-    // (undocumented)
     jsonrpc: '2.0';
-    // (undocumented)
     method: string;
-    // (undocumented)
     params?: unknown;
 }
 
 // @public
 export interface JsonRpcRequest {
-    // (undocumented)
     id?: string | number | null;
-    // (undocumented)
     jsonrpc: '2.0';
-    // (undocumented)
     method: string;
-    // (undocumented)
     params?: unknown;
 }
 
 // @public
 export interface JsonRpcResponse {
-    // (undocumented)
     error?: {
         code: number;
         message: string;
         data?: unknown;
     };
-    // (undocumented)
     id: string | number | null;
-    // (undocumented)
     jsonrpc: '2.0';
-    // (undocumented)
     result?: unknown;
 }
 
@@ -261,31 +250,21 @@ export const LSP_SYMBOL_KIND: Readonly<{
 
 // @public
 export interface LspCodeAction {
-    // (undocumented)
     diagnostics: LspDiagnostic[];
-    // (undocumented)
     edit: {
         changes: Record<string, LspTextEdit[]>;
     };
-    // (undocumented)
     kind: 'quickfix';
-    // (undocumented)
     title: string;
 }
 
 // @public
 export interface LspCompletionItem {
-    // (undocumented)
     detail?: string;
-    // (undocumented)
     documentation?: string | LspMarkupContent;
-    // (undocumented)
     filterText?: string;
-    // (undocumented)
     insertText?: string;
-    // (undocumented)
     kind: LspCompletionItemKind;
-    // (undocumented)
     label: string;
 }
 
@@ -296,15 +275,10 @@ export type LspCompletionItemKind = 6 | 10 | 14 | 15;
 export interface LspDiagnostic {
     code: string;
     data?: unknown;
-    // (undocumented)
     message: string;
-    // (undocumented)
     range: LspRange;
-    // (undocumented)
     severity: LspDiagnosticSeverity;
-    // (undocumented)
     source: string;
-    // (undocumented)
     tags?: LspDiagnosticTag[];
 }
 
@@ -316,25 +290,17 @@ export type LspDiagnosticTag = 1 | 2;
 
 // @public
 export interface LspDocumentLink {
-    // (undocumented)
     range: LspRange;
-    // (undocumented)
     target: string;
-    // (undocumented)
     tooltip?: string;
 }
 
 // @public
 export interface LspDocumentSymbol {
-    // (undocumented)
     children?: LspDocumentSymbol[];
-    // (undocumented)
     kind: LspSymbolKind;
-    // (undocumented)
     name: string;
-    // (undocumented)
     range: LspRange;
-    // (undocumented)
     selectionRange: LspRange;
 }
 
@@ -343,35 +309,26 @@ export type LspDocumentUri = string;
 
 // @public
 export interface LspFoldingRange {
-    // (undocumented)
     endLine: number;
-    // (undocumented)
     kind?: 'region';
-    // (undocumented)
     startLine: number;
 }
 
 // @public
 export interface LspFormattingOptions {
-    // (undocumented)
     insertSpaces?: boolean;
-    // (undocumented)
     tabSize?: number;
 }
 
 // @public
 export interface LspHover {
-    // (undocumented)
     contents: LspMarkupContent;
-    // (undocumented)
     range?: LspRange;
 }
 
 // @public
 export interface LspInitializeResult {
-    // (undocumented)
     capabilities: LspServerCapabilities;
-    // (undocumented)
     serverInfo: {
         name: string;
     };
@@ -379,23 +336,18 @@ export interface LspInitializeResult {
 
 // @public
 export interface LspLocation {
-    // (undocumented)
     range: LspRange;
-    // (undocumented)
     uri: LspDocumentUri;
 }
 
 // @public
 export interface LspMarkupContent {
-    // (undocumented)
     kind: 'plaintext' | 'markdown';
-    // (undocumented)
     value: string;
 }
 
 // @public
 export interface LspMessageBuffer {
-    // (undocumented)
     push(chunk: string): string[];
 }
 
@@ -404,9 +356,7 @@ export function lspOffsetAt(text: string, position: LspPosition): number;
 
 // @public
 export interface LspPosition {
-    // (undocumented)
     character: number;
-    // (undocumented)
     line: number;
 }
 
@@ -415,80 +365,58 @@ export function lspPositionAt(text: string, offset: number): LspPosition;
 
 // @public
 export interface LspPublishDiagnosticsParams {
-    // (undocumented)
     diagnostics: LspDiagnostic[];
-    // (undocumented)
     uri: LspDocumentUri;
-    // (undocumented)
     version?: number;
 }
 
 // @public
 export interface LspRange {
-    // (undocumented)
     end: LspPosition;
-    // (undocumented)
     start: LspPosition;
 }
 
 // @public
 export interface LspReferenceContext {
-    // (undocumented)
     includeDeclaration: boolean;
 }
 
 // @public
 export interface LspSemanticTokens {
-    // (undocumented)
     data: number[];
-    // (undocumented)
     resultId?: string;
 }
 
 // @public
 export interface LspSemanticTokensLegend {
-    // (undocumented)
     tokenModifiers: string[];
-    // (undocumented)
     tokenTypes: string[];
 }
 
 // @public
 export interface LspServerCapabilities {
-    // (undocumented)
     codeActionProvider: {
         codeActionKinds: string[];
     };
-    // (undocumented)
     completionProvider: {
         triggerCharacters: string[];
     };
-    // (undocumented)
     definitionProvider: boolean;
-    // (undocumented)
     documentFormattingProvider: boolean;
-    // (undocumented)
     documentLinkProvider: Record<string, never>;
-    // (undocumented)
     foldingRangeProvider: boolean;
-    // (undocumented)
     hoverProvider: boolean;
-    // (undocumented)
     referencesProvider: boolean;
-    // (undocumented)
     renameProvider: boolean;
-    // (undocumented)
     semanticTokensProvider: {
         legend: LspSemanticTokensLegend;
         full: boolean;
     };
-    // (undocumented)
     textDocumentSync: number;
 }
 
 // @public
 export interface LspStdioTransport {
-    // (undocumented)
     dispose(): void;
 }
 
@@ -497,21 +425,15 @@ export type LspSymbolKind = 5 | 6 | 8 | 12 | 13;
 
 // @public
 export interface LspTextDocumentItem {
-    // (undocumented)
     languageId?: string;
-    // (undocumented)
     text: string;
-    // (undocumented)
     uri: LspDocumentUri;
-    // (undocumented)
     version: number;
 }
 
 // @public
 export interface LspTextDocumentPositionParams {
-    // (undocumented)
     position: LspPosition;
-    // (undocumented)
     textDocument: {
         uri: LspDocumentUri;
     };
@@ -519,17 +441,13 @@ export interface LspTextDocumentPositionParams {
 
 // @public
 export interface LspTextEdit {
-    // (undocumented)
     newText: string;
-    // (undocumented)
     range: LspRange;
 }
 
 // @public
 export interface LspVersionedTextDocumentIdentifier {
-    // (undocumented)
     uri: LspDocumentUri;
-    // (undocumented)
     version: number;
 }
 
@@ -539,7 +457,7 @@ export function renameSignal(text: string, options: {
     newName: string;
 }): ZenithRenameOutcome;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function renameSignal(text: string, name: string, newName: string): ZenithRenameOutcome;
 
 // @public
@@ -562,35 +480,22 @@ export function signalReferenceAtPosition(text: string, position: LspPosition): 
 
 // @public
 export interface ZenithAttributeScan {
-    // (undocumented)
     base: string;
-    // (undocumented)
     character: number;
-    // (undocumented)
     line: number;
-    // (undocumented)
     nameEnd: number;
-    // (undocumented)
     nameStart: number;
-    // (undocumented)
     raw: string;
-    // (undocumented)
     value: string | null;
-    // (undocumented)
     valueEnd: number | null;
-    // (undocumented)
     valueStart: number | null;
 }
 
 // @public
 export interface ZenithDecodedSemanticToken {
-    // (undocumented)
     character: number;
-    // (undocumented)
     length: number;
-    // (undocumented)
     line: number;
-    // (undocumented)
     tokenType: number;
 }
 
@@ -598,7 +503,6 @@ export interface ZenithDecodedSemanticToken {
 export interface ZenithDiagnosticData {
     code: string;
     from: string;
-    // (undocumented)
     kind: 'unknown-directive' | 'deprecated-api' | 'unknown-identifier' | 'incompatible-type';
     to?: string;
 }
@@ -611,15 +515,10 @@ export interface ZenithDiagnosticsOptions {
 
 // @public
 export interface ZenithDirectiveInfo {
-    // (undocumented)
     description: string;
-    // (undocumented)
     docs?: string;
-    // (undocumented)
     kind: ZenithDirectiveKind;
-    // (undocumented)
     name: string;
-    // (undocumented)
     syntax?: string;
 }
 
@@ -628,33 +527,26 @@ export type ZenithDirectiveKind = 'compilable' | 'runtime' | 'core' | 'registere
 
 // @public
 export interface ZenithDocumentAnalysis {
-    // (undocumented)
     directives: ZenithGrepMatch[];
-    // (undocumented)
     signals: ZenithGrepMatch[];
 }
 
 // @public
 export interface ZenithDocumentStore {
-    // (undocumented)
     change(uri: LspDocumentUri, options: {
         text: string;
         version: number;
     }): boolean;
-    // @deprecated (undocumented)
+    // @deprecated
     change(uri: LspDocumentUri, text: string, version: number): boolean;
-    // (undocumented)
     close(uri: LspDocumentUri): boolean;
-    // (undocumented)
     get(uri: LspDocumentUri): ZenithTextDocument | undefined;
-    // (undocumented)
     open(document: {
         uri: LspDocumentUri;
         text: string;
         version: number;
         languageId?: string;
     }): void;
-    // (undocumented)
     uris(): LspDocumentUri[];
 }
 
@@ -666,65 +558,46 @@ export interface ZenithFormatOptions {
 
 // @public
 export interface ZenithGrepMatch {
-    // (undocumented)
     character: number;
-    // (undocumented)
     length: number;
-    // (undocumented)
     line: number;
-    // (undocumented)
     name: string;
 }
 
 // @public
 export interface ZenithLanguageServer {
-    // (undocumented)
     actionsFor(uri: LspDocumentUri, diagnostics: readonly LspDiagnostic[]): LspCodeAction[];
-    // (undocumented)
     changeDocument(uri: LspDocumentUri, options: {
         changes: readonly ZenithTextDocumentChange[];
         version: number;
     }): boolean;
-    // @deprecated (undocumented)
+    // @deprecated
     changeDocument(uri: LspDocumentUri, changes: readonly ZenithTextDocumentChange[], version: number): boolean;
-    // (undocumented)
     closeDocument(uri: LspDocumentUri): void;
-    // (undocumented)
     completionFor(uri: LspDocumentUri, position: LspPosition): LspCompletionItem[];
-    // (undocumented)
     definitionFor(uri: LspDocumentUri, position: LspPosition): LspLocation | null;
-    // (undocumented)
     diagnosticsFor(uri: LspDocumentUri): LspDiagnostic[];
-    // (undocumented)
     dispose(): void;
-    // (undocumented)
     foldingFor(uri: LspDocumentUri): LspFoldingRange[];
-    // (undocumented)
     formatFor(uri: LspDocumentUri, options?: LspFormattingOptions): {
         range: LspRange;
         newText: string;
     }[];
-    // (undocumented)
     handleMessage(message: unknown): JsonRpcResponse | null;
-    // (undocumented)
     hoverFor(uri: LspDocumentUri, position: LspPosition): LspHover | null;
-    // (undocumented)
     linksFor(uri: LspDocumentUri): LspDocumentLink[];
-    // (undocumented)
     openDocument(document: {
         uri: LspDocumentUri;
         text: string;
         version: number;
         languageId?: string;
     }): void;
-    // (undocumented)
     referencesFor(uri: LspDocumentUri, options: {
         position: LspPosition;
         includeDeclaration?: boolean;
     }): LspLocation[];
-    // @deprecated (undocumented)
+    // @deprecated
     referencesFor(uri: LspDocumentUri, position: LspPosition, includeDeclaration?: boolean): LspLocation[];
-    // (undocumented)
     renameFor(uri: LspDocumentUri, options: {
         position: LspPosition;
         newName: string;
@@ -736,7 +609,7 @@ export interface ZenithLanguageServer {
     } | {
         error: string;
     };
-    // @deprecated (undocumented)
+    // @deprecated
     renameFor(uri: LspDocumentUri, position: LspPosition, newName: string): {
         changes: Record<string, {
             range: LspRange;
@@ -745,23 +618,16 @@ export interface ZenithLanguageServer {
     } | {
         error: string;
     };
-    // (undocumented)
     symbolsFor(uri: LspDocumentUri): LspDocumentSymbol[];
-    // (undocumented)
     tokensFor(uri: LspDocumentUri): LspSemanticTokens;
 }
 
 // @public
 export interface ZenithLanguageServerCore {
-    // (undocumented)
     documents: Map<string, string>;
-    // (undocumented)
     getAnalysis(uri: string): ZenithDocumentAnalysis | null;
-    // (undocumented)
     removeDocument(uri: string): void;
-    // (undocumented)
     setDocument(uri: string, text: string): void;
-    // (undocumented)
     type: 'in-memory' | 'stdio';
 }
 
@@ -776,24 +642,19 @@ export interface ZenithLanguageServerOptions {
 
 // @public
 export type ZenithRenameOutcome = {
-    ok: true;
+    ok: true; /** The `edits` property. */
     edits: LspTextEdit[];
 } | {
-    ok: false;
+    ok: false; /** The `error` property. */
     error: string;
 };
 
 // @public
 export interface ZenithSignalOccurrence {
-    // (undocumented)
     character: number;
-    // (undocumented)
     end: number;
-    // (undocumented)
     line: number;
-    // (undocumented)
     name: string;
-    // (undocumented)
     start: number;
 }
 
@@ -804,21 +665,15 @@ export interface ZenithStdioTransportOptions {
 
 // @public
 export interface ZenithTextDocument {
-    // (undocumented)
     languageId: string;
-    // (undocumented)
     text: string;
-    // (undocumented)
     uri: LspDocumentUri;
-    // (undocumented)
     version: number;
 }
 
 // @public
 export interface ZenithTextDocumentChange {
-    // (undocumented)
     range?: LspRange;
-    // (undocumented)
     text: string;
 }
 

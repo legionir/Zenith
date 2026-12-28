@@ -1,5 +1,5 @@
 /**
- * @zenith/language-server — document links for `zen-link` (#160).
+ * \@zenith/language-server — document links for `zen-link` (#160).
  *
  * Only literal targets become links: a value that is exactly a root-relative
  * path or an `http(s)` URL with no whitespace. Expressions (`$route.path`,

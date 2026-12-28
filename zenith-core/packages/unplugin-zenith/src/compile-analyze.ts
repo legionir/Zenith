@@ -6,8 +6,9 @@ import { EXPRESSION_DIRECTIVES, hasZenithDirectives } from './compile-scan';
  * اعتبارسنجی فایل HTML و بازگشت لیست warningها بدون transform.
  *
  * کاربرد: در `zenith check` یا قبل از build برای بررسی زودهنگام.
+ *
+ * @public
  */
-/** @public */
 export function analyzeHtml(
   html: string,
   htmlPath: string = '<inline>',

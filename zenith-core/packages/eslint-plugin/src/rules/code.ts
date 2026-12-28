@@ -52,6 +52,7 @@ function make(
     create,
   };
 }
+/** The `codeRules` constant. */
 export const codeRules: Record<string, Rule.RuleModule> = {
   'no-console': make(
     'Use @zenith/logger for diagnostics or an explicit CLI/IDE output writer.',

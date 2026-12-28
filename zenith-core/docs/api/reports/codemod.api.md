@@ -34,7 +34,7 @@ export interface FileResult {
     readonly path: string;
 }
 
-// @public (undocumented)
+// @public
 export const FORM_CREATORS: Set<string>;
 
 // @public
@@ -64,11 +64,8 @@ export interface RunCodemodsOptions {
 
 // @public
 export interface TextEdit {
-    // (undocumented)
     readonly end: number;
-    // (undocumented)
     readonly start: number;
-    // (undocumented)
     readonly text: string;
 }
 
@@ -81,11 +78,8 @@ export interface TextResult {
 
 // @public
 export interface Transform {
-    // (undocumented)
     readonly description: string;
-    // (undocumented)
     readonly id: TransformId;
-    // (undocumented)
     run(ctx: TransformContext): TransformOutput;
 }
 
@@ -119,7 +113,7 @@ export function transformText(path: string, options: {
     transforms?: readonly TransformId[];
 }): TextResult;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function transformText(path: string, text: string, ids?: readonly TransformId[]): TextResult;
 
 // (No @packageDocumentation comment for this package)
