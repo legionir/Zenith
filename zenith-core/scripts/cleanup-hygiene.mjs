@@ -67,6 +67,10 @@ export const BEHAVIORAL_ALLOWLIST = {
   'packages/ui/src/portal.ts': {
     stop: 'local Cleanup variable inside processPortal, not a public member (DEC-032)',
   },
+  // TimedHandlerCache.cancel: لغو یک *اجرای زمان‌بندی‌شده* (debounce/throttle)؛
+  'packages/events/src/delegate-event.ts': {
+    cancel: 'run-scoped cancellation of a pending debounced/throttled run, not lifecycle (DEC-032)',
+  },
 };
 
 /**

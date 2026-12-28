@@ -65,6 +65,8 @@ export function getLinkNavigationHandler(): LinkNavigationHandler | null {
 
 /**
  * FIX (v1.2.7): Per-element cache of timed (debounced/throttled) handlers.
+ * #116/DEC-032: `cancel` نام رفتاری است — اجرای در حال انتظار (debounce/throttle)
+ * را لغو می‌کند، نه چرخهٔ عمر یک نمونه.
  */
 export type TimedHandlerCache = Map<
   HTMLElement,
