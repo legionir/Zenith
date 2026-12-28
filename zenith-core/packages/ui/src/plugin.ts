@@ -25,17 +25,32 @@ import {
   UI_METAS,
 } from './attributes';
 import { uiValueBinding, bindUIValue, uiEventField, uiField } from './binding';
-/** @public */
+/**
+ * Represents the `UIBindContext` API type.
+ *
+ * @public
+ */
 export interface UIBindContext {
+  /** The `expr` property. */
   expr: string;
+  /** The `context` property. */
   context: Record<string, unknown>;
+  /** The `state` property. */
   state?: Record<string, unknown>;
+  /** Handles the `processChildren` operation. */
   processChildren?(node: HTMLElement): Cleanup | void;
+  /** Handles the `skipChildren` operation. */
   skipChildren?(): void;
+  /** Handles the `notifyUpdate` operation. */
   notifyUpdate?(): void;
 }
-/** @public */
+/**
+ * Represents the `UIAppHost` API type.
+ *
+ * @public
+ */
 export interface UIAppHost {
+  /** Handles the `directive` operation. */
   directive(definition: {
     name: string;
     tag?: string;

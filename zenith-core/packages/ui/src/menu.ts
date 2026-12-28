@@ -19,16 +19,32 @@ import {
   idScopeFor,
   floatingBranch,
 } from './internal';
-/** @public */
+/**
+ * Represents the `MenuConfig` API type.
+ *
+ * @public
+ */
 export interface MenuConfig extends PopoverConfig {
+  /** The `role` property. */
   role?: 'menu';
+  /** The `loop` property. */
   loop?: boolean;
+  /** The `typeahead` property. */
   typeahead?: boolean;
+  /** The `closeOnSelect` property. */
   closeOnSelect?: boolean;
 }
-/** @public */
+/**
+ * Represents the `MenuOptions` API type.
+ *
+ * @public
+ */
 export type MenuOptions = { [K in keyof MenuConfig]: MaybeReactive<MenuConfig[K]> };
-/** @public */
+/**
+ * Represents the `MenuController` API type.
+ *
+ * @public
+ */
 export type MenuController = ReturnType<typeof createPopover>;
 const parentDismiss = new WeakMap<HTMLElement, (reason: 'select' | 'tab') => boolean>();
 const constructing = new WeakSet<HTMLElement>();

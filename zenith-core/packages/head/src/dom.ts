@@ -1,8 +1,12 @@
 /** Internal shared document leases; no manager can destroy another manager's tags. */
 export interface HeadDOMTag {
+  /** The `key` property. */
   key: string;
+  /** The `tag` property. */
   tag: string;
+  /** The `attrs` property. */
   attrs: Record<string, string>;
+  /** The `text` property. */
   text?: string;
 }
 interface Projection {
@@ -163,6 +167,7 @@ function commit(doc: Document, state: DocumentOwner) {
   }
   fail(errors);
 }
+/** Handles the `createHeadDOMOwner` operation. */
 export function createHeadDOMOwner(doc: Document) {
   let state = documents.get(doc);
   if (!state) {

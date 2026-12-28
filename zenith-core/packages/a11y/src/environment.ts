@@ -116,8 +116,13 @@ export function inert(el: HTMLElement, on = true): Cleanup {
     throw error;
   }
 }
-/** @public */
+/**
+ * Represents the `MotionPreference` API type.
+ *
+ * @public
+ */
 export interface MotionPreference extends Readable<boolean>, Disposable {
+  /** Handles the `peek` operation. */
   peek(): boolean;
 }
 /** A live preference belongs to its caller; no matchMedia access at import time. @public */
@@ -145,10 +150,16 @@ export function prefersReducedMotion(doc?: Document): MotionPreference {
 }
 /** Explicit scope is serialized by its seed/count, never by an ambient request singleton. @public */
 export interface IdScope {
+  /** Handles the `next` operation. */
   next(prefix?: string): string;
+  /** The `count` property. */
   readonly count: number;
 }
-/** @public */
+/**
+ * Handles the `createIdScope` operation.
+ *
+ * @public
+ */
 export function createIdScope(prefix = 'zen-id', seed = 0): IdScope {
   let count = seed;
   return {

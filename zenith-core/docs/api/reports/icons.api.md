@@ -6,50 +6,46 @@
 
 import { Cleanup } from '@zenith/shared';
 
-// @public (undocumented)
+// @public
 export const BASIC_ICONS: IconSet;
 
-// @public (undocumented)
+// @public
 export function defineIconSet(name: string, set: IconSet, options?: {
     prefix?: string;
 }): Cleanup;
 
-// @public (undocumented)
+// @public
 export function getIcon(name: string, registry?: string): IconDefinition | null;
 
-// @public (undocumented)
+// @public
 export function hasIcon(name: string, registry?: string): boolean;
 
-// @public (undocumented)
+// @public
 export interface IconDefinition {
     body: string;
-    // (undocumented)
     height?: number;
-    // (undocumented)
     viewBox?: string;
-    // (undocumented)
     width?: number;
 }
 
-// @public (undocumented)
+// @public
 export interface IconSet {
-    // (undocumented)
     [name: string]: IconDefinition | string;
 }
 
-// @public (undocumented)
+// @public
 export function listIcons(registry?: string): string[];
 
-// @public (undocumented)
+// @public
 export function processIcon(el: HTMLElement, expr: string): () => void;
 
-// @public (undocumented)
+// @public
 export function registerIcons(set: IconSet, options?: {
     prefix?: string;
     registry?: string;
 }): Cleanup;
 
-// @public (undocumented)
+// @public
 export function renderIcon(name: string, options?: {
     registry?: string;
     size?: string | number;
@@ -62,7 +58,7 @@ export function renderIcon(name: string, options?: {
 // @public
 export function sanitizeIconBody(body: string): string;
 
-// @public (undocumented)
+// @public
 export function unregisterIcon(name: string, registry?: string): boolean;
 
 // (No @packageDocumentation comment for this package)

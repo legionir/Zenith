@@ -2,7 +2,11 @@
 import { s, defineOptions } from '@zenith/schema';
 import { DEFAULTS, type ThemeOptions } from './theme';
 
-/** @public */
+/**
+ * The `themeOptionsSchema` constant.
+ *
+ * @public
+ */
 export const themeOptionsSchema = defineOptions<ThemeOptions>(
   'ThemeOptions',
   s.object({
@@ -15,7 +19,11 @@ export const themeOptionsSchema = defineOptions<ThemeOptions>(
   }),
 );
 
-/** @public */
+/**
+ * Handles the `resolveThemeOptions` operation.
+ *
+ * @public
+ */
 export function resolveThemeOptions(input: ThemeOptions = {}): ThemeOptions {
   return { ...DEFAULTS, ...input };
 }

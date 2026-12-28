@@ -3,9 +3,12 @@ import { createTransition, type TransitionController } from '@zenith/transition'
 import { refreshFloating, type ownership } from './internal';
 /** Optional CSS-class motion; omitted names inherit the element's zen-transition. @public */
 export interface UITransitionConfig {
+  /** The `transition` property. */
   transition?: string | false;
+  /** The `transitionDuration` property. */
   transitionDuration?: number;
 }
+/** The `UI_MOTION_SHAPE` constant. */
 export const UI_MOTION_SHAPE = {
   transition: s.optional(s.union([s.enum([false]), s.string({ min: 1, max: 256 })])),
   transitionDuration: s.default(s.duration({ min: 0, max: 2147483647 }), 300),
@@ -15,12 +18,17 @@ export function createUIMotion(
   el: HTMLElement,
   options: { owner: ReturnType<typeof ownership>; config: () => UITransitionConfig },
 ): { show(): void; enter(): void; hide(animateLeave?: boolean): void; finish(): void };
-/** @deprecated Use `createUIMotion(el, { owner, config })`. */
+/**
+ * Handles the `createUIMotion` operation.
+ *
+ * @deprecated Use `createUIMotion(el, { owner, config })`.
+ */
 export function createUIMotion(
   el: HTMLElement,
   owner: ReturnType<typeof ownership>,
   options: () => UITransitionConfig,
 ): { show(): void; enter(): void; hide(animateLeave?: boolean): void; finish(): void };
+/** Handles the `createUIMotion` operation. */
 export function createUIMotion(
   el: HTMLElement,
   ownerOrOptions:

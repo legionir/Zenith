@@ -5,6 +5,7 @@
 import { PALETTE } from './types';
 import { escapeXml, sx, sy, type Normalized, type NormalizedSeries } from './normalize';
 
+/** Handles the `axesSvg` operation. */
 export function axesSvg(n: Normalized): string {
   const { padding, plotWidth, plotHeight } = n;
   const x2 = padding.left + plotWidth;
@@ -39,6 +40,7 @@ export function axesSvg(n: Normalized): string {
   );
 }
 
+/** Handles the `seriesSvg` operation. */
 export function seriesSvg(n: Normalized): string {
   const parts: string[] = [];
   for (const s of n.series) {
@@ -99,12 +101,14 @@ export function seriesSvg(n: Normalized): string {
   return parts.join('');
 }
 
+/** Handles the `tooltipTitle` operation. */
 export function tooltipTitle(n: Normalized, pt: { xLabel: string; y: number }): string {
   if (!n.opts.tooltip) return '';
   const fmt = new Intl.NumberFormat(n.opts.locale, { maximumFractionDigits: 2 });
   return `<title>${escapeXml(`${pt.xLabel}: ${fmt.format(pt.y)}`)}</title>`;
 }
 
+/** Handles the `pieSvg` operation. */
 export function pieSvg(n: Normalized, s: NormalizedSeries): string {
   const total = s.points.reduce((acc, p) => acc + Math.max(0, p.y), 0) || 1;
   const cx = n.padding.left + n.plotWidth / 2;
@@ -130,6 +134,7 @@ export function pieSvg(n: Normalized, s: NormalizedSeries): string {
   return parts.join('');
 }
 
+/** Handles the `legendSvg` operation. */
 export function legendSvg(n: Normalized): string {
   if (!n.opts.legend || n.opts.type === 'pie') return '';
   const items = n.series
@@ -144,6 +149,7 @@ export function legendSvg(n: Normalized): string {
   return `<g aria-hidden="true">${items}</g>`;
 }
 
+/** Handles the `a11yTableHtml` operation. */
 export function a11yTableHtml(n: Normalized): string {
   if (!n.opts.a11yTable) return '';
   const headers = n.series.map((s) => `<th scope="col">${escapeXml(s.label)}</th>`).join('');

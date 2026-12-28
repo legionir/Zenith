@@ -9,7 +9,7 @@ import { Disposable as Disposable_2 } from '@zenith/shared';
 import { ReadonlySignal } from '@zenith/state';
 import { ZenithStorage } from '@zenith/storage';
 
-// @public (undocumented)
+// @public
 export function createFlags(options: FlagsOptions): Flags;
 
 // @public
@@ -20,55 +20,39 @@ export const DEFAULTS: Readonly<{
     refreshInterval: 0;
 }>;
 
-// @public (undocumented)
+// @public
 export interface FlagContext {
-    // (undocumented)
     [key: string]: unknown;
-    // (undocumented)
     roles?: string[];
-    // (undocumented)
     userId?: string;
 }
 
-// @public (undocumented)
+// @public
 export interface Flags extends Disposable_2 {
-    // (undocumented)
     dispose(): void;
-    // (undocumented)
     flag(name: string, def?: boolean): ReadonlySignal<boolean>;
-    // (undocumented)
     override(name: string, value: FlagValue): Cleanup;
-    // (undocumented)
     refresh(): Promise<void>;
-    // (undocumented)
     setContext(next: FlagContext): void;
-    // (undocumented)
     variant(name: string): ReadonlySignal<string | null>;
 }
 
-// @public (undocumented)
+// @public
 export interface FlagsOptions {
     bootstrap?: Record<string, FlagValue>;
-    // (undocumented)
     context?: FlagContext;
-    // (undocumented)
     persist?: boolean;
-    // (undocumented)
     refreshInterval?: number;
-    // (undocumented)
     rollout?: 'hash' | 'random';
-    // (undocumented)
     source: FlagSource;
-    // (undocumented)
     storage?: ZenithStorage;
-    // (undocumented)
     storageKey?: string;
 }
 
-// @public (undocumented)
+// @public
 export type FlagSource = Record<string, FlagValue> | ((context: FlagContext) => Promise<Record<string, FlagValue>>);
 
-// @public (undocumented)
+// @public
 export function flagsPlugin(options: FlagsOptions): {
     name: string;
     install(app: {
@@ -76,26 +60,26 @@ export function flagsPlugin(options: FlagsOptions): {
     }): () => void;
 };
 
-// @public (undocumented)
+// @public
 export type FlagValue = boolean | {
-    enabled: boolean;
-    rollout?: number;
+    enabled: boolean; /** The `rollout` property. */
+    rollout?: number; /** The `variant` property. */
     variant?: string;
 };
 
-// @public (undocumented)
+// @public
 export function getActiveFlags(): Flags | null;
 
-// @public (undocumented)
+// @public
 export function processFlag(el: HTMLElement, expr: string): () => void;
 
-// @public (undocumented)
+// @public
 export function processFlagVariant(el: HTMLElement, expr: string): () => void;
 
-// @public (undocumented)
+// @public
 export function setActiveFlags(flags: Flags | null): void;
 
-// @public (undocumented)
+// @public
 export function stableHashRollout(name: string, userId: string): number;
 
 // (No @packageDocumentation comment for this package)

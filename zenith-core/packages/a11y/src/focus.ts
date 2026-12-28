@@ -2,26 +2,48 @@ import { registerEscapeLayer } from './escape';
 import { createReservedError } from '@zenith/errors';
 import type { Cleanup, Disposable } from '@zenith/shared';
 
-/** @public */
+/**
+ * Represents the `FocusTrapOptions` API type.
+ *
+ * @public
+ */
 export interface FocusTrapOptions {
+  /** The `initialFocus` property. */
   initialFocus?: string | HTMLElement | (() => HTMLElement | null) | null;
   /** Logical floating descendants, resolved live; all must belong to this document. */
   containers?: () => readonly HTMLElement[];
+  /** The `fallbackFocus` property. */
   fallbackFocus?: string | HTMLElement;
+  /** The `returnFocus` property. */
   returnFocus?: boolean;
+  /** The `escapeDeactivates` property. */
   escapeDeactivates?: boolean;
+  /** The `clickOutsideDeactivates` property. */
   clickOutsideDeactivates?: boolean;
+  /** The `allowOutsideClick` property. */
   allowOutsideClick?: boolean | ((event: MouseEvent) => boolean);
+  /** The `onDeactivate` property. */
   onDeactivate?: () => void;
+  /** The `onEscape` property. */
   onEscape?: () => void;
+  /** The `doc` property. */
   doc?: Document;
 }
-/** @public */
+/**
+ * Represents the `FocusTrap` API type.
+ *
+ * @public
+ */
 export interface FocusTrap extends Disposable {
+  /** Handles the `activate` operation. */
   activate(): void;
+  /** Handles the `deactivate` operation. */
   deactivate(): void;
+  /** Handles the `pause` operation. */
   pause(): void;
+  /** Handles the `unpause` operation. */
   unpause(): void;
+  /** Handles the `isActive` operation. */
   isActive(): boolean;
 }
 const stacks = new WeakMap<Document, FocusTrap[]>();
@@ -43,8 +65,13 @@ function visible(el: HTMLElement, includeHidden = false): boolean {
   }
   return true;
 }
-/** @public */
+/**
+ * Represents the `FocusableOptions` API type.
+ *
+ * @public
+ */
 export interface FocusableOptions {
+  /** The `includeHidden` property. */
   includeHidden?: boolean;
 }
 /** Dynamically inspect tabbable descendants; disabled/inert nodes are never included. @public */
@@ -58,13 +85,21 @@ export function getFocusable(
       (a, b) => (a.tabIndex > 0 ? a.tabIndex : Infinity) - (b.tabIndex > 0 ? b.tabIndex : Infinity),
     );
 }
-/** @public */
+/**
+ * Handles the `focusFirst` operation.
+ *
+ * @public
+ */
 export function focusFirst(container: HTMLElement): boolean {
   const el = getFocusable(container)[0];
   el?.focus();
   return !!el;
 }
-/** @public */
+/**
+ * Handles the `focusLast` operation.
+ *
+ * @public
+ */
 export function focusLast(container: HTMLElement): boolean {
   const items = getFocusable(container);
   const el = items[items.length - 1];
@@ -268,19 +303,29 @@ export function createFocusTrap(container: HTMLElement, options: FocusTrapOption
   return trap;
 }
 
-/** @public */
+/**
+ * Represents the `RovingOptions` API type.
+ *
+ * @public
+ */
 export interface RovingOptions {
+  /** The `orientation` property. */
   orientation?: 'horizontal' | 'vertical' | 'both';
+  /** The `loop` property. */
   loop?: boolean;
+  /** The `selector` property. */
   selector?: string;
+  /** The `home` property. */
   home?: boolean;
+  /** The `end` property. */
   end?: boolean;
+  /** The `filter` property. */
   filter?: (element: HTMLElement) => boolean;
 }
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/a11y` (`RovingOptions`).
- * @default { orientation: 'horizontal', loop: true, home: true, end: true, selector: '[role="tab"],[role="menuitem"],button' }
+ * @default \{ orientation: 'horizontal', loop: true, home: true, end: true, selector: '[role="tab"],[role="menuitem"],button' \}
  * @since 1.5.0
  * @public
  */

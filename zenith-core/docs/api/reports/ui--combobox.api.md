@@ -7,47 +7,37 @@
 import { MaybeReactive } from '@zenith/shared';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export interface ComboboxConfig extends UITransitionConfig {
-    // (undocumented)
     allowCustom?: boolean;
-    // (undocumented)
     debounce?: number;
-    // (undocumented)
     filter?: (option: ComboboxOption, query: string) => boolean;
-    // (undocumented)
     minChars?: number;
-    // (undocumented)
     multiple?: boolean;
-    // (undocumented)
     options: ComboboxSource;
-    // (undocumented)
     value?: readonly string[];
 }
 
-// @public (undocumented)
+// @public
 export interface ComboboxOption {
-    // (undocumented)
     disabled?: boolean;
-    // (undocumented)
     label: string;
-    // (undocumented)
     value: string;
 }
 
-// @public (undocumented)
+// @public
 export type ComboboxOptions = {
     [K in keyof ComboboxConfig]: MaybeReactive<ComboboxConfig[K]>;
 };
 
-// @public (undocumented)
+// @public
 export const comboboxOptions: {
     resolve(input?: unknown): ComboboxConfig;
     DEFAULTS: Readonly<ComboboxConfig>;
     schema: _zenith_schema.Schema<ComboboxConfig>;
 };
 
-// @public (undocumented)
+// @public
 export type ComboboxSource = readonly ComboboxOption[] | ((query: string, signal: AbortSignal) => Promise<readonly ComboboxOption[]>);
 
 // @public
@@ -69,9 +59,7 @@ export function createCombobox(el: HTMLElement, source: ComboboxOptions): {
 
 // @public
 export interface UITransitionConfig {
-    // (undocumented)
     transition?: string | false;
-    // (undocumented)
     transitionDuration?: number;
 }
 

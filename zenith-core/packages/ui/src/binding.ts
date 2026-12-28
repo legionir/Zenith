@@ -52,7 +52,11 @@ export function bindUIValue(
     events: Record<string, (event: Event) => unknown>;
   },
 ): { dispose: () => void };
-/** @deprecated #55 — positional form; use `bindUIValue(el, { binding, controller, apply, events })`. */
+/**
+ * Handles the `bindUIValue` operation.
+ *
+ * @deprecated #55 — positional form; use `bindUIValue(el, { binding, controller, apply, events })`.
+ */
 export function bindUIValue(
   el: HTMLElement,
   binding: ReturnType<typeof uiValueBinding>,
@@ -60,6 +64,7 @@ export function bindUIValue(
   apply: (value: unknown) => void,
   events: Record<string, (event: Event) => unknown>,
 ): { dispose: () => void };
+/** Handles the `bindUIValue` operation. */
 export function bindUIValue(
   el: HTMLElement,
   bindingOrOptions:
@@ -123,6 +128,7 @@ export function bindUIValue(
     throw error;
   }
 }
+/** Handles the `uiEventField` operation. */
 export function uiEventField(event: Event, key: string): unknown {
   const detail: unknown = (event as CustomEvent<unknown>).detail;
   return detail && typeof detail === 'object' && Object.hasOwn(detail, key)

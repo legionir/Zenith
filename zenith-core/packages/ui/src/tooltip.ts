@@ -10,14 +10,26 @@ import { untrack } from '@zenith/state';
 import { toValue, type MaybeReactive } from '@zenith/shared';
 import { createReservedError } from '@zenith/errors';
 import { resolveUIOptions, watchUIOptions, projectUIOptions } from './options';
-/** @public */
+/**
+ * Represents the `TooltipConfig` API type.
+ *
+ * @public
+ */
 export interface TooltipConfig extends PopoverConfig {
+  /** The `role` property. */
   role?: 'tooltip';
+  /** The `delay` property. */
   delay?: number;
+  /** The `hideDelay` property. */
   hideDelay?: number;
+  /** The `disabled` property. */
   disabled?: boolean;
 }
-/** @public */
+/**
+ * Represents the `TooltipOptions` API type.
+ *
+ * @public
+ */
 export type TooltipOptions = { [K in keyof TooltipConfig]: MaybeReactive<TooltipConfig[K]> };
 /** Tooltip hover/focus intent, timers and aria-describedby have independent ownership. @public */
 export function createTooltip(el: HTMLElement, input: TooltipOptions = {}) {

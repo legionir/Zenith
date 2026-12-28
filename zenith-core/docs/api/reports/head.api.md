@@ -22,89 +22,62 @@ export const DEFAULTS: Readonly<{
     allowScript: readonly string[];
 }>;
 
-// @public (undocumented)
+// @public
 export interface HeadAppHost {
-    // (undocumented)
     directive(definition: {
         name: string;
         tag?: string;
         meta?: DirectiveMeta;
         bind(el: HTMLElement, context: HeadBindContext): Cleanup;
     }): Cleanup;
-    // (undocumented)
     provide(key: string | symbol, value: unknown): unknown;
 }
 
-// @public (undocumented)
+// @public
 export interface HeadBindContext {
-    // (undocumented)
     context: Record<string, unknown>;
-    // (undocumented)
     evaluate?(): unknown;
-    // (undocumented)
     expr: string;
-    // (undocumented)
     skipChildren?(): void;
-    // (undocumented)
     state?: Record<string, unknown>;
 }
 
-// @public (undocumented)
+// @public
 export type HeadDedupe = boolean | readonly ('name' | 'property' | 'rel+href' | 'key')[];
 
-// @public (undocumented)
+// @public
 export interface HeadEntry extends Disposable_2 {
-    // (undocumented)
     patch(input: HeadInput | (() => HeadInput)): void;
 }
 
-// @public (undocumented)
+// @public
 export interface HeadInput {
-    // (undocumented)
     base?: HeadValue<Record<string, string>>;
-    // (undocumented)
     bodyAttrs?: HeadValue<Record<string, string>>;
-    // (undocumented)
     htmlAttrs?: HeadValue<Record<string, string>>;
-    // (undocumented)
     jsonLd?: HeadValue<Record<string, unknown> | Array<Record<string, unknown>>>;
-    // (undocumented)
     link?: HeadValue<Array<Record<string, string>>>;
-    // (undocumented)
     meta?: HeadValue<Array<Record<string, string>>>;
-    // (undocumented)
     script?: HeadValue<HeadScript[]>;
-    // (undocumented)
     title?: HeadValue<string | undefined>;
-    // (undocumented)
     titleTemplate?: HeadValue<HeadTitleTemplate | undefined>;
 }
 
-// @public (undocumented)
+// @public
 export interface HeadManager extends Disposable_2 {
-    // (undocumented)
     readonly options: Readonly<HeadOptions>;
-    // (undocumented)
     push(input: HeadInput | (() => HeadInput)): HeadEntry;
-    // (undocumented)
     resolve(): ResolvedHeadInput;
-    // (undocumented)
     use(input: HeadInput | (() => HeadInput)): HeadEntry;
 }
 
-// @public (undocumented)
+// @public
 export interface HeadOptions {
-    // (undocumented)
     allowScript?: readonly string[];
-    // (undocumented)
     dedupe?: HeadDedupe;
-    // (undocumented)
     document?: Document;
-    // (undocumented)
     maxTags?: number;
-    // (undocumented)
     nonce?: string;
-    // (undocumented)
     titleTemplate?: HeadTitleTemplate;
 }
 
@@ -121,22 +94,18 @@ export function headPlugin(options?: HeadOptions): {
     install(app: HeadAppHost): _zenith_shared.Cleanup;
 };
 
-// @public (undocumented)
+// @public
 export interface HeadScript {
-    // (undocumented)
     innerHTML?: unknown;
-    // (undocumented)
     json?: unknown;
-    // (undocumented)
     key?: string;
-    // (undocumented)
     type?: string;
 }
 
-// @public (undocumented)
+// @public
 export type HeadTitleTemplate = string | ((title: string) => string);
 
-// @public (undocumented)
+// @public
 export type HeadValue<T> = T | Readable<T>;
 
 // @public
@@ -146,25 +115,18 @@ export function renderHead(head: HeadManager | HeadInput): {
     bodyAttrs: string;
 };
 
-// @public (undocumented)
+// @public
 export interface ResolvedHeadInput {
-    // (undocumented)
     base?: Record<string, string>;
-    // (undocumented)
     bodyAttrs: Record<string, string>;
-    // (undocumented)
     htmlAttrs: Record<string, string>;
-    // (undocumented)
     jsonLd?: Array<Record<string, unknown>>;
-    // (undocumented)
     link: Array<Record<string, string>>;
-    // (undocumented)
     meta: Array<Record<string, string>>;
-    // (undocumented)
     title?: string;
 }
 
-// @public (undocumented)
+// @public
 export function titleFromRoute(route: {
     path: string;
     meta?: Record<string, unknown>;

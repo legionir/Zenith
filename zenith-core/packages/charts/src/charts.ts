@@ -15,8 +15,9 @@ export { prefersReducedMotion };
 
 /**
  * #169: رندر SVG ایستا — هم SSR (بدون document) هم client.
+ *
+ * @public
  */
-/** @public */
 export function renderChartSvg(options: ChartOptions, data: ChartRow[]): string {
   const n = buildNormalized(options, data);
   const isPie = n.opts.type === 'pie';
@@ -42,8 +43,9 @@ function isSignal<T>(value: unknown): value is ReadonlySignal<T> {
 
 /**
  * #169: ساخت نمودار واکنشی — update روی data سیگنال هم کار می‌کند.
+ *
+ * @public
  */
-/** @public */
 export function createChart(el: HTMLElement, options: ChartOptions): Chart {
   const dataSig: Signal<ChartRow[]> = isSignal<ChartRow[]>(options.data)
     ? (options.data as ReadonlySignal<ChartRow[]> as Signal<ChartRow[]>)

@@ -4,6 +4,7 @@
 // shared by the SVG builders and the reactive factory.
 import { DEFAULTS, PALETTE, type ChartOptions, type ChartRow, type ChartSeries } from './types';
 
+/** Handles the `escapeXml` operation. */
 export function escapeXml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -12,6 +13,7 @@ export function escapeXml(value: string): string {
     .replace(/"/g, '&#x22;');
 }
 
+/** Handles the `toNum` operation. */
 export function toNum(value: unknown): number {
   if (typeof value === 'number') return value;
   if (value instanceof Date) return value.getTime();
@@ -19,42 +21,64 @@ export function toNum(value: unknown): number {
   return Number.isFinite(n) ? n : 0;
 }
 
+/** Represents the `NormalizedSeries` API type. */
 export interface NormalizedSeries {
+  /** The `label` property. */
   label: string;
+  /** The `color` property. */
   color: string;
+  /** The `points` property. */
   points: { x: number; y: number; xLabel: string }[];
 }
 
+/** Represents the `Normalized` API type. */
 export interface Normalized {
+  /** The `width` property. */
   width: number;
+  /** The `height` property. */
   height: number;
+  /** The `padding` property. */
   padding: { top: number; right: number; bottom: number; left: number };
+  /** The `plotWidth` property. */
   plotWidth: number;
+  /** The `plotHeight` property. */
   plotHeight: number;
+  /** The `minX` property. */
   minX: number;
+  /** The `maxX` property. */
   maxX: number;
+  /** The `minY` property. */
   minY: number;
+  /** The `maxY` property. */
   maxY: number;
+  /** The `series` property. */
   series: NormalizedSeries[];
+  /** The `rows` property. */
   rows: ChartRow[];
+  /** The `xKey` property. */
   xKey: string;
+  /** The `yKeys` property. */
   yKeys: string[];
+  /** The `opts` property. */
   opts: Required<Pick<ChartOptions, 'legend' | 'tooltip' | 'a11yTable' | 'locale' | 'type'>> &
     Pick<ChartOptions, 'x' | 'y'> & { animate: boolean; title: string };
 }
 
+/** Handles the `sx` operation. */
 export function sx(n: Normalized, x: number): number {
   const span = n.maxX - n.minX;
   if (span === 0) return n.padding.left + n.plotWidth / 2;
   return n.padding.left + ((x - n.minX) / span) * n.plotWidth;
 }
 
+/** Handles the `sy` operation. */
 export function sy(n: Normalized, y: number): number {
   const span = n.maxY - n.minY;
   if (span === 0) return n.padding.top + n.plotHeight / 2;
   return n.padding.top + n.plotHeight - ((y - n.minY) / span) * n.plotHeight;
 }
 
+/** Handles the `buildNormalized` operation. */
 export function buildNormalized(options: ChartOptions, data: ChartRow[]): Normalized {
   const width = options.width ?? DEFAULTS.width;
   const height = options.height ?? DEFAULTS.height;

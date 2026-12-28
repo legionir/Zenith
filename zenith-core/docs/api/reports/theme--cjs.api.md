@@ -10,7 +10,7 @@ import { Signal } from '@zenith/state';
 import * as _zenith_schema from '@zenith/schema';
 import { ZenithStorage } from '@zenith/storage';
 
-// @public (undocumented)
+// @public
 export function createTheme(options?: ThemeOptions): Theme;
 
 // @public
@@ -25,45 +25,39 @@ export const DEFAULTS: Readonly<{
     cookie: false;
 }>;
 
-// @public (undocumented)
+// @public
 export function getActiveTheme(): Theme | null;
 
-// @public (undocumented)
+// @public
 export function processDir(el: HTMLElement, expr: string): () => void;
 
-// @public (undocumented)
+// @public
 export function processThemeMode(el: HTMLElement, expr: string): () => void;
 
-// @public (undocumented)
+// @public
 export function processThemeToggle(el: HTMLElement, _expr: string): () => void;
 
-// @public (undocumented)
+// @public
 export function resolveThemeOptions(input?: ThemeOptions): ThemeOptions;
 
-// @public (undocumented)
+// @public
 export function setActiveTheme(theme: Theme | null): void;
 
-// @public (undocumented)
+// @public
 export interface Theme extends Disposable_2 {
-    // (undocumented)
     readonly dir: Signal<ThemeDir>;
-    // (undocumented)
     dispose(): void;
-    // (undocumented)
     readonly mode: Signal<ThemeMode>;
-    // (undocumented)
     readonly resolved: ReadonlySignal<'light' | 'dark'>;
-    // (undocumented)
     setMode(mode: ThemeMode): void;
-    // (undocumented)
     toggle(): void;
     tokens(name: string): string;
 }
 
-// @public (undocumented)
+// @public
 export type ThemeDir = 'ltr' | 'rtl';
 
-// @public (undocumented)
+// @public
 export function themeInitScript(opts?: {
     nonce?: string;
     storageKey?: string;
@@ -73,35 +67,28 @@ export function themeInitScript(opts?: {
     defaultDir?: ThemeDir;
 }): string;
 
-// @public (undocumented)
+// @public
 export type ThemeMode = 'light' | 'dark' | 'system';
 
-// @public (undocumented)
+// @public
 export interface ThemeOptions {
-    // (undocumented)
     attribute?: 'data-theme' | 'class';
     cookie?: boolean;
-    // (undocumented)
     defaultDir?: ThemeDir;
-    // (undocumented)
     defaultMode?: ThemeMode;
-    // (undocumented)
     dir?: 'auto' | ThemeDir;
     document?: Document;
-    // (undocumented)
     storage?: ZenithStorage;
-    // (undocumented)
     storageKey?: string;
-    // (undocumented)
     tokenPrefix?: string;
     tokens?: ThemeTokenSet;
     transitionDisabledOnChange?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export const themeOptionsSchema: _zenith_schema.DefinedOptions<ThemeOptions>;
 
-// @public (undocumented)
+// @public
 export function themePlugin(options?: ThemeOptions): {
     name: string;
     install(app: {
@@ -110,7 +97,7 @@ export function themePlugin(options?: ThemeOptions): {
     }): () => void;
 };
 
-// @public (undocumented)
+// @public
 export interface ThemeTokenSet {
     dark: Record<string, string>;
     light: Record<string, string>;

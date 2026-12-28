@@ -4,19 +4,33 @@ import { createReservedError } from '@zenith/errors';
 import { validDateFormat, type Calendar } from './date-calendar';
 /** Concrete calendar configuration; firstDay uses JS weekdays (Sunday=0). @public */
 export interface DatePickerConfig {
+  /** The `calendar` property. */
   calendar?: Calendar;
+  /** The `locale` property. */
   locale?: string;
+  /** The `value` property. */
   value?: string;
+  /** The `min` property. */
   min?: string;
+  /** The `max` property. */
   max?: string;
+  /** The `firstDay` property. */
   firstDay?: number;
+  /** The `format` property. */
   format?: string;
+  /** The `disabled` property. */
   disabled?: boolean;
+  /** The `readOnly` property. */
   readOnly?: boolean;
+  /** The `required` property. */
   required?: boolean;
+  /** The `name` property. */
   name?: string;
+  /** The `range` property. */
   range?: boolean;
+  /** The `disabledDates` property. */
   disabledDates?: readonly string[];
+  /** The `nonce` property. */
   nonce?: string;
   /** Accessible name for the previous-month button (DEC-060). */
   previousMonthLabel?: string;
@@ -84,6 +98,7 @@ export const datePickerOptions = {
     );
   },
 };
+/** Handles the `readDateOptions` operation. */
 export function readDateOptions(el: HTMLElement): DatePickerConfig {
   // HTML boolean attributes use presence (including disabled="false").
   const bool = (name: string) => (el.hasAttribute(name) ? true : undefined);
@@ -111,7 +126,11 @@ export function readDateOptions(el: HTMLElement): DatePickerConfig {
   });
 }
 
-/** @internal Shared registration/metadata source for the custom-element directive. */
+/**
+ * The `DATE_PICKER_META` constant.
+ *
+ * @internal Shared registration/metadata source for the custom-element directive.
+ */
 export const DATE_PICKER_META: DirectiveMeta = {
   name: 'zen-date-picker',
   description:

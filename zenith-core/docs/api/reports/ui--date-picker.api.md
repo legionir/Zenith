@@ -17,137 +17,81 @@ export function createDatePicker(el: HTMLElement, options?: DatePickerOptions): 
 // @public
 export type DatePickerCalendar = Calendar;
 
-// @public (undocumented)
+// @public
 export interface DatePickerChange {
-    // (undocumented)
     calendar: DatePickerCalendar;
-    // (undocumented)
     complete: boolean;
-    // (undocumented)
     end: string | null;
-    // (undocumented)
     start: string | null;
-    // (undocumented)
     value: string;
 }
 
 // @public
 export interface DatePickerConfig {
-    // (undocumented)
     calendar?: Calendar;
-    // (undocumented)
     disabled?: boolean;
-    // (undocumented)
     disabledDates?: readonly string[];
-    // (undocumented)
     firstDay?: number;
-    // (undocumented)
     format?: string;
-    // (undocumented)
     locale?: string;
-    // (undocumented)
     max?: string;
-    // (undocumented)
     min?: string;
-    // (undocumented)
     name?: string;
     nextMonthLabel?: string;
-    // (undocumented)
     nonce?: string;
     previousMonthLabel?: string;
-    // (undocumented)
     range?: boolean;
-    // (undocumented)
     readOnly?: boolean;
-    // (undocumented)
     required?: boolean;
-    // (undocumented)
     value?: string;
 }
 
-// @public (undocumented)
+// @public
 export interface DatePickerConstructor {
-    // (undocumented)
     new (): DatePickerElement;
-    // (undocumented)
     readonly formAssociated: boolean;
-    // (undocumented)
     readonly observedAttributes: string[];
 }
 
-// @public (undocumented)
+// @public
 export interface DatePickerController {
-    // (undocumented)
     checkValidity(): boolean;
-    // (undocumented)
     dispose(): void;
-    // (undocumented)
     readonly element: HTMLElement;
-    // (undocumented)
     focus(): void;
-    // (undocumented)
     reportValidity(): boolean;
-    // (undocumented)
     setValue(value: string): void;
-    // (undocumented)
     readonly value: string;
 }
 
 // @public
 export interface DatePickerElement extends HTMLElement {
-    // (undocumented)
     attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void;
-    // (undocumented)
     calendar: DatePickerCalendar;
-    // (undocumented)
     checkValidity(): boolean;
-    // (undocumented)
     connectedCallback(): void;
-    // (undocumented)
     defaultValue: string;
-    // (undocumented)
     disabled: boolean;
-    // (undocumented)
     disconnectedCallback(): void;
-    // (undocumented)
     dispose(): void;
-    // (undocumented)
     firstDay: number;
-    // (undocumented)
     readonly form: HTMLFormElement | null;
-    // (undocumented)
     format: string;
-    // (undocumented)
     formDisabledCallback(disabled: boolean): void;
-    // (undocumented)
     formResetCallback(): void;
-    // (undocumented)
     formStateRestoreCallback(value: string | File | FormData | null, mode: 'restore' | 'autocomplete'): void;
-    // (undocumented)
     locale: string;
-    // (undocumented)
     max: string;
-    // (undocumented)
     min: string;
-    // (undocumented)
     name: string;
-    // (undocumented)
     range: boolean;
-    // (undocumented)
     readOnly: boolean;
-    // (undocumented)
     reportValidity(): boolean;
-    // (undocumented)
     required: boolean;
-    // (undocumented)
     setCustomValidity(message: string): void;
-    // (undocumented)
     readonly validationMessage: string;
-    // (undocumented)
     readonly validity: ValidityState;
-    // (undocumented)
     value: string;
-    // (undocumented)
     readonly willValidate: boolean;
 }
 

@@ -7,27 +7,53 @@ import { s } from '@zenith/schema';
 import { createReservedError } from '@zenith/errors';
 import { ownership, readonlyState, event, eventTarget, idScopeFor } from './internal';
 import { strictUIOptions, resolveUIOptions, watchUIOptions, sameUIValue } from './options';
-/** @public */
+/**
+ * Represents the `ComboboxOption` API type.
+ *
+ * @public
+ */
 export interface ComboboxOption {
+  /** The `label` property. */
   label: string;
+  /** The `value` property. */
   value: string;
+  /** The `disabled` property. */
   disabled?: boolean;
 }
-/** @public */
+/**
+ * Represents the `ComboboxSource` API type.
+ *
+ * @public
+ */
 export type ComboboxSource =
   | readonly ComboboxOption[]
   | ((query: string, signal: AbortSignal) => Promise<readonly ComboboxOption[]>);
-/** @public */
+/**
+ * Represents the `ComboboxConfig` API type.
+ *
+ * @public
+ */
 export interface ComboboxConfig extends UITransitionConfig {
+  /** The `options` property. */
   options: ComboboxSource;
+  /** The `value` property. */
   value?: readonly string[];
+  /** The `debounce` property. */
   debounce?: number;
+  /** The `minChars` property. */
   minChars?: number;
+  /** The `multiple` property. */
   multiple?: boolean;
+  /** The `allowCustom` property. */
   allowCustom?: boolean;
+  /** The `filter` property. */
   filter?: (option: ComboboxOption, query: string) => boolean;
 }
-/** @public */
+/**
+ * Represents the `ComboboxOptions` API type.
+ *
+ * @public
+ */
 export type ComboboxOptions = { [K in keyof ComboboxConfig]: MaybeReactive<ComboboxConfig[K]> };
 function validRows(value: unknown): value is readonly ComboboxOption[] {
   return (
@@ -43,7 +69,11 @@ function validRows(value: unknown): value is readonly ComboboxOption[] {
     new Set(value.map((item) => item.value)).size === value.length
   );
 }
-/** @public */
+/**
+ * The `comboboxOptions` constant.
+ *
+ * @public
+ */
 export const comboboxOptions = /* @__PURE__ */ strictUIOptions<ComboboxConfig>(
   'ComboboxOptions',
   s.object({

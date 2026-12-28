@@ -7,14 +7,24 @@ import {
 } from '@zenith/jalali';
 /** Calendar system for the date picker (`jalali` | `gregorian`). @public */
 export type Calendar = 'jalali' | 'gregorian';
+/** Represents the `CalendarDate` API type. */
 export interface CalendarDate {
+  /** The `y` property. */
   y: number;
+  /** The `m` property. */
   m: number;
+  /** The `d` property. */
   d: number;
 }
+/** Handles the `utcDate` operation. */
 export function utcDate(date: CalendarDate): Date;
-/** @deprecated Use `utcDate({ y, m, d })`. */
+/**
+ * Handles the `utcDate` operation.
+ *
+ * @deprecated Use `utcDate({ y, m, d })`.
+ */
 export function utcDate(y: number, m: number, d: number): Date;
+/** Handles the `utcDate` operation. */
 export function utcDate(yOrDate: number | CalendarDate, m?: number, d?: number): Date {
   const {
     y,
@@ -26,6 +36,7 @@ export function utcDate(yOrDate: number | CalendarDate, m?: number, d?: number):
   date.setUTCHours(0, 0, 0, 0);
   return date;
 }
+/** Handles the `calendarValid` operation. */
 export function calendarValid(calendar: Calendar, date: CalendarDate): boolean {
   if (![date.y, date.m, date.d].every(Number.isInteger)) return false;
   if (calendar === 'jalali') return isValidJalali(date.y, date.m, date.d);
@@ -38,11 +49,13 @@ export function calendarValid(calendar: Calendar, date: CalendarDate): boolean {
     value.getUTCDate() === date.d
   );
 }
+/** Handles the `calendarUTC` operation. */
 export function calendarUTC(calendar: Calendar, date: CalendarDate): Date {
   return calendar === 'jalali'
     ? fromJalaliParts(date.y, date.m, date.d)
     : utcDate(date.y, date.m, date.d);
 }
+/** Handles the `calendarParts` operation. */
 export function calendarParts(calendar: Calendar, value: Date): CalendarDate | null {
   try {
     const result =
@@ -54,9 +67,15 @@ export function calendarParts(calendar: Calendar, value: Date): CalendarDate | n
     return null;
   }
 }
+/** Handles the `calendarDays` operation. */
 export function calendarDays(calendar: Calendar, options: { y: number; m: number }): number;
-/** @deprecated Use `calendarDays(calendar, { y, m })`. */
+/**
+ * Handles the `calendarDays` operation.
+ *
+ * @deprecated Use `calendarDays(calendar, { y, m })`.
+ */
 export function calendarDays(calendar: Calendar, y: number, m: number): number;
+/** Handles the `calendarDays` operation. */
 export function calendarDays(
   calendar: Calendar,
   yOrOptions: number | { y: number; m: number },
@@ -65,9 +84,11 @@ export function calendarDays(
   const { y, m: month } = typeof yOrOptions === 'object' ? yOrOptions : { y: yOrOptions, m: m! };
   return calendar === 'jalali' ? monthDays(y, month) : utcDate(y, month + 1, 0).getUTCDate();
 }
+/** Handles the `dateOrder` operation. */
 export function dateOrder(value: CalendarDate): number {
   return value.y * 10000 + value.m * 100 + value.d;
 }
+/** Handles the `validDateFormat` operation. */
 export function validDateFormat(format: string): boolean {
   const match = format.match(/^(YYYY|MM|DD)([-/.])(YYYY|MM|DD)\2(YYYY|MM|DD)$/);
   return !!match && new Set([match[1], match[3], match[4]]).size === 3;
@@ -90,17 +111,23 @@ function normalizeDigits(value: string, locale?: string): string {
   ascii = Array.from(ascii, (digit) => lookup.get(digit) ?? digit).join('');
   return ascii;
 }
+/** Handles the `parseCalendarDate` operation. */
 export function parseCalendarDate(
   value: string,
   options: { calendar: Calendar; format?: string; locale?: string },
 ): CalendarDate | null;
-/** @deprecated Use `parseCalendarDate(value, { calendar, format, locale })`. */
+/**
+ * Handles the `parseCalendarDate` operation.
+ *
+ * @deprecated Use `parseCalendarDate(value, { calendar, format, locale })`.
+ */
 export function parseCalendarDate(
   value: string,
   calendar: Calendar,
   format?: string,
   locale?: string,
 ): CalendarDate | null;
+/** Handles the `parseCalendarDate` operation. */
 export function parseCalendarDate(
   value: string,
   calendarOrOptions: Calendar | { calendar: Calendar; format?: string; locale?: string },
@@ -134,12 +161,18 @@ export function parseCalendarDate(
   };
   return parse(format) ?? (calendar === 'gregorian' ? parse('YYYY-MM-DD') : null);
 }
+/** Handles the `formatCalendarDate` operation. */
 export function formatCalendarDate(
   value: CalendarDate,
   options: { format: string; locale: string },
 ): string;
-/** @deprecated Use `formatCalendarDate(value, { format, locale })`. */
+/**
+ * Handles the `formatCalendarDate` operation.
+ *
+ * @deprecated Use `formatCalendarDate(value, { format, locale })`.
+ */
 export function formatCalendarDate(value: CalendarDate, format: string, locale: string): string;
+/** Handles the `formatCalendarDate` operation. */
 export function formatCalendarDate(
   value: CalendarDate,
   formatOrOptions: string | { format: string; locale: string },

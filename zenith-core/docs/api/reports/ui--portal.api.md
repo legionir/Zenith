@@ -11,26 +11,24 @@ import * as _zenith_schema from '@zenith/schema';
 // @public
 export function createPortal(el: HTMLElement, input: PortalOptions): Cleanup;
 
-// @public (undocumented)
+// @public
 export interface PortalConfig {
-    // (undocumented)
     target: string | HTMLElement;
 }
 
-// @public (undocumented)
+// @public
 export interface PortalOptions {
-    // (undocumented)
     target: MaybeReactive<PortalConfig['target']>;
 }
 
-// @public (undocumented)
+// @public
 export const portalOptions: {
     resolve(input?: unknown): PortalConfig;
     DEFAULTS: Readonly<PortalConfig>;
     schema: _zenith_schema.Schema<PortalConfig>;
 };
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function processPortal(el: HTMLElement, targetSelector: string, _context?: Record<string, unknown>): Cleanup;
 
 // (No @packageDocumentation comment for this package)

@@ -7,17 +7,12 @@
 import { MaybeReactive } from '@zenith/shared';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export interface ComputePositionOptions {
-    // (undocumented)
     arrow?: HTMLElement;
-    // (undocumented)
     flip?: boolean;
-    // (undocumented)
     offset?: number;
-    // (undocumented)
     placement?: Placement;
-    // (undocumented)
     shift?: boolean;
 }
 
@@ -36,27 +31,23 @@ export function createPopover(el: HTMLElement, input?: PopoverOptions): {
     dispose: () => void;
 };
 
-// @public (undocumented)
+// @public
 export interface MenuConfig extends PopoverConfig {
-    // (undocumented)
     closeOnSelect?: boolean;
-    // (undocumented)
     loop?: boolean;
-    // (undocumented)
     role?: 'menu';
-    // (undocumented)
     typeahead?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export type MenuController = ReturnType<typeof createPopover>;
 
-// @public (undocumented)
+// @public
 export type MenuOptions = {
     [K in keyof MenuConfig]: MaybeReactive<MenuConfig[K]>;
 };
 
-// @public (undocumented)
+// @public
 export const menuOptions: {
     resolve(input?: unknown): MenuConfig;
     DEFAULTS: Readonly<MenuConfig>;
@@ -66,28 +57,22 @@ export const menuOptions: {
 // @public
 export type Placement = 'top' | 'bottom' | 'left' | 'right' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end' | 'left-start' | 'left-end' | 'right-start' | 'right-end';
 
-// @public (undocumented)
+// @public
 export interface PopoverConfig extends ComputePositionOptions, UITransitionConfig {
-    // (undocumented)
     returnFocus?: boolean;
-    // (undocumented)
     role?: string;
-    // (undocumented)
     trigger?: HTMLElement | string;
-    // (undocumented)
     triggerOn?: 'click' | 'hover' | 'focus' | 'manual';
 }
 
-// @public (undocumented)
+// @public
 export type PopoverOptions = {
     [K in keyof PopoverConfig]: MaybeReactive<PopoverConfig[K]>;
 };
 
 // @public
 export interface UITransitionConfig {
-    // (undocumented)
     transition?: string | false;
-    // (undocumented)
     transitionDuration?: number;
 }
 

@@ -1,20 +1,33 @@
 import { createReservedError } from '@zenith/errors';
 import type { Cleanup, Disposable } from '@zenith/shared';
-/** @public */
+/**
+ * Represents the `LiveRegionOptions` API type.
+ *
+ * @public
+ */
 export interface LiveRegionOptions {
+  /** The `doc` property. */
   doc?: Document;
+  /** The `politeness` property. */
   politeness?: 'polite' | 'assertive' | 'off';
+  /** The `clearAfter` property. */
   clearAfter?: number;
 }
-/** @public */
+/**
+ * Represents the `LiveRegion` API type.
+ *
+ * @public
+ */
 export interface LiveRegion extends Disposable {
+  /** Handles the `announce` operation. */
   announce(message: string): void;
+  /** The `element` property. */
   readonly element: HTMLElement | null;
 }
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/a11y` (`LiveRegionOptions`).
- * @default { politeness: 'polite', clearAfter: 5000 }
+ * @default \{ politeness: 'polite', clearAfter: 5000 \}
  * @unit ms (clearAfter)
  * @since 1.5.0
  * @public
@@ -87,14 +100,19 @@ export function announce(message: string, options: LiveRegionOptions = {}): Clea
 }
 /** Minimal router hook; retain the explicit router owner rather than ambient state. @public */
 export interface RouteAnnouncerOptions extends LiveRegionOptions {
+  /** The `router` property. */
   router: {
     afterEach(
       callback: (route: string | { path: string; meta?: Record<string, unknown> }) => void,
     ): Cleanup;
   };
+  /** The `mainSelector` property. */
   mainSelector?: string;
+  /** The `title` property. */
   title?: (route: string | { path: string; meta?: Record<string, unknown> }) => string;
+  /** The `message` property. */
   message?: (title: string) => string;
+  /** The `focusMain` property. */
   focusMain?: boolean;
 }
 const DEFAULT_MAIN_SELECTOR = '[data-zen-main], main';

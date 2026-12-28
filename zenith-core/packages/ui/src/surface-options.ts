@@ -14,6 +14,7 @@ const element = s.custom<HTMLElement>(
     typeof Reflect.get(value, 'getBoundingClientRect') === 'function',
   'owner-realm element',
 );
+/** The `UI_TARGET` constant. */
 export const UI_TARGET = s.union([s.string({ min: 1 }), element]);
 
 const floatingShape = {
@@ -44,7 +45,11 @@ const floatingShape = {
   returnFocus: s.default(s.boolean(), true),
   role: s.optional(s.string({ min: 1 })),
 };
-/** @public */
+/**
+ * The `dialogOptions` constant.
+ *
+ * @public
+ */
 export const dialogOptions = /* @__PURE__ */ strictUIOptions<DialogConfig>(
   'DialogOptions',
   s.object({
@@ -67,12 +72,20 @@ export const dialogOptions = /* @__PURE__ */ strictUIOptions<DialogConfig>(
     ),
   }),
 );
-/** @public */
+/**
+ * The `popoverOptions` constant.
+ *
+ * @public
+ */
 export const popoverOptions = /* @__PURE__ */ strictUIOptions<PopoverConfig>(
   'PopoverOptions',
   s.object(floatingShape),
 );
-/** @public */
+/**
+ * The `tooltipOptions` constant.
+ *
+ * @public
+ */
 export const tooltipOptions = /* @__PURE__ */ strictUIOptions<TooltipConfig>(
   'TooltipOptions',
   s.object({
@@ -84,7 +97,11 @@ export const tooltipOptions = /* @__PURE__ */ strictUIOptions<TooltipConfig>(
     disabled: s.default(s.boolean(), false),
   }),
 );
-/** @public */
+/**
+ * The `menuOptions` constant.
+ *
+ * @public
+ */
 export const menuOptions = /* @__PURE__ */ strictUIOptions<MenuConfig>(
   'MenuOptions',
   s.object({

@@ -26,51 +26,94 @@ export { datePickerOptions, type DatePickerConfig, type DatePickerOptions } from
 export type { Calendar } from './date-calendar';
 /** Alias for the picker's calendar system. @public */
 export type DatePickerCalendar = Calendar;
-/** @public */
+/**
+ * Represents the `DatePickerChange` API type.
+ *
+ * @public
+ */
 export interface DatePickerChange {
+  /** The `value` property. */
   value: string;
+  /** The `start` property. */
   start: string | null;
+  /** The `end` property. */
   end: string | null;
+  /** The `complete` property. */
   complete: boolean;
+  /** The `calendar` property. */
   calendar: DatePickerCalendar;
 }
 /** Public element contract; methods and events use the element's owner realm. @public */
 export interface DatePickerElement extends HTMLElement {
+  /** The `value` property. */
   value: string;
+  /** The `defaultValue` property. */
   defaultValue: string;
+  /** The `min` property. */
   min: string;
+  /** The `max` property. */
   max: string;
+  /** The `disabled` property. */
   disabled: boolean;
+  /** The `readOnly` property. */
   readOnly: boolean;
+  /** The `required` property. */
   required: boolean;
+  /** The `range` property. */
   range: boolean;
+  /** The `calendar` property. */
   calendar: DatePickerCalendar;
+  /** The `locale` property. */
   locale: string;
+  /** The `firstDay` property. */
   firstDay: number;
+  /** The `format` property. */
   format: string;
+  /** The `name` property. */
   name: string;
+  /** The `form` property. */
   readonly form: HTMLFormElement | null;
+  /** The `validity` property. */
   readonly validity: ValidityState;
+  /** The `validationMessage` property. */
   readonly validationMessage: string;
+  /** The `willValidate` property. */
   readonly willValidate: boolean;
+  /** Handles the `checkValidity` operation. */
   checkValidity(): boolean;
+  /** Handles the `reportValidity` operation. */
   reportValidity(): boolean;
+  /** Handles the `setCustomValidity` operation. */
   setCustomValidity(message: string): void;
+  /** Handles the `formResetCallback` operation. */
   formResetCallback(): void;
+  /** Handles the `formDisabledCallback` operation. */
   formDisabledCallback(disabled: boolean): void;
+  /** Handles the `formStateRestoreCallback` operation. */
   formStateRestoreCallback(
     value: string | File | FormData | null,
     mode: 'restore' | 'autocomplete',
   ): void;
+  /** Handles the `attributeChangedCallback` operation. */
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void;
+  /** Handles the `connectedCallback` operation. */
   connectedCallback(): void;
+  /** Handles the `disconnectedCallback` operation. */
   disconnectedCallback(): void;
+  /** Handles the `dispose` operation. */
   dispose(): void;
 }
-/** @public */
+/**
+ * Represents the `DatePickerConstructor` API type.
+ *
+ * @public
+ */
 export interface DatePickerConstructor {
+  /** Constructs a new instance. */
   new (): DatePickerElement;
+  /** The `observedAttributes` property. */
   readonly observedAttributes: string[];
+  /** The `formAssociated` property. */
   readonly formAssociated: boolean;
 }
 const PICKER_TAG = 'zen-date-picker';
@@ -952,14 +995,25 @@ export function processDatePicker(el: HTMLElement, _context: Record<string, unkn
     throw error;
   }
 }
-/** @public */
+/**
+ * Represents the `DatePickerController` API type.
+ *
+ * @public
+ */
 export interface DatePickerController {
+  /** The `element` property. */
   readonly element: HTMLElement;
+  /** The `value` property. */
   readonly value: string;
+  /** Handles the `setValue` operation. */
   setValue(value: string): void;
+  /** Handles the `focus` operation. */
   focus(): void;
+  /** Handles the `checkValidity` operation. */
   checkValidity(): boolean;
+  /** Handles the `reportValidity` operation. */
   reportValidity(): boolean;
+  /** Handles the `dispose` operation. */
   dispose(): void;
 }
 const configured = new WeakSet<HTMLElement>();

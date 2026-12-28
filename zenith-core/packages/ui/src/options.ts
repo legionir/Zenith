@@ -23,6 +23,7 @@ export function strictUIOptions<T>(name: string, schema: Schema<T>) {
   };
 }
 
+/** Handles the `resolveUIOptions` operation. */
 export function resolveUIOptions<T extends object>(
   source: ReactiveUIOptions<T>,
   resolve: (input: unknown) => T,
@@ -47,24 +48,35 @@ export function sameUIValue(left: unknown, right: unknown): boolean {
   );
 }
 
-/** Track option reads, not arbitrary state read by configuration callbacks. */
-/** Options for `watchUIOptions(source, options)`. */
+/**
+ * Track option reads, not arbitrary state read by configuration callbacks.
+ * Options for `watchUIOptions(source, options)`.
+ */
 export interface WatchUIOptions<T extends object> {
+  /** The `resolve` property. */
   resolve: (input: unknown) => T;
+  /** The `initial` property. */
   initial: T;
+  /** The `apply` property. */
   apply: (next: T, previous: T) => void;
 }
+/** Handles the `watchUIOptions` operation. */
 export function watchUIOptions<T extends object>(
   source: ReactiveUIOptions<T>,
   options: WatchUIOptions<T>,
 ): Cleanup;
-/** @deprecated Use `watchUIOptions(source, { resolve, initial, apply })` instead. */
+/**
+ * Handles the `watchUIOptions` operation.
+ *
+ * @deprecated Use `watchUIOptions(source, { resolve, initial, apply })` instead.
+ */
 export function watchUIOptions<T extends object>(
   source: ReactiveUIOptions<T>,
   resolve: (input: unknown) => T,
   initial: T,
   apply: (next: T, previous: T) => void,
 ): Cleanup;
+/** Handles the `watchUIOptions` operation. */
 export function watchUIOptions<T extends object>(
   source: ReactiveUIOptions<T>,
   resolveOrOptions: ((input: unknown) => T) | WatchUIOptions<T>,

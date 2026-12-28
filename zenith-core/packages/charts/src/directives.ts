@@ -8,7 +8,11 @@ import { parseJsonAttr } from '@zenith/schema/attr';
 import { createChart } from './charts';
 import type { Chart, ChartOptions, ChartRow, ChartType } from './types';
 
-/** @public */
+/**
+ * Handles the `processChart` operation.
+ *
+ * @public
+ */
 export function processChart(
   el: HTMLElement,
   expr: string,

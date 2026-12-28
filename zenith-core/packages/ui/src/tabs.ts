@@ -7,18 +7,34 @@ import { createReservedError } from '@zenith/errors';
 import type { Cleanup, MaybeReactive } from '@zenith/shared';
 import { ownership, readonlyState, event, idScopeFor } from './internal';
 import { strictUIOptions, resolveUIOptions, watchUIOptions } from './options';
-/** @public */
+/**
+ * Represents the `TabsConfig` API type.
+ *
+ * @public
+ */
 export interface TabsConfig extends UITransitionConfig {
+  /** The `orientation` property. */
   orientation?: 'horizontal' | 'vertical';
+  /** The `activation` property. */
   activation?: 'auto' | 'manual';
+  /** The `value` property. */
   value?: number;
+  /** The `lazy` property. */
   lazy?: boolean;
   /** Called once per visited panel. The controller owns the returned cleanup. */
   mountPanel?: (panel: HTMLElement, index: number) => void | Cleanup;
 }
-/** @public */
+/**
+ * Represents the `TabsOptions` API type.
+ *
+ * @public
+ */
 export type TabsOptions = { [K in keyof TabsConfig]: MaybeReactive<TabsConfig[K]> };
-/** @public */
+/**
+ * The `tabsOptions` constant.
+ *
+ * @public
+ */
 export const tabsOptions = /* @__PURE__ */ strictUIOptions<TabsConfig>(
   'TabsOptions',
   s.object({

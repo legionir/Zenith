@@ -19,25 +19,21 @@ export function createTabs(el: HTMLElement, input?: TabsOptions): {
     dispose: () => void;
 };
 
-// @public (undocumented)
+// @public
 export interface TabsConfig extends UITransitionConfig {
-    // (undocumented)
     activation?: 'auto' | 'manual';
-    // (undocumented)
     lazy?: boolean;
     mountPanel?: (panel: HTMLElement, index: number) => void | Cleanup;
-    // (undocumented)
     orientation?: 'horizontal' | 'vertical';
-    // (undocumented)
     value?: number;
 }
 
-// @public (undocumented)
+// @public
 export type TabsOptions = {
     [K in keyof TabsConfig]: MaybeReactive<TabsConfig[K]>;
 };
 
-// @public (undocumented)
+// @public
 export const tabsOptions: {
     resolve(input?: unknown): TabsConfig;
     DEFAULTS: Readonly<TabsConfig>;
@@ -46,9 +42,7 @@ export const tabsOptions: {
 
 // @public
 export interface UITransitionConfig {
-    // (undocumented)
     transition?: string | false;
-    // (undocumented)
     transitionDuration?: number;
 }
 

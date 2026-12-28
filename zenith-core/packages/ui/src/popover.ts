@@ -20,14 +20,26 @@ import {
 import { resolveUIOptions, watchUIOptions } from './options';
 import { createUIMotion, type UITransitionConfig } from './motion';
 export type { UITransitionConfig } from './motion';
-/** @public */
+/**
+ * Represents the `PopoverConfig` API type.
+ *
+ * @public
+ */
 export interface PopoverConfig extends ComputePositionOptions, UITransitionConfig {
+  /** The `trigger` property. */
   trigger?: HTMLElement | string;
+  /** The `triggerOn` property. */
   triggerOn?: 'click' | 'hover' | 'focus' | 'manual';
+  /** The `returnFocus` property. */
   returnFocus?: boolean;
+  /** The `role` property. */
   role?: string;
 }
-/** @public */
+/**
+ * Represents the `PopoverOptions` API type.
+ *
+ * @public
+ */
 export type PopoverOptions = { [K in keyof PopoverConfig]: MaybeReactive<PopoverConfig[K]> };
 /** Client-owned floating surface, with outside click/Escape and geometry cleanup. @public */
 export function createPopover(el: HTMLElement, input: PopoverOptions = {}) {

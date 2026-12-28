@@ -6,15 +6,24 @@ import { createFocusTrap, createRovingTabindex } from './focus';
 import { announce } from './announce';
 import { inert, lockScroll, prefersReducedMotion } from './environment';
 import { bindingScope } from './binding';
-/** @public */
+/**
+ * Represents the `A11yBindContext` API type.
+ *
+ * @public
+ */
 export interface A11yBindContext {
+  /** The `expr` property. */
   expr: string;
+  /** Handles the `evaluate` operation. */
   evaluate?(): unknown;
+  /** The `context` property. */
   context: Record<string, unknown>;
+  /** The `state` property. */
   state?: Record<string, unknown>;
 }
 /** Structural host; no dependency on the runtime layer. @public */
 export interface A11yAppHost {
+  /** Handles the `directive` operation. */
   directive(definition: {
     name: string;
     meta?: DirectiveMeta;

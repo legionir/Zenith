@@ -14,18 +14,27 @@ export type Placement =
   | 'left-end'
   | 'right-start'
   | 'right-end';
-/** @public */
+/**
+ * Represents the `ComputePositionOptions` API type.
+ *
+ * @public
+ */
 export interface ComputePositionOptions {
+  /** The `placement` property. */
   placement?: Placement;
+  /** The `offset` property. */
   offset?: number;
+  /** The `flip` property. */
   flip?: boolean;
+  /** The `shift` property. */
   shift?: boolean;
+  /** The `arrow` property. */
   arrow?: HTMLElement;
 }
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/ui` (`ComputePositionOptions`).
- * @default { placement: 'bottom', offset: 8, flip: true, shift: true }
+ * @default \{ placement: 'bottom', offset: 8, flip: true, shift: true \}
  * @unit px (offset)
  * @since 1.5.0
  * @public
@@ -41,12 +50,17 @@ export function computePosition(
   reference: HTMLElement,
   options: ComputePositionOptions & { floating: HTMLElement },
 ): { x: number; y: number; placement: Placement };
-/** @deprecated Use `computePosition(reference, { floating, ...options })` instead.  @public */
+/**
+ * Handles the `computePosition` operation.
+ *
+ * @deprecated Use `computePosition(reference, { floating, ...options })` instead.  @public
+ */
 export function computePosition(
   reference: HTMLElement,
   floating: HTMLElement,
   options?: ComputePositionOptions,
 ): { x: number; y: number; placement: Placement };
+/** Handles the `computePosition` operation. */
 export function computePosition(
   reference: HTMLElement,
   floatingOrOptions: HTMLElement | (ComputePositionOptions & { floating: HTMLElement }),
@@ -115,12 +129,17 @@ export function autoUpdate(
   reference: HTMLElement,
   options: { floating: HTMLElement; update: () => void },
 ): Cleanup;
-/** @deprecated Use `autoUpdate(reference, { floating, update })` instead.  @public */
+/**
+ * Handles the `autoUpdate` operation.
+ *
+ * @deprecated Use `autoUpdate(reference, { floating, update })` instead.  @public
+ */
 export function autoUpdate(
   reference: HTMLElement,
   floating: HTMLElement,
   update: () => void,
 ): Cleanup;
+/** Handles the `autoUpdate` operation. */
 export function autoUpdate(
   reference: HTMLElement,
   floatingOrOptions: HTMLElement | { floating: HTMLElement; update: () => void },

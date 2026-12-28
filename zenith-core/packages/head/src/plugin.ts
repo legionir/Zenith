@@ -3,17 +3,32 @@ import { createDisposer, type Cleanup } from '@zenith/shared';
 import { createReservedError } from '@zenith/errors';
 import type { DirectiveMeta } from '@zenith/schema';
 import type { HeadInput, HeadManager, HeadScript } from './index';
-/** @public */
+/**
+ * Represents the `HeadBindContext` API type.
+ *
+ * @public
+ */
 export interface HeadBindContext {
+  /** The `expr` property. */
   expr: string;
+  /** Handles the `evaluate` operation. */
   evaluate?(): unknown;
+  /** The `context` property. */
   context: Record<string, unknown>;
+  /** The `state` property. */
   state?: Record<string, unknown>;
+  /** Handles the `skipChildren` operation. */
   skipChildren?(): void;
 }
-/** @public */
+/**
+ * Represents the `HeadAppHost` API type.
+ *
+ * @public
+ */
 export interface HeadAppHost {
+  /** Handles the `provide` operation. */
   provide(key: string | symbol, value: unknown): unknown;
+  /** Handles the `directive` operation. */
   directive(definition: {
     name: string;
     tag?: string;
@@ -68,6 +83,7 @@ function authored(el: HTMLElement): HeadInput {
   if (scripts.length) value.script = scripts;
   return value;
 }
+/** Handles the `installHeadPlugin` operation. */
 export function installHeadPlugin(app: HeadAppHost, head: HeadManager): Cleanup {
   const owned = createDisposer(),
     active = new Set<Cleanup>();

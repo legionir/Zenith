@@ -10,22 +10,19 @@ import { IdScope } from '@zenith/a11y';
 import { MaybeReactive } from '@zenith/shared';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export interface AccordionConfig extends UITransitionConfig {
-    // (undocumented)
     collapsible?: boolean;
-    // (undocumented)
     multiple?: boolean;
-    // (undocumented)
     value?: readonly number[];
 }
 
-// @public (undocumented)
+// @public
 export type AccordionOptions = {
     [K in keyof AccordionConfig]: MaybeReactive<AccordionConfig[K]>;
 };
 
-// @public (undocumented)
+// @public
 export const accordionOptions: {
     resolve(input?: unknown): AccordionConfig;
     DEFAULTS: Readonly<AccordionConfig>;
@@ -38,53 +35,43 @@ export function autoUpdate(reference: HTMLElement, options: {
     update: () => void;
 }): Cleanup;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function autoUpdate(reference: HTMLElement, floating: HTMLElement, update: () => void): Cleanup;
 
 // @public
 export type Calendar = 'jalali' | 'gregorian';
 
-// @public (undocumented)
+// @public
 export interface ComboboxConfig extends UITransitionConfig {
-    // (undocumented)
     allowCustom?: boolean;
-    // (undocumented)
     debounce?: number;
-    // (undocumented)
     filter?: (option: ComboboxOption, query: string) => boolean;
-    // (undocumented)
     minChars?: number;
-    // (undocumented)
     multiple?: boolean;
-    // (undocumented)
     options: ComboboxSource;
-    // (undocumented)
     value?: readonly string[];
 }
 
-// @public (undocumented)
+// @public
 export interface ComboboxOption {
-    // (undocumented)
     disabled?: boolean;
-    // (undocumented)
     label: string;
-    // (undocumented)
     value: string;
 }
 
-// @public (undocumented)
+// @public
 export type ComboboxOptions = {
     [K in keyof ComboboxConfig]: MaybeReactive<ComboboxConfig[K]>;
 };
 
-// @public (undocumented)
+// @public
 export const comboboxOptions: {
     resolve(input?: unknown): ComboboxConfig;
     DEFAULTS: Readonly<ComboboxConfig>;
     schema: _zenith_schema.Schema<ComboboxConfig>;
 };
 
-// @public (undocumented)
+// @public
 export type ComboboxSource = readonly ComboboxOption[] | ((query: string, signal: AbortSignal) => Promise<readonly ComboboxOption[]>);
 
 // @public
@@ -96,24 +83,19 @@ export function computePosition(reference: HTMLElement, options: ComputePosition
     placement: Placement;
 };
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function computePosition(reference: HTMLElement, floating: HTMLElement, options?: ComputePositionOptions): {
     x: number;
     y: number;
     placement: Placement;
 };
 
-// @public (undocumented)
+// @public
 export interface ComputePositionOptions {
-    // (undocumented)
     arrow?: HTMLElement;
-    // (undocumented)
     flip?: boolean;
-    // (undocumented)
     offset?: number;
-    // (undocumented)
     placement?: Placement;
-    // (undocumented)
     shift?: boolean;
 }
 
@@ -204,137 +186,81 @@ export function createTooltip(el: HTMLElement, input?: TooltipOptions): {
 // @public
 export type DatePickerCalendar = Calendar;
 
-// @public (undocumented)
+// @public
 export interface DatePickerChange {
-    // (undocumented)
     calendar: DatePickerCalendar;
-    // (undocumented)
     complete: boolean;
-    // (undocumented)
     end: string | null;
-    // (undocumented)
     start: string | null;
-    // (undocumented)
     value: string;
 }
 
 // @public
 export interface DatePickerConfig {
-    // (undocumented)
     calendar?: Calendar;
-    // (undocumented)
     disabled?: boolean;
-    // (undocumented)
     disabledDates?: readonly string[];
-    // (undocumented)
     firstDay?: number;
-    // (undocumented)
     format?: string;
-    // (undocumented)
     locale?: string;
-    // (undocumented)
     max?: string;
-    // (undocumented)
     min?: string;
-    // (undocumented)
     name?: string;
     nextMonthLabel?: string;
-    // (undocumented)
     nonce?: string;
     previousMonthLabel?: string;
-    // (undocumented)
     range?: boolean;
-    // (undocumented)
     readOnly?: boolean;
-    // (undocumented)
     required?: boolean;
-    // (undocumented)
     value?: string;
 }
 
-// @public (undocumented)
+// @public
 export interface DatePickerConstructor {
-    // (undocumented)
     new (): DatePickerElement;
-    // (undocumented)
     readonly formAssociated: boolean;
-    // (undocumented)
     readonly observedAttributes: string[];
 }
 
-// @public (undocumented)
+// @public
 export interface DatePickerController {
-    // (undocumented)
     checkValidity(): boolean;
-    // (undocumented)
     dispose(): void;
-    // (undocumented)
     readonly element: HTMLElement;
-    // (undocumented)
     focus(): void;
-    // (undocumented)
     reportValidity(): boolean;
-    // (undocumented)
     setValue(value: string): void;
-    // (undocumented)
     readonly value: string;
 }
 
 // @public
 export interface DatePickerElement extends HTMLElement {
-    // (undocumented)
     attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void;
-    // (undocumented)
     calendar: DatePickerCalendar;
-    // (undocumented)
     checkValidity(): boolean;
-    // (undocumented)
     connectedCallback(): void;
-    // (undocumented)
     defaultValue: string;
-    // (undocumented)
     disabled: boolean;
-    // (undocumented)
     disconnectedCallback(): void;
-    // (undocumented)
     dispose(): void;
-    // (undocumented)
     firstDay: number;
-    // (undocumented)
     readonly form: HTMLFormElement | null;
-    // (undocumented)
     format: string;
-    // (undocumented)
     formDisabledCallback(disabled: boolean): void;
-    // (undocumented)
     formResetCallback(): void;
-    // (undocumented)
     formStateRestoreCallback(value: string | File | FormData | null, mode: 'restore' | 'autocomplete'): void;
-    // (undocumented)
     locale: string;
-    // (undocumented)
     max: string;
-    // (undocumented)
     min: string;
-    // (undocumented)
     name: string;
-    // (undocumented)
     range: boolean;
-    // (undocumented)
     readOnly: boolean;
-    // (undocumented)
     reportValidity(): boolean;
-    // (undocumented)
     required: boolean;
-    // (undocumented)
     setCustomValidity(message: string): void;
-    // (undocumented)
     readonly validationMessage: string;
-    // (undocumented)
     readonly validity: ValidityState;
-    // (undocumented)
     value: string;
-    // (undocumented)
     readonly willValidate: boolean;
 }
 
@@ -358,63 +284,49 @@ export const DEFAULTS: Readonly<{
     shift: true;
 }>;
 
-// @public (undocumented)
+// @public
 export interface DialogConfig extends UITransitionConfig {
-    // (undocumented)
     closeOnBackdrop?: boolean;
-    // (undocumented)
     closeOnEsc?: boolean;
-    // (undocumented)
     idScope?: IdScope;
-    // (undocumented)
     initialFocus?: string | HTMLElement;
-    // (undocumented)
     initialOpen?: boolean;
-    // (undocumented)
     modal?: boolean;
-    // (undocumented)
     portal?: string | HTMLElement | false;
-    // (undocumented)
     returnFocus?: boolean;
-    // (undocumented)
     role?: 'dialog' | 'alertdialog';
-    // (undocumented)
     scrollLock?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export type DialogOptions = {
     [K in keyof DialogConfig]: MaybeReactive<DialogConfig[K]>;
 };
 
-// @public (undocumented)
+// @public
 export const dialogOptions: {
     resolve(input?: unknown): DialogConfig;
     DEFAULTS: Readonly<DialogConfig>;
     schema: _zenith_schema.Schema<DialogConfig>;
 };
 
-// @public (undocumented)
+// @public
 export interface MenuConfig extends PopoverConfig {
-    // (undocumented)
     closeOnSelect?: boolean;
-    // (undocumented)
     loop?: boolean;
-    // (undocumented)
     role?: 'menu';
-    // (undocumented)
     typeahead?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export type MenuController = ReturnType<typeof createPopover>;
 
-// @public (undocumented)
+// @public
 export type MenuOptions = {
     [K in keyof MenuConfig]: MaybeReactive<MenuConfig[K]>;
 };
 
-// @public (undocumented)
+// @public
 export const menuOptions: {
     resolve(input?: unknown): MenuConfig;
     DEFAULTS: Readonly<MenuConfig>;
@@ -424,43 +336,37 @@ export const menuOptions: {
 // @public
 export type Placement = 'top' | 'bottom' | 'left' | 'right' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end' | 'left-start' | 'left-end' | 'right-start' | 'right-end';
 
-// @public (undocumented)
+// @public
 export interface PopoverConfig extends ComputePositionOptions, UITransitionConfig {
-    // (undocumented)
     returnFocus?: boolean;
-    // (undocumented)
     role?: string;
-    // (undocumented)
     trigger?: HTMLElement | string;
-    // (undocumented)
     triggerOn?: 'click' | 'hover' | 'focus' | 'manual';
 }
 
-// @public (undocumented)
+// @public
 export type PopoverOptions = {
     [K in keyof PopoverConfig]: MaybeReactive<PopoverConfig[K]>;
 };
 
-// @public (undocumented)
+// @public
 export const popoverOptions: {
     resolve(input?: unknown): PopoverConfig;
     DEFAULTS: Readonly<PopoverConfig>;
     schema: _zenith_schema.Schema<PopoverConfig>;
 };
 
-// @public (undocumented)
+// @public
 export interface PortalConfig {
-    // (undocumented)
     target: string | HTMLElement;
 }
 
-// @public (undocumented)
+// @public
 export interface PortalOptions {
-    // (undocumented)
     target: MaybeReactive<PortalConfig['target']>;
 }
 
-// @public (undocumented)
+// @public
 export const portalOptions: {
     resolve(input?: unknown): PortalConfig;
     DEFAULTS: Readonly<PortalConfig>;
@@ -470,61 +376,52 @@ export const portalOptions: {
 // @public
 export function processDatePicker(el: HTMLElement, _context: Record<string, unknown>): Cleanup;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function processPortal(el: HTMLElement, targetSelector: string, _context?: Record<string, unknown>): Cleanup;
 
-// @public (undocumented)
+// @public
 export interface TabsConfig extends UITransitionConfig {
-    // (undocumented)
     activation?: 'auto' | 'manual';
-    // (undocumented)
     lazy?: boolean;
     mountPanel?: (panel: HTMLElement, index: number) => void | Cleanup;
-    // (undocumented)
     orientation?: 'horizontal' | 'vertical';
-    // (undocumented)
     value?: number;
 }
 
-// @public (undocumented)
+// @public
 export type TabsOptions = {
     [K in keyof TabsConfig]: MaybeReactive<TabsConfig[K]>;
 };
 
-// @public (undocumented)
+// @public
 export const tabsOptions: {
     resolve(input?: unknown): TabsConfig;
     DEFAULTS: Readonly<TabsConfig>;
     schema: _zenith_schema.Schema<TabsConfig>;
 };
 
-// @public (undocumented)
+// @public
 export interface TooltipConfig extends PopoverConfig {
-    // (undocumented)
     delay?: number;
-    // (undocumented)
     disabled?: boolean;
-    // (undocumented)
     hideDelay?: number;
-    // (undocumented)
     role?: 'tooltip';
 }
 
-// @public (undocumented)
+// @public
 export type TooltipOptions = {
     [K in keyof TooltipConfig]: MaybeReactive<TooltipConfig[K]>;
 };
 
-// @public (undocumented)
+// @public
 export const tooltipOptions: {
     resolve(input?: unknown): TooltipConfig;
     DEFAULTS: Readonly<TooltipConfig>;
     schema: _zenith_schema.Schema<TooltipConfig>;
 };
 
-// @public (undocumented)
+// @public
 export interface UIAppHost {
-    // (undocumented)
     directive(definition: {
         name: string;
         tag?: string;
@@ -533,19 +430,13 @@ export interface UIAppHost {
     }): Cleanup;
 }
 
-// @public (undocumented)
+// @public
 export interface UIBindContext {
-    // (undocumented)
     context: Record<string, unknown>;
-    // (undocumented)
     expr: string;
-    // (undocumented)
     notifyUpdate?(): void;
-    // (undocumented)
     processChildren?(node: HTMLElement): Cleanup | void;
-    // (undocumented)
     skipChildren?(): void;
-    // (undocumented)
     state?: Record<string, unknown>;
 }
 
@@ -557,9 +448,7 @@ export function uiPlugin(): {
 
 // @public
 export interface UITransitionConfig {
-    // (undocumented)
     transition?: string | false;
-    // (undocumented)
     transitionDuration?: number;
 }
 

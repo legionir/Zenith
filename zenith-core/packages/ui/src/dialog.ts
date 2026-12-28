@@ -27,20 +27,38 @@ import { resolveUIOptions, watchUIOptions } from './options';
 import { createPortal } from './portal';
 import { createUIMotion, type UITransitionConfig } from './motion';
 export type { UITransitionConfig } from './motion';
-/** @public */
+/**
+ * Represents the `DialogConfig` API type.
+ *
+ * @public
+ */
 export interface DialogConfig extends UITransitionConfig {
+  /** The `modal` property. */
   modal?: boolean;
+  /** The `role` property. */
   role?: 'dialog' | 'alertdialog';
+  /** The `closeOnEsc` property. */
   closeOnEsc?: boolean;
+  /** The `closeOnBackdrop` property. */
   closeOnBackdrop?: boolean;
+  /** The `initialFocus` property. */
   initialFocus?: string | HTMLElement;
+  /** The `returnFocus` property. */
   returnFocus?: boolean;
+  /** The `scrollLock` property. */
   scrollLock?: boolean;
+  /** The `initialOpen` property. */
   initialOpen?: boolean;
+  /** The `idScope` property. */
   idScope?: IdScope;
+  /** The `portal` property. */
   portal?: string | HTMLElement | false;
 }
-/** @public */
+/**
+ * Represents the `DialogOptions` API type.
+ *
+ * @public
+ */
 export type DialogOptions = { [K in keyof DialogConfig]: MaybeReactive<DialogConfig[K]> };
 /** Nested dialogs share Escape ownership and independent focus/scroll/inert leases. @public */
 export function createDialog(el: HTMLElement, input: DialogOptions = {}) {

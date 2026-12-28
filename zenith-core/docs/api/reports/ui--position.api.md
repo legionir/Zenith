@@ -12,7 +12,7 @@ export function autoUpdate(reference: HTMLElement, options: {
     update: () => void;
 }): Cleanup;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function autoUpdate(reference: HTMLElement, floating: HTMLElement, update: () => void): Cleanup;
 
 // @public
@@ -24,24 +24,19 @@ export function computePosition(reference: HTMLElement, options: ComputePosition
     placement: Placement;
 };
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function computePosition(reference: HTMLElement, floating: HTMLElement, options?: ComputePositionOptions): {
     x: number;
     y: number;
     placement: Placement;
 };
 
-// @public (undocumented)
+// @public
 export interface ComputePositionOptions {
-    // (undocumented)
     arrow?: HTMLElement;
-    // (undocumented)
     flip?: boolean;
-    // (undocumented)
     offset?: number;
-    // (undocumented)
     placement?: Placement;
-    // (undocumented)
     shift?: boolean;
 }
 

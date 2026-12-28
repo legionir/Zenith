@@ -131,9 +131,15 @@ export function eventTarget(event: Event): Element | null {
   const node = event.target as Node | null;
   return node?.nodeType === 1 ? (node as Element) : (node?.parentElement ?? null);
 }
+/** Handles the `event` operation. */
 export function event(el: HTMLElement, options: { name: string; detail?: unknown }): void;
-/** @deprecated Use `event(el, { name, detail })`. */
+/**
+ * Handles the `event` operation.
+ *
+ * @deprecated Use `event(el, { name, detail })`.
+ */
 export function event(el: HTMLElement, name: string, detail?: unknown): void;
+/** Handles the `event` operation. */
 export function event(
   el: HTMLElement,
   nameOrOptions: string | { name: string; detail?: unknown },
@@ -306,6 +312,7 @@ export function floatingRoots(root: HTMLElement): HTMLElement[] {
     }
   return roots;
 }
+/** Handles the `refreshFloating` operation. */
 export function refreshFloating(doc: Document): void {
   modals.get(doc)?.refresh?.();
 }
@@ -356,8 +363,13 @@ const attributeTokens = new WeakMap<
 >();
 /** Independent IDREF leases, e.g. two tooltips describing the same trigger. */
 export function attributeToken(el: HTMLElement, options: { name: string; value: string }): Cleanup;
-/** @deprecated Use `attributeToken(el, { name, value })`. */
+/**
+ * Handles the `attributeToken` operation.
+ *
+ * @deprecated Use `attributeToken(el, { name, value })`.
+ */
 export function attributeToken(el: HTMLElement, name: string, value: string): Cleanup;
+/** Handles the `attributeToken` operation. */
 export function attributeToken(
   el: HTMLElement,
   nameOrOptions: string | { name: string; value: string },

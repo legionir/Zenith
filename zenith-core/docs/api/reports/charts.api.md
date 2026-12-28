@@ -9,70 +9,49 @@ import { prefersReducedMotion } from '@zenith/shared';
 import { ReadonlySignal } from '@zenith/state';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export interface Chart extends Disposable_2 {
-    // (undocumented)
     dispose(): void;
-    // (undocumented)
     resize(): void;
-    // (undocumented)
     toImage(): string;
-    // (undocumented)
     update(data: ChartRow[]): void;
 }
 
-// @public (undocumented)
+// @public
 export interface ChartOptions {
-    // (undocumented)
     a11yTable?: boolean;
-    // (undocumented)
     animate?: boolean;
-    // (undocumented)
     colors?: string[];
-    // (undocumented)
     data: ChartRow[] | ReadonlySignal<ChartRow[]>;
-    // (undocumented)
     height?: number;
-    // (undocumented)
     legend?: boolean;
-    // (undocumented)
     locale?: string;
-    // (undocumented)
     series?: ChartSeries[];
-    // (undocumented)
     title?: string;
-    // (undocumented)
     tooltip?: boolean;
-    // (undocumented)
     type: ChartType;
-    // (undocumented)
     width?: number;
-    // (undocumented)
     x: string;
-    // (undocumented)
     y: string | string[];
 }
 
-// @public (undocumented)
+// @public
 export const chartOptionsSchema: _zenith_schema.DefinedOptions<ChartOptions>;
 
-// @public (undocumented)
+// @public
 export type ChartRow = Record<string, string | number | Date | null | undefined>;
 
-// @public (undocumented)
+// @public
 export interface ChartSeries {
-    // (undocumented)
     color?: string;
-    // (undocumented)
     key: string;
-    // (undocumented)
     label?: string;
 }
 
-// @public (undocumented)
+// @public
 export type ChartType = 'line' | 'area' | 'bar' | 'pie' | 'scatter';
 
-// @public (undocumented)
+// @public
 export function createChart(el: HTMLElement, options: ChartOptions): Chart;
 
 // @public
@@ -88,10 +67,10 @@ export const DEFAULTS: Readonly<{
 
 export { prefersReducedMotion }
 
-// @public (undocumented)
+// @public
 export function processChart(el: HTMLElement, expr: string, context: Record<string, unknown>): () => void;
 
-// @public (undocumented)
+// @public
 export function renderChartSvg(options: ChartOptions, data: ChartRow[]): string;
 
 // (No @packageDocumentation comment for this package)

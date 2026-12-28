@@ -16,7 +16,11 @@ export function bindTooltipContent(
     closed: () => boolean;
   },
 ): { dispose: () => void };
-/** @deprecated #55 — positional form; use `bindTooltipContent(el, { read, readArrow, readTrigger, closed })`. */
+/**
+ * Handles the `bindTooltipContent` operation.
+ *
+ * @deprecated #55 — positional form; use `bindTooltipContent(el, { read, readArrow, readTrigger, closed })`.
+ */
 export function bindTooltipContent(
   el: HTMLElement,
   read: () => unknown,
@@ -24,6 +28,7 @@ export function bindTooltipContent(
   readTrigger: () => HTMLElement | string | undefined,
   closed: () => boolean,
 ): { dispose: () => void };
+/** Handles the `bindTooltipContent` operation. */
 export function bindTooltipContent(
   el: HTMLElement,
   readOrOptions:

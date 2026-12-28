@@ -17,47 +17,93 @@ import { createStorage, type ZenithStorage } from '@zenith/storage';
 import { createReservedError } from '@zenith/errors';
 import type { Disposable, Cleanup } from '@zenith/shared';
 
-/** @public */
-export type FlagValue = boolean | { enabled: boolean; rollout?: number; variant?: string };
-/** @public */
+/**
+ * Represents the `FlagValue` API type.
+ *
+ * @public
+ */
+export type FlagValue =
+  | boolean
+  | {
+      /** The `enabled` property. */
+      /** The `enabled` property. */
+      enabled: boolean; /** The `rollout` property. */
+      /** The `rollout` property. */
+      rollout?: number; /** The `variant` property. */
+      /** The `variant` property. */
+      variant?: string;
+    };
+/**
+ * Represents the `FlagSource` API type.
+ *
+ * @public
+ */
 export type FlagSource =
   Record<string, FlagValue> | ((context: FlagContext) => Promise<Record<string, FlagValue>>);
 
-/** @public */
+/**
+ * Represents the `FlagContext` API type.
+ *
+ * @public
+ */
 export interface FlagContext {
+  /** The `userId` property. */
   userId?: string;
+  /** The `roles` property. */
   roles?: string[];
+  /** Additional indexed entries. */
   [key: string]: unknown;
 }
 
-/** @public */
+/**
+ * Represents the `FlagsOptions` API type.
+ *
+ * @public
+ */
 export interface FlagsOptions {
+  /** The `source` property. */
   source: FlagSource;
+  /** The `context` property. */
   context?: FlagContext;
+  /** The `rollout` property. */
   rollout?: 'hash' | 'random';
+  /** The `persist` property. */
   persist?: boolean;
+  /** The `storageKey` property. */
   storageKey?: string;
+  /** The `refreshInterval` property. */
   refreshInterval?: number;
   /** SSR: دیتای اولیه برای جلوگیری از flicker */
   bootstrap?: Record<string, FlagValue>;
+  /** The `storage` property. */
   storage?: ZenithStorage;
 }
 
-/** @public */
+/**
+ * Represents the `Flags` API type.
+ *
+ * @public
+ */
 export interface Flags extends Disposable {
+  /** Handles the `flag` operation. */
   flag(name: string, def?: boolean): ReadonlySignal<boolean>;
+  /** Handles the `variant` operation. */
   variant(name: string): ReadonlySignal<string | null>;
+  /** Handles the `setContext` operation. */
   setContext(next: FlagContext): void;
+  /** Handles the `override` operation. */
   override(name: string, value: FlagValue): Cleanup;
+  /** Handles the `refresh` operation. */
   refresh(): Promise<void>;
+  /** Handles the `dispose` operation. */
   dispose(): void;
 }
 
 /**
  * #53 / #168: پیش‌فرض‌های منجمد feature-flags.
- * @default { rollout: 'hash', persist: false, storageKey: 'zen.flags', refreshInterval: 0 }
+ * @default \{ rollout: 'hash', persist: false, storageKey: 'zen.flags', refreshInterval: 0 \}
  * @since 1.4.0
- 
+ *
  * @public
  */
 export const DEFAULTS = /* @__PURE__ */ Object.freeze({
@@ -70,8 +116,9 @@ export const DEFAULTS = /* @__PURE__ */ Object.freeze({
 /**
  * #168: rollout پایدار — hash یکسان برای یک userId+flag همیشه نتیجهٔ یکسان.
  * FNV-1a ساده و قطعی (بدون crypto چون hot path است).
+ *
+ * @public
  */
-/** @public */
 export function stableHashRollout(name: string, userId: string): number {
   const key = `${name}:${userId}`;
   let h = 0x811c9dc5;
@@ -92,7 +139,11 @@ function normalize(
   return { enabled: Boolean(value.enabled), variant: value.variant ?? null };
 }
 
-/** @public */
+/**
+ * Handles the `createFlags` operation.
+ *
+ * @public
+ */
 export function createFlags(options: FlagsOptions): Flags {
   const opts = { ...DEFAULTS, ...options };
   let data: Record<string, FlagValue> = {};
@@ -254,8 +305,9 @@ export function createFlags(options: FlagsOptions): Flags {
 
 /**
  * #168: پلاگین رسمی `app.use(flagsPlugin(options))`.
+ *
+ * @public
  */
-/** @public */
 export function flagsPlugin(options: FlagsOptions) {
   return {
     name: 'zenith:flags',

@@ -14,12 +14,20 @@ import type { Theme } from './theme';
 /** رجیستری داخلی — توسط theme directives استفاده می‌شود. */
 let activeTheme: Theme | null = null;
 
-/** @public */
+/**
+ * Handles the `setActiveTheme` operation.
+ *
+ * @public
+ */
 export function setActiveTheme(theme: Theme | null): void {
   activeTheme = theme;
 }
 
-/** @public */
+/**
+ * Handles the `getActiveTheme` operation.
+ *
+ * @public
+ */
 export function getActiveTheme(): Theme | null {
   return activeTheme;
 }
@@ -27,8 +35,9 @@ export function getActiveTheme(): Theme | null {
 /**
  * #161: `zen-theme-toggle` — toggle روشن/تاریک با aria-pressed.
  * مقدار attribute نادیده گرفته می‌شود (نامتمایز از toggle خودکار).
+ *
+ * @public
  */
-/** @public */
 export function processThemeToggle(el: HTMLElement, _expr: string): () => void {
   const theme = activeTheme;
   if (!theme) return () => {};
@@ -61,8 +70,9 @@ export function processThemeToggle(el: HTMLElement, _expr: string): () => void {
 /**
  * #161: `zen-theme-mode="light|dark|system"` — ست کردن mode واکنشی.
  * برای radio group ها: هر گزینه مقدار خود را دارد و active-class بر اساس mode.
+ *
+ * @public
  */
-/** @public */
 export function processThemeMode(el: HTMLElement, expr: string): () => void {
   const theme = activeTheme;
   if (!theme) return () => {};
@@ -90,8 +100,9 @@ export function processThemeMode(el: HTMLElement, expr: string): () => void {
 /**
  * #161: `zen-dir="ltr|rtl"` — لغو جهت برای یک subtree (
  * مثل باکس کد LTR در صفحهٔ RTL).
+ *
+ * @public
  */
-/** @public */
 export function processDir(el: HTMLElement, expr: string): () => void {
   const dir = expr.trim();
   if (dir !== 'ltr' && dir !== 'rtl' && dir !== 'auto') return () => {};

@@ -11,12 +11,24 @@ import { createStorage, type ZenithStorage } from '@zenith/storage';
 import { createReservedError } from '@zenith/errors';
 import type { Disposable } from '@zenith/shared';
 
-/** @public */
+/**
+ * Represents the `ThemeMode` API type.
+ *
+ * @public
+ */
 export type ThemeMode = 'light' | 'dark' | 'system';
-/** @public */
+/**
+ * Represents the `ThemeDir` API type.
+ *
+ * @public
+ */
 export type ThemeDir = 'ltr' | 'rtl';
 
-/** @public */
+/**
+ * Represents the `ThemeTokenSet` API type.
+ *
+ * @public
+ */
 export interface ThemeTokenSet {
   /** مقدارهای هر توکن در حالت light (مثل --zen-bg: '#ffffff') */
   light: Record<string, string>;
@@ -24,42 +36,63 @@ export interface ThemeTokenSet {
   dark: Record<string, string>;
 }
 
-/** @public */
+/**
+ * Represents the `ThemeOptions` API type.
+ *
+ * @public
+ */
 export interface ThemeOptions {
+  /** The `defaultMode` property. */
   defaultMode?: ThemeMode;
+  /** The `storageKey` property. */
   storageKey?: string;
+  /** The `attribute` property. */
   attribute?: 'data-theme' | 'class';
   /** لیست نام‌های توکن (بدون پیشوند) با مقدارهای light/dark */
   tokens?: ThemeTokenSet;
+  /** The `tokenPrefix` property. */
   tokenPrefix?: string;
+  /** The `dir` property. */
   dir?: 'auto' | ThemeDir;
+  /** The `defaultDir` property. */
   defaultDir?: ThemeDir;
   /** اگر true، هنگام تغییر mode، transition موقتاً غیرفعال می‌شود تا flash رنگی نباشد */
   transitionDisabledOnChange?: boolean;
   /** ذخیره در cookie (برای SSR بدون flash) به‌جای localStorage */
   cookie?: boolean;
+  /** The `storage` property. */
   storage?: ZenithStorage;
   /** document پنجرهٔ هدف (برای تست/SSR) */
   document?: Document;
 }
 
-/** @public */
+/**
+ * Represents the `Theme` API type.
+ *
+ * @public
+ */
 export interface Theme extends Disposable {
+  /** The `mode` property. */
   readonly mode: Signal<ThemeMode>;
+  /** The `resolved` property. */
   readonly resolved: ReadonlySignal<'light' | 'dark'>;
+  /** The `dir` property. */
   readonly dir: Signal<ThemeDir>;
+  /** Handles the `setMode` operation. */
   setMode(mode: ThemeMode): void;
+  /** Handles the `toggle` operation. */
   toggle(): void;
   /** مقدار token در حالت resolved فعلی (بدون پیشوند css) */
   tokens(name: string): string;
+  /** Handles the `dispose` operation. */
   dispose(): void;
 }
 
 /**
  * #53 / #161: پیش‌فرض‌های منجمد تم.
- * @default { defaultMode: 'system', storageKey: 'zen.theme', attribute: 'data-theme', tokenPrefix: '--zen', dir: 'auto', transitionDisabledOnChange: true, cookie: false }
+ * @default \{ defaultMode: 'system', storageKey: 'zen.theme', attribute: 'data-theme', tokenPrefix: '--zen', dir: 'auto', transitionDisabledOnChange: true, cookie: false \}
  * @since 1.4.0
- 
+ *
  * @public
  */
 export const DEFAULTS = /* @__PURE__ */ Object.freeze({
@@ -111,8 +144,9 @@ function writeCookieMode(name: string, value: ThemeMode, doc?: Document): void {
  *   - تغییر mode روی documentElement اعمال می‌شود (data-theme|class + tokens +
  *     dir) و در localStorage یا cookie ذخیره می‌گردد؛
  *   - رویداد storage بین تب‌ها حالت را همگام می‌کند.
+ *
+ * @public
  */
-/** @public */
 export function createTheme(options: ThemeOptions = {}): Theme {
   const opts = { ...DEFAULTS, ...options };
   const doc = options.document ?? (typeof document !== 'undefined' ? document : undefined);
@@ -253,8 +287,9 @@ export function createTheme(options: ThemeOptions = {}): Theme {
  * #161: اسکریپت inline `<head>` برای اعمال تم پیش از اولین رنگ (بدون flash).
  *
  * بهترین نقطه: قبل از هر stylesheet بدنه و با CSP nonce پروژه.
+ *
+ * @public
  */
-/** @public */
 export function themeInitScript(opts?: {
   nonce?: string;
   storageKey?: string;
@@ -290,8 +325,9 @@ export function themeInitScript(opts?: {
 
 /**
  * #161: پلاگین رسمی `app.use(themePlugin(options))`.
+ *
+ * @public
  */
-/** @public */
 export function themePlugin(options: ThemeOptions = {}) {
   return {
     name: 'zenith:theme',

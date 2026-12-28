@@ -1,8 +1,10 @@
 import { toPersianDigits, toLatinDigits, toJalaliParts, isValidJalali } from '@zenith/jalali';
+/** Handles the `pad2` operation. */
 export function pad2(n: number): string {
   return toPersianDigits(String(n).padStart(2, '0'));
 }
 
+/** Handles the `parseJalaliToday` operation. */
 export function parseJalaliToday(): { y: number; m: number; d: number } {
   // #146: محلی‌خوانی از @zenith/jalali — picker «امروز» کاربر را نشان می‌دهد.
   // مسیر throw (ورودی نامعتبر/خارج از بازه) همان branch قبلی را می‌دهد:
@@ -15,6 +17,7 @@ export function parseJalaliToday(): { y: number; m: number; d: number } {
   }
 }
 
+/** Handles the `parseJalaliString` operation. */
 export function parseJalaliString(s: string): { y: number; m: number; d: number } | null {
   // Convert Persian/Arabic digits to ASCII before parsing.
   const ascii = toLatinDigits(s);

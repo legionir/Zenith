@@ -4,15 +4,29 @@ import { s } from '@zenith/schema';
 import type { Cleanup, MaybeReactive } from '@zenith/shared';
 import { cleanupScope, floatingBranch, refreshFloating } from './internal';
 import { resolveUIOptions, strictUIOptions } from './options';
-/** @public */
+/**
+ * Represents the `PortalConfig` API type.
+ *
+ * @public
+ */
 export interface PortalConfig {
+  /** The `target` property. */
   target: string | HTMLElement;
 }
-/** @public */
+/**
+ * Represents the `PortalOptions` API type.
+ *
+ * @public
+ */
 export interface PortalOptions {
+  /** The `target` property. */
   target: MaybeReactive<PortalConfig['target']>;
 }
-/** @public */
+/**
+ * The `portalOptions` constant.
+ *
+ * @public
+ */
 export const portalOptions = /* @__PURE__ */ strictUIOptions<PortalConfig>(
   'PortalOptions',
   s.object({
@@ -271,7 +285,11 @@ export function createPortal(el: HTMLElement, input: PortalOptions): Cleanup {
     if (--lease.references === 0) lease.restore();
   };
 }
-/** @deprecated Use createPortal(el, {target}). @public */
+/**
+ * Handles the `processPortal` operation.
+ *
+ * @deprecated Use createPortal(el, \{target\}). @public
+ */
 export function processPortal(
   el: HTMLElement,
   targetSelector: string,

@@ -20,36 +20,26 @@ export function createDialog(el: HTMLElement, input?: DialogOptions): {
     dispose: () => void;
 };
 
-// @public (undocumented)
+// @public
 export interface DialogConfig extends UITransitionConfig {
-    // (undocumented)
     closeOnBackdrop?: boolean;
-    // (undocumented)
     closeOnEsc?: boolean;
-    // (undocumented)
     idScope?: IdScope;
-    // (undocumented)
     initialFocus?: string | HTMLElement;
-    // (undocumented)
     initialOpen?: boolean;
-    // (undocumented)
     modal?: boolean;
-    // (undocumented)
     portal?: string | HTMLElement | false;
-    // (undocumented)
     returnFocus?: boolean;
-    // (undocumented)
     role?: 'dialog' | 'alertdialog';
-    // (undocumented)
     scrollLock?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export type DialogOptions = {
     [K in keyof DialogConfig]: MaybeReactive<DialogConfig[K]>;
 };
 
-// @public (undocumented)
+// @public
 export const dialogOptions: {
     resolve(input?: unknown): DialogConfig;
     DEFAULTS: Readonly<DialogConfig>;
@@ -58,9 +48,7 @@ export const dialogOptions: {
 
 // @public
 export interface UITransitionConfig {
-    // (undocumented)
     transition?: string | false;
-    // (undocumented)
     transitionDuration?: number;
 }
 

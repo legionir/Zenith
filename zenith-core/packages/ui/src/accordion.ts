@@ -7,15 +7,30 @@ import { s } from '@zenith/schema';
 import { createReservedError } from '@zenith/errors';
 import { ownership, readonlyState, event, idScopeFor } from './internal';
 import { strictUIOptions, resolveUIOptions, watchUIOptions, sameUIValue } from './options';
-/** @public */
+/**
+ * Represents the `AccordionConfig` API type.
+ *
+ * @public
+ */
 export interface AccordionConfig extends UITransitionConfig {
+  /** The `multiple` property. */
   multiple?: boolean;
+  /** The `collapsible` property. */
   collapsible?: boolean;
+  /** The `value` property. */
   value?: readonly number[];
 }
-/** @public */
+/**
+ * Represents the `AccordionOptions` API type.
+ *
+ * @public
+ */
 export type AccordionOptions = { [K in keyof AccordionConfig]: MaybeReactive<AccordionConfig[K]> };
-/** @public */
+/**
+ * The `accordionOptions` constant.
+ *
+ * @public
+ */
 export const accordionOptions = /* @__PURE__ */ strictUIOptions<AccordionConfig>(
   'AccordionOptions',
   s.object({

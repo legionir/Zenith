@@ -6,59 +6,126 @@ import { createRoot, effect, signal, untrack } from '@zenith/state';
 import { isReadable, type Disposable, type Readable } from '@zenith/shared';
 import { createReservedError } from '@zenith/errors';
 
-/** @public */
+/**
+ * Represents the `HeadValue` API type.
+ *
+ * @public
+ */
 export type HeadValue<T> = T | Readable<T>;
-/** @public */
+/**
+ * Represents the `HeadScript` API type.
+ *
+ * @public
+ */
 export interface HeadScript {
+  /** The `type` property. */
   type?: string;
+  /** The `key` property. */
   key?: string;
+  /** The `json` property. */
   json?: unknown;
+  /** The `innerHTML` property. */
   innerHTML?: unknown;
 }
-/** @public */
+/**
+ * Represents the `HeadTitleTemplate` API type.
+ *
+ * @public
+ */
 export type HeadTitleTemplate = string | ((title: string) => string);
-/** @public */
+/**
+ * Represents the `HeadDedupe` API type.
+ *
+ * @public
+ */
 export type HeadDedupe = boolean | readonly ('name' | 'property' | 'rel+href' | 'key')[];
-/** @public */
+/**
+ * Represents the `HeadInput` API type.
+ *
+ * @public
+ */
 export interface HeadInput {
+  /** The `title` property. */
   title?: HeadValue<string | undefined>;
+  /** The `titleTemplate` property. */
   titleTemplate?: HeadValue<HeadTitleTemplate | undefined>;
+  /** The `meta` property. */
   meta?: HeadValue<Array<Record<string, string>>>;
+  /** The `link` property. */
   link?: HeadValue<Array<Record<string, string>>>;
+  /** The `script` property. */
   script?: HeadValue<HeadScript[]>;
+  /** The `jsonLd` property. */
   jsonLd?: HeadValue<Record<string, unknown> | Array<Record<string, unknown>>>;
+  /** The `htmlAttrs` property. */
   htmlAttrs?: HeadValue<Record<string, string>>;
+  /** The `bodyAttrs` property. */
   bodyAttrs?: HeadValue<Record<string, string>>;
+  /** The `base` property. */
   base?: HeadValue<Record<string, string>>;
 }
-/** @public */
+/**
+ * Represents the `ResolvedHeadInput` API type.
+ *
+ * @public
+ */
 export interface ResolvedHeadInput {
+  /** The `title` property. */
   title?: string;
+  /** The `meta` property. */
   meta: Array<Record<string, string>>;
+  /** The `link` property. */
   link: Array<Record<string, string>>;
+  /** The `jsonLd` property. */
   jsonLd?: Array<Record<string, unknown>>;
+  /** The `htmlAttrs` property. */
   htmlAttrs: Record<string, string>;
+  /** The `bodyAttrs` property. */
   bodyAttrs: Record<string, string>;
+  /** The `base` property. */
   base?: Record<string, string>;
 }
-/** @public */
+/**
+ * Represents the `HeadOptions` API type.
+ *
+ * @public
+ */
 export interface HeadOptions {
+  /** The `titleTemplate` property. */
   titleTemplate?: HeadTitleTemplate;
+  /** The `dedupe` property. */
   dedupe?: HeadDedupe;
+  /** The `nonce` property. */
   nonce?: string;
+  /** The `maxTags` property. */
   maxTags?: number;
+  /** The `allowScript` property. */
   allowScript?: readonly string[];
+  /** The `document` property. */
   document?: Document;
 }
-/** @public */
+/**
+ * Represents the `HeadEntry` API type.
+ *
+ * @public
+ */
 export interface HeadEntry extends Disposable {
+  /** Handles the `patch` operation. */
   patch(input: HeadInput | (() => HeadInput)): void;
 }
-/** @public */
+/**
+ * Represents the `HeadManager` API type.
+ *
+ * @public
+ */
 export interface HeadManager extends Disposable {
+  /** Handles the `push` operation. */
   push(input: HeadInput | (() => HeadInput)): HeadEntry;
+  /** Handles the `use` operation. */
   use(input: HeadInput | (() => HeadInput)): HeadEntry;
+  /** Handles the `resolve` operation. */
   resolve(): ResolvedHeadInput;
+  /** The `options` property. */
   readonly options: Readonly<HeadOptions>;
 }
 
@@ -66,7 +133,7 @@ export interface HeadManager extends Disposable {
  * #53: پیش‌فرض‌های منجمد برای `@zenith/head` (`HeadOptions`).
  * همان مقادیر `s.default(...)` در schema پایین (`dedupe`، `maxTags`،
  * `allowScript`) به‌علاوهٔ `titleTemplate` (`'%s'` در resolve).
- * @default { titleTemplate: '%s', dedupe: true, maxTags: 100, allowScript: ['application/ld+json'] }
+ * @default \{ titleTemplate: '%s', dedupe: true, maxTags: 100, allowScript: ['application/ld+json'] \}
  * @since 1.5.0
  * @public
  */
@@ -454,7 +521,11 @@ export function renderHead(head: HeadManager | HeadInput): {
     if (own) manager.dispose();
   }
 }
-/** @public */
+/**
+ * Handles the `titleFromRoute` operation.
+ *
+ * @public
+ */
 export function titleFromRoute(
   route: { path: string; meta?: Record<string, unknown> },
   template = '%s',

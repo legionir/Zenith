@@ -7,17 +7,12 @@
 import { MaybeReactive } from '@zenith/shared';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export interface ComputePositionOptions {
-    // (undocumented)
     arrow?: HTMLElement;
-    // (undocumented)
     flip?: boolean;
-    // (undocumented)
     offset?: number;
-    // (undocumented)
     placement?: Placement;
-    // (undocumented)
     shift?: boolean;
 }
 
@@ -36,24 +31,20 @@ export function createPopover(el: HTMLElement, input?: PopoverOptions): {
 // @public
 export type Placement = 'top' | 'bottom' | 'left' | 'right' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end' | 'left-start' | 'left-end' | 'right-start' | 'right-end';
 
-// @public (undocumented)
+// @public
 export interface PopoverConfig extends ComputePositionOptions, UITransitionConfig {
-    // (undocumented)
     returnFocus?: boolean;
-    // (undocumented)
     role?: string;
-    // (undocumented)
     trigger?: HTMLElement | string;
-    // (undocumented)
     triggerOn?: 'click' | 'hover' | 'focus' | 'manual';
 }
 
-// @public (undocumented)
+// @public
 export type PopoverOptions = {
     [K in keyof PopoverConfig]: MaybeReactive<PopoverConfig[K]>;
 };
 
-// @public (undocumented)
+// @public
 export const popoverOptions: {
     resolve(input?: unknown): PopoverConfig;
     DEFAULTS: Readonly<PopoverConfig>;
@@ -62,9 +53,7 @@ export const popoverOptions: {
 
 // @public
 export interface UITransitionConfig {
-    // (undocumented)
     transition?: string | false;
-    // (undocumented)
     transitionDuration?: number;
 }
 

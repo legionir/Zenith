@@ -7,50 +7,91 @@ import { s, defineOptions, type Schema } from '@zenith/schema';
 import type { ReadonlySignal } from '@zenith/state';
 import type { Disposable } from '@zenith/shared';
 
-/** @public */
+/**
+ * Represents the `ChartType` API type.
+ *
+ * @public
+ */
 export type ChartType = 'line' | 'area' | 'bar' | 'pie' | 'scatter';
 
-/** @public */
+/**
+ * Represents the `ChartRow` API type.
+ *
+ * @public
+ */
 export type ChartRow = Record<string, string | number | Date | null | undefined>;
 
-/** @public */
+/**
+ * Represents the `ChartSeries` API type.
+ *
+ * @public
+ */
 export interface ChartSeries {
+  /** The `key` property. */
   key: string;
+  /** The `label` property. */
   label?: string;
+  /** The `color` property. */
   color?: string;
 }
 
-/** @public */
+/**
+ * Represents the `ChartOptions` API type.
+ *
+ * @public
+ */
 export interface ChartOptions {
+  /** The `type` property. */
   type: ChartType;
+  /** The `data` property. */
   data: ChartRow[] | ReadonlySignal<ChartRow[]>;
+  /** The `x` property. */
   x: string;
+  /** The `y` property. */
   y: string | string[];
+  /** The `series` property. */
   series?: ChartSeries[];
+  /** The `width` property. */
   width?: number;
+  /** The `height` property. */
   height?: number;
+  /** The `legend` property. */
   legend?: boolean;
+  /** The `tooltip` property. */
   tooltip?: boolean;
+  /** The `animate` property. */
   animate?: boolean;
+  /** The `locale` property. */
   locale?: string;
+  /** The `a11yTable` property. */
   a11yTable?: boolean;
+  /** The `title` property. */
   title?: string;
+  /** The `colors` property. */
   colors?: string[];
 }
 
-/** @public */
+/**
+ * Represents the `Chart` API type.
+ *
+ * @public
+ */
 export interface Chart extends Disposable {
+  /** Handles the `update` operation. */
   update(data: ChartRow[]): void;
+  /** Handles the `resize` operation. */
   resize(): void;
+  /** Handles the `toImage` operation. */
   toImage(): string;
+  /** Handles the `dispose` operation. */
   dispose(): void;
 }
 
 /**
  * #53 / #169: پیش‌فرض‌های منجمد charts.
- * @default { height: 300, legend: true, tooltip: true, animate: true, a11yTable: true, locale: 'en-US' }
+ * @default \{ height: 300, legend: true, tooltip: true, animate: true, a11yTable: true, locale: 'en-US' \}
  * @since 1.4.0
- 
+ *
  * @public
  */
 export const DEFAULTS = /* @__PURE__ */ Object.freeze({
@@ -63,7 +104,11 @@ export const DEFAULTS = /* @__PURE__ */ Object.freeze({
   locale: 'en-US' as string,
 });
 
-/** @public */
+/**
+ * The `chartOptionsSchema` constant.
+ *
+ * @public
+ */
 export const chartOptionsSchema = defineOptions<ChartOptions>(
   'ChartOptions',
   s.object({

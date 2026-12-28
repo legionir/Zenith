@@ -7,12 +7,18 @@ import { createReservedError } from '@zenith/errors';
 import type { Placement } from './position';
 const boolean = s.boolean(),
   duration = s.duration({ min: 0, max: 2147483647 });
+/** Handles the `uiAttribute` operation. */
 export function uiAttribute<T>(
   el: HTMLElement,
   options: { name: string; schema: Schema<T>; fallback: T },
 ): T;
-/** @deprecated Use `uiAttribute(el, { name, schema, fallback })`. */
+/**
+ * Handles the `uiAttribute` operation.
+ *
+ * @deprecated Use `uiAttribute(el, { name, schema, fallback })`.
+ */
 export function uiAttribute<T>(el: HTMLElement, name: string, schema: Schema<T>, fallback: T): T;
+/** Handles the `uiAttribute` operation. */
 export function uiAttribute<T>(
   el: HTMLElement,
   nameOrOptions: string | { name: string; schema: Schema<T>; fallback: T },
@@ -31,9 +37,15 @@ export function uiAttribute<T>(
     ? resolvedFallback
     : validate<T>(resolvedSchema, raw, { name, mode: 'throw', coerce: true });
 }
+/** Handles the `uiBoolean` operation. */
 export function uiBoolean(el: HTMLElement, options: { name: string; fallback: boolean }): boolean;
-/** @deprecated Use `uiBoolean(el, { name, fallback })`. */
+/**
+ * Handles the `uiBoolean` operation.
+ *
+ * @deprecated Use `uiBoolean(el, { name, fallback })`.
+ */
 export function uiBoolean(el: HTMLElement, name: string, fallback: boolean): boolean;
+/** Handles the `uiBoolean` operation. */
 export function uiBoolean(
   el: HTMLElement,
   nameOrOptions: string | { name: string; fallback: boolean },
@@ -48,9 +60,15 @@ export function uiBoolean(
     ? resolvedFallback
     : validate<boolean>(boolean, raw === '' ? true : raw, { name, mode: 'throw', coerce: true });
 }
+/** Handles the `uiDuration` operation. */
 export function uiDuration(el: HTMLElement, options: { name: string; fallback: number }): number;
-/** @deprecated Use `uiDuration(el, { name, fallback })`. */
+/**
+ * Handles the `uiDuration` operation.
+ *
+ * @deprecated Use `uiDuration(el, { name, fallback })`.
+ */
 export function uiDuration(el: HTMLElement, name: string, fallback: number): number;
+/** Handles the `uiDuration` operation. */
 export function uiDuration(
   el: HTMLElement,
   nameOrOptions: string | { name: string; fallback: number },
@@ -71,7 +89,11 @@ export function uiConfigured<T>(
   el: HTMLElement,
   options: { name: string; schema: Schema<T>; fallback: T; context: AttributeContext },
 ): MaybeReactive<T>;
-/** @deprecated Use `uiConfigured(el, { name, schema, fallback, context })`. */
+/**
+ * Handles the `uiConfigured` operation.
+ *
+ * @deprecated Use `uiConfigured(el, { name, schema, fallback, context })`.
+ */
 export function uiConfigured<T>(
   el: HTMLElement,
   name: string,
@@ -79,6 +101,7 @@ export function uiConfigured<T>(
   fallback: T,
   context: AttributeContext,
 ): MaybeReactive<T>;
+/** Handles the `uiConfigured` operation. */
 export function uiConfigured<T>(
   el: HTMLElement,
   nameOrOptions:
@@ -108,17 +131,23 @@ export function uiConfigured<T>(
     },
   };
 }
+/** Handles the `uiConfiguredBoolean` operation. */
 export function uiConfiguredBoolean(
   el: HTMLElement,
   options: { name: string; fallback: boolean; context: AttributeContext },
 ): MaybeReactive<boolean>;
-/** @deprecated Use `uiConfiguredBoolean(el, { name, fallback, context })`. */
+/**
+ * Handles the `uiConfiguredBoolean` operation.
+ *
+ * @deprecated Use `uiConfiguredBoolean(el, { name, fallback, context })`.
+ */
 export function uiConfiguredBoolean(
   el: HTMLElement,
   name: string,
   fallback: boolean,
   context: AttributeContext,
 ): MaybeReactive<boolean>;
+/** Handles the `uiConfiguredBoolean` operation. */
 export function uiConfiguredBoolean(
   el: HTMLElement,
   nameOrOptions: string | { name: string; fallback: boolean; context: AttributeContext },
@@ -136,17 +165,23 @@ export function uiConfiguredBoolean(
     ? uiConfigured(el, name, boolean, resolvedFallback, resolvedContext)
     : uiBoolean(el, name, resolvedFallback);
 }
+/** Handles the `uiConfiguredDuration` operation. */
 export function uiConfiguredDuration(
   el: HTMLElement,
   options: { name: string; fallback: number; context: AttributeContext },
 ): MaybeReactive<number>;
-/** @deprecated Use `uiConfiguredDuration(el, { name, fallback, context })`. */
+/**
+ * Handles the `uiConfiguredDuration` operation.
+ *
+ * @deprecated Use `uiConfiguredDuration(el, { name, fallback, context })`.
+ */
 export function uiConfiguredDuration(
   el: HTMLElement,
   name: string,
   fallback: number,
   context: AttributeContext,
 ): MaybeReactive<number>;
+/** Handles the `uiConfiguredDuration` operation. */
 export function uiConfiguredDuration(
   el: HTMLElement,
   nameOrOptions: string | { name: string; fallback: number; context: AttributeContext },
@@ -162,6 +197,7 @@ export function uiConfiguredDuration(
     : { name: nameOrOptions, fallback: fallback!, context: context! };
   return uiConfigured(el, name, duration, resolvedFallback, resolvedContext);
 }
+/** Handles the `uiMotion` operation. */
 export function uiMotion(el: HTMLElement, options: { name: string; context: AttributeContext }) {
   const { name, context } = options;
   const raw = el.getAttribute(`zen-${name}-transition`);
@@ -181,6 +217,7 @@ export function uiMotion(el: HTMLElement, options: { name: string; context: Attr
     transitionDuration: uiConfiguredDuration(el, `zen-${name}-transition-duration`, 300, context),
   };
 }
+/** Handles the `uiPortal` operation. */
 export function uiPortal(el: HTMLElement, context: AttributeContext) {
   const raw = el.getAttribute('zen-dialog-portal');
   return raw === 'false'
@@ -195,6 +232,7 @@ export function uiPortal(el: HTMLElement, context: AttributeContext) {
           context,
         );
 }
+/** Handles the `uiFloating` operation. */
 export function uiFloating(
   el: HTMLElement,
   options: { name: string; fallback: Placement; context: AttributeContext },
@@ -356,6 +394,7 @@ const definitions: Array<[string, string, string[]]> = [
     ],
   ],
 ];
+/** The `UI_METAS` constant. */
 export const UI_METAS: ReadonlyMap<string, DirectiveMeta> = new Map(
   definitions.map(([name, description, options]) => [
     name,

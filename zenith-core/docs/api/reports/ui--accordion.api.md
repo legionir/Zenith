@@ -7,22 +7,19 @@
 import { MaybeReactive } from '@zenith/shared';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export interface AccordionConfig extends UITransitionConfig {
-    // (undocumented)
     collapsible?: boolean;
-    // (undocumented)
     multiple?: boolean;
-    // (undocumented)
     value?: readonly number[];
 }
 
-// @public (undocumented)
+// @public
 export type AccordionOptions = {
     [K in keyof AccordionConfig]: MaybeReactive<AccordionConfig[K]>;
 };
 
-// @public (undocumented)
+// @public
 export const accordionOptions: {
     resolve(input?: unknown): AccordionConfig;
     DEFAULTS: Readonly<AccordionConfig>;
@@ -42,9 +39,7 @@ export function createAccordion(el: HTMLElement, input?: AccordionOptions): {
 
 // @public
 export interface UITransitionConfig {
-    // (undocumented)
     transition?: string | false;
-    // (undocumented)
     transitionDuration?: number;
 }
 
