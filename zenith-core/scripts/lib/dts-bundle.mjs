@@ -75,6 +75,18 @@ export function collectTypeOnlyReexports(scratchDir) {
   return typeOnly;
 }
 
+/**
+ * Internal entry points (releaseLevel `internal`) must not expose declarations
+ * that advertise a public/preview release tag in the same bundle. Rollup dts
+ * duplicates the source declaration into each entry bundle, so retag the copy
+ * emitted for an internal entry while the public entry keeps its source tag.
+ */
+export function normalizeInternalReleaseTags(bundledText) {
+  return bundledText.replace(/\/\*\*[\s\S]*?\*\//g, (block) =>
+    block.replace(/(?<!\\)@(public|beta|alpha|experimental)\b/g, '@internal'),
+  );
+}
+
 /** Re-insert `type` on re-exports from externals in the bundled declaration text. */
 export function restoreTypeOnlyReexports(bundledText, typeOnly) {
   const sf = ts.createSourceFile('bundle.d.ts', bundledText, ts.ScriptTarget.Latest, true);

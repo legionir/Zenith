@@ -8,39 +8,39 @@ import { Cleanup } from '@zenith/shared';
 import { Disposable as Disposable_2 } from '@zenith/shared';
 
 // @internal
-export function __resetActiveI18n(next: I18n | null): void;
+export function __resetActiveI18n(next: _I18n | null): void;
 
-// @public
-export interface DetectContext {
+// @internal
+export interface _DetectContext {
     cookies?: Record<string, string | undefined>;
     headers?: Record<string, string | undefined>;
     pathname?: string;
     query?: Record<string, string | undefined>;
 }
 
-// @public
-export interface I18n extends Disposable_2 {
-    addMessages(locale: string, options: Messages & {
+// @internal
+export interface _I18n extends Disposable_2 {
+    addMessages(locale: string, options: _Messages & {
         merge?: boolean;
     }): Cleanup;
     // @deprecated
-    addMessages(locale: string, messages: Messages, o?: {
+    addMessages(locale: string, messages: _Messages, o?: {
         merge?: boolean;
     }): Cleanup;
-    readonly availableLocales: I18nReadonlySignal<readonly string[]>;
+    readonly availableLocales: _I18nReadonlySignal<readonly string[]>;
     d(date: Date | number, fmt?: string | Intl.DateTimeFormatOptions): string;
-    detectLocale(ctx?: DetectContext): string | undefined;
-    readonly dir: I18nReadonlySignal<'rtl' | 'ltr'>;
+    detectLocale(ctx?: _DetectContext): string | undefined;
+    readonly dir: _I18nReadonlySignal<'rtl' | 'ltr'>;
     list(items: readonly string[], o?: Intl.ListFormatOptions): string;
-    readonly locale: I18nSignal<string>;
+    readonly locale: _I18nSignal<string>;
     n(value: number, fmt?: string | Intl.NumberFormatOptions): string;
     rt(value: number, unit: Intl.RelativeTimeFormatUnit): string;
     setLocale(locale: string): Promise<void>;
-    t(key: string, options?: TCallOptions & {
-        params?: I18nParams;
+    t(key: string, options?: _TCallOptions & {
+        params?: _I18nParams;
     }): string;
     // @deprecated
-    t(key: string, params?: I18nParams, o?: TCallOptions): string;
+    t(key: string, params?: _I18nParams, o?: _TCallOptions): string;
     te(key: string, options?: {
         locale?: string;
     }): boolean;
@@ -53,30 +53,30 @@ export interface I18n extends Disposable_2 {
     tm(key: string, locale?: string): string | undefined;
 }
 
-// @public
-export type I18nParams = {
+// @internal
+export type _I18nParams = {
     readonly [key: string]: string | number | boolean | Date | null | undefined;
 };
 
-// @public
-export interface I18nReadonlySignal<T> {
+// @internal
+export interface _I18nReadonlySignal<T> {
     get(): T;
     peek(): T;
     subscribe(fn: (value: T) => void): Cleanup;
 }
 
-// @public
-export interface I18nSignal<T> extends I18nReadonlySignal<T> {
+// @internal
+export interface _I18nSignal<T> extends _I18nReadonlySignal<T> {
     set(value: T): void;
 }
 
-// @public
-export type Messages = {
-    readonly [key: string]: string | Messages;
+// @internal
+export type _Messages = {
+    readonly [key: string]: string | _Messages;
 };
 
-// @public
-export interface TCallOptions {
+// @internal
+export interface _TCallOptions {
     count?: number;
     default?: string;
     locale?: string;

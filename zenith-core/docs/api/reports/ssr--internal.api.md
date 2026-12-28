@@ -25,22 +25,22 @@ export const domAls: AsyncContextStore<DOMGlobals>;
 export interface DOMGlobals {
     actionRegistry?: ActionRegistry;
     componentRegistry?: Map<string, HTMLTemplateElement>;
-    document?: SSRDOMWindow['document'];
-    DOMParser?: SSRDOMWindow['DOMParser'];
+    document?: _SSRDOMWindow['document'];
+    DOMParser?: _SSRDOMWindow['DOMParser'];
     effectContext?: EffectContext;
-    Element?: SSRDOMWindow['Element'];
-    Event?: SSRDOMWindow['Event'];
+    Element?: _SSRDOMWindow['Element'];
+    Event?: _SSRDOMWindow['Event'];
     head?: HeadManager;
-    history?: SSRDOMWindow['history'];
-    HTMLElement?: SSRDOMWindow['HTMLElement'];
-    KeyboardEvent?: SSRDOMWindow['KeyboardEvent'];
+    history?: _SSRDOMWindow['history'];
+    HTMLElement?: _SSRDOMWindow['HTMLElement'];
+    KeyboardEvent?: _SSRDOMWindow['KeyboardEvent'];
     locale?: string;
-    location?: SSRDOMWindow['location'];
-    MouseEvent?: SSRDOMWindow['MouseEvent'];
-    Node?: SSRDOMWindow['Node'];
+    location?: _SSRDOMWindow['location'];
+    MouseEvent?: _SSRDOMWindow['MouseEvent'];
+    Node?: _SSRDOMWindow['Node'];
     registryOwner?: RegistryOwner;
-    serverComponents?: Map<string, ServerComponent>;
-    window?: SSRDOMWindow;
+    serverComponents?: Map<string, _ServerComponent>;
+    window?: _SSRDOMWindow;
 }
 
 // @internal
@@ -55,22 +55,22 @@ export function installDOMGlobalGetters(): void;
 // @internal
 export function isAsyncLocalStorageAvailable(): boolean;
 
-// @public
-export interface ServerComponent {
+// @internal
+export interface _ServerComponent {
     readonly name: string;
     render: (props: Record<string, unknown>) => Promise<string> | string;
 }
 
-// @public
-export interface SSRDocument extends Document {
+// @internal
+export interface _SSRDocument extends Document {
     __zenithSSR__?: boolean;
     __zenithSSRRequest__?: object;
 }
 
-// @public
-export interface SSRDOMWindow {
+// @internal
+export interface _SSRDOMWindow {
     close?(): void;
-    document: SSRDocument;
+    document: _SSRDocument;
     DOMParser?: typeof DOMParser;
     Element?: typeof Element;
     Event?: typeof Event;

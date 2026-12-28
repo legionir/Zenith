@@ -41,6 +41,9 @@ export function paginate<T>(rows: readonly T[], options?: TablePageOptions): Tab
 export function sanitizeState(state: unknown, options: TableStateSanitizeOptions): DataTableState;
 
 // @public
+export type SortDirection = 'asc' | 'desc' | null;
+
+// @public
 export function sortRows<T extends object>(rows: readonly T[], options: TableSortOptions): T[];
 
 // @public

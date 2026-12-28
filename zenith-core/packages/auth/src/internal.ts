@@ -12,7 +12,9 @@
 export { setAuthRegistryOwner, type AuthRegistryOwner } from './registry';
 /**
  * Re-exported (GH#56) so the internal entry's signatures can name it;
- * `AuthRegistryStore` itself is public API (see `./registry-contract`).
- * @public
+ * `AuthRegistryStore` itself is public API (see `./registry-contract`). The
+ * internal alias is tagged internal and underscore-prefixed to match the
+ * entry's release level.
+ * @internal
  */
-export type { AuthRegistryStore } from './registry-contract';
+export type { AuthRegistryStore as _AuthRegistryStore } from './registry-contract';

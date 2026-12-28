@@ -4,8 +4,8 @@
 
 ```ts
 
-// @public
-export type ASTNode = {
+// @internal
+export type _ASTNode = {
     type: 'Literal'; /** The `value` property. */
     value: unknown;
 } | {
@@ -13,52 +13,52 @@ export type ASTNode = {
     name: string;
 } | {
     type: 'MemberExpression';
-    object: ASTNode;
-    property: ASTNode;
+    object: _ASTNode;
+    property: _ASTNode;
     computed: boolean;
     optional?: boolean;
 } | {
     type: 'CallExpression';
-    callee: ASTNode;
-    args: ASTNode[];
+    callee: _ASTNode;
+    args: _ASTNode[];
 } | {
     type: 'BinaryExpression';
     operator: string;
-    left: ASTNode;
-    right: ASTNode;
+    left: _ASTNode;
+    right: _ASTNode;
 } | {
     type: 'LogicalExpression';
     operator: string;
-    left: ASTNode;
-    right: ASTNode;
+    left: _ASTNode;
+    right: _ASTNode;
 } | {
     type: 'UnaryExpression';
     operator: string;
-    argument: ASTNode;
+    argument: _ASTNode;
 } | {
     type: 'ConditionalExpression';
-    test: ASTNode;
-    consequent: ASTNode;
-    alternate: ASTNode;
+    test: _ASTNode;
+    consequent: _ASTNode;
+    alternate: _ASTNode;
 } | {
     type: 'ObjectExpression';
     properties: Array<{
         key: string;
-        value: ASTNode;
+        value: _ASTNode;
     }>;
 } | {
     type: 'ArrayExpression';
-    elements: ASTNode[];
+    elements: _ASTNode[];
 } | {
     type: 'NullishCoalescing';
-    left: ASTNode;
-    right: ASTNode;
+    left: _ASTNode;
+    right: _ASTNode;
 } | {
     type: 'ArrowFunction';
     params: Array<{
         name: string;
     }>;
-    body: ASTNode;
+    body: _ASTNode;
 };
 
 // @internal
@@ -67,7 +67,7 @@ export function lex(input: string): Token[];
 // @internal
 export class Parser {
     constructor(input: string);
-    parse(): ASTNode;
+    parse(): _ASTNode;
 }
 
 // @internal

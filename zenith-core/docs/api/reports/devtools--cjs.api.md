@@ -29,9 +29,9 @@ import { replay } from '@zenith/devtools-core';
 import { restore } from '@zenith/devtools-core';
 import { RuntimeGraph } from '@zenith/devtools-core';
 import { runtimeGraph } from '@zenith/devtools-core';
-import { SignalInfo as SignalInfo_2 } from '@zenith/state/internal';
+import { _SignalInfo } from '@zenith/state/internal';
 import { snapshot } from '@zenith/devtools-core';
-import { StateChange as StateChange_2 } from '@zenith/state/internal';
+import { _StateChange } from '@zenith/state/internal';
 
 // @public
 export function cleanupDevtools(): void;
@@ -253,17 +253,17 @@ export interface ZenithDevtoolsHook {
         destroyedAt: number;
         stack?: string;
     }>;
-    getSignals(): SignalInfo_2[];
+    getSignals(): _SignalInfo[];
     getStaticFors(): Array<{
         id: string;
         expr: string;
         itemCount: number;
         createdAt: number;
     }>;
-    getTimeline(limit?: number): StateChange_2[];
+    getTimeline(limit?: number): _StateChange[];
     readonly graphProtocolVersion: 2;
     installedAt: number;
-    onStateChange(callback: (change: StateChange_2) => void): () => void;
+    onStateChange(callback: (change: _StateChange) => void): () => void;
     recordCacheHit(expr: string): void;
     recordCacheMiss(expr: string): void;
     recordDomUpdate(directiveId: string, nodeId: string): void;

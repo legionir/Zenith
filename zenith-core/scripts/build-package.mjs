@@ -22,6 +22,7 @@ import {
   restoreTypeOnlyReexports,
   collectReexportReleaseTags,
   restoreReexportReleaseTags,
+  normalizeInternalReleaseTags,
 } from './lib/dts-bundle.mjs';
 
 // #57 — published artifacts are production builds: dev-only warnings
@@ -320,10 +321,15 @@ async function buildInto(pkgName, pkgPath, srcPath, outDir, finalDir) {
     sanitizeDeclarationJsDoc(scratch);
 
     const entries = new Map(); // dist-relative name → needs .d.cts?
+    const internalEntries = new Set();
     for (const [key, val] of Object.entries(pkgJson?.exports ?? {})) {
       if (key === './package.json') continue;
       const name = distName(conditionTarget(val, 'types'));
       if (name) entries.set(name, isDualEntry(val));
+      if (!name) continue;
+      const releaseLevel =
+        pkgJson?.zenith?.entryLevels?.[key] ?? (key === './internal' ? 'internal' : 'public');
+      if (releaseLevel === 'internal') internalEntries.add(name);
     }
     if (!entries.has('index')) entries.set('index', declaresCjs);
     const typeOnly = collectTypeOnlyReexports(scratch);
@@ -349,12 +355,13 @@ async function buildInto(pkgName, pkgPath, srcPath, outDir, finalDir) {
       const target = join(outDir, `${name}.d.ts`);
       const { output } = await bundle.generate({ format: 'es' });
       await bundle.close();
+      const bundled = restoreReexportReleaseTags(
+        restoreTypeOnlyReexports(output[0].code, typeOnly),
+        reexportTags,
+      );
       writeFileSync(
         target,
-        restoreReexportReleaseTags(
-          restoreTypeOnlyReexports(output[0].code, typeOnly),
-          reexportTags,
-        ),
+        internalEntries.has(name) ? normalizeInternalReleaseTags(bundled) : bundled,
       );
       if (dual) copyFileSync(target, join(outDir, `${name}.d.cts`));
     }

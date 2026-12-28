@@ -9,8 +9,8 @@ import * as _zenith_schema from '@zenith/schema';
 // @internal
 export function clearDevtoolsRegistryInternal(): void;
 
-// @public
-export interface DevtoolsCoreOptions {
+// @internal
+export interface _DevtoolsCoreOptions {
     captureValues?: boolean;
     enabled?: boolean;
     maxTimelineEntries?: number;
@@ -19,7 +19,7 @@ export interface DevtoolsCoreOptions {
 }
 
 // @internal
-export const devtoolsCoreOptions: _zenith_schema.DefinedOptions<Required<DevtoolsCoreOptions>>;
+export const devtoolsCoreOptions: _zenith_schema.DefinedOptions<Required<_DevtoolsCoreOptions>>;
 
 // (No @packageDocumentation comment for this package)
 

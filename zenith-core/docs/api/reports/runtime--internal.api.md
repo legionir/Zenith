@@ -4,44 +4,44 @@
 
 ```ts
 
-// @public
-export type CompiledExpr = (context: Record<string, unknown>) => unknown;
-
-// @public
-export type DisposeFn = () => void;
+// @internal
+export type _CompiledExpr = (context: Record<string, unknown>) => unknown;
 
 // @internal
-export function hydrateBind(el: HTMLElement, attrName: string, expr: string, context: Record<string, unknown>): DisposeFn;
+export type _DisposeFn = () => void;
 
 // @internal
-export function hydrateBindExpr(el: HTMLElement, attrName: string, evalFn: CompiledExpr, context: Record<string, unknown>): DisposeFn;
+export function hydrateBind(el: HTMLElement, attrName: string, expr: string, context: Record<string, unknown>): _DisposeFn;
 
 // @internal
-export function hydrateHtml(el: HTMLElement, expr: string, context: Record<string, unknown>): DisposeFn;
+export function hydrateBindExpr(el: HTMLElement, attrName: string, evalFn: _CompiledExpr, context: Record<string, unknown>): _DisposeFn;
 
 // @internal
-export function hydrateHtmlExpr(el: HTMLElement, evalFn: CompiledExpr, context: Record<string, unknown>): DisposeFn;
+export function hydrateHtml(el: HTMLElement, expr: string, context: Record<string, unknown>): _DisposeFn;
 
 // @internal
-export function hydrateHtmlTrusted(el: HTMLElement, expr: string, context: Record<string, unknown>): DisposeFn;
+export function hydrateHtmlExpr(el: HTMLElement, evalFn: _CompiledExpr, context: Record<string, unknown>): _DisposeFn;
 
 // @internal
-export function hydrateIf(el: HTMLElement, expr: string, context: Record<string, unknown>): DisposeFn;
+export function hydrateHtmlTrusted(el: HTMLElement, expr: string, context: Record<string, unknown>): _DisposeFn;
 
 // @internal
-export function hydrateModel(el: HTMLElement, expr: string, _context: Record<string, unknown>, state: Record<string, unknown>): DisposeFn;
+export function hydrateIf(el: HTMLElement, expr: string, context: Record<string, unknown>): _DisposeFn;
 
 // @internal
-export function hydrateShow(el: HTMLElement, expr: string, context: Record<string, unknown>): DisposeFn;
+export function hydrateModel(el: HTMLElement, expr: string, _context: Record<string, unknown>, state: Record<string, unknown>): _DisposeFn;
 
 // @internal
-export function hydrateShowExpr(el: HTMLElement, evalFn: CompiledExpr, context: Record<string, unknown>): DisposeFn;
+export function hydrateShow(el: HTMLElement, expr: string, context: Record<string, unknown>): _DisposeFn;
 
 // @internal
-export function hydrateText(el: HTMLElement, expr: string, context: Record<string, unknown>): DisposeFn;
+export function hydrateShowExpr(el: HTMLElement, evalFn: _CompiledExpr, context: Record<string, unknown>): _DisposeFn;
 
 // @internal
-export function hydrateTextExpr(el: HTMLElement, evalFn: CompiledExpr, context: Record<string, unknown>): DisposeFn;
+export function hydrateText(el: HTMLElement, expr: string, context: Record<string, unknown>): _DisposeFn;
+
+// @internal
+export function hydrateTextExpr(el: HTMLElement, evalFn: _CompiledExpr, context: Record<string, unknown>): _DisposeFn;
 
 // (No @packageDocumentation comment for this package)
 

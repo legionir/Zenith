@@ -13,7 +13,8 @@ export { lex, TokenType, type Token } from './lexer';
 export { Parser } from './parser';
 /**
  * Re-exported (GH#56) so the internal entry's signatures can name it;
- * `ASTNode` itself is public API (see `./parser`).
- * @public
+ * `ASTNode` itself is public API (see `./parser`). The internal alias is
+ * tagged internal and underscore-prefixed to match the entry's release level.
+ * @internal
  */
-export type { ASTNode } from './parser';
+export type { ASTNode as _ASTNode } from './parser';

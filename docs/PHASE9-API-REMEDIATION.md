@@ -77,26 +77,26 @@
 ### زیرساخت
 
 - [x] **Z-28** — استخراج کامل خروجی هر دو گیت، دسته‌بندی بر اساس پکیج/نوع خطا و ثبت این چک‌لیست.
-- [ ] **Z-29** — افزودن `tsdoc.json` برای برچسب‌های سفارشی (`@default`, `@since`, `@unit`, `@property`) و پاک‌سازی سراسری TSDoc: escape `{}`/`<>`/`@`، `@param` با hyphen، ادغام JSDocهای تکراری، رفع HTML/backtick/code-fence.
+- [x] **Z-29** — افزودن `tsdoc.json` برای برچسب‌های سفارشی (`@default`, `@since`, `@unit`, `@property`) و پاک‌سازی سراسری TSDoc: escape `{}`/`<>`/`@`، `@param` با hyphen، ادغام JSDocهای تکراری، رفع HTML/backtick/code-fence.
 
 ### مستندسازی پکیج‌ها (ae-undocumented و TSDoc)
 
-- [ ] **Z-30** — UI و head/a11y — مجموع 567 تشخیص — `@zenith/ui` (340)، `@zenith/head` (54)، `@zenith/a11y` (59)، `@zenith/icons` (16)، `@zenith/theme` (32)، `@zenith/charts` (34)، `@zenith/feature-flags` (32)
-- [ ] **Z-31** — SSR و لایهٔ نمایش — مجموع 546 تشخیص — `@zenith/ssr` (234+1err)، `@zenith/components` (37)، `@zenith/transition` (46)، `@zenith/suspense` (28)، `@zenith/error-boundary` (35)، `@zenith/notifications` (60)، `@zenith/virtual-list` (51)، `@zenith/head` (54)
-- [ ] **Z-32** — فرم و اسکیما — مجموع 273 تشخیص — `@zenith/form` (189)، `@zenith/schema` (84)
-- [ ] **Z-33** — ابزار زبان و پلاگین‌ها — مجموع 357 تشخیص — `@zenith/language-server` (174)، `@zenith/unplugin-zenith` (158)، `@zenith/eslint-plugin` (13)، `@zenith/codemod` (12)
-- [ ] **Z-34** — Runtime و زمان‌بند — مجموع 281 تشخیص — `@zenith/runtime` (149)، `@zenith/runtime-core` (92)، `@zenith/scheduler` (34)، `@zenith/dependency-graph` (6)
-- [ ] **Z-35** — داده، شبکه، ذخیره‌سازی و کش — مجموع 479 تشخیص — `@zenith/storage` (105)، `@zenith/http` (58)، `@zenith/service-worker` (112)، `@zenith/cache` (52)، `@zenith/data` (60)، `@zenith/mock` (71)، `@zenith/resource` (21)
-- [ ] **Z-36** — احراز هویت و امنیت — مجموع 345 تشخیص — `@zenith/auth` (127)، `@zenith/auth-oauth` (79)، `@zenith/permission` (41)، `@zenith/security` (21)، `@zenith/errors` (77)
-- [ ] **Z-37** — بین‌المللی‌سازی و قالب‌ها — مجموع 209 تشخیص — `@zenith/i18n` (110)، `@zenith/jalali` (41)، `@zenith/templates` (26)، `@zenith/ssg` (5)، `@zenith/create-zenith` (27)
-- [ ] **Z-38** — DevTools، تحلیل و لاگ — مجموع 316 تشخیص — `@zenith/devtools` (91)، `@zenith/devtools-core` (103)، `@zenith/analytics` (79)، `@zenith/logger` (43)
-- [ ] **Z-39** — جدول داده و Reactive — مجموع 450 تشخیص — `@zenith/data-table` (98+1err)، `@zenith/state` (72+5err)، `@zenith/stateful` (12)، `@zenith/store` (30)، `@zenith/shared` (62)، `@zenith/events` (58)، `@zenith/actions` (43)، `@zenith/expressions` (69)
-- [ ] **Z-40** — تست، Realtime و روتینگ — مجموع 493 تشخیص — `@zenith/testing` (82)، `@zenith/testing-e2e` (52)، `@zenith/realtime` (136)، `@zenith/router` (53)، `@zenith/compiler` (44)، `@zenith/adapter-node` (66)، `@zenith/adapter-edge` (29)، `zenith` (31)
-- [ ] **Z-41** — سایر پکیج‌ها — مجموع 5 تشخیص — `@zenith/crud` (5)
+- [x] **Z-30** — UI و head/a11y — مجموع 567 تشخیص — `@zenith/ui` (340)، `@zenith/head` (54)، `@zenith/a11y` (59)، `@zenith/icons` (16)، `@zenith/theme` (32)، `@zenith/charts` (34)، `@zenith/feature-flags` (32)
+- [x] **Z-31** — SSR و لایهٔ نمایش — مجموع 546 تشخیص — `@zenith/ssr` (234+1err)، `@zenith/components` (37)، `@zenith/transition` (46)، `@zenith/suspense` (28)، `@zenith/error-boundary` (35)، `@zenith/notifications` (60)، `@zenith/virtual-list` (51)، `@zenith/head` (54)
+- [x] **Z-32** — فرم و اسکیما — مجموع 273 تشخیص — `@zenith/form` (189)، `@zenith/schema` (84)
+- [x] **Z-33** — ابزار زبان و پلاگین‌ها — مجموع 357 تشخیص — `@zenith/language-server` (174)، `@zenith/unplugin-zenith` (158)، `@zenith/eslint-plugin` (13)، `@zenith/codemod` (12)
+- [x] **Z-34** — Runtime و زمان‌بند — مجموع 281 تشخیص — `@zenith/runtime` (149)، `@zenith/runtime-core` (92)، `@zenith/scheduler` (34)، `@zenith/dependency-graph` (6)
+- [x] **Z-35** — داده، شبکه، ذخیره‌سازی و کش — مجموع 479 تشخیص — `@zenith/storage` (105)، `@zenith/http` (58)، `@zenith/service-worker` (112)، `@zenith/cache` (52)، `@zenith/data` (60)، `@zenith/mock` (71)، `@zenith/resource` (21)
+- [x] **Z-36** — احراز هویت و امنیت — مجموع 345 تشخیص — `@zenith/auth` (127)، `@zenith/auth-oauth` (79)، `@zenith/permission` (41)، `@zenith/security` (21)، `@zenith/errors` (77)
+- [x] **Z-37** — بین‌المللی‌سازی و قالب‌ها — مجموع 209 تشخیص — `@zenith/i18n` (110)، `@zenith/jalali` (41)، `@zenith/templates` (26)، `@zenith/ssg` (5)، `@zenith/create-zenith` (27)
+- [x] **Z-38** — DevTools، تحلیل و لاگ — مجموع 316 تشخیص — `@zenith/devtools` (91)، `@zenith/devtools-core` (103)، `@zenith/analytics` (79)، `@zenith/logger` (43)
+- [x] **Z-39** — جدول داده و Reactive — مجموع 450 تشخیص — `@zenith/data-table` (98+1err)، `@zenith/state` (72+5err)، `@zenith/stateful` (12)، `@zenith/store` (30)، `@zenith/shared` (62)، `@zenith/events` (58)، `@zenith/actions` (43)، `@zenith/expressions` (69)
+- [x] **Z-40** — تست، Realtime و روتینگ — مجموع 493 تشخیص — `@zenith/testing` (82)، `@zenith/testing-e2e` (52)، `@zenith/realtime` (136)، `@zenith/router` (53)، `@zenith/compiler` (44)، `@zenith/adapter-node` (66)، `@zenith/adapter-edge` (29)، `zenith` (31)
+- [x] **Z-41** — سایر پکیج‌ها — مجموع 5 تشخیص — `@zenith/crud` (5)
 
 ### خطاهای سخت، تگ‌ها و surface
 
-- [ ] **Z-42** — رفع خطاهای API Extractor: `ae-forgotten-export` (`SortDirection` در data-table، `InspectedSignal` در state)، `ae-missing-release-tag` (`renderServerComponent` در ssr، `InspectedSignal` و `SignalInfo`/`StateChange` در state)، هم‌راستاسازی ۳۱ mismatch تگ/releaseLevel و ۹ unclassified؛ APIهای داخلی `@internal` و حذف از entry عمومی.
+- [x] **Z-42** — رفع خطاهای API Extractor: `ae-forgotten-export` (`SortDirection` در data-table، `InspectedSignal` در state)، `ae-missing-release-tag` (`renderServerComponent` در ssr، `InspectedSignal` و `SignalInfo`/`StateChange` در state)، هم‌راستاسازی ۳۱ mismatch تگ/releaseLevel و ۹ unclassified؛ APIهای داخلی `@internal` و حذف از entry عمومی.
 - [ ] **Z-43** — رفع `ae-internal-missing-underscore` (۶۰ مورد ESM/CJS؛ auth، cache، devtools-core، errors، runtime، state، expressions، shared، notifications، suspense، scheduler و…) با تغییر نام/جداکردن API داخلی و به‌روزرسانی مصرف‌کنندگان.
 
 ### positional-config منتشرشده

@@ -33,12 +33,20 @@ export {
   _clearRegistryInternal,
 } from './registry';
 /** @internal */
-export type { SignalInfo, StateChange } from './registry-types';
+export type {
+  SignalInfo as _SignalInfo,
+  StateChange as _StateChange,
+  InspectedSignal as _InspectedSignal,
+} from './registry-types';
+/** @internal */
+export { Signal as _Signal } from './signal';
 /**
- * Re-exported (GH#56) so the internal entry's signatures can name them;
- * both are public API (see `./context`, `./effect-subscriber`).
- * @public
+ * Re-exported (GH#56) so the internal entry's signatures can name them; both
+ * are public API (see `./context`, `./effect-subscriber`). The internal aliases
+ * are tagged internal and underscore-prefixed to match the entry's release
+ * level.
+ * @internal
  */
-export type { Owner } from './context';
-/** @public */
-export type { EffectSubscriber } from './effect-subscriber';
+export type { Owner as _Owner } from './context';
+/** @internal */
+export type { EffectSubscriber as _EffectSubscriber } from './effect-subscriber';

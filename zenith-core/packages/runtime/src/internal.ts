@@ -24,8 +24,9 @@ export {
   hydrateModel,
 } from './hydration-values';
 /**
- * Re-exported (GH#56) so the internal entry's signatures can name them;
- * both are public API (see `./hydration-types`).
- * @public
+ * Re-exported (GH#56) so the internal entry's signatures can name them; both
+ * are public API (see `./hydration-types`). The internal aliases are tagged
+ * internal and underscore-prefixed to match the entry's release level.
+ * @internal
  */
-export type { CompiledExpr, DisposeFn } from './hydration-types';
+export type { CompiledExpr as _CompiledExpr, DisposeFn as _DisposeFn } from './hydration-types';

@@ -68,7 +68,11 @@ function escapeCommentText(text: string): string {
     .replace(/--/g, '- -');
 }
 
-/** Handles the `renderServerComponent` operation. */
+/**
+ * Handles the `renderServerComponent` operation.
+ *
+ * @public
+ */
 export async function renderServerComponent(
   name: string,
   props: Record<string, unknown> = {},

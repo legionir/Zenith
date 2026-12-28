@@ -4,35 +4,34 @@
 
 ```ts
 
-// @public
-export type Cleanup = () => void;
+// @internal
+export type _Cleanup = () => void;
 
-// @public
-interface Disposable_2 {
+// @internal
+export interface _Disposable {
     dispose(): void;
 }
-export { Disposable_2 as Disposable }
 
-// @public
-export interface ReferenceRegistry<T> extends Disposable_2 {
+// @internal
+export interface _ReferenceRegistry<T> extends _Disposable {
     entries(): Array<[string, T]>;
     get(name: string): T | undefined;
     has(name: string): boolean;
     list(): string[];
-    register(name: string, value: T): Cleanup;
-    subscribe(listener: (name: string | null) => void): Cleanup;
+    register(name: string, value: T): _Cleanup;
+    subscribe(listener: (name: string | null) => void): _Cleanup;
     unregister(name: string): boolean;
 }
 
 // @internal
 export function registerRegistryOwnerProvider(provider: () => RegistryOwner | null, options?: {
     priority?: number;
-}): Cleanup;
+}): _Cleanup;
 
 // @internal
 export interface RegistryOwner {
-    addCleanup(cleanup: Cleanup): void;
-    registries: Readonly<Record<string, ReferenceRegistry<unknown>>>;
+    addCleanup(cleanup: _Cleanup): void;
+    registries: Readonly<Record<string, _ReferenceRegistry<unknown>>>;
 }
 
 // (No @packageDocumentation comment for this package)

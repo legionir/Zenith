@@ -4,13 +4,13 @@
 // pagination, CSV formatting or state sanitization without pulling in
 // @zenith/state. Kept as a subpath so the root entry stays under its 4 KB
 // bundle budget (#142, DEC-063).
-import type { ColumnFilter, ColumnSort, DataTableState } from './types';
+import type { ColumnFilter, ColumnSort, SortDirection, DataTableState } from './types';
 import { compareValues, getNestedValue } from './values';
 
 /** @public */
 export { compareValues };
 /** @public */
-export type { ColumnFilter, ColumnSort, DataTableState };
+export type { ColumnFilter, ColumnSort, SortDirection, DataTableState };
 
 /** Minimal column reference used by the pure table helpers. @public */
 export interface TableColumnRef {

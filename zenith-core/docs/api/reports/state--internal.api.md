@@ -13,52 +13,55 @@ export function _clearRegistryInternal(): void;
 // @internal
 export interface EffectContext {
     activeCleanupRegistration: ((cleanup: () => void) => void | (() => void)) | null;
-    activeEffect: EffectSubscriber | null;
+    activeEffect: _EffectSubscriber | null;
     bind?: <Args extends unknown[], T>(callback: (...args: Args) => T) => (...args: Args) => T;
     globalObservation?: boolean;
-    owner: Owner | null;
+    owner: _Owner | null;
     priority?: Priority;
     registerDisposal?: (cleanup: () => void) => void;
 }
 
-// @public
-export type EffectSubscriber = () => void;
+// @internal
+export type _EffectSubscriber = () => void;
 
 // @internal
-export function _getAllSignalsInternal(): SignalInfo[];
+export function _getAllSignalsInternal(): _SignalInfo[];
 
 // @internal
-export function getEffectPriority(effectFn: EffectSubscriber): Priority;
+export function getEffectPriority(effectFn: _EffectSubscriber): Priority;
 
 // @internal
-export function _getSignalInfoInternal(id: number): SignalInfo | undefined;
+export function _getSignalInfoInternal(id: number): _SignalInfo | undefined;
 
 // @internal
-export function _getStateTimelineInternal(limit?: number): StateChange[];
+export function _getStateTimelineInternal(limit?: number): _StateChange[];
+
+// @internal
+export type _InspectedSignal = Pick<_Signal<unknown>, 'get' | 'peek' | 'subscriberCount' | 'removeSubscriber' | 'dispose'>;
 
 // @internal
 export function isGlobalObservationEnabled(): boolean;
 
 // @internal
-export function _nameSignalInternal(sig: InspectedSignal, name: string): void;
+export function _nameSignalInternal(sig: _InspectedSignal, name: string): void;
 
 // @internal
-export function _onStateChangeInternal(callback: (change: StateChange) => void): () => void;
+export function _onStateChangeInternal(callback: (change: _StateChange) => void): () => void;
 
-// @public
-export interface Owner {
-    children: Set<Owner>;
+// @internal
+export interface _Owner {
+    children: Set<_Owner>;
     cleanup: Set<() => void>;
     disposed: boolean;
     id?: string;
-    parent?: Owner | null;
+    parent?: _Owner | null;
 }
 
 // @internal
-export function _recordStateChangeInternal(sig: InspectedSignal, oldValue: unknown, newValue: unknown): void;
+export function _recordStateChangeInternal(sig: _InspectedSignal, oldValue: unknown, newValue: unknown): void;
 
 // @internal
-export function _registerSignalInternal(sig: InspectedSignal, name?: string): number;
+export function _registerSignalInternal(sig: _InspectedSignal, name?: string): number;
 
 // @internal
 export function registerStateInstance(token?: object): number;
@@ -71,18 +74,32 @@ export function resetStateInstanceTrackingForTesting(): void;
 // @internal
 export function setEffectContextStore(provider: (() => EffectContext | null) | null): void;
 
-// @public
-export interface SignalInfo {
+// @internal
+export class _Signal<T> {
+    constructor(initialValue: T, options?: {
+        readonly?: boolean;
+    });
+    dispose(): void;
+    get(): T;
+    peek(): T;
+    removeSubscriber(effect: _EffectSubscriber): void;
+    set(newValue: T): void;
+    get subscriberCount(): number;
+    update(fn: (current: T) => T): void;
+}
+
+// @internal
+export interface _SignalInfo {
     createdAt: number;
     id: number;
     name?: string;
-    signalRef: WeakRef<InspectedSignal>;
+    signalRef: WeakRef<_InspectedSignal>;
     subscriberCount: number;
     value: unknown;
 }
 
-// @public
-export interface StateChange {
+// @internal
+export interface _StateChange {
     newValue: unknown;
     oldValue: unknown;
     signalId: number;

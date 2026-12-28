@@ -9,11 +9,11 @@ import { Cleanup } from '@zenith/shared';
 // @internal
 export interface AuthRegistryOwner {
     onDispose(cleanup: () => void): () => void;
-    registry: AuthRegistryStore;
+    registry: _AuthRegistryStore;
 }
 
-// @public
-export interface AuthRegistryStore {
+// @internal
+export interface _AuthRegistryStore {
     get(name: string): unknown;
     has(name: string): boolean;
     list(): string[];

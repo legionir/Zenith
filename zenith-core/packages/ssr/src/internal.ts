@@ -18,10 +18,12 @@ export {
   type DOMGlobals,
 } from './dom-context';
 /**
- * Re-exported (GH#56) so the internal entry's signatures can name them;
- * both are public API (see `./dom-types`, `./server-component-types`).
- * @public
+ * Re-exported (GH#56) so the internal entry's signatures can name them; both
+ * are public API (see `./dom-types`, `./server-component-types`). The internal
+ * aliases are tagged internal and underscore-prefixed to match the entry's
+ * release level.
+ * @internal
  */
-export type { SSRDOMWindow, SSRDocument } from './dom-types';
-/** @public */
-export type { ServerComponent } from './server-component-types';
+export type { SSRDOMWindow as _SSRDOMWindow, SSRDocument as _SSRDocument } from './dom-types';
+/** @internal */
+export type { ServerComponent as _ServerComponent } from './server-component-types';

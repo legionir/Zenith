@@ -32,8 +32,8 @@ import {
   _getAllSignalsInternal,
   _getStateTimelineInternal,
   _onStateChangeInternal,
-  type SignalInfo,
-  type StateChange,
+  type _SignalInfo as SignalInfo,
+  type _StateChange as StateChange,
 } from '@zenith/state/internal';
 import { componentRegistry } from '@zenith/components';
 import { logger } from '@zenith/logger';

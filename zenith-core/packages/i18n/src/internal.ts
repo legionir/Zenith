@@ -6,16 +6,17 @@
 /** @internal */
 export { __resetActiveI18n } from './core';
 /**
- * Re-exported (GH#56) so the internal entry's signatures can name them;
- * `I18n` itself is public API (see `./types`).
- * @public
+ * Re-exported (GH#56) so the internal entry's signatures can name them; these
+ * types are public API in `./types`. The internal aliases are tagged internal
+ * and underscore-prefixed to match the entry's release level.
+ * @internal
  */
 export type {
-  I18n,
-  I18nSignal,
-  I18nReadonlySignal,
-  TCallOptions,
-  I18nParams,
-  Messages,
-  DetectContext,
+  I18n as _I18n,
+  I18nSignal as _I18nSignal,
+  I18nReadonlySignal as _I18nReadonlySignal,
+  TCallOptions as _TCallOptions,
+  I18nParams as _I18nParams,
+  Messages as _Messages,
+  DetectContext as _DetectContext,
 } from './types';

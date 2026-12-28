@@ -12,7 +12,9 @@ export { clearDevtoolsRegistryInternal } from './core-registry';
 export { devtoolsCoreOptions } from './core-options';
 /**
  * Re-exported (GH#56) so the internal entry's signatures can name it;
- * `DevtoolsCoreOptions` itself is public API (see `./core-options`).
- * @public
+ * `DevtoolsCoreOptions` itself is public API (see `./core-options`). The
+ * internal alias is tagged internal and underscore-prefixed to match the
+ * entry's release level.
+ * @internal
  */
-export type { DevtoolsCoreOptions } from './core-options';
+export type { DevtoolsCoreOptions as _DevtoolsCoreOptions } from './core-options';

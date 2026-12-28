@@ -1,5 +1,9 @@
 import type { Signal } from './signal';
-/** Safe heterogeneous registry view; the actual object is not wrapped. */
+/**
+ * Safe heterogeneous registry view; the actual object is not wrapped.
+ *
+ * @public
+ */
 export type InspectedSignal = Pick<
   Signal<unknown>,
   'get' | 'peek' | 'subscriberCount' | 'removeSubscriber' | 'dispose'
@@ -7,6 +11,8 @@ export type InspectedSignal = Pick<
 
 /**
  * اطلاعات یک Signal در رجیستری داخلی.
+ *
+ * @internal
  */
 export interface SignalInfo {
   /** ID یکتای Signal. */
@@ -33,6 +39,8 @@ export interface SignalInfo {
 
 /**
  * اطلاعات یک تغییر State (برای Timeline داخلی).
+ *
+ * @internal
  */
 export interface StateChange {
   /** ID Signal که تغییر کرده. */
