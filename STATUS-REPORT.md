@@ -1,7 +1,7 @@
 # گزارش وضعیت CI مخزن Zenith
 
-- تاریخ گزارش (UTC): `2026-12-28T08:07:55Z`
-- کامیت مبنای اجراهای CI: `a72bee4` (`a72bee4a7aebec93f6527852a76e9823ea08537a`)، شاخهٔ `main`
+- تاریخ گزارش (UTC): `2026-12-28T19:05:03Z`
+- کامیت مبنای اجراهای CI: `cebb65c` (`cebb65c486032bb721fbbaf1d249d7a276a04a27`)، شاخهٔ `main`
 - مخزن: <https://github.com/legionir/Zenith>
 - روش بازتولید جدول (خروجی خام JSON):
 
@@ -17,27 +17,27 @@ done
 
 | Workflow | Run ID / لینک | کامیت | تاریخ UTC | Conclusion |
 | --- | --- | --- | --- | --- |
-| `zenith-core.yml` | [52252304095](https://github.com/legionir/Zenith/actions/runs/52252304095) | `a72bee4` | 2026-12-28 07:58:14 | ✅ success |
-| `zenith-core.yml` | [52158039353](https://github.com/legionir/Zenith/actions/runs/52158039353) | `49bc54f` | 2026-12-27 19:13:50 | ✅ success |
-| `zenith-core.yml` | [52153277794](https://github.com/legionir/Zenith/actions/runs/52153277794) | `48e331f` | 2026-12-27 18:34:43 | ✅ success |
-| `zenith-core.yml` | [52151970538](https://github.com/legionir/Zenith/actions/runs/52151970538) | `e8e06db` | 2026-12-27 18:24:05 | ✅ success |
-| `zenith-core.yml` | [52148554363](https://github.com/legionir/Zenith/actions/runs/52148554363) | `864304a` | 2026-12-27 17:56:43 | ❌ failure |
-| `zenith-ui-kit.yml` | [52252304006](https://github.com/legionir/Zenith/actions/runs/52252304006) | `a72bee4` | 2026-12-28 07:58:14 | ✅ success |
-| `zenith-ui-kit.yml` | [52161361606](https://github.com/legionir/Zenith/actions/runs/52161361606) | `debfe5c` | 2026-12-27 19:41:31 | ✅ success |
-| `zenith-ui-kit.yml` | [52158039320](https://github.com/legionir/Zenith/actions/runs/52158039320) | `49bc54f` | 2026-12-27 19:13:50 | ✅ success |
-| `zenith-ui-kit.yml` | [52147500335](https://github.com/legionir/Zenith/actions/runs/52147500335) | `d745a0e` | 2026-12-27 17:47:53 | ✅ success |
-| `zenith-ui-kit.yml` | [52134645801](https://github.com/legionir/Zenith/actions/runs/52134645801) | `defb5a0` | 2026-12-27 16:04:00 | ✅ success |
-| `zenith-demo.yml` | [52252304008](https://github.com/legionir/Zenith/actions/runs/52252304008) | `a72bee4` | 2026-12-28 07:58:14 | ✅ success |
-| `zenith-demo.yml` | [52158039260](https://github.com/legionir/Zenith/actions/runs/52158039260) | `49bc54f` | 2026-12-27 19:13:50 | ✅ success |
-| `zenith-demo.yml` | [52147500322](https://github.com/legionir/Zenith/actions/runs/52147500322) | `d745a0e` | 2026-12-27 17:47:53 | ✅ success |
-| `zenith-demo.yml` | [52134645800](https://github.com/legionir/Zenith/actions/runs/52134645800) | `defb5a0` | 2026-12-27 16:04:00 | ✅ success |
-| `zenith-demo.yml` | [52127677799](https://github.com/legionir/Zenith/actions/runs/52127677799) | `be6486e` | 2026-12-27 15:07:56 | ✅ success (workflow_dispatch) |
+| `zenith-core.yml` | [52360821705](https://github.com/legionir/Zenith/actions/runs/52360821705) | `cebb65c` | 2026-12-28 18:43:09 | ✅ success |
+| `zenith-core.yml` | [52352456647](https://github.com/legionir/Zenith/actions/runs/52352456647) | `d93cefe` | 2026-12-28 17:55:36 | ❌ failure |
+| `zenith-core.yml` | [52351179516](https://github.com/legionir/Zenith/actions/runs/52351179516) | `59de529` | 2026-12-28 17:48:16 | ❌ failure |
+| `zenith-core.yml` | [52350481832](https://github.com/legionir/Zenith/actions/runs/52350481832) | `b93004f` | 2026-12-28 17:44:19 | ❌ failure |
+| `zenith-core.yml` | [52282329921](https://github.com/legionir/Zenith/actions/runs/52282329921) | `34540cb` | 2026-12-28 11:09:03 | ❌ failure |
+| `zenith-ui-kit.yml` | [52360821782](https://github.com/legionir/Zenith/actions/runs/52360821782) | `cebb65c` | 2026-12-28 18:43:09 | ✅ success |
+| `zenith-ui-kit.yml` | [52352456573](https://github.com/legionir/Zenith/actions/runs/52352456573) | `d93cefe` | 2026-12-28 17:55:36 | ✅ success |
+| `zenith-ui-kit.yml` | [52350481836](https://github.com/legionir/Zenith/actions/runs/52350481836) | `b93004f` | 2026-12-28 17:44:19 | ✅ success |
+| `zenith-ui-kit.yml` | [52281430754](https://github.com/legionir/Zenith/actions/runs/52281430754) | `eaf28ad` | 2026-12-28 11:03:30 | ✅ success |
+| `zenith-ui-kit.yml` | [52276390348](https://github.com/legionir/Zenith/actions/runs/52276390348) | `bc6c86f` | 2026-12-28 10:31:13 | ✅ success |
+| `zenith-demo.yml` | [52360821857](https://github.com/legionir/Zenith/actions/runs/52360821857) | `cebb65c` | 2026-12-28 18:43:09 | ✅ success |
+| `zenith-demo.yml` | [52352456959](https://github.com/legionir/Zenith/actions/runs/52352456959) | `d93cefe` | 2026-12-28 17:55:37 | ✅ success |
+| `zenith-demo.yml` | [52350481928](https://github.com/legionir/Zenith/actions/runs/52350481928) | `b93004f` | 2026-12-28 17:44:19 | ✅ success |
+| `zenith-demo.yml` | [52281430683](https://github.com/legionir/Zenith/actions/runs/52281430683) | `eaf28ad` | 2026-12-28 11:03:30 | ✅ success |
+| `zenith-demo.yml` | [52276390410](https://github.com/legionir/Zenith/actions/runs/52276390410) | `bc6c86f` | 2026-12-28 10:31:13 | ✅ success |
 
 ## گیت‌های قرارداد API (Z-25 / DEC-065)
 
 - **وضعیت: بسته‌شده** (DEC-065، `zenith-core/docs/decisions/DEC-065-api-contract-gates-nonblocking.md`).
 - وضعیت اولیه (پیش از فاز ۹، روی `58fe0c5`): `api:strict` → exit 1 با `{"failed":153,"entries":161,"publicAny":0,"unclassified":9}` (۶٬۵۰۴ warning + ۱۱ error API Extractor، ۳۱ mismatch، ۹ unclassified)؛ `check:positional-config:published` → exit 1 با `9294 published signatures; 110 positional configuration violations.`
-- وضعیت پس از Z-28..Z-45 (اجرای لوکال روی HEAD پس از `b93004f`):
+- وضعیت پس از Z-28..Z-45 (اجرای لوکال روی HEAD پس از `b93004f` و تأیید در CI روی `cebb65c`):
   - `npm run api:strict` → exit 0: `{"failed":0,"entries":161,"publicAny":0,"unclassified":0}`.
   - `npm run check:positional-config:published` → exit 0: `9334 published signatures; 0 positional configuration violations.`
   - `npm run check:positional-config` → exit 0: `2376` امضا، `115` ردیف allowlist مستند.
@@ -54,9 +54,35 @@ done
 | اصلاح رگرسیون‌های فاز ۷ | [`a72bee4`](https://github.com/legionir/Zenith/commit/a72bee4) | `fix(core): repair phase 7 doc and test regressions` |
 | Z-26 | همین کامیت گزارش | به‌روزرسانی `STATUS-REPORT.md` |
 
+## کامیت‌های فاز ۹ (Z-28..Z-47)
+
+| تسک | کامیت | توضیح |
+| --- | --- | --- |
+| Z-28 | [`bcadfb0`](https://github.com/legionir/Zenith/commit/bcadfb0) | `docs(api,z-28): add phase 9 API contract remediation checklist` |
+| Z-29 | [`9d4d820`](https://github.com/legionir/Zenith/commit/9d4d820) | `fix(api,z-29): support custom TSDoc tags in API reports` |
+| Z-30 | [`31076f2`](https://github.com/legionir/Zenith/commit/31076f2) | `fix(api,z-30): document UI, a11y, theme, icons and chart APIs` |
+| Z-31 | [`50063fa`](https://github.com/legionir/Zenith/commit/50063fa) | `fix(api,z-31): document SSR and rendering layer APIs` |
+| Z-32 | [`d741b3f`](https://github.com/legionir/Zenith/commit/d741b3f) | `fix(api,z-32): document form and schema APIs` |
+| Z-33 | [`443c390`](https://github.com/legionir/Zenith/commit/443c390) | `fix(api,z-33): document language tooling and plugin APIs` |
+| Z-34 | [`79af9a1`](https://github.com/legionir/Zenith/commit/79af9a1) | `fix(api,z-34): document runtime and scheduler APIs` |
+| Z-35 | [`4542d0c`](https://github.com/legionir/Zenith/commit/4542d0c) | `fix(api,z-35): document storage and data delivery APIs` |
+| Z-36 | [`dcb5fd9`](https://github.com/legionir/Zenith/commit/dcb5fd9) | `fix(api,z-36): document auth and security APIs` |
+| Z-37 | [`faad527`](https://github.com/legionir/Zenith/commit/faad527) | `fix(api,z-37): document i18n, templates and SSG APIs` |
+| Z-38 | [`fa4ec1e`](https://github.com/legionir/Zenith/commit/fa4ec1e) | `fix(api,z-38): document devtools, analytics and logger APIs` |
+| Z-39 | [`b1edca1`](https://github.com/legionir/Zenith/commit/b1edca1) | `fix(api,z-39): document data-table and state APIs` |
+| Z-40 | [`dd3e29f`](https://github.com/legionir/Zenith/commit/dd3e29f) | `fix(api,z-40): document testing, routing and adapter APIs` |
+| Z-41 | [`8134897`](https://github.com/legionir/Zenith/commit/8134897) | `fix(api,z-41): document CLI, CRUD and Vite plugin APIs` |
+| Z-42 | [`bc6c86f`](https://github.com/legionir/Zenith/commit/bc6c86f) | `fix(api,z-42): align release tags and export references` |
+| Z-43 | [`eaf28ad`](https://github.com/legionir/Zenith/commit/eaf28ad) | `fix(api,z-43): underscore internal exports and clear warnings` |
+| Z-44 | [`34540cb`](https://github.com/legionir/Zenith/commit/34540cb) | `fix(api,z-44): attribute callables to declaration owner` |
+| Z-45 | [`b93004f`](https://github.com/legionir/Zenith/commit/b93004f) | `fix(api,z-45): migrate remaining positional config APIs` |
+| Z-46 | [`59de529`](https://github.com/legionir/Zenith/commit/59de529) | `ci(api,z-46): make API contract gates blocking` |
+| Z-47 | [`d93cefe`](https://github.com/legionir/Zenith/commit/d93cefe)، [`cebb65c`](https://github.com/legionir/Zenith/commit/cebb65c) | `fix(events,z-47): allowlist run-scoped handler cancel` و `docs(cache,z-47): fix callback examples for options API` |
+
 ## وضعیت فعلی و قدم‌های بعدی
 
-- روی کامیت `a72bee4`، آخرین اجرای هر سه workflow موفق است: Core `52252304095`، UI Kit `52252304006` و Demo `52252304008`.
-- فاز ۷ کامل و push شده است؛ کامیت این گزارش فقط `STATUS-REPORT.md` ریشه را تغییر می‌دهد و در path filterهای CI نیست. برای تأیید روی HEAD نهایی، هر سه workflow با `workflow_dispatch` روی `main` اجرا می‌شوند.
-- تسک مسدود: موردی وجود ندارد. بدهی گیت‌های API در DEC-065 ثبت و در فاز ۹ بسته شد.
+- روی کامیت `cebb65c` (آخرین کامیت کد فاز ۹)، آخرین اجرای هر سه workflow موفق است: Core `52360821705`، UI Kit `52360821782` و Demo `52360821857`.
+- گیت‌های قرارداد API در CI همان اجرا بلوکه‌کننده و سبز هستند (`failed:0` و `0 positional configuration violations`).
+- فاز ۹ کامل و push شده است؛ کامیت مستندات/گزارش بعدی فقط `STATUS-REPORT.md` و `docs/PHASE9-API-REMEDIATION.md` ریشه را تغییر می‌دهد و در path filterهای CI نیست.
+- تسک مسدود: موردی وجود ندارد. بدهی گیت‌های API در DEC-065 ثبت و در فاز ۹ بسته شده است.
 - این گزارش فقط اجراهای واقعی GitHub Actions را ثبت می‌کند؛ نتیجهٔ تست‌ها و گیت‌های لوکال در این فایل ادعا نشده است.

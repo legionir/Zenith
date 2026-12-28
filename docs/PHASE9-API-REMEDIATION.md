@@ -107,5 +107,5 @@
 ### بستن بدهی و CI
 
 - [x] **Z-46** — حذف `continue-on-error: true` و کامنت‌های `TEMP` گام‌های `api:strict` و `check:positional-config:published` از `.github/workflows/zenith-core.yml`، به‌روزرسانی DEC-065 به «بسته‌شده» و STATUS-REPORT.
-- [ ] **Z-47** — بازتولید API reports/snapshotها، اجرای کامل G7 + هر دو گیت سخت (هر دو exit 0، failed 0، violations 0)، push نهایی و سبزکردن Core/UI Kit/Demo CI روی HEAD نهایی.
+- [x] **Z-47** — بازتولید API reports/snapshotها، اجرای کامل G7 + هر دو گیت سخت (هر دو exit 0، failed 0، violations 0)، push نهایی و سبزکردن Core/UI Kit/Demo CI روی HEAD نهایی (`cebb65c`).
 
