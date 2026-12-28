@@ -8,7 +8,7 @@
 // "Class extends value undefined is not a constructor or null" while it reads
 // `Event` at module scope.
 import { describe, it, expect } from 'vitest';
-import { domAls } from '@zenith/ssr/internal';
+import { _domAls as domAls } from '@zenith/ssr/internal';
 import { installDOMGlobalGetters, type DOMGlobals } from '../src/dom-context';
 
 class FakeEvent {}

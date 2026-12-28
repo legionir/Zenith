@@ -34,7 +34,7 @@ import {
 } from '@zenith/shared';
 ```
 
-زیرمسیر `@zenith/shared/internal` فقط برای آداپتورهای لایه‌های پایین‌تر: `registerRegistryOwnerProvider`، `type RegistryOwner` و re-export نوع‌های `ReferenceRegistry`، `Cleanup`، `Disposable`.
+زیرمسیر `@zenith/shared/internal` فقط برای آداپتورهای لایه‌های پایین‌تر (نام‌های underscore-prefixed): `_registerRegistryOwnerProvider`، `type _RegistryOwner` و re-export نوع‌های `_ReferenceRegistry`، `_Cleanup`، `_Disposable`.
 
 ## شروع سریع
 
@@ -303,7 +303,7 @@ createReferenceRegistry<T>(options?: {
 | `set(name, value)` | ثبت بدون نگه‌داشتن Cleanup |
 | `get`، `has`، `delete`، `keys`، `values`، `entries`، `clear`، `[Symbol.iterator]` | عملیات Mapمانند؛ `delete` همان `unregister` است |
 
-`@zenith/shared/internal` تابع `registerRegistryOwnerProvider(provider, { priority? })` را ارائه می‌دهد که `Cleanup` برمی‌گرداند؛ providerها روی `globalThis` (با `Symbol.for('zenith.shared.registry-owners.v1')`) نگه‌داری می‌شوند تا ورودی ریشه و internal یک فهرست واحد ببینند. `resolveOwner` از آخرین provider (بالاترین `priority`) شروع می‌کند.
+`@zenith/shared/internal` تابع `_registerRegistryOwnerProvider(provider, { priority? })` را ارائه می‌دهد که `Cleanup` برمی‌گرداند؛ providerها روی `globalThis` (با `Symbol.for('zenith.shared.registry-owners.v1')`) نگه‌داری می‌شوند تا ورودی ریشه و internal یک فهرست واحد ببینند. `resolveOwner` از آخرین provider (بالاترین `priority`) شروع می‌کند.
 
 ## خطاها
 

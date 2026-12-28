@@ -28,7 +28,7 @@ it('shares native Node DOM contexts and App leases across actual built SSR forma
     const { flushSync } = await import('@zenith/scheduler');
     const { createApp } = await import('@zenith/runtime-core');
     const { routeSignal } = await import('@zenith/router');
-    assert.equal(typeof esmInternal.domAls.run, 'function');
+    assert.equal(typeof esmInternal._domAls.run, 'function');
     const source = state.signal(0), observed = [], cleaned = [];
     await Promise.all(Array.from({ length: 4 }, (_, id) => {
       const renderer = id % 2 ? cjs : esm, reactive = id % 2 ? otherState : state;
@@ -38,12 +38,12 @@ it('shares native Node DOM contexts and App leases across actual built SSR forma
           const owner = reactive.getOwner(); assert.ok(owner);
           // Either format's render installs globals readable through the
           // shared singleton accessor (one ALS graph across formats).
-          assert.ok(esmInternal.getDOMGlobals(), 'render installs DOM globals');
+          assert.ok(esmInternal._getDOMGlobals(), 'render installs DOM globals');
           reactive.effect(() => {
             source.get();
             assert.equal(globalThis.document, context.document);
             assert.equal(routeSignal.peek().path, '/native-' + id);
-            assert.equal(esmInternal.getDOMGlobals().locale, 'locale-' + id);
+            assert.equal(esmInternal._getDOMGlobals().locale, 'locale-' + id);
             observed.push(id);
           });
           reactive.onCleanup(() => cleaned.push({ id,

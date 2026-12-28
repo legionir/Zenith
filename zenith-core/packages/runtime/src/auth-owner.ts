@@ -1,5 +1,8 @@
 import { defaultApp, type App } from '@zenith/runtime-core';
-import { setAuthRegistryOwner, type AuthRegistryOwner } from '@zenith/auth/internal';
+import {
+  _setAuthRegistryOwner as setAuthRegistryOwner,
+  type _AuthRegistryOwner as AuthRegistryOwner,
+} from '@zenith/auth/internal';
 import { invariant, type Cleanup } from '@zenith/shared';
 
 const owners = new WeakMap<App, AuthRegistryOwner>();

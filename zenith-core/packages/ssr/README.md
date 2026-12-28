@@ -12,7 +12,7 @@
 |---|---|
 | `@zenith/ssr` | مسیر اصلی Node: `renderToString`/`renderToStream`/`renderToReadableStream`، آداپتورها، head، serialize، hydrated helpers، Server Components، SSG، `DEFAULTS`، `cloneRequestState` |
 | `@zenith/ssr/edge` | رندر همگام با `Document` صریح (بدون jsdom، بدون AsyncLocalStorage، بدون DOM global) + `cloneRequestState` |
-| `@zenith/ssr/internal` | فقط برای میزبان/آداپتور: `domAls`، `getDOMGlobals`، `installDOMGlobalGetters`، `isAsyncLocalStorageAvailable`، `createAsyncContextStore`، `getSSRRuntimeEnv` و تایپ‌ها |
+| `@zenith/ssr/internal` | فقط برای میزبان/آداپتور (نام‌های underscore-prefixed): `_domAls`، `_getDOMGlobals`، `_installDOMGlobalGetters`، `_isAsyncLocalStorageAvailable`، `_createAsyncContextStore`، `_getSSRRuntimeEnv` و تایپ‌های `_AsyncContextStore`، `_DOMGlobals`، `_SSRDOMWindow`، `_SSRDocument`، `_ServerComponent` |
 
 ## ویژگی‌ها
 

@@ -32,10 +32,10 @@ import {
   type CachePolicy, type CachePredicate, type EntryOptions, type EntryTtl,
   type EvictReason, type SignalAdapter,
 } from '@zenith/cache';
-import { resetCachesInternal } from '@zenith/cache/internal';
+import { _resetCachesInternal } from '@zenith/cache/internal';
 ```
 
-زیرمسیر `./internal` فقط `resetCachesInternal` (پاک‌سازی رجیستری نام‌دار بدون دست‌زدن به آداپتور) را برای هوک‌های ریست سراسری/تست ارائه می‌دهد. `@zenith/cache` همچنین به `onGlobalReset` از `@zenith/errors` هوک شده است.
+زیرمسیر `./internal` فقط `_resetCachesInternal` (پاک‌سازی رجیستری نام‌دار بدون دست‌زدن به آداپتور) را برای هوک‌های ریست سراسری/تست ارائه می‌دهد. `@zenith/cache` همچنین به `onGlobalReset` از `@zenith/errors` هوک شده است.
 
 ## شروع سریع
 
@@ -61,7 +61,7 @@ import {
   type EvictReason,
   type SignalAdapter,
 } from '@zenith/cache';
-import { resetCachesInternal } from '@zenith/cache/internal';
+import { _resetCachesInternal } from '@zenith/cache/internal';
 import type { Readable } from '@zenith/shared';
 
 let now = 1_000;
@@ -134,7 +134,7 @@ release();
 const unregistered: boolean = unregisterCache('manual');
 
 // پاک‌سازی رجیستری (هوک تست/سراسری):
-resetCachesInternal();
+_resetCachesInternal();
 
 cache.clear();
 cache.dispose();
@@ -266,7 +266,7 @@ interface CacheStats {
 - **`invalidate` با predicate:** ورودی‌های موجود با `(key, value)` آزموده می‌شوند و بارگذاری‌های in-flight با `(key, undefined)`؛ commitهای معلق هدف‌گرفته‌شده باطل می‌شوند.
 - **پس از `dispose`:** متدهای `get`، `set`، `revalidate`، `invalidate`، `getOrLoad`، `onEvict` و `signal` خطای `ZEN-1090` می‌دهند؛ `peek`/`has`/`delete`/`isStale`/`keys`/`stats` نتیجهٔ خالی/`false`/صفر برمی‌گردانند و `dispose` دوباره no-op است.
 - **`signal`:** کش خودش `setSignalAdapter` را صدا نمی‌زند؛ اگر آداپتوری تزریق نشده باشد `signal(key)` با `ZEN-1090` و پیامی حاوی «adapter» خطا می‌دهد. `@zenith/state`/پکیج‌های بالاتر در زمان راه‌اندازی آداپتور را تزریق می‌کنند.
-- **آداپتور و ریست:** `resetCachesInternal()` (و `onGlobalReset`) فقط رجیستری نام‌دار را پاک می‌کند نه آداپتور را.
+- **آداپتور و ریست:** `_resetCachesInternal()` (و `onGlobalReset`) فقط رجیستری نام‌دار را پاک می‌کند نه آداپتور را.
 
 ## خطاها
 

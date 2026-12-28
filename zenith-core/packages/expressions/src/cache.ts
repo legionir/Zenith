@@ -13,7 +13,7 @@
 import { createCache, type Cache } from '@zenith/cache';
 
 import type { ASTNode } from './parser';
-import { Parser } from '@zenith/expressions/internal';
+import { _Parser as Parser } from '@zenith/expressions/internal';
 import { validateAst } from './validator';
 import { sanitizeExpression } from './security-constants';
 

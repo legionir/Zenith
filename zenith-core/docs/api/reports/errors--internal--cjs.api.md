@@ -5,31 +5,31 @@
 ```ts
 
 // @internal
-export function errorHubGeneration(): number;
+export function _errorHubGeneration(): number;
 
 // @internal
-export type HostPrinter = (severity: HostSeverity, options: {
+export type _HostPrinter = (severity: _HostSeverity, options: {
     title: string; /** The `payload` property. */
     payload?: unknown;
 }) => void;
 
 // @internal
-export type HostSeverity = 'devgroup' | 'info' | 'warning' | 'error';
+export type _HostSeverity = 'devgroup' | 'info' | 'warning' | 'error';
 
 // @internal
-export function isErrorRouted(err: unknown): boolean;
+export function _isErrorRouted(err: unknown): boolean;
 
 // @internal
-export function levenshteinDistance(a: string, b: string): number;
+export function _levenshteinDistance(a: string, b: string): number;
 
 // @internal
-export function markErrorRouted(err: unknown): void;
+export function _markErrorRouted(err: unknown): void;
 
 // @internal
-export function resetErrorHubForTesting(): void;
+export function _resetErrorHubForTesting(): void;
 
 // @internal
-export function setHostPrinter(printer: HostPrinter): () => void;
+export function _setHostPrinter(printer: _HostPrinter): () => void;
 
 // (No @packageDocumentation comment for this package)
 

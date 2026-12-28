@@ -8,7 +8,10 @@
 // is globalThis-keyed (see ./registry.ts), so the root bundle and this
 // entry never diverge on the installed provider.
 /** @internal */
-export { registerRegistryOwnerProvider, type RegistryOwner } from './registry';
+export {
+  registerRegistryOwnerProvider as _registerRegistryOwnerProvider,
+  type RegistryOwner as _RegistryOwner,
+} from './registry';
 /**
  * Re-exported (GH#56) so the internal entry's signatures can name them; both
  * are public API (see `./registry`, `./types`). The internal aliases are

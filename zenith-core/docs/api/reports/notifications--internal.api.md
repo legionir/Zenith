@@ -5,7 +5,7 @@
 ```ts
 
 // @internal
-export function resetNotificationsInternal(): void;
+export function _resetNotificationsInternal(): void;
 
 // (No @packageDocumentation comment for this package)
 

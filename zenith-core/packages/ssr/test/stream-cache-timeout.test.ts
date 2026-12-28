@@ -8,7 +8,7 @@ import {
 } from '../src/index';
 import { raceWithTimeout } from '../src/render-await';
 import { ZenithError, resetDeprecationWarnings } from '@zenith/errors';
-import { setHostPrinter } from '@zenith/errors/internal';
+import { _setHostPrinter as setHostPrinter } from '@zenith/errors/internal';
 
 describe('@zenith/ssr true streaming, template cache, and render timeout (#91)', () => {
   beforeEach(() => {

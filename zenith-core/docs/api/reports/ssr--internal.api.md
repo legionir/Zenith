@@ -5,29 +5,29 @@
 ```ts
 
 import { ActionRegistry } from '@zenith/runtime';
-import { EffectContext } from '@zenith/state/internal';
+import { _EffectContext } from '@zenith/state/internal';
 import { HeadManager } from '@zenith/head';
-import { RegistryOwner } from '@zenith/shared/internal';
+import { _RegistryOwner } from '@zenith/shared/internal';
 
 // @internal
-export interface AsyncContextStore<T> {
+export interface _AsyncContextStore<T> {
     getStore(): T | undefined;
     run<R>(store: T, callback: () => R): R;
 }
 
 // @internal
-export function createAsyncContextStore<T>(): AsyncContextStore<T>;
+export function _createAsyncContextStore<T>(): _AsyncContextStore<T>;
 
 // @internal
-export const domAls: AsyncContextStore<DOMGlobals>;
+export const _domAls: _AsyncContextStore<_DOMGlobals>;
 
 // @internal
-export interface DOMGlobals {
+export interface _DOMGlobals {
     actionRegistry?: ActionRegistry;
     componentRegistry?: Map<string, HTMLTemplateElement>;
     document?: _SSRDOMWindow['document'];
     DOMParser?: _SSRDOMWindow['DOMParser'];
-    effectContext?: EffectContext;
+    effectContext?: _EffectContext;
     Element?: _SSRDOMWindow['Element'];
     Event?: _SSRDOMWindow['Event'];
     head?: HeadManager;
@@ -38,22 +38,22 @@ export interface DOMGlobals {
     location?: _SSRDOMWindow['location'];
     MouseEvent?: _SSRDOMWindow['MouseEvent'];
     Node?: _SSRDOMWindow['Node'];
-    registryOwner?: RegistryOwner;
+    registryOwner?: _RegistryOwner;
     serverComponents?: Map<string, _ServerComponent>;
     window?: _SSRDOMWindow;
 }
 
 // @internal
-export function getDOMGlobals(): DOMGlobals | undefined;
+export function _getDOMGlobals(): _DOMGlobals | undefined;
 
 // @internal
-export function getSSRRuntimeEnv(): 'node' | 'edge' | 'browser';
+export function _getSSRRuntimeEnv(): 'node' | 'edge' | 'browser';
 
 // @internal
-export function installDOMGlobalGetters(): void;
+export function _installDOMGlobalGetters(): void;
 
 // @internal
-export function isAsyncLocalStorageAvailable(): boolean;
+export function _isAsyncLocalStorageAvailable(): boolean;
 
 // @internal
 export interface _ServerComponent {

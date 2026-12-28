@@ -43,7 +43,7 @@ import {
 } from '@zenith/errors';
 ```
 
-زیرمسیر `@zenith/errors/internal` فقط برای یکپارچه‌سازی‌های میزبان/تست: `setHostPrinter`، `type HostSeverity`، `type HostPrinter`، `errorHubGeneration`، `isErrorRouted`، `markErrorRouted`، `resetErrorHubForTesting` و `levenshteinDistance`. `core` هیچ import داخلی‌ای ندارد و مرز چاپ رسمی `./print` است.
+زیرمسیر `@zenith/errors/internal` فقط برای یکپارچه‌سازی‌های میزبان/تست: `_setHostPrinter`، `type _HostSeverity`، `type _HostPrinter`، `_errorHubGeneration`، `_isErrorRouted`، `_markErrorRouted`، `_resetErrorHubForTesting` و `_levenshteinDistance`. `core` هیچ import داخلی‌ای ندارد و مرز چاپ رسمی `./print` است.
 
 ## شروع سریع
 
@@ -103,12 +103,12 @@ import {
   type GlobalResetHook,
 } from '@zenith/errors';
 import {
-  setHostPrinter,
-  errorHubGeneration,
-  isErrorRouted,
-  markErrorRouted,
-  resetErrorHubForTesting,
-  levenshteinDistance,
+  _setHostPrinter,
+  _errorHubGeneration,
+  _isErrorRouted,
+  _markErrorRouted,
+  _resetErrorHubForTesting,
+  _levenshteinDistance,
 } from '@zenith/errors/internal';
 
 // ── کلاس و خروجی ──
@@ -160,7 +160,7 @@ const defaultDevErr = developerError('misuse');
 
 // ── تطبیق تقریبی ──
 const typo: string | null = findClosestMatch('$usr', ['$user', '$data']);
-const distance: number = levenshteinDistance('user', 'usr');
+const distance: number = _levenshteinDistance('user', 'usr');
 
 // ── کاتالوگ و زبان ──
 const codePatternOk: boolean = ERROR_CODE_PATTERN.test('ZEN-907');
@@ -224,15 +224,15 @@ const count: number = history.length;
 off();
 clearErrorHistory();
 clearErrorHandlers();
-const generation: number = errorHubGeneration();
+const generation: number = _errorHubGeneration();
 
 // علامت‌گذاری مسیر خطا (internal):
 const raw = new Error('raw');
-markErrorRouted(raw);
-const routed: boolean = isErrorRouted(raw);
+_markErrorRouted(raw);
+const routed: boolean = _isErrorRouted(raw);
 
 // printer میزبان (internal):
-const releasePrinter = setHostPrinter((level, options) => {
+const releasePrinter = _setHostPrinter((level, options) => {
   void level;
   void options.title;
   void options.payload;
@@ -245,7 +245,7 @@ const removeReset = onGlobalReset(resetHook);
 const succeeded: number = runGlobalResets();
 removeReset();
 
-resetErrorHubForTesting();
+_resetErrorHubForTesting();
 setErrorLogger(null);
 
 export const summary = {
@@ -420,26 +420,26 @@ export const summary = {
 
 | نماد | توضیح |
 |---|---|
-| `setHostPrinter(printer)` | نصب printer میزبان (lease chain؛ آخرین printer فعال است؛ Cleanup خارج از ترتیب چرخهٔ مرده را احیا نمی‌کند) |
-| `HostSeverity` / `HostPrinter` | `'devgroup' \| 'info' \| 'warning' \| 'error'` و `(severity, { title, payload? }) => void` |
-| `resetErrorHubForTesting()` | پاک‌سازی تاریخچه + listenerها (devMode و sink دست نمی‌خورند) |
-| `errorHubGeneration()` | شمارهٔ نسل hub برای همگام‌سازی listenerهای داخلی |
-| `markErrorRouted(err)` / `isErrorRouted(err)` | علامت «از hub عبور کرده» روی خطای خام (با `Symbol.for('zenith.error.routed')`) |
-| `levenshteinDistance(a, b)` | فاصلهٔ ویرایشی (برای تصحیح املای factoryها) |
+| `_setHostPrinter(printer)` | نصب printer میزبان (lease chain؛ آخرین printer فعال است؛ Cleanup خارج از ترتیب چرخهٔ مرده را احیا نمی‌کند) |
+| `_HostSeverity` / `_HostPrinter` | `'devgroup' \| 'info' \| 'warning' \| 'error'` و `(severity, { title, payload? }) => void` |
+| `_resetErrorHubForTesting()` | پاک‌سازی تاریخچه + listenerها (devMode و sink دست نمی‌خورند) |
+| `_errorHubGeneration()` | شمارهٔ نسل hub برای همگام‌سازی listenerهای داخلی |
+| `_markErrorRouted(err)` / `_isErrorRouted(err)` | علامت «از hub عبور کرده» روی خطای خام (با `Symbol.for('zenith.error.routed')`) |
+| `_levenshteinDistance(a, b)` | فاصلهٔ ویرایشی (برای تصحیح املای factoryها) |
 
 ## خطاها و رفتارها
 
 - `ZenithError` هیچ‌گاه با کد ثبت‌نشده در `createReservedError` ساخته نمی‌شود؛ کد نامعتبر ⇒ `ZEN-901` با پیام راهنما.
 - `createReservedError` پیام را به‌صورت `[CODE] message` می‌سازد تا assertionهای متنی مصرف‌کننده‌ها پایدار بمانند.
 - `deprecate` در production (`globalThis.__ZENITH_DEV__ === false`) کاملاً no-op است.
-- تاریخچهٔ hub حلقوی است (ظرفیت ۵۰) و `clearErrorHandlers`/`resetErrorHubForTesting` generation را افزایش می‌دهند تا `@zenith/error-boundary` متوجه پاک‌شدن listener خود شود.
+- تاریخچهٔ hub حلقوی است (ظرفیت ۵۰) و `clearErrorHandlers`/`_resetErrorHubForTesting` generation را افزایش می‌دهند تا `@zenith/error-boundary` متوجه پاک‌شدن listener خود شود.
 - `emitError` هر خطای listener را فقط یک‌بار از `defaultLog` لاگ می‌کند و دوباره وارد hub نمی‌کند (جلوگیری از حلقه).
 - `onGlobalReset` روی `Symbol.for('zenith.globalReset')` در `globalThis` است تا چند نسخهٔ هم‌زمان پکیج یک رجیستری ببینند؛ ترتیب اجرای هوک‌ها تضمین نمی‌شود و هر هوک باید idempotent باشد.
 
 ## مستندات مرتبط
 
 - [`@zenith/shared`](../shared/README.md) — `Cleanup`/`Disposable` (ساختاراً همسان با `() => void`) و `invariant`
-- [`@zenith/logger`](../logger/README.md) — مقصد نهایی چاپ و هماهنگی با `setHostPrinter`
+- [`@zenith/logger`](../logger/README.md) — مقصد نهایی چاپ و هماهنگی با `_setHostPrinter`
 - [`@zenith/runtime-core`](../runtime-core/README.md) — گزارش خطای directive/effect به hub
 - [`@zenith/error-boundary`](../error-boundary/README.md) — مصرف‌کنندهٔ `onError` و `onGlobalReset`
 - کدهای مستندشده در `docs/errors/` — صفحهٔ هر `ZEN-*`

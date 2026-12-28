@@ -11,7 +11,7 @@ import {
   recordStateChange,
   registerSignal,
 } from '../src';
-import { clearDevtoolsRegistryInternal } from '../src/internal';
+import { _clearDevtoolsRegistryInternal as clearDevtoolsRegistryInternal } from '../src/internal';
 
 const cleanups: Array<() => void> = [];
 afterEach(() => {

@@ -2,7 +2,10 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import type { IncomingMessage } from 'node:http';
 import { isIP } from 'node:net';
 import { createDisposer, createReferenceRegistry } from '@zenith/shared';
-import { registerRegistryOwnerProvider, type RegistryOwner } from '@zenith/shared/internal';
+import {
+  _registerRegistryOwnerProvider as registerRegistryOwnerProvider,
+  type _RegistryOwner as RegistryOwner,
+} from '@zenith/shared/internal';
 
 const owners = new AsyncLocalStorage<RegistryOwner>();
 // App (100) and the renderer's DOM scope (0, installed later) take precedence.

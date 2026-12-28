@@ -7,7 +7,7 @@
 import { Cleanup } from '@zenith/shared';
 
 // @internal
-export interface AuthRegistryOwner {
+export interface _AuthRegistryOwner {
     onDispose(cleanup: () => void): () => void;
     registry: _AuthRegistryStore;
 }
@@ -23,7 +23,7 @@ export interface _AuthRegistryStore {
 }
 
 // @internal
-export function setAuthRegistryOwner(resolve: () => AuthRegistryOwner): () => void;
+export function _setAuthRegistryOwner(resolve: () => _AuthRegistryOwner): () => void;
 
 // (No @packageDocumentation comment for this package)
 

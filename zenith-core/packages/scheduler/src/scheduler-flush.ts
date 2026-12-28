@@ -4,7 +4,7 @@
 // استخراج مکانیکی از scheduler.ts، بدون تغییر رفتار (#40).
 
 import { ZenithError, emitError, deprecate, onGlobalReset } from '@zenith/errors';
-import { isErrorRouted } from '@zenith/errors/internal';
+import { _isErrorRouted as isErrorRouted } from '@zenith/errors/internal';
 import { normalizePriority, MAX_FLUSH_ITERATIONS, type PriorityInput } from './scheduler-priority';
 import { _customAdapter } from './scheduler-adapter';
 import { _sched, queue, afterFlushCallbacks, getEffectivePriority } from './scheduler-state';

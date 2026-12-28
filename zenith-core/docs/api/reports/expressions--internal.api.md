@@ -62,31 +62,31 @@ export type _ASTNode = {
 };
 
 // @internal
-export function lex(input: string): Token[];
+export function _lex(input: string): _Token[];
 
 // @internal
-export class Parser {
+export class _Parser {
     constructor(input: string);
     parse(): _ASTNode;
 }
 
 // @internal
-export type Token = {
+export type _Token = {
     start: number; /** The `end` property. */
     end: number;
 } & ({
-    type: TokenType.Number; /** The `value` property. */
+    type: _TokenType.Number; /** The `value` property. */
     value: number;
 } | {
-    type: TokenType.String | TokenType.Identifier | TokenType.Punctuator; /** The `value` property. */
+    type: _TokenType.String | _TokenType.Identifier | _TokenType.Punctuator; /** The `value` property. */
     value: string;
 } | {
-    type: TokenType.EOF; /** The `value` property. */
+    type: _TokenType.EOF; /** The `value` property. */
     value: null;
 });
 
 // @internal
-export enum TokenType {
+export enum _TokenType {
     EOF = 4,
     Identifier = 2,
     Number = 0,

@@ -234,6 +234,8 @@ Zen.start(root, state, { devtools: true });
 
 ## ۴. SSR AsyncLocalStorage API
 
+> **توجه (نسخه‌های فعلی):** این نمادها اکنون در `@zenith/ssr/internal` با نام‌های underscore-prefixed صادر می‌شوند (`_domAls`، `_getDOMGlobals`، `_installDOMGlobalGetters`، `_AsyncContextStore` و `_DOMGlobals`)؛ جدول زیر قرارداد تاریخی v1.0.0 را ثبت می‌کند.
+
 ### امضا (Signature)
 
 ```typescript

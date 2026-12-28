@@ -13,7 +13,10 @@ import {
   watch,
   type WatchCleanupRegistrar,
 } from '@zenith/state';
-import { setEffectContextStore, type EffectContext } from '@zenith/state/internal';
+import {
+  _setEffectContextStore as setEffectContextStore,
+  type _EffectContext as EffectContext,
+} from '@zenith/state/internal';
 import { routeSignal } from '@zenith/router';
 import { runWithRoute, runWithRouteSync } from '@zenith/router/node';
 import { bindSSRCallback, domAls, getDOMGlobals, type DOMGlobals } from '../src/dom-context';

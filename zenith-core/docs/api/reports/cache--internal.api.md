@@ -5,7 +5,7 @@
 ```ts
 
 // @internal
-export function resetCachesInternal(): void;
+export function _resetCachesInternal(): void;
 
 // (No @packageDocumentation comment for this package)
 

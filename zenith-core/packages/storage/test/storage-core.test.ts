@@ -8,7 +8,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { addSink, bufferSink } from '@zenith/logger';
 import type { LogSink } from '@zenith/logger';
 import { resetDeprecationWarnings } from '@zenith/errors';
-import { setHostPrinter } from '@zenith/errors/internal';
+import { _setHostPrinter as setHostPrinter } from '@zenith/errors/internal';
 import {
   createStorage,
   driverByName,

@@ -8,7 +8,7 @@ import {
 } from '../src';
 // EffectContext moved to `@zenith/state/internal` (GH#56); this test still
 // needs it for the capability assertions below.
-import type { EffectContext } from '../src/internal';
+import type { _EffectContext as EffectContext } from '../src/internal';
 declare const external: unknown;
 if (isWritable(external)) {
   expectTypeOf(external).toEqualTypeOf<WritableCapability>();

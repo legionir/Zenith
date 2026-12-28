@@ -39,8 +39,12 @@ import {
   type ASTNode,
   type ExpressionType,
 } from '@zenith/expressions';
-import { levenshteinDistance } from '@zenith/errors/internal';
-import { lex, TokenType, type Token } from '@zenith/expressions/internal';
+import { _levenshteinDistance as levenshteinDistance } from '@zenith/errors/internal';
+import {
+  _lex as lex,
+  _TokenType as TokenType,
+  type _Token as Token,
+} from '@zenith/expressions/internal';
 
 /**
  * قرارداد اختیاری نوع state برای typecheck قالب (#111).

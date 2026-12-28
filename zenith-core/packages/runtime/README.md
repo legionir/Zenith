@@ -163,7 +163,7 @@ unregister();
 |---|---|
 | `createHydrator(root, state)` | ساخت `Hydrator` شامل `root`، `state`، `context()`، `hydrateAll()` (برگرداندن `DisposeFn` که effectهای ساخته‌شده را dispose می‌کند) و `dispose()` |
 | `hasHydrationMarkers(root)` / `countHydrationMarkers(root)` | بررسی وجود/شمارش نشانگرهای hydration |
-| `hydrateText` / `hydrateHtml` / `hydrateIf` / `hydrateModel` / `hydrateBind` و … | پیاده‌سازی‌های ریز hydration در `@zenith/runtime/internal` |
+| `_hydrateText` / `_hydrateHtml` / `_hydrateIf` / `_hydrateModel` / `_hydrateBind` و … | پیاده‌سازی‌های ریز hydration در `@zenith/runtime/internal` (نام‌های underscore-prefixed) |
 
 ```ts test
 import { createHydrator, hasHydrationMarkers } from '@zenith/runtime';

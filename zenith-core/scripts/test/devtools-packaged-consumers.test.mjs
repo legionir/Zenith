@@ -18,8 +18,8 @@ it('preserves actual Core graph identity through the built Devtools ESM facade',
     import assert from 'node:assert/strict';
     import * as core from '@zenith/devtools-core';
     import * as legacy from '@zenith/devtools';
-    import { setEffectContextStore } from '@zenith/state/internal';
-    import { clearDevtoolsRegistryInternal } from '@zenith/devtools-core/internal';
+    import { _setEffectContextStore } from '@zenith/state/internal';
+    import { _clearDevtoolsRegistryInternal } from '@zenith/devtools-core/internal';
     globalThis.__ZENITH_DEVTOOLS__ = true;
     assert.equal(legacy.RuntimeGraph, core.RuntimeGraph);
     assert.equal(legacy.DependencyGraph, core.RuntimeGraph);
@@ -30,19 +30,19 @@ it('preserves actual Core graph identity through the built Devtools ESM facade',
     assert.equal(local.getGraph().nodes[0].value, actual);
     legacy.devtoolsAPI.enable(); legacy.registerPanelSignal({ get: () => actual });
     const context = { owner: null, activeEffect: null, activeCleanupRegistration: null, globalObservation: false };
-    setEffectContextStore(() => context);
+    _setEffectContextStore(() => context);
     try {
       core.runtimeGraph.clear(); legacy.devtoolsAPI.disable();
       legacy.registerPanelSignal({ get: () => { throw new Error('muted reader must not run'); } });
       assert.deepEqual(core.getRuntimeGraph().nodes, []);
       assert.deepEqual(legacy.devtoolsAPI.getSignals(), []);
       assert.equal(local.getGraph().nodes[0].value, actual);
-    } finally { setEffectContextStore(null); }
+    } finally { _setEffectContextStore(null); }
     try {
       assert.equal(core.getRuntimeGraph().nodes[0].value, actual);
       assert.equal(legacy.devtoolsAPI.enabled, true);
       assert.equal(legacy.devtoolsAPI.getSignals()[0].value, actual);
-    } finally { legacy.devtoolsAPI.disable(); clearDevtoolsRegistryInternal(); }
+    } finally { legacy.devtoolsAPI.disable(); _clearDevtoolsRegistryInternal(); }
   `,
     ],
     { encoding: 'utf8', timeout: 15_000 },

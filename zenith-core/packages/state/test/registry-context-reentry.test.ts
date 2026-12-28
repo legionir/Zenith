@@ -7,7 +7,10 @@ import {
   onStateChange,
   registerSignal,
 } from './legacy-registry';
-import { setEffectContextStore, type EffectContext } from '@zenith/state/internal';
+import {
+  _setEffectContextStore as setEffectContextStore,
+  type _EffectContext as EffectContext,
+} from '@zenith/state/internal';
 import { _runInEffectContext } from '../src/context';
 
 const host = (): EffectContext => ({

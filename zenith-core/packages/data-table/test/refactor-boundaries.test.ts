@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { createRoot } from '@zenith/state';
 import { flushSync } from '@zenith/scheduler';
 import { resetDeprecationWarnings } from '@zenith/errors';
-import { setHostPrinter } from '@zenith/errors/internal';
+import { _setHostPrinter as setHostPrinter } from '@zenith/errors/internal';
 import { createDataTable } from '../src';
 import { createDataTable as Established } from '../src/data-table';
 import { createDataTable as Factory } from '../src/engine';

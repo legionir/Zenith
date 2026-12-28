@@ -2,7 +2,7 @@
 import { afterEach, expect, it } from 'vitest';
 import { signal } from '@zenith/state';
 import { installDevtoolsCore, registerSignal, snapshot, restore, replay } from '../src';
-import { clearDevtoolsRegistryInternal } from '../src/internal';
+import { _clearDevtoolsRegistryInternal as clearDevtoolsRegistryInternal } from '../src/internal';
 const disposes: Array<() => void> = [];
 afterEach(() => {
   for (const dispose of disposes.splice(0).reverse()) dispose();

@@ -1,8 +1,8 @@
 import type { SSRDOMWindow } from './dom-types';
-import type { EffectContext } from '@zenith/state/internal';
+import type { _EffectContext as EffectContext } from '@zenith/state/internal';
 import type { ActionRegistry, App } from '@zenith/runtime';
 import type { ServerComponent } from './server-component';
-import type { RegistryOwner } from '@zenith/shared/internal';
+import type { _RegistryOwner as RegistryOwner } from '@zenith/shared/internal';
 import type { HeadManager } from '@zenith/head';
 // This is the Node entry. Workers use ./edge and never import this module.
 // A process.getBuiltinModule probe silently fell back to a shared stack on Node

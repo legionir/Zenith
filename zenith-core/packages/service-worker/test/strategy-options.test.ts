@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { resetDeprecationWarnings } from '@zenith/errors';
-import { setHostPrinter } from '../../errors/src/internal';
+import { _setHostPrinter as setHostPrinter } from '../../errors/src/internal';
 import {
   applyStrategy,
   cacheFirst,

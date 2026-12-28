@@ -3,8 +3,8 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { signal } from '@zenith/state';
 import {
   _clearRegistryInternal as clearRegistry,
-  setEffectContextStore,
-  type EffectContext,
+  _setEffectContextStore as setEffectContextStore,
+  type _EffectContext as EffectContext,
 } from '@zenith/state/internal';
 import { cleanupDevtools, initDevTools, isDevtoolsHookInstalled } from '../src';
 

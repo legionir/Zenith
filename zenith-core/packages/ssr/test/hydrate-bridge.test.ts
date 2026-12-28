@@ -2,7 +2,7 @@
 import { expect, it, afterEach } from 'vitest';
 import { hydrate, startFromSSR } from '../src';
 import { resetDeprecationWarnings } from '@zenith/errors';
-import { setHostPrinter } from '@zenith/errors/internal';
+import { _setHostPrinter as setHostPrinter } from '@zenith/errors/internal';
 
 afterEach(() => {
   resetDeprecationWarnings();

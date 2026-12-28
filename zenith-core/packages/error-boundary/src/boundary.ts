@@ -19,7 +19,7 @@ import {
   clearErrorHistory,
   getErrorHistory,
 } from '@zenith/errors';
-import { errorHubGeneration } from '@zenith/errors/internal';
+import { _errorHubGeneration as errorHubGeneration } from '@zenith/errors/internal';
 
 /**
  * اطلاعات یک خطای رخ‌داده — مدل واحد (#115): همان کلاس `ZenithError` از

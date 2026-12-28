@@ -7,4 +7,4 @@
 // reaches whichever copy loaded. Direct relative import: this name is no
 // longer exported from the package root.
 /** @internal */
-export { resetNotificationsInternal } from './notifications';
+export { resetNotificationsInternal as _resetNotificationsInternal } from './notifications';

@@ -11,9 +11,9 @@ import {
 } from '@zenith/ssr';
 // #56: the ALS/host-integration surface moved to `@zenith/ssr/internal`.
 import {
-  createAsyncContextStore,
-  isAsyncLocalStorageAvailable,
-  getSSRRuntimeEnv,
+  _createAsyncContextStore as createAsyncContextStore,
+  _isAsyncLocalStorageAvailable as isAsyncLocalStorageAvailable,
+  _getSSRRuntimeEnv as getSSRRuntimeEnv,
 } from '@zenith/ssr/internal';
 
 describe('@zenith/ssr concurrent isolation & Edge runtime (#92)', () => {

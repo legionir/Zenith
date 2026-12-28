@@ -61,16 +61,16 @@ for (const firstFormat of ['esm', 'cjs']) {
       first.effect(() => { throw failure; }); assert.deepEqual(failures, [failure]); newError();
 
       const context = { owner: null, activeEffect: null, activeCleanupRegistration: null };
-      firstInternal.setEffectContextStore(() => context);
+      firstInternal._setEffectContextStore(() => context);
       const previous = first.setCurrentPriority('urgent'); assert.equal(second.getCurrentPriority(), first.Priority.urgent);
       let subscriber, reads = 0;
       const stop = second.effect(() => { subscriber = context.activeEffect; early.get(); reads++; });
-      assert.equal(firstInternal.getEffectPriority(subscriber), first.Priority.urgent);
-      assert.equal(secondInternal.getEffectPriority(subscriber), first.Priority.urgent);
+      assert.equal(firstInternal._getEffectPriority(subscriber), first.Priority.urgent);
+      assert.equal(secondInternal._getEffectPriority(subscriber), first.Priority.urgent);
       const { flushSync, pendingEffectsByPriority } = await import('@zenith/scheduler');
       early.set(4); assert.equal(pendingEffectsByPriority('urgent'), 1); flushSync(); assert.equal(reads, 2);
-      stop(); assert.equal(firstInternal.getEffectPriority(subscriber), first.Priority.normal);
-      assert.equal(early.subscriberCount, 0); first.setCurrentPriority(previous); firstInternal.setEffectContextStore(null);
+      stop(); assert.equal(firstInternal._getEffectPriority(subscriber), first.Priority.normal);
+      assert.equal(early.subscriberCount, 0); first.setCurrentPriority(previous); firstInternal._setEffectContextStore(null);
 
       firstInternal._clearRegistryInternal(); assert.deepEqual(secondInternal._getAllSignalsInternal(), []);
       early.set(5); assert.deepEqual(secondInternal._getStateTimelineInternal(), []);

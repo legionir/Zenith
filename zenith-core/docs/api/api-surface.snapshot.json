@@ -1034,19 +1034,19 @@
     "entry": "src/internal.ts",
     "exports": [
       {
-        "name": "AuthRegistryOwner",
+        "name": "_AuthRegistryOwner",
         "kind": "interface",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "AuthRegistryStore",
+        "name": "_AuthRegistryStore",
         "kind": "interface",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "setAuthRegistryOwner",
+        "name": "_setAuthRegistryOwner",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
@@ -1324,7 +1324,7 @@
     "entry": "src/internal.ts",
     "exports": [
       {
-        "name": "resetCachesInternal",
+        "name": "_resetCachesInternal",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
@@ -2228,6 +2228,12 @@
         "deprecated": false
       },
       {
+        "name": "SortDirection",
+        "kind": "type",
+        "tag": "public",
+        "deprecated": false
+      },
+      {
         "name": "sortRows",
         "kind": "function",
         "tag": "public",
@@ -2968,21 +2974,21 @@
     "entry": "src/internal.ts",
     "exports": [
       {
-        "name": "clearDevtoolsRegistryInternal",
+        "name": "_clearDevtoolsRegistryInternal",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "devtoolsCoreOptions",
+        "name": "_devtoolsCoreOptions",
         "kind": "const",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "DevtoolsCoreOptions",
+        "name": "_DevtoolsCoreOptions",
         "kind": "interface",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       }
     ]
@@ -3438,49 +3444,49 @@
     "entry": "src/internal.ts",
     "exports": [
       {
-        "name": "errorHubGeneration",
+        "name": "_errorHubGeneration",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "HostPrinter",
+        "name": "_HostPrinter",
         "kind": "type",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "HostSeverity",
+        "name": "_HostSeverity",
         "kind": "type",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "isErrorRouted",
+        "name": "_isErrorRouted",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "levenshteinDistance",
+        "name": "_levenshteinDistance",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "markErrorRouted",
+        "name": "_markErrorRouted",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "resetErrorHubForTesting",
+        "name": "_resetErrorHubForTesting",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "setHostPrinter",
+        "name": "_setHostPrinter",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
@@ -3884,31 +3890,31 @@
     "entry": "src/internal.ts",
     "exports": [
       {
-        "name": "ASTNode",
+        "name": "_ASTNode",
         "kind": "type",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "lex",
+        "name": "_lex",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "Parser",
+        "name": "_Parser",
         "kind": "class",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "Token",
+        "name": "_Token",
         "kind": "type",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "TokenType",
+        "name": "_TokenType",
         "kind": "enum",
         "tag": "internal",
         "deprecated": false
@@ -5074,45 +5080,45 @@
         "deprecated": false
       },
       {
-        "name": "DetectContext",
+        "name": "_DetectContext",
         "kind": "interface",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "I18n",
+        "name": "_I18n",
         "kind": "interface",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "I18nParams",
+        "name": "_I18nParams",
         "kind": "type",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "I18nReadonlySignal",
+        "name": "_I18nReadonlySignal",
         "kind": "interface",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "I18nSignal",
+        "name": "_I18nSignal",
         "kind": "interface",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "Messages",
+        "name": "_Messages",
         "kind": "type",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "TCallOptions",
+        "name": "_TCallOptions",
         "kind": "interface",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       }
     ]
@@ -6530,7 +6536,7 @@
     "entry": "src/internal.ts",
     "exports": [
       {
-        "name": "resetNotificationsInternal",
+        "name": "_resetNotificationsInternal",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
@@ -8404,79 +8410,79 @@
     "entry": "src/internal.ts",
     "exports": [
       {
-        "name": "CompiledExpr",
+        "name": "_CompiledExpr",
         "kind": "type",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "DisposeFn",
+        "name": "_DisposeFn",
         "kind": "type",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "hydrateBind",
+        "name": "_hydrateBind",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "hydrateBindExpr",
+        "name": "_hydrateBindExpr",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "hydrateHtml",
+        "name": "_hydrateHtml",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "hydrateHtmlExpr",
+        "name": "_hydrateHtmlExpr",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "hydrateHtmlTrusted",
+        "name": "_hydrateHtmlTrusted",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "hydrateIf",
+        "name": "_hydrateIf",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "hydrateModel",
+        "name": "_hydrateModel",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "hydrateShow",
+        "name": "_hydrateShow",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "hydrateShowExpr",
+        "name": "_hydrateShowExpr",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "hydrateText",
+        "name": "_hydrateText",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "hydrateTextExpr",
+        "name": "_hydrateTextExpr",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
@@ -8844,7 +8850,7 @@
     "entry": "src/internal.ts",
     "exports": [
       {
-        "name": "resetSchedulerInstanceTrackingForTesting",
+        "name": "_resetSchedulerInstanceTrackingForTesting",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
@@ -9804,31 +9810,31 @@
     "entry": "src/internal.ts",
     "exports": [
       {
-        "name": "Cleanup",
+        "name": "_Cleanup",
         "kind": "type",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "Disposable",
+        "name": "_Disposable",
         "kind": "interface",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "ReferenceRegistry",
+        "name": "_ReferenceRegistry",
         "kind": "interface",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "registerRegistryOwnerProvider",
+        "name": "_registerRegistryOwnerProvider",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "RegistryOwner",
+        "name": "_RegistryOwner",
         "kind": "interface",
         "tag": "internal",
         "deprecated": false
@@ -10420,69 +10426,69 @@
     "entry": "src/internal.ts",
     "exports": [
       {
-        "name": "AsyncContextStore",
+        "name": "_AsyncContextStore",
         "kind": "interface",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "createAsyncContextStore",
+        "name": "_createAsyncContextStore",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "domAls",
+        "name": "_domAls",
         "kind": "const",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "DOMGlobals",
+        "name": "_DOMGlobals",
         "kind": "interface",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "getDOMGlobals",
+        "name": "_getDOMGlobals",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "getSSRRuntimeEnv",
+        "name": "_getSSRRuntimeEnv",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "installDOMGlobalGetters",
+        "name": "_installDOMGlobalGetters",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "isAsyncLocalStorageAvailable",
+        "name": "_isAsyncLocalStorageAvailable",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "ServerComponent",
+        "name": "_ServerComponent",
         "kind": "interface",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "SSRDocument",
+        "name": "_SSRDocument",
         "kind": "interface",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
-        "name": "SSRDOMWindow",
+        "name": "_SSRDOMWindow",
         "kind": "interface",
-        "tag": "public",
+        "tag": "conflicting",
         "deprecated": false
       }
     ]
@@ -10650,7 +10656,7 @@
       {
         "name": "InspectedSignal",
         "kind": "type",
-        "tag": "unclassified",
+        "tag": "public",
         "deprecated": false
       },
       {
@@ -10839,7 +10845,25 @@
         "deprecated": false
       },
       {
+        "name": "_EffectContext",
+        "kind": "interface",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "_EffectSubscriber",
+        "kind": "type",
+        "tag": "conflicting",
+        "deprecated": false
+      },
+      {
         "name": "_getAllSignalsInternal",
+        "kind": "function",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "_getEffectPriority",
         "kind": "function",
         "tag": "internal",
         "deprecated": false
@@ -10857,6 +10881,18 @@
         "deprecated": false
       },
       {
+        "name": "_InspectedSignal",
+        "kind": "type",
+        "tag": "conflicting",
+        "deprecated": false
+      },
+      {
+        "name": "_isGlobalObservationEnabled",
+        "kind": "function",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
         "name": "_nameSignalInternal",
         "kind": "function",
         "tag": "internal",
@@ -10866,6 +10902,12 @@
         "name": "_onStateChangeInternal",
         "kind": "function",
         "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "_Owner",
+        "kind": "interface",
+        "tag": "conflicting",
         "deprecated": false
       },
       {
@@ -10881,67 +10923,43 @@
         "deprecated": false
       },
       {
-        "name": "EffectContext",
+        "name": "_registerStateInstance",
+        "kind": "function",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "_resetErrorHubForTesting",
+        "kind": "function",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "_resetStateInstanceTrackingForTesting",
+        "kind": "function",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "_setEffectContextStore",
+        "kind": "function",
+        "tag": "internal",
+        "deprecated": false
+      },
+      {
+        "name": "_Signal",
+        "kind": "class",
+        "tag": "conflicting",
+        "deprecated": false
+      },
+      {
+        "name": "_SignalInfo",
         "kind": "interface",
         "tag": "internal",
         "deprecated": false
       },
       {
-        "name": "EffectSubscriber",
-        "kind": "type",
-        "tag": "public",
-        "deprecated": false
-      },
-      {
-        "name": "getEffectPriority",
-        "kind": "function",
-        "tag": "internal",
-        "deprecated": false
-      },
-      {
-        "name": "isGlobalObservationEnabled",
-        "kind": "function",
-        "tag": "internal",
-        "deprecated": false
-      },
-      {
-        "name": "Owner",
-        "kind": "interface",
-        "tag": "public",
-        "deprecated": false
-      },
-      {
-        "name": "registerStateInstance",
-        "kind": "function",
-        "tag": "internal",
-        "deprecated": false
-      },
-      {
-        "name": "resetErrorHubForTesting",
-        "kind": "function",
-        "tag": "internal",
-        "deprecated": false
-      },
-      {
-        "name": "resetStateInstanceTrackingForTesting",
-        "kind": "function",
-        "tag": "internal",
-        "deprecated": false
-      },
-      {
-        "name": "setEffectContextStore",
-        "kind": "function",
-        "tag": "internal",
-        "deprecated": false
-      },
-      {
-        "name": "SignalInfo",
-        "kind": "interface",
-        "tag": "internal",
-        "deprecated": false
-      },
-      {
-        "name": "StateChange",
+        "name": "_StateChange",
         "kind": "interface",
         "tag": "internal",
         "deprecated": false

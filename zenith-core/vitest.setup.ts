@@ -16,7 +16,7 @@
 //
 // A test that installs its own printer via `setHostPrinter` shadows this one
 // through the lease stack and restores it on cleanup.
-import { setHostPrinter } from '@zenith/errors/internal';
+import { _setHostPrinter as setHostPrinter } from '@zenith/errors/internal';
 
 setHostPrinter((severity, { title, payload }) => {
   if (severity === 'warning') console.warn(title);

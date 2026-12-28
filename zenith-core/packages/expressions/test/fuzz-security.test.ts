@@ -7,7 +7,7 @@
 //     (اجرای nightly طولانی‌تر در workflow جدا).
 import { describe, it, expect } from 'vitest';
 import { evaluateExpression, evaluate, validate, compile } from '../src/index';
-import { lex } from '../src/internal';
+import { _lex as lex } from '../src/internal';
 
 const TOTAL = Number(process.env.ZENITH_FUZZ_N ?? 100_000);
 

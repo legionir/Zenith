@@ -97,7 +97,7 @@
 ### خطاهای سخت، تگ‌ها و surface
 
 - [x] **Z-42** — رفع خطاهای API Extractor: `ae-forgotten-export` (`SortDirection` در data-table، `InspectedSignal` در state)، `ae-missing-release-tag` (`renderServerComponent` در ssr، `InspectedSignal` و `SignalInfo`/`StateChange` در state)، هم‌راستاسازی ۳۱ mismatch تگ/releaseLevel و ۹ unclassified؛ APIهای داخلی `@internal` و حذف از entry عمومی.
-- [ ] **Z-43** — رفع `ae-internal-missing-underscore` (۶۰ مورد ESM/CJS؛ auth، cache، devtools-core، errors، runtime، state، expressions، shared، notifications، suspense، scheduler و…) با تغییر نام/جداکردن API داخلی و به‌روزرسانی مصرف‌کنندگان.
+- [x] **Z-43** — رفع `ae-internal-missing-underscore` (۶۰ مورد ESM/CJS؛ auth، cache، devtools-core، errors، runtime، state، expressions، shared، notifications، suspense، scheduler و…) با تغییر نام/جداکردن API داخلی و به‌روزرسانی مصرف‌کنندگان.
 
 ### positional-config منتشرشده
 

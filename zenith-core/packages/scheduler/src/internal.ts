@@ -6,4 +6,4 @@
 // Instance-tracking state is globalThis-keyed (see ./scheduler-state.ts),
 // so the root bundle and this entry share one registry.
 /** @internal */
-export { resetSchedulerInstanceTrackingForTesting } from './scheduler-state';
+export { resetSchedulerInstanceTrackingForTesting as _resetSchedulerInstanceTrackingForTesting } from './scheduler-state';

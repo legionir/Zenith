@@ -2333,6 +2333,16 @@
       ]
     },
     {
+      "entry": "@zenith/auth./internal:_AuthRegistryOwner",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/**\n * Registry از Auth instances.\n * Structural lifecycle owner supplied by the higher runtime layer. @internal\n */\ninterface AuthRegistryOwner {\n    /** The `registry` property. */\n    registry: AuthRegistryStore;\n    /** Subscribe to disposal. The returned cleanup only detaches this callback. */\n    onDispose(cleanup: () => void): () => void;\n}"
+      ]
+    },
+    {
       "entry": "@zenith/auth./internal:_AuthRegistryStore",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
@@ -2343,17 +2353,7 @@
       ]
     },
     {
-      "entry": "@zenith/auth./internal:AuthRegistryOwner",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/**\n * Registry از Auth instances.\n * Structural lifecycle owner supplied by the higher runtime layer. @internal\n */\ninterface AuthRegistryOwner {\n    /** The `registry` property. */\n    registry: AuthRegistryStore;\n    /** Subscribe to disposal. The returned cleanup only detaches this callback. */\n    onDispose(cleanup: () => void): () => void;\n}"
-      ]
-    },
-    {
-      "entry": "@zenith/auth./internal:setAuthRegistryOwner",
+      "entry": "@zenith/auth./internal:_setAuthRegistryOwner",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -3013,7 +3013,7 @@
       ]
     },
     {
-      "entry": "@zenith/cache./internal:resetCachesInternal",
+      "entry": "@zenith/cache./internal:_resetCachesInternal",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -6435,7 +6435,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * ساختار شیء `window.__ZENITH__` که برای افزونه مرورگر expose می‌شود.\n *\n * @public\n */\ninterface ZenithDevtoolsHook {\n    /** نسخه‌ی فریم‌ورک. */\n    version: string;\n    /** دریافت لیست تمام Signal های فعال. */\n    getSignals(): SignalInfo$1[];\n    /** دریافت Timeline تغییرات State. */\n    getTimeline(limit?: number): StateChange$1[];\n    /** گوش دادن به تغییرات State (real-time). */\n    onStateChange(callback: (change: StateChange$1) => void): () => void;\n    /** Reference به رجیستری کامپوننت‌ها (Map). */\n    components: Map<string, HTMLTemplateElement>;\n    /** زمان نصب Hook. */\n    installedAt: number;\n    /** دریافت اسنپ‌شات گراف وابستگی‌ها (Signal → Effect → Directive → DOM). */\n    getDependencyGraph(): GraphSnapshot;\n    /** Native graph options protocol. Older foreign hooks need not advertise it. */\n    readonly graphProtocolVersion: 2;\n    /** Handles the `addSignal` operation. */\n    addSignal(id: string, options: GraphSignalOptions): void;\n    /**\n     * Handles the `addSignal` operation.\n     *\n     * @deprecated Use addSignal(id, \\{ name, value \\}) (ZEN-DEPR-101).\n     */\n    addSignal(id: string, name: string, value: unknown): void;\n    /** ثبت یک Effect در گراف. */\n    addEffect(id: string, deps?: string[]): void;\n    /** Handles the `addDirective` operation. */\n    addDirective(id: string, options: GraphDirectiveOptions): void;\n    /**\n     * Handles the `addDirective` operation.\n     *\n     * @deprecated Use addDirective(id, \\{ directiveType, elementSelector, expression \\}) (ZEN-DEPR-102).\n     */\n    addDirective(id: string, type: string, elementSelector: string, expression?: string): void;\n    /** ثبت یک نود DOM در گراف. */\n    addDom(id: string, tag: string): void;\n    /** ثبت خواندن Signal توسط Effect (یال read-by). */\n    recordRead(signalId: string, effectId: string): void;\n    /** ثبت هدایت Directive توسط Effect (یال drives). */\n    recordWrite(effectId: string, directiveId: string): void;\n    /** ثبت به‌روزرسانی DOM توسط Directive (یال updates). */\n    recordDomUpdate(directiveId: string, nodeId: string): void;\n    /** پاکسازی گراف. */\n    clearDependencyGraph(): void;\n    /** FEATURE (v1.0.0): ثبت یک zen-for با zen-static fast path. */\n    addStaticFor(id: string, options: StaticForOptions): void;\n    /**\n     * Handles the `addStaticFor` operation.\n     *\n     * @deprecated Use addStaticFor(id, \\{ expr, itemCount \\}) (ZEN-DEPR-104).\n     */\n    addStaticFor(id: string, expr: string, itemCount: number): void;\n    /** FEATURE (v1.0.0): دریافت لیست zen-for های static. */\n    getStaticFors(): Array<{\n        id: string;\n        expr: string;\n        itemCount: number;\n        createdAt: number;\n    }>;\n    /** FEATURE (v1.0.0): ثبت destroy یک Resource. */\n    recordResourceDestroy(name: string, options: ResourceDestroyOptions): void;\n    /**\n     * Handles the `recordResourceDestroy` operation.\n     *\n     * @deprecated Use recordResourceDestroy(name, \\{ url, stack \\}) (ZEN-DEPR-105).\n     */\n    recordResourceDestroy(name: string, url: string, stack?: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست Resource های destroyed. */\n    getDestroyedResources(): Array<{\n        name: string;\n        url: string;\n        destroyedAt: number;\n        stack?: string;\n    }>;\n    /** FEATURE (v1.0.0): ثبت cache hit/miss برای compileExpression. */\n    recordCacheHit(expr: string): void;\n    /** Handles the `recordCacheMiss` operation. */\n    recordCacheMiss(expr: string): void;\n    /** FEATURE (v1.0.0): دریافت آمار cache. */\n    getCacheStats(): {\n        hits: number;\n        misses: number;\n        total: number;\n        hitRatio: number;\n        size: number;\n        uniqueExpressions: number;\n    };\n    /** FEATURE (v1.0.0): ثبت فعال‌سازی یک AsyncLocalStorage store در SSR. */\n    recordSSRStore(requestId: string): void;\n    /** FEATURE (v1.0.0): ثبت غیرفعال‌سازی یک store. */\n    recordSSRStoreDone(requestId: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست SSR stores فعال. */\n    getActiveSSRStores(): string[];\n}"
+        "/**\n * ساختار شیء `window.__ZENITH__` که برای افزونه مرورگر expose می‌شود.\n *\n * @public\n */\ninterface ZenithDevtoolsHook {\n    /** نسخه‌ی فریم‌ورک. */\n    version: string;\n    /** دریافت لیست تمام Signal های فعال. */\n    getSignals(): _SignalInfo[];\n    /** دریافت Timeline تغییرات State. */\n    getTimeline(limit?: number): _StateChange[];\n    /** گوش دادن به تغییرات State (real-time). */\n    onStateChange(callback: (change: _StateChange) => void): () => void;\n    /** Reference به رجیستری کامپوننت‌ها (Map). */\n    components: Map<string, HTMLTemplateElement>;\n    /** زمان نصب Hook. */\n    installedAt: number;\n    /** دریافت اسنپ‌شات گراف وابستگی‌ها (Signal → Effect → Directive → DOM). */\n    getDependencyGraph(): GraphSnapshot;\n    /** Native graph options protocol. Older foreign hooks need not advertise it. */\n    readonly graphProtocolVersion: 2;\n    /** Handles the `addSignal` operation. */\n    addSignal(id: string, options: GraphSignalOptions): void;\n    /**\n     * Handles the `addSignal` operation.\n     *\n     * @deprecated Use addSignal(id, \\{ name, value \\}) (ZEN-DEPR-101).\n     */\n    addSignal(id: string, name: string, value: unknown): void;\n    /** ثبت یک Effect در گراف. */\n    addEffect(id: string, deps?: string[]): void;\n    /** Handles the `addDirective` operation. */\n    addDirective(id: string, options: GraphDirectiveOptions): void;\n    /**\n     * Handles the `addDirective` operation.\n     *\n     * @deprecated Use addDirective(id, \\{ directiveType, elementSelector, expression \\}) (ZEN-DEPR-102).\n     */\n    addDirective(id: string, type: string, elementSelector: string, expression?: string): void;\n    /** ثبت یک نود DOM در گراف. */\n    addDom(id: string, tag: string): void;\n    /** ثبت خواندن Signal توسط Effect (یال read-by). */\n    recordRead(signalId: string, effectId: string): void;\n    /** ثبت هدایت Directive توسط Effect (یال drives). */\n    recordWrite(effectId: string, directiveId: string): void;\n    /** ثبت به‌روزرسانی DOM توسط Directive (یال updates). */\n    recordDomUpdate(directiveId: string, nodeId: string): void;\n    /** پاکسازی گراف. */\n    clearDependencyGraph(): void;\n    /** FEATURE (v1.0.0): ثبت یک zen-for با zen-static fast path. */\n    addStaticFor(id: string, options: StaticForOptions): void;\n    /**\n     * Handles the `addStaticFor` operation.\n     *\n     * @deprecated Use addStaticFor(id, \\{ expr, itemCount \\}) (ZEN-DEPR-104).\n     */\n    addStaticFor(id: string, expr: string, itemCount: number): void;\n    /** FEATURE (v1.0.0): دریافت لیست zen-for های static. */\n    getStaticFors(): Array<{\n        id: string;\n        expr: string;\n        itemCount: number;\n        createdAt: number;\n    }>;\n    /** FEATURE (v1.0.0): ثبت destroy یک Resource. */\n    recordResourceDestroy(name: string, options: ResourceDestroyOptions): void;\n    /**\n     * Handles the `recordResourceDestroy` operation.\n     *\n     * @deprecated Use recordResourceDestroy(name, \\{ url, stack \\}) (ZEN-DEPR-105).\n     */\n    recordResourceDestroy(name: string, url: string, stack?: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست Resource های destroyed. */\n    getDestroyedResources(): Array<{\n        name: string;\n        url: string;\n        destroyedAt: number;\n        stack?: string;\n    }>;\n    /** FEATURE (v1.0.0): ثبت cache hit/miss برای compileExpression. */\n    recordCacheHit(expr: string): void;\n    /** Handles the `recordCacheMiss` operation. */\n    recordCacheMiss(expr: string): void;\n    /** FEATURE (v1.0.0): دریافت آمار cache. */\n    getCacheStats(): {\n        hits: number;\n        misses: number;\n        total: number;\n        hitRatio: number;\n        size: number;\n        uniqueExpressions: number;\n    };\n    /** FEATURE (v1.0.0): ثبت فعال‌سازی یک AsyncLocalStorage store در SSR. */\n    recordSSRStore(requestId: string): void;\n    /** FEATURE (v1.0.0): ثبت غیرفعال‌سازی یک store. */\n    recordSSRStoreDone(requestId: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست SSR stores فعال. */\n    getActiveSSRStores(): string[];\n}"
       ]
     },
     {
@@ -6937,7 +6937,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * ساختار شیء `window.__ZENITH__` که برای افزونه مرورگر expose می‌شود.\n *\n * @public\n */\ninterface ZenithDevtoolsHook {\n    /** نسخه‌ی فریم‌ورک. */\n    version: string;\n    /** دریافت لیست تمام Signal های فعال. */\n    getSignals(): SignalInfo$1[];\n    /** دریافت Timeline تغییرات State. */\n    getTimeline(limit?: number): StateChange$1[];\n    /** گوش دادن به تغییرات State (real-time). */\n    onStateChange(callback: (change: StateChange$1) => void): () => void;\n    /** Reference به رجیستری کامپوننت‌ها (Map). */\n    components: Map<string, HTMLTemplateElement>;\n    /** زمان نصب Hook. */\n    installedAt: number;\n    /** دریافت اسنپ‌شات گراف وابستگی‌ها (Signal → Effect → Directive → DOM). */\n    getDependencyGraph(): GraphSnapshot;\n    /** Native graph options protocol. Older foreign hooks need not advertise it. */\n    readonly graphProtocolVersion: 2;\n    /** Handles the `addSignal` operation. */\n    addSignal(id: string, options: GraphSignalOptions): void;\n    /**\n     * Handles the `addSignal` operation.\n     *\n     * @deprecated Use addSignal(id, \\{ name, value \\}) (ZEN-DEPR-101).\n     */\n    addSignal(id: string, name: string, value: unknown): void;\n    /** ثبت یک Effect در گراف. */\n    addEffect(id: string, deps?: string[]): void;\n    /** Handles the `addDirective` operation. */\n    addDirective(id: string, options: GraphDirectiveOptions): void;\n    /**\n     * Handles the `addDirective` operation.\n     *\n     * @deprecated Use addDirective(id, \\{ directiveType, elementSelector, expression \\}) (ZEN-DEPR-102).\n     */\n    addDirective(id: string, type: string, elementSelector: string, expression?: string): void;\n    /** ثبت یک نود DOM در گراف. */\n    addDom(id: string, tag: string): void;\n    /** ثبت خواندن Signal توسط Effect (یال read-by). */\n    recordRead(signalId: string, effectId: string): void;\n    /** ثبت هدایت Directive توسط Effect (یال drives). */\n    recordWrite(effectId: string, directiveId: string): void;\n    /** ثبت به‌روزرسانی DOM توسط Directive (یال updates). */\n    recordDomUpdate(directiveId: string, nodeId: string): void;\n    /** پاکسازی گراف. */\n    clearDependencyGraph(): void;\n    /** FEATURE (v1.0.0): ثبت یک zen-for با zen-static fast path. */\n    addStaticFor(id: string, options: StaticForOptions): void;\n    /**\n     * Handles the `addStaticFor` operation.\n     *\n     * @deprecated Use addStaticFor(id, \\{ expr, itemCount \\}) (ZEN-DEPR-104).\n     */\n    addStaticFor(id: string, expr: string, itemCount: number): void;\n    /** FEATURE (v1.0.0): دریافت لیست zen-for های static. */\n    getStaticFors(): Array<{\n        id: string;\n        expr: string;\n        itemCount: number;\n        createdAt: number;\n    }>;\n    /** FEATURE (v1.0.0): ثبت destroy یک Resource. */\n    recordResourceDestroy(name: string, options: ResourceDestroyOptions): void;\n    /**\n     * Handles the `recordResourceDestroy` operation.\n     *\n     * @deprecated Use recordResourceDestroy(name, \\{ url, stack \\}) (ZEN-DEPR-105).\n     */\n    recordResourceDestroy(name: string, url: string, stack?: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست Resource های destroyed. */\n    getDestroyedResources(): Array<{\n        name: string;\n        url: string;\n        destroyedAt: number;\n        stack?: string;\n    }>;\n    /** FEATURE (v1.0.0): ثبت cache hit/miss برای compileExpression. */\n    recordCacheHit(expr: string): void;\n    /** Handles the `recordCacheMiss` operation. */\n    recordCacheMiss(expr: string): void;\n    /** FEATURE (v1.0.0): دریافت آمار cache. */\n    getCacheStats(): {\n        hits: number;\n        misses: number;\n        total: number;\n        hitRatio: number;\n        size: number;\n        uniqueExpressions: number;\n    };\n    /** FEATURE (v1.0.0): ثبت فعال‌سازی یک AsyncLocalStorage store در SSR. */\n    recordSSRStore(requestId: string): void;\n    /** FEATURE (v1.0.0): ثبت غیرفعال‌سازی یک store. */\n    recordSSRStoreDone(requestId: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست SSR stores فعال. */\n    getActiveSSRStores(): string[];\n}"
+        "/**\n * ساختار شیء `window.__ZENITH__` که برای افزونه مرورگر expose می‌شود.\n *\n * @public\n */\ninterface ZenithDevtoolsHook {\n    /** نسخه‌ی فریم‌ورک. */\n    version: string;\n    /** دریافت لیست تمام Signal های فعال. */\n    getSignals(): _SignalInfo[];\n    /** دریافت Timeline تغییرات State. */\n    getTimeline(limit?: number): _StateChange[];\n    /** گوش دادن به تغییرات State (real-time). */\n    onStateChange(callback: (change: _StateChange) => void): () => void;\n    /** Reference به رجیستری کامپوننت‌ها (Map). */\n    components: Map<string, HTMLTemplateElement>;\n    /** زمان نصب Hook. */\n    installedAt: number;\n    /** دریافت اسنپ‌شات گراف وابستگی‌ها (Signal → Effect → Directive → DOM). */\n    getDependencyGraph(): GraphSnapshot;\n    /** Native graph options protocol. Older foreign hooks need not advertise it. */\n    readonly graphProtocolVersion: 2;\n    /** Handles the `addSignal` operation. */\n    addSignal(id: string, options: GraphSignalOptions): void;\n    /**\n     * Handles the `addSignal` operation.\n     *\n     * @deprecated Use addSignal(id, \\{ name, value \\}) (ZEN-DEPR-101).\n     */\n    addSignal(id: string, name: string, value: unknown): void;\n    /** ثبت یک Effect در گراف. */\n    addEffect(id: string, deps?: string[]): void;\n    /** Handles the `addDirective` operation. */\n    addDirective(id: string, options: GraphDirectiveOptions): void;\n    /**\n     * Handles the `addDirective` operation.\n     *\n     * @deprecated Use addDirective(id, \\{ directiveType, elementSelector, expression \\}) (ZEN-DEPR-102).\n     */\n    addDirective(id: string, type: string, elementSelector: string, expression?: string): void;\n    /** ثبت یک نود DOM در گراف. */\n    addDom(id: string, tag: string): void;\n    /** ثبت خواندن Signal توسط Effect (یال read-by). */\n    recordRead(signalId: string, effectId: string): void;\n    /** ثبت هدایت Directive توسط Effect (یال drives). */\n    recordWrite(effectId: string, directiveId: string): void;\n    /** ثبت به‌روزرسانی DOM توسط Directive (یال updates). */\n    recordDomUpdate(directiveId: string, nodeId: string): void;\n    /** پاکسازی گراف. */\n    clearDependencyGraph(): void;\n    /** FEATURE (v1.0.0): ثبت یک zen-for با zen-static fast path. */\n    addStaticFor(id: string, options: StaticForOptions): void;\n    /**\n     * Handles the `addStaticFor` operation.\n     *\n     * @deprecated Use addStaticFor(id, \\{ expr, itemCount \\}) (ZEN-DEPR-104).\n     */\n    addStaticFor(id: string, expr: string, itemCount: number): void;\n    /** FEATURE (v1.0.0): دریافت لیست zen-for های static. */\n    getStaticFors(): Array<{\n        id: string;\n        expr: string;\n        itemCount: number;\n        createdAt: number;\n    }>;\n    /** FEATURE (v1.0.0): ثبت destroy یک Resource. */\n    recordResourceDestroy(name: string, options: ResourceDestroyOptions): void;\n    /**\n     * Handles the `recordResourceDestroy` operation.\n     *\n     * @deprecated Use recordResourceDestroy(name, \\{ url, stack \\}) (ZEN-DEPR-105).\n     */\n    recordResourceDestroy(name: string, url: string, stack?: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست Resource های destroyed. */\n    getDestroyedResources(): Array<{\n        name: string;\n        url: string;\n        destroyedAt: number;\n        stack?: string;\n    }>;\n    /** FEATURE (v1.0.0): ثبت cache hit/miss برای compileExpression. */\n    recordCacheHit(expr: string): void;\n    /** Handles the `recordCacheMiss` operation. */\n    recordCacheMiss(expr: string): void;\n    /** FEATURE (v1.0.0): دریافت آمار cache. */\n    getCacheStats(): {\n        hits: number;\n        misses: number;\n        total: number;\n        hitRatio: number;\n        size: number;\n        uniqueExpressions: number;\n    };\n    /** FEATURE (v1.0.0): ثبت فعال‌سازی یک AsyncLocalStorage store در SSR. */\n    recordSSRStore(requestId: string): void;\n    /** FEATURE (v1.0.0): ثبت غیرفعال‌سازی یک store. */\n    recordSSRStoreDone(requestId: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست SSR stores فعال. */\n    getActiveSSRStores(): string[];\n}"
       ]
     },
     {
@@ -7482,6 +7482,26 @@
       ]
     },
     {
+      "entry": "@zenith/devtools-core./internal:_clearDevtoolsRegistryInternal",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/**\n * #118: پاک‌سازی داخلی بدون هشدار (هوک ریست سراسری).\n * This explicit process reset is not a request-local diagnostic API.\n * @internal\n */\ndeclare function clearDevtoolsRegistryInternal(): void;"
+      ]
+    },
+    {
+      "entry": "@zenith/devtools-core./internal:_devtoolsCoreOptions",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "devtoolsCoreOptions: _zenith_schema.DefinedOptions<Required<DevtoolsCoreOptions>>"
+      ]
+    },
+    {
       "entry": "@zenith/devtools-core./internal:_DevtoolsCoreOptions",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
@@ -7492,26 +7512,6 @@
       ]
     },
     {
-      "entry": "@zenith/devtools-core./internal:clearDevtoolsRegistryInternal",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/**\n * #118: پاک‌سازی داخلی بدون هشدار (هوک ریست سراسری).\n * This explicit process reset is not a request-local diagnostic API.\n * @internal\n */\ndeclare function clearDevtoolsRegistryInternal(): void;"
-      ]
-    },
-    {
-      "entry": "@zenith/devtools-core./internal:devtoolsCoreOptions",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "devtoolsCoreOptions: _zenith_schema.DefinedOptions<Required<DevtoolsCoreOptions>>"
-      ]
-    },
-    {
       "entry": "@zenith/error-boundary.:addReporter",
       "declaration": "dist/index.d.ts",
       "releaseLevel": "public",
@@ -8956,7 +8956,7 @@
       ]
     },
     {
-      "entry": "@zenith/errors./internal:errorHubGeneration",
+      "entry": "@zenith/errors./internal:_errorHubGeneration",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -8966,17 +8966,17 @@
       ]
     },
     {
-      "entry": "@zenith/errors./internal:HostPrinter",
+      "entry": "@zenith/errors./internal:_HostPrinter",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
       "deprecated": false,
       "signatures": [
-        "/**\n * Represents the `HostPrinter` API type.\n *\n * @internal Host-only transport; canonical entry is `@zenith/errors/internal`.\n */\ntype HostPrinter = (severity: HostSeverity, options: {\n    title: string; /** The `payload` property. */\n    payload?: unknown;\n}) => void;"
+        "/**\n * Represents the `HostPrinter` API type.\n *\n * @internal Host-only transport; canonical entry is `@zenith/errors/internal`.\n */\ntype HostPrinter = (severity: HostSeverity, options: {\n    /** The `title` property. */\n    title: string; /** The `payload` property. */\n    payload?: unknown;\n}) => void;"
       ]
     },
     {
-      "entry": "@zenith/errors./internal:HostSeverity",
+      "entry": "@zenith/errors./internal:_HostSeverity",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -8986,7 +8986,7 @@
       ]
     },
     {
-      "entry": "@zenith/errors./internal:isErrorRouted",
+      "entry": "@zenith/errors./internal:_isErrorRouted",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -8996,7 +8996,7 @@
       ]
     },
     {
-      "entry": "@zenith/errors./internal:levenshteinDistance",
+      "entry": "@zenith/errors./internal:_levenshteinDistance",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -9006,7 +9006,7 @@
       ]
     },
     {
-      "entry": "@zenith/errors./internal:markErrorRouted",
+      "entry": "@zenith/errors./internal:_markErrorRouted",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -9016,7 +9016,7 @@
       ]
     },
     {
-      "entry": "@zenith/errors./internal:resetErrorHubForTesting",
+      "entry": "@zenith/errors./internal:_resetErrorHubForTesting",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -9026,7 +9026,7 @@
       ]
     },
     {
-      "entry": "@zenith/errors./internal:setHostPrinter",
+      "entry": "@zenith/errors./internal:_setHostPrinter",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -9036,7 +9036,7 @@
       ]
     },
     {
-      "entry": "@zenith/errors./internal:errorHubGeneration",
+      "entry": "@zenith/errors./internal:_errorHubGeneration",
       "declaration": "dist/internal.d.cts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -9046,17 +9046,17 @@
       ]
     },
     {
-      "entry": "@zenith/errors./internal:HostPrinter",
+      "entry": "@zenith/errors./internal:_HostPrinter",
       "declaration": "dist/internal.d.cts",
       "releaseLevel": "internal",
       "tag": "internal",
       "deprecated": false,
       "signatures": [
-        "/**\n * Represents the `HostPrinter` API type.\n *\n * @internal Host-only transport; canonical entry is `@zenith/errors/internal`.\n */\ntype HostPrinter = (severity: HostSeverity, options: {\n    title: string; /** The `payload` property. */\n    payload?: unknown;\n}) => void;"
+        "/**\n * Represents the `HostPrinter` API type.\n *\n * @internal Host-only transport; canonical entry is `@zenith/errors/internal`.\n */\ntype HostPrinter = (severity: HostSeverity, options: {\n    /** The `title` property. */\n    title: string; /** The `payload` property. */\n    payload?: unknown;\n}) => void;"
       ]
     },
     {
-      "entry": "@zenith/errors./internal:HostSeverity",
+      "entry": "@zenith/errors./internal:_HostSeverity",
       "declaration": "dist/internal.d.cts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -9066,7 +9066,7 @@
       ]
     },
     {
-      "entry": "@zenith/errors./internal:isErrorRouted",
+      "entry": "@zenith/errors./internal:_isErrorRouted",
       "declaration": "dist/internal.d.cts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -9076,7 +9076,7 @@
       ]
     },
     {
-      "entry": "@zenith/errors./internal:levenshteinDistance",
+      "entry": "@zenith/errors./internal:_levenshteinDistance",
       "declaration": "dist/internal.d.cts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -9086,7 +9086,7 @@
       ]
     },
     {
-      "entry": "@zenith/errors./internal:markErrorRouted",
+      "entry": "@zenith/errors./internal:_markErrorRouted",
       "declaration": "dist/internal.d.cts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -9096,7 +9096,7 @@
       ]
     },
     {
-      "entry": "@zenith/errors./internal:resetErrorHubForTesting",
+      "entry": "@zenith/errors./internal:_resetErrorHubForTesting",
       "declaration": "dist/internal.d.cts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -9106,7 +9106,7 @@
       ]
     },
     {
-      "entry": "@zenith/errors./internal:setHostPrinter",
+      "entry": "@zenith/errors./internal:_setHostPrinter",
       "declaration": "dist/internal.d.cts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -10298,7 +10298,7 @@
       ]
     },
     {
-      "entry": "@zenith/expressions./internal:lex",
+      "entry": "@zenith/expressions./internal:_lex",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -10308,7 +10308,7 @@
       ]
     },
     {
-      "entry": "@zenith/expressions./internal:Parser",
+      "entry": "@zenith/expressions./internal:_Parser",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -10318,7 +10318,7 @@
       ]
     },
     {
-      "entry": "@zenith/expressions./internal:Token",
+      "entry": "@zenith/expressions./internal:_Token",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -10328,7 +10328,7 @@
       ]
     },
     {
-      "entry": "@zenith/expressions./internal:TokenType",
+      "entry": "@zenith/expressions./internal:_TokenType",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -10414,7 +10414,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * Represents the `FlagValue` API type.\n *\n * @public\n */\ntype FlagValue = boolean | {\n    /** The `enabled` property. */\n    enabled: boolean; /** The `rollout` property. */\n    /** The `rollout` property. */\n    rollout?: number; /** The `variant` property. */\n    /** The `variant` property. */\n    variant?: string;\n};"
+        "/**\n * Represents the `FlagValue` API type.\n *\n * @public\n */\ntype FlagValue = boolean | {\n    /** The `enabled` property. */\n    /** The `enabled` property. */\n    enabled: boolean; /** The `rollout` property. */\n    /** The `rollout` property. */\n    rollout?: number; /** The `variant` property. */\n    /** The `variant` property. */\n    variant?: string;\n};"
       ]
     },
     {
@@ -10544,7 +10544,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * Represents the `FlagValue` API type.\n *\n * @public\n */\ntype FlagValue = boolean | {\n    /** The `enabled` property. */\n    enabled: boolean; /** The `rollout` property. */\n    /** The `rollout` property. */\n    rollout?: number; /** The `variant` property. */\n    /** The `variant` property. */\n    variant?: string;\n};"
+        "/**\n * Represents the `FlagValue` API type.\n *\n * @public\n */\ntype FlagValue = boolean | {\n    /** The `enabled` property. */\n    /** The `enabled` property. */\n    enabled: boolean; /** The `rollout` property. */\n    /** The `rollout` property. */\n    rollout?: number; /** The `variant` property. */\n    /** The `variant` property. */\n    variant?: string;\n};"
       ]
     },
     {
@@ -15490,7 +15490,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/** Rename outcome: edits, or a validation error. @public */\ntype ZenithRenameOutcome = {\n    ok: true; /** The `edits` property. */\n    edits: LspTextEdit[];\n} | {\n    ok: false; /** The `error` property. */\n    error: string;\n};"
+        "/** Rename outcome: edits, or a validation error. @public */\ntype ZenithRenameOutcome = {\n    /** The `ok` property. */\n    ok: true; /** The `edits` property. */\n    edits: LspTextEdit[];\n} | {\n    /** The `ok` property. */\n    ok: false; /** The `error` property. */\n    error: string;\n};"
       ]
     },
     {
@@ -15820,7 +15820,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * Nested/out-of-order installations never clobber an unrelated global fetch. @public\n *\n * @public\n */\ntype FetchMockOnRequest = (request: Request, options: {\n    input: RequestInfo | URL; /** The `init` property. */\n    init?: RequestInit;\n}) => void;"
+        "/**\n * Nested/out-of-order installations never clobber an unrelated global fetch. @public\n *\n * @public\n */\ntype FetchMockOnRequest = (request: Request, options: {\n    /** The `input` property. */\n    input: RequestInfo | URL; /** The `init` property. */\n    init?: RequestInit;\n}) => void;"
       ]
     },
     {
@@ -16714,7 +16714,7 @@
       ]
     },
     {
-      "entry": "@zenith/notifications./internal:resetNotificationsInternal",
+      "entry": "@zenith/notifications./internal:_resetNotificationsInternal",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -19318,7 +19318,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * #125: کلید تایپ‌شده برای Dependency Injection (`provide` / `inject`).\n * @public\n */\ntype InjectionKey<T> = symbol & {\n    readonly __zenithInjectionType?: T;\n};"
+        "/**\n * #125: کلید تایپ‌شده برای Dependency Injection (`provide` / `inject`).\n * @public\n */\ntype InjectionKey<T> = symbol & {\n    /** The `__zenithInjectionType` property. */\n    readonly __zenithInjectionType?: T;\n};"
       ]
     },
     {
@@ -20352,7 +20352,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * ساختار شیء `window.__ZENITH__` که برای افزونه مرورگر expose می‌شود.\n *\n * @public\n */\ninterface ZenithDevtoolsHook {\n    /** نسخه‌ی فریم‌ورک. */\n    version: string;\n    /** دریافت لیست تمام Signal های فعال. */\n    getSignals(): SignalInfo$1[];\n    /** دریافت Timeline تغییرات State. */\n    getTimeline(limit?: number): StateChange$1[];\n    /** گوش دادن به تغییرات State (real-time). */\n    onStateChange(callback: (change: StateChange$1) => void): () => void;\n    /** Reference به رجیستری کامپوننت‌ها (Map). */\n    components: Map<string, HTMLTemplateElement>;\n    /** زمان نصب Hook. */\n    installedAt: number;\n    /** دریافت اسنپ‌شات گراف وابستگی‌ها (Signal → Effect → Directive → DOM). */\n    getDependencyGraph(): GraphSnapshot;\n    /** Native graph options protocol. Older foreign hooks need not advertise it. */\n    readonly graphProtocolVersion: 2;\n    /** Handles the `addSignal` operation. */\n    addSignal(id: string, options: GraphSignalOptions): void;\n    /**\n     * Handles the `addSignal` operation.\n     *\n     * @deprecated Use addSignal(id, \\{ name, value \\}) (ZEN-DEPR-101).\n     */\n    addSignal(id: string, name: string, value: unknown): void;\n    /** ثبت یک Effect در گراف. */\n    addEffect(id: string, deps?: string[]): void;\n    /** Handles the `addDirective` operation. */\n    addDirective(id: string, options: GraphDirectiveOptions): void;\n    /**\n     * Handles the `addDirective` operation.\n     *\n     * @deprecated Use addDirective(id, \\{ directiveType, elementSelector, expression \\}) (ZEN-DEPR-102).\n     */\n    addDirective(id: string, type: string, elementSelector: string, expression?: string): void;\n    /** ثبت یک نود DOM در گراف. */\n    addDom(id: string, tag: string): void;\n    /** ثبت خواندن Signal توسط Effect (یال read-by). */\n    recordRead(signalId: string, effectId: string): void;\n    /** ثبت هدایت Directive توسط Effect (یال drives). */\n    recordWrite(effectId: string, directiveId: string): void;\n    /** ثبت به‌روزرسانی DOM توسط Directive (یال updates). */\n    recordDomUpdate(directiveId: string, nodeId: string): void;\n    /** پاکسازی گراف. */\n    clearDependencyGraph(): void;\n    /** FEATURE (v1.0.0): ثبت یک zen-for با zen-static fast path. */\n    addStaticFor(id: string, options: StaticForOptions): void;\n    /**\n     * Handles the `addStaticFor` operation.\n     *\n     * @deprecated Use addStaticFor(id, \\{ expr, itemCount \\}) (ZEN-DEPR-104).\n     */\n    addStaticFor(id: string, expr: string, itemCount: number): void;\n    /** FEATURE (v1.0.0): دریافت لیست zen-for های static. */\n    getStaticFors(): Array<{\n        id: string;\n        expr: string;\n        itemCount: number;\n        createdAt: number;\n    }>;\n    /** FEATURE (v1.0.0): ثبت destroy یک Resource. */\n    recordResourceDestroy(name: string, options: ResourceDestroyOptions): void;\n    /**\n     * Handles the `recordResourceDestroy` operation.\n     *\n     * @deprecated Use recordResourceDestroy(name, \\{ url, stack \\}) (ZEN-DEPR-105).\n     */\n    recordResourceDestroy(name: string, url: string, stack?: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست Resource های destroyed. */\n    getDestroyedResources(): Array<{\n        name: string;\n        url: string;\n        destroyedAt: number;\n        stack?: string;\n    }>;\n    /** FEATURE (v1.0.0): ثبت cache hit/miss برای compileExpression. */\n    recordCacheHit(expr: string): void;\n    /** Handles the `recordCacheMiss` operation. */\n    recordCacheMiss(expr: string): void;\n    /** FEATURE (v1.0.0): دریافت آمار cache. */\n    getCacheStats(): {\n        hits: number;\n        misses: number;\n        total: number;\n        hitRatio: number;\n        size: number;\n        uniqueExpressions: number;\n    };\n    /** FEATURE (v1.0.0): ثبت فعال‌سازی یک AsyncLocalStorage store در SSR. */\n    recordSSRStore(requestId: string): void;\n    /** FEATURE (v1.0.0): ثبت غیرفعال‌سازی یک store. */\n    recordSSRStoreDone(requestId: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست SSR stores فعال. */\n    getActiveSSRStores(): string[];\n}"
+        "/**\n * ساختار شیء `window.__ZENITH__` که برای افزونه مرورگر expose می‌شود.\n *\n * @public\n */\ninterface ZenithDevtoolsHook {\n    /** نسخه‌ی فریم‌ورک. */\n    version: string;\n    /** دریافت لیست تمام Signal های فعال. */\n    getSignals(): _SignalInfo[];\n    /** دریافت Timeline تغییرات State. */\n    getTimeline(limit?: number): _StateChange[];\n    /** گوش دادن به تغییرات State (real-time). */\n    onStateChange(callback: (change: _StateChange) => void): () => void;\n    /** Reference به رجیستری کامپوننت‌ها (Map). */\n    components: Map<string, HTMLTemplateElement>;\n    /** زمان نصب Hook. */\n    installedAt: number;\n    /** دریافت اسنپ‌شات گراف وابستگی‌ها (Signal → Effect → Directive → DOM). */\n    getDependencyGraph(): GraphSnapshot;\n    /** Native graph options protocol. Older foreign hooks need not advertise it. */\n    readonly graphProtocolVersion: 2;\n    /** Handles the `addSignal` operation. */\n    addSignal(id: string, options: GraphSignalOptions): void;\n    /**\n     * Handles the `addSignal` operation.\n     *\n     * @deprecated Use addSignal(id, \\{ name, value \\}) (ZEN-DEPR-101).\n     */\n    addSignal(id: string, name: string, value: unknown): void;\n    /** ثبت یک Effect در گراف. */\n    addEffect(id: string, deps?: string[]): void;\n    /** Handles the `addDirective` operation. */\n    addDirective(id: string, options: GraphDirectiveOptions): void;\n    /**\n     * Handles the `addDirective` operation.\n     *\n     * @deprecated Use addDirective(id, \\{ directiveType, elementSelector, expression \\}) (ZEN-DEPR-102).\n     */\n    addDirective(id: string, type: string, elementSelector: string, expression?: string): void;\n    /** ثبت یک نود DOM در گراف. */\n    addDom(id: string, tag: string): void;\n    /** ثبت خواندن Signal توسط Effect (یال read-by). */\n    recordRead(signalId: string, effectId: string): void;\n    /** ثبت هدایت Directive توسط Effect (یال drives). */\n    recordWrite(effectId: string, directiveId: string): void;\n    /** ثبت به‌روزرسانی DOM توسط Directive (یال updates). */\n    recordDomUpdate(directiveId: string, nodeId: string): void;\n    /** پاکسازی گراف. */\n    clearDependencyGraph(): void;\n    /** FEATURE (v1.0.0): ثبت یک zen-for با zen-static fast path. */\n    addStaticFor(id: string, options: StaticForOptions): void;\n    /**\n     * Handles the `addStaticFor` operation.\n     *\n     * @deprecated Use addStaticFor(id, \\{ expr, itemCount \\}) (ZEN-DEPR-104).\n     */\n    addStaticFor(id: string, expr: string, itemCount: number): void;\n    /** FEATURE (v1.0.0): دریافت لیست zen-for های static. */\n    getStaticFors(): Array<{\n        id: string;\n        expr: string;\n        itemCount: number;\n        createdAt: number;\n    }>;\n    /** FEATURE (v1.0.0): ثبت destroy یک Resource. */\n    recordResourceDestroy(name: string, options: ResourceDestroyOptions): void;\n    /**\n     * Handles the `recordResourceDestroy` operation.\n     *\n     * @deprecated Use recordResourceDestroy(name, \\{ url, stack \\}) (ZEN-DEPR-105).\n     */\n    recordResourceDestroy(name: string, url: string, stack?: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست Resource های destroyed. */\n    getDestroyedResources(): Array<{\n        name: string;\n        url: string;\n        destroyedAt: number;\n        stack?: string;\n    }>;\n    /** FEATURE (v1.0.0): ثبت cache hit/miss برای compileExpression. */\n    recordCacheHit(expr: string): void;\n    /** Handles the `recordCacheMiss` operation. */\n    recordCacheMiss(expr: string): void;\n    /** FEATURE (v1.0.0): دریافت آمار cache. */\n    getCacheStats(): {\n        hits: number;\n        misses: number;\n        total: number;\n        hitRatio: number;\n        size: number;\n        uniqueExpressions: number;\n    };\n    /** FEATURE (v1.0.0): ثبت فعال‌سازی یک AsyncLocalStorage store در SSR. */\n    recordSSRStore(requestId: string): void;\n    /** FEATURE (v1.0.0): ثبت غیرفعال‌سازی یک store. */\n    recordSSRStoreDone(requestId: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست SSR stores فعال. */\n    getActiveSSRStores(): string[];\n}"
       ]
     },
     {
@@ -21295,7 +21295,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * #125: کلید تایپ‌شده برای Dependency Injection (`provide` / `inject`).\n * @public\n */\ntype InjectionKey<T> = symbol & {\n    readonly __zenithInjectionType?: T;\n};"
+        "/**\n * #125: کلید تایپ‌شده برای Dependency Injection (`provide` / `inject`).\n * @public\n */\ntype InjectionKey<T> = symbol & {\n    /** The `__zenithInjectionType` property. */\n    readonly __zenithInjectionType?: T;\n};"
       ]
     },
     {
@@ -22329,7 +22329,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * ساختار شیء `window.__ZENITH__` که برای افزونه مرورگر expose می‌شود.\n *\n * @public\n */\ninterface ZenithDevtoolsHook {\n    /** نسخه‌ی فریم‌ورک. */\n    version: string;\n    /** دریافت لیست تمام Signal های فعال. */\n    getSignals(): SignalInfo$1[];\n    /** دریافت Timeline تغییرات State. */\n    getTimeline(limit?: number): StateChange$1[];\n    /** گوش دادن به تغییرات State (real-time). */\n    onStateChange(callback: (change: StateChange$1) => void): () => void;\n    /** Reference به رجیستری کامپوننت‌ها (Map). */\n    components: Map<string, HTMLTemplateElement>;\n    /** زمان نصب Hook. */\n    installedAt: number;\n    /** دریافت اسنپ‌شات گراف وابستگی‌ها (Signal → Effect → Directive → DOM). */\n    getDependencyGraph(): GraphSnapshot;\n    /** Native graph options protocol. Older foreign hooks need not advertise it. */\n    readonly graphProtocolVersion: 2;\n    /** Handles the `addSignal` operation. */\n    addSignal(id: string, options: GraphSignalOptions): void;\n    /**\n     * Handles the `addSignal` operation.\n     *\n     * @deprecated Use addSignal(id, \\{ name, value \\}) (ZEN-DEPR-101).\n     */\n    addSignal(id: string, name: string, value: unknown): void;\n    /** ثبت یک Effect در گراف. */\n    addEffect(id: string, deps?: string[]): void;\n    /** Handles the `addDirective` operation. */\n    addDirective(id: string, options: GraphDirectiveOptions): void;\n    /**\n     * Handles the `addDirective` operation.\n     *\n     * @deprecated Use addDirective(id, \\{ directiveType, elementSelector, expression \\}) (ZEN-DEPR-102).\n     */\n    addDirective(id: string, type: string, elementSelector: string, expression?: string): void;\n    /** ثبت یک نود DOM در گراف. */\n    addDom(id: string, tag: string): void;\n    /** ثبت خواندن Signal توسط Effect (یال read-by). */\n    recordRead(signalId: string, effectId: string): void;\n    /** ثبت هدایت Directive توسط Effect (یال drives). */\n    recordWrite(effectId: string, directiveId: string): void;\n    /** ثبت به‌روزرسانی DOM توسط Directive (یال updates). */\n    recordDomUpdate(directiveId: string, nodeId: string): void;\n    /** پاکسازی گراف. */\n    clearDependencyGraph(): void;\n    /** FEATURE (v1.0.0): ثبت یک zen-for با zen-static fast path. */\n    addStaticFor(id: string, options: StaticForOptions): void;\n    /**\n     * Handles the `addStaticFor` operation.\n     *\n     * @deprecated Use addStaticFor(id, \\{ expr, itemCount \\}) (ZEN-DEPR-104).\n     */\n    addStaticFor(id: string, expr: string, itemCount: number): void;\n    /** FEATURE (v1.0.0): دریافت لیست zen-for های static. */\n    getStaticFors(): Array<{\n        id: string;\n        expr: string;\n        itemCount: number;\n        createdAt: number;\n    }>;\n    /** FEATURE (v1.0.0): ثبت destroy یک Resource. */\n    recordResourceDestroy(name: string, options: ResourceDestroyOptions): void;\n    /**\n     * Handles the `recordResourceDestroy` operation.\n     *\n     * @deprecated Use recordResourceDestroy(name, \\{ url, stack \\}) (ZEN-DEPR-105).\n     */\n    recordResourceDestroy(name: string, url: string, stack?: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست Resource های destroyed. */\n    getDestroyedResources(): Array<{\n        name: string;\n        url: string;\n        destroyedAt: number;\n        stack?: string;\n    }>;\n    /** FEATURE (v1.0.0): ثبت cache hit/miss برای compileExpression. */\n    recordCacheHit(expr: string): void;\n    /** Handles the `recordCacheMiss` operation. */\n    recordCacheMiss(expr: string): void;\n    /** FEATURE (v1.0.0): دریافت آمار cache. */\n    getCacheStats(): {\n        hits: number;\n        misses: number;\n        total: number;\n        hitRatio: number;\n        size: number;\n        uniqueExpressions: number;\n    };\n    /** FEATURE (v1.0.0): ثبت فعال‌سازی یک AsyncLocalStorage store در SSR. */\n    recordSSRStore(requestId: string): void;\n    /** FEATURE (v1.0.0): ثبت غیرفعال‌سازی یک store. */\n    recordSSRStoreDone(requestId: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست SSR stores فعال. */\n    getActiveSSRStores(): string[];\n}"
+        "/**\n * ساختار شیء `window.__ZENITH__` که برای افزونه مرورگر expose می‌شود.\n *\n * @public\n */\ninterface ZenithDevtoolsHook {\n    /** نسخه‌ی فریم‌ورک. */\n    version: string;\n    /** دریافت لیست تمام Signal های فعال. */\n    getSignals(): _SignalInfo[];\n    /** دریافت Timeline تغییرات State. */\n    getTimeline(limit?: number): _StateChange[];\n    /** گوش دادن به تغییرات State (real-time). */\n    onStateChange(callback: (change: _StateChange) => void): () => void;\n    /** Reference به رجیستری کامپوننت‌ها (Map). */\n    components: Map<string, HTMLTemplateElement>;\n    /** زمان نصب Hook. */\n    installedAt: number;\n    /** دریافت اسنپ‌شات گراف وابستگی‌ها (Signal → Effect → Directive → DOM). */\n    getDependencyGraph(): GraphSnapshot;\n    /** Native graph options protocol. Older foreign hooks need not advertise it. */\n    readonly graphProtocolVersion: 2;\n    /** Handles the `addSignal` operation. */\n    addSignal(id: string, options: GraphSignalOptions): void;\n    /**\n     * Handles the `addSignal` operation.\n     *\n     * @deprecated Use addSignal(id, \\{ name, value \\}) (ZEN-DEPR-101).\n     */\n    addSignal(id: string, name: string, value: unknown): void;\n    /** ثبت یک Effect در گراف. */\n    addEffect(id: string, deps?: string[]): void;\n    /** Handles the `addDirective` operation. */\n    addDirective(id: string, options: GraphDirectiveOptions): void;\n    /**\n     * Handles the `addDirective` operation.\n     *\n     * @deprecated Use addDirective(id, \\{ directiveType, elementSelector, expression \\}) (ZEN-DEPR-102).\n     */\n    addDirective(id: string, type: string, elementSelector: string, expression?: string): void;\n    /** ثبت یک نود DOM در گراف. */\n    addDom(id: string, tag: string): void;\n    /** ثبت خواندن Signal توسط Effect (یال read-by). */\n    recordRead(signalId: string, effectId: string): void;\n    /** ثبت هدایت Directive توسط Effect (یال drives). */\n    recordWrite(effectId: string, directiveId: string): void;\n    /** ثبت به‌روزرسانی DOM توسط Directive (یال updates). */\n    recordDomUpdate(directiveId: string, nodeId: string): void;\n    /** پاکسازی گراف. */\n    clearDependencyGraph(): void;\n    /** FEATURE (v1.0.0): ثبت یک zen-for با zen-static fast path. */\n    addStaticFor(id: string, options: StaticForOptions): void;\n    /**\n     * Handles the `addStaticFor` operation.\n     *\n     * @deprecated Use addStaticFor(id, \\{ expr, itemCount \\}) (ZEN-DEPR-104).\n     */\n    addStaticFor(id: string, expr: string, itemCount: number): void;\n    /** FEATURE (v1.0.0): دریافت لیست zen-for های static. */\n    getStaticFors(): Array<{\n        id: string;\n        expr: string;\n        itemCount: number;\n        createdAt: number;\n    }>;\n    /** FEATURE (v1.0.0): ثبت destroy یک Resource. */\n    recordResourceDestroy(name: string, options: ResourceDestroyOptions): void;\n    /**\n     * Handles the `recordResourceDestroy` operation.\n     *\n     * @deprecated Use recordResourceDestroy(name, \\{ url, stack \\}) (ZEN-DEPR-105).\n     */\n    recordResourceDestroy(name: string, url: string, stack?: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست Resource های destroyed. */\n    getDestroyedResources(): Array<{\n        name: string;\n        url: string;\n        destroyedAt: number;\n        stack?: string;\n    }>;\n    /** FEATURE (v1.0.0): ثبت cache hit/miss برای compileExpression. */\n    recordCacheHit(expr: string): void;\n    /** Handles the `recordCacheMiss` operation. */\n    recordCacheMiss(expr: string): void;\n    /** FEATURE (v1.0.0): دریافت آمار cache. */\n    getCacheStats(): {\n        hits: number;\n        misses: number;\n        total: number;\n        hitRatio: number;\n        size: number;\n        uniqueExpressions: number;\n    };\n    /** FEATURE (v1.0.0): ثبت فعال‌سازی یک AsyncLocalStorage store در SSR. */\n    recordSSRStore(requestId: string): void;\n    /** FEATURE (v1.0.0): ثبت غیرفعال‌سازی یک store. */\n    recordSSRStoreDone(requestId: string): void;\n    /** FEATURE (v1.0.0): دریافت لیست SSR stores فعال. */\n    getActiveSSRStores(): string[];\n}"
       ]
     },
     {
@@ -22413,7 +22413,7 @@
       ]
     },
     {
-      "entry": "@zenith/runtime./internal:hydrateBind",
+      "entry": "@zenith/runtime./internal:_hydrateBind",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -22423,7 +22423,7 @@
       ]
     },
     {
-      "entry": "@zenith/runtime./internal:hydrateBindExpr",
+      "entry": "@zenith/runtime./internal:_hydrateBindExpr",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -22433,7 +22433,7 @@
       ]
     },
     {
-      "entry": "@zenith/runtime./internal:hydrateHtml",
+      "entry": "@zenith/runtime./internal:_hydrateHtml",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -22443,7 +22443,7 @@
       ]
     },
     {
-      "entry": "@zenith/runtime./internal:hydrateHtmlExpr",
+      "entry": "@zenith/runtime./internal:_hydrateHtmlExpr",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -22453,7 +22453,7 @@
       ]
     },
     {
-      "entry": "@zenith/runtime./internal:hydrateHtmlTrusted",
+      "entry": "@zenith/runtime./internal:_hydrateHtmlTrusted",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -22463,7 +22463,7 @@
       ]
     },
     {
-      "entry": "@zenith/runtime./internal:hydrateIf",
+      "entry": "@zenith/runtime./internal:_hydrateIf",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -22473,7 +22473,7 @@
       ]
     },
     {
-      "entry": "@zenith/runtime./internal:hydrateModel",
+      "entry": "@zenith/runtime./internal:_hydrateModel",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -22483,7 +22483,7 @@
       ]
     },
     {
-      "entry": "@zenith/runtime./internal:hydrateShow",
+      "entry": "@zenith/runtime./internal:_hydrateShow",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -22493,7 +22493,7 @@
       ]
     },
     {
-      "entry": "@zenith/runtime./internal:hydrateShowExpr",
+      "entry": "@zenith/runtime./internal:_hydrateShowExpr",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -22503,7 +22503,7 @@
       ]
     },
     {
-      "entry": "@zenith/runtime./internal:hydrateText",
+      "entry": "@zenith/runtime./internal:_hydrateText",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -22513,7 +22513,7 @@
       ]
     },
     {
-      "entry": "@zenith/runtime./internal:hydrateTextExpr",
+      "entry": "@zenith/runtime./internal:_hydrateTextExpr",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -22760,7 +22760,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * #125: کلید تایپ‌شده برای Dependency Injection (`provide` / `inject`).\n * @public\n */\ntype InjectionKey<T> = symbol & {\n    readonly __zenithInjectionType?: T;\n};"
+        "/**\n * #125: کلید تایپ‌شده برای Dependency Injection (`provide` / `inject`).\n * @public\n */\ntype InjectionKey<T> = symbol & {\n    /** The `__zenithInjectionType` property. */\n    readonly __zenithInjectionType?: T;\n};"
       ]
     },
     {
@@ -23274,7 +23274,7 @@
       ]
     },
     {
-      "entry": "@zenith/scheduler./internal:resetSchedulerInstanceTrackingForTesting",
+      "entry": "@zenith/scheduler./internal:_resetSchedulerInstanceTrackingForTesting",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -23460,7 +23460,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * Represents the `SafeResult` API type.\n *\n * @public\n */\ntype SafeResult<T> = {\n    ok: true; /** The `value` property. */\n    value: T;\n} | {\n    ok: false; /** The `issues` property. */\n    issues: readonly Issue[];\n};"
+        "/**\n * Represents the `SafeResult` API type.\n *\n * @public\n */\ntype SafeResult<T> = {\n    /** The `ok` property. */\n    ok: true; /** The `value` property. */\n    value: T;\n} | {\n    /** The `ok` property. */\n    ok: false; /** The `issues` property. */\n    issues: readonly Issue[];\n};"
       ]
     },
     {
@@ -23500,7 +23500,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * گره‌های schema — union تمیزشده؛ هر سازندهٔ `s.*` یکی می‌سازد.\n *\n * @public\n */\ntype SchemaNode = {\n    kind: 'string'; /** The `min` property. */\n    min?: number; /** The `max` property. */\n    max?: number; /** The `pattern` property. */\n    pattern?: string;\n} | {\n    kind: 'number'; /** The `min` property. */\n    min?: number; /** The `max` property. */\n    max?: number; /** The `int` property. */\n    int?: boolean;\n} | {\n    kind: 'boolean';\n} | {\n    kind: 'enum'; /** The `values` property. */\n    values: readonly unknown[];\n} | {\n    kind: 'duration'; /** The `min` property. */\n    min?: number; /** The `max` property. */\n    max?: number;\n} | {\n    kind: 'fn';\n} | {\n    kind: 'signal';\n} | {\n    kind: 'element';\n} | {\n    kind: 'array'; /** The `item` property. */\n    item: SchemaNode;\n} | {\n    kind: 'record'; /** The `value` property. */\n    value: SchemaNode;\n} | {\n    kind: 'object'; /** The `shape` property. */\n    shape: Record<string, SchemaNode>;\n} | {\n    kind: 'union'; /** The `options` property. */\n    options: readonly SchemaNode[];\n} | {\n    kind: 'optional'; /** The `inner` property. */\n    inner: SchemaNode;\n} | {\n    kind: 'default'; /** The `inner` property. */\n    inner: SchemaNode; /** The `value` property. */\n    value: unknown;\n} | {\n    kind: 'custom'; /** The `check` property. */\n    check: (v: unknown) => boolean; /** The `expected` property. */\n    expected: string;\n};"
+        "/**\n * گره‌های schema — union تمیزشده؛ هر سازندهٔ `s.*` یکی می‌سازد.\n *\n * @public\n */\ntype SchemaNode = {\n    /** The `kind` property. */\n    kind: 'string'; /** The `min` property. */\n    min?: number; /** The `max` property. */\n    max?: number; /** The `pattern` property. */\n    pattern?: string;\n} | {\n    /** The `kind` property. */\n    kind: 'number'; /** The `min` property. */\n    min?: number; /** The `max` property. */\n    max?: number; /** The `int` property. */\n    int?: boolean;\n} | {\n    /** The `kind` property. */\n    kind: 'boolean';\n} | {\n    /** The `kind` property. */\n    kind: 'enum'; /** The `values` property. */\n    values: readonly unknown[];\n} | {\n    /** The `kind` property. */\n    kind: 'duration'; /** The `min` property. */\n    min?: number; /** The `max` property. */\n    max?: number;\n} | {\n    /** The `kind` property. */\n    kind: 'fn';\n} | {\n    /** The `kind` property. */\n    kind: 'signal';\n} | {\n    /** The `kind` property. */\n    kind: 'element';\n} | {\n    /** The `kind` property. */\n    kind: 'array'; /** The `item` property. */\n    item: SchemaNode;\n} | {\n    /** The `kind` property. */\n    kind: 'record'; /** The `value` property. */\n    value: SchemaNode;\n} | {\n    /** The `kind` property. */\n    kind: 'object'; /** The `shape` property. */\n    shape: Record<string, SchemaNode>;\n} | {\n    /** The `kind` property. */\n    kind: 'union'; /** The `options` property. */\n    options: readonly SchemaNode[];\n} | {\n    /** The `kind` property. */\n    kind: 'optional'; /** The `inner` property. */\n    inner: SchemaNode;\n} | {\n    /** The `kind` property. */\n    kind: 'default'; /** The `inner` property. */\n    inner: SchemaNode; /** The `value` property. */\n    value: unknown;\n} | {\n    /** The `kind` property. */\n    kind: 'custom'; /** The `check` property. */\n    check: (v: unknown) => boolean; /** The `expected` property. */\n    expected: string;\n};"
       ]
     },
     {
@@ -23650,7 +23650,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * Represents the `SafeResult` API type.\n *\n * @public\n */\ntype SafeResult<T> = {\n    ok: true; /** The `value` property. */\n    value: T;\n} | {\n    ok: false; /** The `issues` property. */\n    issues: readonly Issue[];\n};"
+        "/**\n * Represents the `SafeResult` API type.\n *\n * @public\n */\ntype SafeResult<T> = {\n    /** The `ok` property. */\n    ok: true; /** The `value` property. */\n    value: T;\n} | {\n    /** The `ok` property. */\n    ok: false; /** The `issues` property. */\n    issues: readonly Issue[];\n};"
       ]
     },
     {
@@ -25520,7 +25520,7 @@
       ]
     },
     {
-      "entry": "@zenith/shared./internal:registerRegistryOwnerProvider",
+      "entry": "@zenith/shared./internal:_registerRegistryOwnerProvider",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -25530,7 +25530,7 @@
       ]
     },
     {
-      "entry": "@zenith/shared./internal:RegistryOwner",
+      "entry": "@zenith/shared./internal:_RegistryOwner",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
       "tag": "internal",
@@ -27218,6 +27218,86 @@
       ]
     },
     {
+      "entry": "@zenith/ssr./internal:_AsyncContextStore",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/**\n * Represents the `AsyncContextStore` API type.\n *\n * @internal\n */\ninterface AsyncContextStore<T> {\n    /** Handles the `getStore` operation. */\n    getStore(): T | undefined;\n    /** Handles the `run` operation. */\n    run<R>(store: T, callback: () => R): R;\n}"
+      ]
+    },
+    {
+      "entry": "@zenith/ssr./internal:_createAsyncContextStore",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/** Host/adapter integration only; canonical home is `@zenith/ssr/internal`. @internal */\ndeclare function createAsyncContextStore<T>(): AsyncContextStore<T>;"
+      ]
+    },
+    {
+      "entry": "@zenith/ssr./internal:_domAls",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "domAls: AsyncContextStore<DOMGlobals>"
+      ]
+    },
+    {
+      "entry": "@zenith/ssr./internal:_DOMGlobals",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/** Request-scoped DOM/registry globals; host integration only. @internal */\ninterface DOMGlobals {\n    /** The `registryOwner` property. */\n    registryOwner?: _RegistryOwner;\n    /** The `head` property. */\n    head?: HeadManager;\n    /** The `window` property. */\n    window?: SSRDOMWindow;\n    /** The `document` property. */\n    document?: SSRDOMWindow['document'];\n    /** The `Node` property. */\n    Node?: SSRDOMWindow['Node'];\n    /** The `HTMLElement` property. */\n    HTMLElement?: SSRDOMWindow['HTMLElement'];\n    /** The `Element` property. */\n    Element?: SSRDOMWindow['Element'];\n    /** The `Event` property. */\n    Event?: SSRDOMWindow['Event'];\n    /** The `history` property. */\n    history?: SSRDOMWindow['history'];\n    /** The `location` property. */\n    location?: SSRDOMWindow['location'];\n    /** The `DOMParser` property. */\n    DOMParser?: SSRDOMWindow['DOMParser'];\n    /** The `MouseEvent` property. */\n    MouseEvent?: SSRDOMWindow['MouseEvent'];\n    /** The `KeyboardEvent` property. */\n    KeyboardEvent?: SSRDOMWindow['KeyboardEvent'];\n    /** #92: ایزولاسیون رجیستری‌های سطح درخواست در SSR هم‌زمان */\n    effectContext?: _EffectContext;\n    /** The `componentRegistry` property. */\n    componentRegistry?: Map<string, HTMLTemplateElement>;\n    /** The `actionRegistry` property. */\n    actionRegistry?: ActionRegistry;\n    /** The `serverComponents` property. */\n    serverComponents?: Map<string, ServerComponent>;\n    /** The `locale` property. */\n    locale?: string;\n}"
+      ]
+    },
+    {
+      "entry": "@zenith/ssr./internal:_getDOMGlobals",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/** Request store reader; canonical home is `@zenith/ssr/internal`. @internal */\ndeclare function getDOMGlobals(): DOMGlobals | undefined;"
+      ]
+    },
+    {
+      "entry": "@zenith/ssr./internal:_getSSRRuntimeEnv",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/** Host/adapter integration only; canonical home is `@zenith/ssr/internal`. @internal */\ndeclare function getSSRRuntimeEnv(): 'node' | 'edge' | 'browser';"
+      ]
+    },
+    {
+      "entry": "@zenith/ssr./internal:_installDOMGlobalGetters",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/**\n * Handles the `installDOMGlobalGetters` operation.\n *\n * @internal (canonical home: `@zenith/ssr/internal`)\n */\ndeclare function installDOMGlobalGetters(): void;"
+      ]
+    },
+    {
+      "entry": "@zenith/ssr./internal:_isAsyncLocalStorageAvailable",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/** Host/adapter integration only; canonical home is `@zenith/ssr/internal`. @internal */\ndeclare function isAsyncLocalStorageAvailable(): boolean;"
+      ]
+    },
+    {
       "entry": "@zenith/ssr./internal:_ServerComponent",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
@@ -27248,86 +27328,6 @@
       ]
     },
     {
-      "entry": "@zenith/ssr./internal:AsyncContextStore",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/**\n * Represents the `AsyncContextStore` API type.\n *\n * @internal\n */\ninterface AsyncContextStore<T> {\n    /** Handles the `getStore` operation. */\n    getStore(): T | undefined;\n    /** Handles the `run` operation. */\n    run<R>(store: T, callback: () => R): R;\n}"
-      ]
-    },
-    {
-      "entry": "@zenith/ssr./internal:createAsyncContextStore",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/** Host/adapter integration only; canonical home is `@zenith/ssr/internal`. @internal */\ndeclare function createAsyncContextStore<T>(): AsyncContextStore<T>;"
-      ]
-    },
-    {
-      "entry": "@zenith/ssr./internal:domAls",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "domAls: AsyncContextStore<DOMGlobals>"
-      ]
-    },
-    {
-      "entry": "@zenith/ssr./internal:DOMGlobals",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/** Request-scoped DOM/registry globals; host integration only. @internal */\ninterface DOMGlobals {\n    /** The `registryOwner` property. */\n    registryOwner?: RegistryOwner;\n    /** The `head` property. */\n    head?: HeadManager;\n    /** The `window` property. */\n    window?: SSRDOMWindow;\n    /** The `document` property. */\n    document?: SSRDOMWindow['document'];\n    /** The `Node` property. */\n    Node?: SSRDOMWindow['Node'];\n    /** The `HTMLElement` property. */\n    HTMLElement?: SSRDOMWindow['HTMLElement'];\n    /** The `Element` property. */\n    Element?: SSRDOMWindow['Element'];\n    /** The `Event` property. */\n    Event?: SSRDOMWindow['Event'];\n    /** The `history` property. */\n    history?: SSRDOMWindow['history'];\n    /** The `location` property. */\n    location?: SSRDOMWindow['location'];\n    /** The `DOMParser` property. */\n    DOMParser?: SSRDOMWindow['DOMParser'];\n    /** The `MouseEvent` property. */\n    MouseEvent?: SSRDOMWindow['MouseEvent'];\n    /** The `KeyboardEvent` property. */\n    KeyboardEvent?: SSRDOMWindow['KeyboardEvent'];\n    /** #92: ایزولاسیون رجیستری‌های سطح درخواست در SSR هم‌زمان */\n    effectContext?: EffectContext;\n    /** The `componentRegistry` property. */\n    componentRegistry?: Map<string, HTMLTemplateElement>;\n    /** The `actionRegistry` property. */\n    actionRegistry?: ActionRegistry;\n    /** The `serverComponents` property. */\n    serverComponents?: Map<string, ServerComponent>;\n    /** The `locale` property. */\n    locale?: string;\n}"
-      ]
-    },
-    {
-      "entry": "@zenith/ssr./internal:getDOMGlobals",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/** Request store reader; canonical home is `@zenith/ssr/internal`. @internal */\ndeclare function getDOMGlobals(): DOMGlobals | undefined;"
-      ]
-    },
-    {
-      "entry": "@zenith/ssr./internal:getSSRRuntimeEnv",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/** Host/adapter integration only; canonical home is `@zenith/ssr/internal`. @internal */\ndeclare function getSSRRuntimeEnv(): 'node' | 'edge' | 'browser';"
-      ]
-    },
-    {
-      "entry": "@zenith/ssr./internal:installDOMGlobalGetters",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/**\n * Handles the `installDOMGlobalGetters` operation.\n *\n * @internal (canonical home: `@zenith/ssr/internal`)\n */\ndeclare function installDOMGlobalGetters(): void;"
-      ]
-    },
-    {
-      "entry": "@zenith/ssr./internal:isAsyncLocalStorageAvailable",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/** Host/adapter integration only; canonical home is `@zenith/ssr/internal`. @internal */\ndeclare function isAsyncLocalStorageAvailable(): boolean;"
-      ]
-    },
-    {
       "entry": "@zenith/state.:AsyncComputeContext",
       "declaration": "dist/index.d.ts",
       "releaseLevel": "public",
@@ -28440,6 +28440,16 @@
       ]
     },
     {
+      "entry": "@zenith/state./internal:_EffectContext",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/** Host integration context; canonical home is `@zenith/state/internal`. @internal */\ninterface EffectContext {\n    /** The `owner` property. */\n    owner: Owner | null;\n    /** The `activeEffect` property. */\n    activeEffect: EffectSubscriber | null;\n    /** Synchronous priority scope; independent native requests do not inherit it. */\n    priority?: Priority;\n    /** Suppress realm-global diagnostic observers while retaining scoped records. */\n    globalObservation?: boolean;\n    /** Host lifetime, not the currently running child effect's lifetime. */\n    registerDisposal?: (cleanup: () => void) => void;\n    /** Capture the host execution context at registration, not at dispatch. */\n    bind?: <Args extends unknown[], T>(callback: (...args: Args) => T) => (...args: Args) => T;\n    /** The `activeCleanupRegistration` property. */\n    activeCleanupRegistration: ((cleanup: () => void) => void | (() => void)) | null;\n}"
+      ]
+    },
+    {
       "entry": "@zenith/state./internal:_EffectSubscriber",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
@@ -28457,6 +28467,16 @@
       "deprecated": false,
       "signatures": [
         "/**\n * Handles the `_getAllSignalsInternal` operation.\n *\n * @internal\n */\ndeclare function _getAllSignalsInternal(): SignalInfo[];"
+      ]
+    },
+    {
+      "entry": "@zenith/state./internal:_getEffectPriority",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/**\n * دریافت priority یک Effect.\n *\n * این تابع توسط signal.set() استفاده می‌شود تا بداند با چه اولویتی\n * scheduleEffect را صدا بزند. اگر Effect اولویت مشخصی نداشته باشد،\n * 'normal' برمی‌گرداند.\n *\n * @internal این تابع فقط برای استفاده‌ی داخلی signal.ts است.\n */\ndeclare function getEffectPriority(effectFn: EffectSubscriber): Priority;"
       ]
     },
     {
@@ -28487,6 +28507,16 @@
       "deprecated": false,
       "signatures": [
         "/**\n * Safe heterogeneous registry view; the actual object is not wrapped.\n *\n * @internal\n */\ntype InspectedSignal = Pick<Signal<unknown>, 'get' | 'peek' | 'subscriberCount' | 'removeSubscriber' | 'dispose'>;"
+      ]
+    },
+    {
+      "entry": "@zenith/state./internal:_isGlobalObservationEnabled",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/** Host policy for realm-global diagnostics; not a claim about Signal writability. @internal */\ndeclare function isGlobalObservationEnabled(): boolean;"
       ]
     },
     {
@@ -28540,6 +28570,46 @@
       ]
     },
     {
+      "entry": "@zenith/state./internal:_registerStateInstance",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/**\n * #34: Register a module instance of \\@zenith/state and emit a one-time ZEN-0301\n * warning if more than one module copy is loaded in the same process.\n * @internal\n */\ndeclare function registerStateInstance(token?: object): number;"
+      ]
+    },
+    {
+      "entry": "@zenith/state./internal:_resetErrorHubForTesting",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/**\n * بازنشانی کامل hub (تست) — تاریخچه + listener؛ devMode و sink دست نمی‌خورد.\n *\n * @internal\n */\ndeclare function resetErrorHubForTesting(): void;"
+      ]
+    },
+    {
+      "entry": "@zenith/state./internal:_resetStateInstanceTrackingForTesting",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/**\n * #34: Reset duplicate-instance tracking (testing utility).\n * @internal\n */\ndeclare function resetStateInstanceTrackingForTesting(): void;"
+      ]
+    },
+    {
+      "entry": "@zenith/state./internal:_setEffectContextStore",
+      "declaration": "dist/internal.d.ts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/**\n * تنظیم provider تابع برای EffectContext.\n * @internal\n */\ndeclare function setEffectContextStore(provider: (() => EffectContext | null) | null): void;"
+      ]
+    },
+    {
       "entry": "@zenith/state./internal:_Signal",
       "declaration": "dist/internal.d.ts",
       "releaseLevel": "internal",
@@ -28567,76 +28637,6 @@
       "deprecated": false,
       "signatures": [
         "/**\n * اطلاعات یک تغییر State (برای Timeline داخلی).\n *\n * @internal\n */\ninterface StateChange {\n    /** ID Signal که تغییر کرده. */\n    signalId: number;\n    /** نام Signal (اگر موجود). */\n    signalName?: string;\n    /** مقدار قبلی. */\n    oldValue: unknown;\n    /** مقدار جدید. */\n    newValue: unknown;\n    /** زمان تغییر (timestamp). */\n    timestamp: number;\n    /** Stack trace (برای دیباگ). */\n    stack?: string;\n}"
-      ]
-    },
-    {
-      "entry": "@zenith/state./internal:EffectContext",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/** Host integration context; canonical home is `@zenith/state/internal`. @internal */\ninterface EffectContext {\n    /** The `owner` property. */\n    owner: Owner | null;\n    /** The `activeEffect` property. */\n    activeEffect: EffectSubscriber | null;\n    /** Synchronous priority scope; independent native requests do not inherit it. */\n    priority?: Priority;\n    /** Suppress realm-global diagnostic observers while retaining scoped records. */\n    globalObservation?: boolean;\n    /** Host lifetime, not the currently running child effect's lifetime. */\n    registerDisposal?: (cleanup: () => void) => void;\n    /** Capture the host execution context at registration, not at dispatch. */\n    bind?: <Args extends unknown[], T>(callback: (...args: Args) => T) => (...args: Args) => T;\n    /** The `activeCleanupRegistration` property. */\n    activeCleanupRegistration: ((cleanup: () => void) => void | (() => void)) | null;\n}"
-      ]
-    },
-    {
-      "entry": "@zenith/state./internal:getEffectPriority",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/**\n * دریافت priority یک Effect.\n *\n * این تابع توسط signal.set() استفاده می‌شود تا بداند با چه اولویتی\n * scheduleEffect را صدا بزند. اگر Effect اولویت مشخصی نداشته باشد،\n * 'normal' برمی‌گرداند.\n *\n * @internal این تابع فقط برای استفاده‌ی داخلی signal.ts است.\n */\ndeclare function getEffectPriority(effectFn: EffectSubscriber): Priority;"
-      ]
-    },
-    {
-      "entry": "@zenith/state./internal:isGlobalObservationEnabled",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/** Host policy for realm-global diagnostics; not a claim about Signal writability. @internal */\ndeclare function isGlobalObservationEnabled(): boolean;"
-      ]
-    },
-    {
-      "entry": "@zenith/state./internal:registerStateInstance",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/**\n * #34: Register a module instance of \\@zenith/state and emit a one-time ZEN-0301\n * warning if more than one module copy is loaded in the same process.\n * @internal\n */\ndeclare function registerStateInstance(token?: object): number;"
-      ]
-    },
-    {
-      "entry": "@zenith/state./internal:resetErrorHubForTesting",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/**\n * بازنشانی کامل hub (تست) — تاریخچه + listener؛ devMode و sink دست نمی‌خورد.\n *\n * @internal\n */\ndeclare function resetErrorHubForTesting(): void;"
-      ]
-    },
-    {
-      "entry": "@zenith/state./internal:resetStateInstanceTrackingForTesting",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/**\n * #34: Reset duplicate-instance tracking (testing utility).\n * @internal\n */\ndeclare function resetStateInstanceTrackingForTesting(): void;"
-      ]
-    },
-    {
-      "entry": "@zenith/state./internal:setEffectContextStore",
-      "declaration": "dist/internal.d.ts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/**\n * تنظیم provider تابع برای EffectContext.\n * @internal\n */\ndeclare function setEffectContextStore(provider: (() => EffectContext | null) | null): void;"
       ]
     },
     {
@@ -28650,6 +28650,16 @@
       ]
     },
     {
+      "entry": "@zenith/state./internal:_EffectContext",
+      "declaration": "dist/internal.d.cts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/** Host integration context; canonical home is `@zenith/state/internal`. @internal */\ninterface EffectContext {\n    /** The `owner` property. */\n    owner: Owner | null;\n    /** The `activeEffect` property. */\n    activeEffect: EffectSubscriber | null;\n    /** Synchronous priority scope; independent native requests do not inherit it. */\n    priority?: Priority;\n    /** Suppress realm-global diagnostic observers while retaining scoped records. */\n    globalObservation?: boolean;\n    /** Host lifetime, not the currently running child effect's lifetime. */\n    registerDisposal?: (cleanup: () => void) => void;\n    /** Capture the host execution context at registration, not at dispatch. */\n    bind?: <Args extends unknown[], T>(callback: (...args: Args) => T) => (...args: Args) => T;\n    /** The `activeCleanupRegistration` property. */\n    activeCleanupRegistration: ((cleanup: () => void) => void | (() => void)) | null;\n}"
+      ]
+    },
+    {
       "entry": "@zenith/state./internal:_EffectSubscriber",
       "declaration": "dist/internal.d.cts",
       "releaseLevel": "internal",
@@ -28667,6 +28677,16 @@
       "deprecated": false,
       "signatures": [
         "/**\n * Handles the `_getAllSignalsInternal` operation.\n *\n * @internal\n */\ndeclare function _getAllSignalsInternal(): SignalInfo[];"
+      ]
+    },
+    {
+      "entry": "@zenith/state./internal:_getEffectPriority",
+      "declaration": "dist/internal.d.cts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/**\n * دریافت priority یک Effect.\n *\n * این تابع توسط signal.set() استفاده می‌شود تا بداند با چه اولویتی\n * scheduleEffect را صدا بزند. اگر Effect اولویت مشخصی نداشته باشد،\n * 'normal' برمی‌گرداند.\n *\n * @internal این تابع فقط برای استفاده‌ی داخلی signal.ts است.\n */\ndeclare function getEffectPriority(effectFn: EffectSubscriber): Priority;"
       ]
     },
     {
@@ -28697,6 +28717,16 @@
       "deprecated": false,
       "signatures": [
         "/**\n * Safe heterogeneous registry view; the actual object is not wrapped.\n *\n * @internal\n */\ntype InspectedSignal = Pick<Signal<unknown>, 'get' | 'peek' | 'subscriberCount' | 'removeSubscriber' | 'dispose'>;"
+      ]
+    },
+    {
+      "entry": "@zenith/state./internal:_isGlobalObservationEnabled",
+      "declaration": "dist/internal.d.cts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/** Host policy for realm-global diagnostics; not a claim about Signal writability. @internal */\ndeclare function isGlobalObservationEnabled(): boolean;"
       ]
     },
     {
@@ -28750,6 +28780,46 @@
       ]
     },
     {
+      "entry": "@zenith/state./internal:_registerStateInstance",
+      "declaration": "dist/internal.d.cts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/**\n * #34: Register a module instance of \\@zenith/state and emit a one-time ZEN-0301\n * warning if more than one module copy is loaded in the same process.\n * @internal\n */\ndeclare function registerStateInstance(token?: object): number;"
+      ]
+    },
+    {
+      "entry": "@zenith/state./internal:_resetErrorHubForTesting",
+      "declaration": "dist/internal.d.cts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/**\n * بازنشانی کامل hub (تست) — تاریخچه + listener؛ devMode و sink دست نمی‌خورد.\n *\n * @internal\n */\ndeclare function resetErrorHubForTesting(): void;"
+      ]
+    },
+    {
+      "entry": "@zenith/state./internal:_resetStateInstanceTrackingForTesting",
+      "declaration": "dist/internal.d.cts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/**\n * #34: Reset duplicate-instance tracking (testing utility).\n * @internal\n */\ndeclare function resetStateInstanceTrackingForTesting(): void;"
+      ]
+    },
+    {
+      "entry": "@zenith/state./internal:_setEffectContextStore",
+      "declaration": "dist/internal.d.cts",
+      "releaseLevel": "internal",
+      "tag": "internal",
+      "deprecated": false,
+      "signatures": [
+        "/**\n * تنظیم provider تابع برای EffectContext.\n * @internal\n */\ndeclare function setEffectContextStore(provider: (() => EffectContext | null) | null): void;"
+      ]
+    },
+    {
       "entry": "@zenith/state./internal:_Signal",
       "declaration": "dist/internal.d.cts",
       "releaseLevel": "internal",
@@ -28777,76 +28847,6 @@
       "deprecated": false,
       "signatures": [
         "/**\n * اطلاعات یک تغییر State (برای Timeline داخلی).\n *\n * @internal\n */\ninterface StateChange {\n    /** ID Signal که تغییر کرده. */\n    signalId: number;\n    /** نام Signal (اگر موجود). */\n    signalName?: string;\n    /** مقدار قبلی. */\n    oldValue: unknown;\n    /** مقدار جدید. */\n    newValue: unknown;\n    /** زمان تغییر (timestamp). */\n    timestamp: number;\n    /** Stack trace (برای دیباگ). */\n    stack?: string;\n}"
-      ]
-    },
-    {
-      "entry": "@zenith/state./internal:EffectContext",
-      "declaration": "dist/internal.d.cts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/** Host integration context; canonical home is `@zenith/state/internal`. @internal */\ninterface EffectContext {\n    /** The `owner` property. */\n    owner: Owner | null;\n    /** The `activeEffect` property. */\n    activeEffect: EffectSubscriber | null;\n    /** Synchronous priority scope; independent native requests do not inherit it. */\n    priority?: Priority;\n    /** Suppress realm-global diagnostic observers while retaining scoped records. */\n    globalObservation?: boolean;\n    /** Host lifetime, not the currently running child effect's lifetime. */\n    registerDisposal?: (cleanup: () => void) => void;\n    /** Capture the host execution context at registration, not at dispatch. */\n    bind?: <Args extends unknown[], T>(callback: (...args: Args) => T) => (...args: Args) => T;\n    /** The `activeCleanupRegistration` property. */\n    activeCleanupRegistration: ((cleanup: () => void) => void | (() => void)) | null;\n}"
-      ]
-    },
-    {
-      "entry": "@zenith/state./internal:getEffectPriority",
-      "declaration": "dist/internal.d.cts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/**\n * دریافت priority یک Effect.\n *\n * این تابع توسط signal.set() استفاده می‌شود تا بداند با چه اولویتی\n * scheduleEffect را صدا بزند. اگر Effect اولویت مشخصی نداشته باشد،\n * 'normal' برمی‌گرداند.\n *\n * @internal این تابع فقط برای استفاده‌ی داخلی signal.ts است.\n */\ndeclare function getEffectPriority(effectFn: EffectSubscriber): Priority;"
-      ]
-    },
-    {
-      "entry": "@zenith/state./internal:isGlobalObservationEnabled",
-      "declaration": "dist/internal.d.cts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/** Host policy for realm-global diagnostics; not a claim about Signal writability. @internal */\ndeclare function isGlobalObservationEnabled(): boolean;"
-      ]
-    },
-    {
-      "entry": "@zenith/state./internal:registerStateInstance",
-      "declaration": "dist/internal.d.cts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/**\n * #34: Register a module instance of \\@zenith/state and emit a one-time ZEN-0301\n * warning if more than one module copy is loaded in the same process.\n * @internal\n */\ndeclare function registerStateInstance(token?: object): number;"
-      ]
-    },
-    {
-      "entry": "@zenith/state./internal:resetErrorHubForTesting",
-      "declaration": "dist/internal.d.cts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/**\n * بازنشانی کامل hub (تست) — تاریخچه + listener؛ devMode و sink دست نمی‌خورد.\n *\n * @internal\n */\ndeclare function resetErrorHubForTesting(): void;"
-      ]
-    },
-    {
-      "entry": "@zenith/state./internal:resetStateInstanceTrackingForTesting",
-      "declaration": "dist/internal.d.cts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/**\n * #34: Reset duplicate-instance tracking (testing utility).\n * @internal\n */\ndeclare function resetStateInstanceTrackingForTesting(): void;"
-      ]
-    },
-    {
-      "entry": "@zenith/state./internal:setEffectContextStore",
-      "declaration": "dist/internal.d.cts",
-      "releaseLevel": "internal",
-      "tag": "internal",
-      "deprecated": false,
-      "signatures": [
-        "/**\n * تنظیم provider تابع برای EffectContext.\n * @internal\n */\ndeclare function setEffectContextStore(provider: (() => EffectContext | null) | null): void;"
       ]
     },
     {
@@ -28976,7 +28976,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * اعتبارسنج دادهٔ decoded (SPEC §۲.۵ امنیت: داده دست‌کاری‌شده پذیرفته نشود).\n *\n * @public\n */\ntype DataValidator = ((value: unknown) => unknown) | {\n    validate(value: unknown): unknown;\n};"
+        "/**\n * اعتبارسنج دادهٔ decoded (SPEC §۲.۵ امنیت: داده دست‌کاری‌شده پذیرفته نشود).\n *\n * @public\n */\ntype DataValidator = ((value: unknown) => unknown) | {\n    /** Handles the `validate` operation. */\n    validate(value: unknown): unknown;\n};"
       ]
     },
     {
@@ -35377,7 +35377,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "/**\n * گره‌های schema — union تمیزشده؛ هر سازندهٔ `s.*` یکی می‌سازد.\n *\n * @public\n */\ntype SchemaNode = {\n    kind: 'string'; /** The `min` property. */\n    min?: number; /** The `max` property. */\n    max?: number; /** The `pattern` property. */\n    pattern?: string;\n} | {\n    kind: 'number'; /** The `min` property. */\n    min?: number; /** The `max` property. */\n    max?: number; /** The `int` property. */\n    int?: boolean;\n} | {\n    kind: 'boolean';\n} | {\n    kind: 'enum'; /** The `values` property. */\n    values: readonly unknown[];\n} | {\n    kind: 'duration'; /** The `min` property. */\n    min?: number; /** The `max` property. */\n    max?: number;\n} | {\n    kind: 'fn';\n} | {\n    kind: 'signal';\n} | {\n    kind: 'element';\n} | {\n    kind: 'array'; /** The `item` property. */\n    item: SchemaNode;\n} | {\n    kind: 'record'; /** The `value` property. */\n    value: SchemaNode;\n} | {\n    kind: 'object'; /** The `shape` property. */\n    shape: Record<string, SchemaNode>;\n} | {\n    kind: 'union'; /** The `options` property. */\n    options: readonly SchemaNode[];\n} | {\n    kind: 'optional'; /** The `inner` property. */\n    inner: SchemaNode;\n} | {\n    kind: 'default'; /** The `inner` property. */\n    inner: SchemaNode; /** The `value` property. */\n    value: unknown;\n} | {\n    kind: 'custom'; /** The `check` property. */\n    check: (v: unknown) => boolean; /** The `expected` property. */\n    expected: string;\n};\n/**\n * Represents the `SchemaKind` API type.\n *\n * @public\n */\ntype SchemaKind = SchemaNode['kind'];\n/**\n * Represents the `IssueCode` API type.\n *\n * @public\n */\ntype IssueCode = 'ZEN-1001' | 'ZEN-1002' | 'ZEN-1004';\n/**\n * یک ناکامی اعتبارسنجی با مسیر دقیق (معیار پذیرش: مسیر + انتظار + مقدار).\n *\n * @public\n */\ninterface Issue {\n    /** The `path` property. */\n    readonly path: readonly (string | number)[];\n    /** The `code` property. */\n    readonly code: IssueCode;\n    /** The `expected` property. */\n    readonly expected: string;\n    /** The `received` property. */\n    readonly received: string;\n    /** The `message` property. */\n    readonly message: string;\n}\n/**\n * Represents the `ValidateMode` API type.\n *\n * @public\n */\ntype ValidateMode = 'throw' | 'warn' | 'result';\n/**\n * Represents the `ValidateOptions` API type.\n *\n * @public\n */\ninterface ValidateOptions {\n    /** dev: throw، prod: warn — با `__ZENITH_DEV__` (DEC-020 قرارداد). */\n    mode?: ValidateMode;\n    /** کلید ناشناخته خطا بدهد (پیش‌فرض true — SPEC §۲.۲ «dev: true»). */\n    strict?: boolean;\n    /** `\"5\"` → 5، `\"true\"` → true (پیش‌فرض false؛ attribute مسیرها true می‌دهند). */\n    coerce?: boolean;\n    /** فقط اولین issue (پیش‌فرض false). */\n    abortEarly?: boolean;\n    /** نام API برای پیام خطا (مثلاً `zen-chart`). */\n    name?: string;\n}\n/**\n * Represents the `ResolvedValidateOptions` API type.\n *\n * @public\n */\ntype ResolvedValidateOptions = Required<Omit<ValidateOptions, 'name'>> & {\n    /** The `name` property. */\n    name?: string;\n};\n/**\n * متادیتای یک directive برای `zenith.meta.json` / `html.customData.json`.\n *\n * @public\n */\ninterface DirectiveMeta {\n    /** The `name` property. */\n    readonly name: string;\n    /** The `description` property. */\n    readonly description: string;\n    /** امضای مختصر برای مستندات/ویرایشگر. */\n    readonly syntax?: string;\n    /** مقدارهای مجاز ساده (تکراری‌ها مثل enum). */\n    readonly values?: readonly string[];\n    /** زیر-attributeهای اختیاری (مثل zen-if-then). */\n    readonly attributes?: readonly string[];\n    /** لینک مستندات. */\n    readonly docs?: string;\n}\n/**\n * خروجی JSON Schema (Draft 2020-12) — ساختار باز؛ گیت با meta-schema تست می‌شود.\n *\n * @public\n */\ntype JsonSchema = Record<string, unknown>;\n/**\n * Represents the `SafeResult` API type.\n *\n * @public\n */\ntype SafeResult<T> = {\n    ok: true; /** The `value` property. */\n    value: T;\n} | {\n    ok: false; /** The `issues` property. */\n    issues: readonly Issue[];\n};\n/**\n * schema تایپ‌شده: همان `SchemaNode` با برند نوعِ خروجی `__type` (فقط در\n * سطح type؛ هیچ‌وقت در runtime مقدار نمی‌گیرد).\n *\n * @public\n */\ninterface Schema<T = unknown> {\n    /** The `kind` property. */\n    readonly kind: string;\n    /** Additional indexed entries. */\n    readonly [key: string]: unknown;\n    /** فانتوم‌تایپ — inference-only. */\n    readonly __type?: T;\n}\n/**\n * Represents the `Infer` API type.\n *\n * @public\n */\ntype Infer<S> = S extends Schema<infer T> ? T : never;\n/**\n * Represents the `ShapeOf` API type.\n *\n * @public\n */\ntype ShapeOf<S extends Record<string, Schema<unknown>>> = {\n    [K in keyof S]: Infer<S[K]>;\n};\n/**\n * Represents the `StringOpts` API type.\n *\n * @public\n */\ninterface StringOpts {\n    /** The `min` property. */\n    min?: number;\n    /** The `max` property. */\n    max?: number;\n    /** The `pattern` property. */\n    pattern?: string;\n}\n/**\n * Represents the `NumberOpts` API type.\n *\n * @public\n */\ninterface NumberOpts {\n    /** The `min` property. */\n    min?: number;\n    /** The `max` property. */\n    max?: number;\n    /** The `int` property. */\n    int?: boolean;\n}\n/**\n * سازنده‌های گره schema (SPEC §۲.۲ `s`).\n *\n * @public\n */\ndeclare const s: {\n    string(opts?: StringOpts): Schema<string>;\n    number(opts?: NumberOpts): Schema<number>;\n    boolean(): Schema<boolean>;\n    enum<const V extends readonly (string | number | boolean)[]>(values: V): Schema<V[number]>;\n    /** میلی‌ثانیهٔ `number ≥ 0`؛ با `coerce` رشته‌های `\"30s\"/\"5m\"/\"1h\"/\"500ms\"` هم پذیرفته می‌شوند. */\n    duration(opts?: {\n        min?: number;\n        max?: number;\n    }): Schema<number>;\n    fn(): Schema<(...args: never[]) => unknown>;\n    /** ظرف واکنش‌گرِ دارای `get()` — همان قرارداد `Readable` در shared (DEC-021، duck). */\n    signal<T = unknown>(): Schema<{\n        get(): T;\n    }>;\n    /** گره DOM با duck-type `nodeType === 1` (بدون وابستگی به instanceof در SSR). */\n    element(): Schema<{\n        nodeType: number;\n    }>;\n    array<S extends Schema<unknown>>(item: S): Schema<Infer<S>[]>;\n    record<S extends Schema<unknown>>(value: S): Schema<Record<string, Infer<S>>>;\n    object<S extends Record<string, Schema<unknown>>>(shape: S): Schema<ShapeOf<S>>;\n    union<A extends readonly [\n        Schema<unknown>,\n        Schema<unknown>,\n        ...Schema<unknown>[]\n    ]>(options: A): Schema<Infer<A[number]>>;\n    optional<S extends Schema<unknown>>(inner: S): Schema<Infer<S> | undefined>;\n    default<S extends Schema<unknown>>(inner: S, value: Infer<S>): Schema<Infer<S>>;\n    /** گره userland؛ `expected` در پیام/JSON Schema برای ابزارها نمایش داده می‌شود. */\n    custom<T = unknown>(check: (v: unknown) => boolean, expected?: string): Schema<T>;\n};\n/**\n * آیا مقدار یک گره schema معتبر است؟ (سازگار با serialize/JSON round-trip جز `custom`).\n *\n * @public\n */\ndeclare function isSchemaNode(value: unknown): value is SchemaNode;\n/**\n * Represents the `WarnReporter` API type.\n *\n * @public\n */\ntype WarnReporter = (message: string, issues: readonly Issue[]) => void;\n/**\n * اتصال reporter هشدار برای `mode:'warn'` (مثلاً `logger.warn`).\n * با `undefined` بازمی‌گردد به حالت پیش‌فرض (بی‌اثر — سکوت prod).\n *\n * @public\n */\ndeclare function setSchemaWarnReporter(fn: WarnReporter | undefined): void;\n/**\n * اعتبارسنجی بدون throw؛ `{ ok:true, value }` یا `{ ok:false, issues }`.\n *\n * @public\n */\ndeclare function safeValidate<T>(schema: Schema<T>, input: unknown, opts?: Omit<ValidateOptions, 'mode'>): SafeResult<T>;\n/**\n * اعتبارسنجی با رفتار `mode`:\n *  - throw (dev پیش‌فرض): ZEN-1001/1002/1004 با مسیر/انتظار/مقدار در details.\n *  - warn (prod پیش‌فرض): reporter تزریق‌شده را صدا می‌زند؛ مقدار خام برمی‌گردد.\n *  - result: بدون اثر جانبی؛ مقدار خام برمی‌گردد.\n *\n * @public\n */\ndeclare function validate<T>(schema: Schema<T>, input: unknown, opts?: ValidateOptions): T;\n/**\n * Represents the `DefinedOptions` API type.\n *\n * @public\n */\ninterface DefinedOptions<T> {\n    /** The `DEFAULTS` property. */\n    readonly DEFAULTS: Readonly<T>;\n    /** Handles the `resolve` operation. */\n    resolve(user?: unknown): T;\n    /** The `schema` property. */\n    readonly schema: Schema<T>;\n}\n/**\n * قرارداد SPEC §۰.۲: هر پکیج `DEFAULTS` فریزشده + resolveٔ اعتبارسنجی‌شده دارد.\n * `defaults` صریح بر مقادیر `s.default` در schema اولویت دارد.\n *\n * @public\n */\ndeclare function defineOptions<T>(name: string, schema: Schema<T>, defaults?: Partial<T>): DefinedOptions<T>;\n/**\n * خواندن JSON از attribute element با اعتبارسنجی schema.\n * نبود attribute ⇒ فقط پیش‌فرض‌های schema (resolve(\\{\\}))؛ JSON خراب ⇒ ZEN-1003.\n *\n * @public\n */\ndeclare function parseConfigAttr<T>(el: Element, attr: string, schema: Schema<T>): T;\n/** JSON Schema Draft 2020-12 معتبر از یک schema بده. @public */\ndeclare function toJsonSchema<T>(schema: Schema<T>): JsonSchema;\n/**\n * تبدیل JSON Schema (subset Draft 2020-12) به Schema. ورودی non-object ⇒\n * TypeError با پیشوند `[ZEN-1001]` (الگوی shared/assert.ts — خطای مصرفیِ\n * internal نیست که لازم باشد ZenithError باشد).\n * @public\n */\ndeclare function fromJsonSchema(doc: JsonSchema): Schema<unknown>;\n/**\n * ثبت و اعتبارسنجی یک متادیتا؛ خروجی عمیقاً فریزشده است.\n *\n * @public\n */\ndeclare function defineDirectiveMeta(meta: DirectiveMeta): DirectiveMeta;\n/**\n * کپی مرتب‌شدهٔ رجیستری ثبت‌شده (ورودی toDirectiveManifest در CI).\n *\n * @public\n */\ndeclare function getRegisteredDirectiveMetas(): DirectiveMeta[];\n/**\n * ساختار سند zenith.meta.json (نسخۀ ثابت — اسنپ‌شات CI).\n *\n * @public\n */\ninterface ZenithMetaDoc {\n    /** The `$schema` property. */\n    readonly $schema: './zenith.meta.schema.json';\n    /** The `version` property. */\n    readonly version: 1;\n    /** The `generatedFrom` property. */\n    readonly generatedFrom: 'defineDirectiveMeta registry';\n    /** The `directives` property. */\n    readonly directives: readonly DirectiveMeta[];\n}\n/**\n * Handles the `toDirectiveManifest` operation.\n *\n * @public\n */\ndeclare function toDirectiveManifest(metas: readonly DirectiveMeta[]): ZenithMetaDoc;\n/**\n * تبدیل manifest به فرمت VS Code html.customData (tags همیشگی [] است).\n *\n * @public\n */\ninterface HtmlCustomData {\n    /** The `version` property. */\n    version: 1;\n    /** The `tags` property. */\n    tags: unknown[];\n    /** The `globalAttributes` property. */\n    globalAttributes: Record<string, {\n        description: {\n            kind: 'markdown';\n            value: string;\n        };\n        references?: {\n            name: string;\n            url: string;\n        }[];\n    }>;\n}\n/**\n * Handles the `toHtmlCustomData` operation.\n *\n * @public\n */\ndeclare function toHtmlCustomData(metas: readonly DirectiveMeta[]): HtmlCustomData;\n/** @public */\n/**\n * #53: پیش‌فرض‌های منجمد برای `@zenith/schema` (`ValidateOptions`).\n * @public\n * @default \\{ strict: true, coerce: false \\}\n * @since 1.4.0\n */\ndeclare const DEFAULTS: Readonly<{\n    strict: true;\n    coerce: false;\n}>;\nexport { DEFAULTS, defineDirectiveMeta, defineOptions, fromJsonSchema, getRegisteredDirectiveMetas, isSchemaNode, parseConfigAttr, s, safeValidate, setSchemaWarnReporter, toDirectiveManifest, toHtmlCustomData, toJsonSchema, validate };\nexport type { DefinedOptions, DirectiveMeta, HtmlCustomData, Infer, Issue, IssueCode, JsonSchema, NumberOpts, ResolvedValidateOptions, SafeResult, Schema, SchemaKind, SchemaNode, ShapeOf, StringOpts, ValidateMode, ValidateOptions, WarnReporter, ZenithMetaDoc };\n"
+        "/**\n * گره‌های schema — union تمیزشده؛ هر سازندهٔ `s.*` یکی می‌سازد.\n *\n * @public\n */\ntype SchemaNode = {\n    /** The `kind` property. */\n    kind: 'string'; /** The `min` property. */\n    min?: number; /** The `max` property. */\n    max?: number; /** The `pattern` property. */\n    pattern?: string;\n} | {\n    /** The `kind` property. */\n    kind: 'number'; /** The `min` property. */\n    min?: number; /** The `max` property. */\n    max?: number; /** The `int` property. */\n    int?: boolean;\n} | {\n    /** The `kind` property. */\n    kind: 'boolean';\n} | {\n    /** The `kind` property. */\n    kind: 'enum'; /** The `values` property. */\n    values: readonly unknown[];\n} | {\n    /** The `kind` property. */\n    kind: 'duration'; /** The `min` property. */\n    min?: number; /** The `max` property. */\n    max?: number;\n} | {\n    /** The `kind` property. */\n    kind: 'fn';\n} | {\n    /** The `kind` property. */\n    kind: 'signal';\n} | {\n    /** The `kind` property. */\n    kind: 'element';\n} | {\n    /** The `kind` property. */\n    kind: 'array'; /** The `item` property. */\n    item: SchemaNode;\n} | {\n    /** The `kind` property. */\n    kind: 'record'; /** The `value` property. */\n    value: SchemaNode;\n} | {\n    /** The `kind` property. */\n    kind: 'object'; /** The `shape` property. */\n    shape: Record<string, SchemaNode>;\n} | {\n    /** The `kind` property. */\n    kind: 'union'; /** The `options` property. */\n    options: readonly SchemaNode[];\n} | {\n    /** The `kind` property. */\n    kind: 'optional'; /** The `inner` property. */\n    inner: SchemaNode;\n} | {\n    /** The `kind` property. */\n    kind: 'default'; /** The `inner` property. */\n    inner: SchemaNode; /** The `value` property. */\n    value: unknown;\n} | {\n    /** The `kind` property. */\n    kind: 'custom'; /** The `check` property. */\n    check: (v: unknown) => boolean; /** The `expected` property. */\n    expected: string;\n};\n/**\n * Represents the `SchemaKind` API type.\n *\n * @public\n */\ntype SchemaKind = SchemaNode['kind'];\n/**\n * Represents the `IssueCode` API type.\n *\n * @public\n */\ntype IssueCode = 'ZEN-1001' | 'ZEN-1002' | 'ZEN-1004';\n/**\n * یک ناکامی اعتبارسنجی با مسیر دقیق (معیار پذیرش: مسیر + انتظار + مقدار).\n *\n * @public\n */\ninterface Issue {\n    /** The `path` property. */\n    readonly path: readonly (string | number)[];\n    /** The `code` property. */\n    readonly code: IssueCode;\n    /** The `expected` property. */\n    readonly expected: string;\n    /** The `received` property. */\n    readonly received: string;\n    /** The `message` property. */\n    readonly message: string;\n}\n/**\n * Represents the `ValidateMode` API type.\n *\n * @public\n */\ntype ValidateMode = 'throw' | 'warn' | 'result';\n/**\n * Represents the `ValidateOptions` API type.\n *\n * @public\n */\ninterface ValidateOptions {\n    /** dev: throw، prod: warn — با `__ZENITH_DEV__` (DEC-020 قرارداد). */\n    mode?: ValidateMode;\n    /** کلید ناشناخته خطا بدهد (پیش‌فرض true — SPEC §۲.۲ «dev: true»). */\n    strict?: boolean;\n    /** `\"5\"` → 5، `\"true\"` → true (پیش‌فرض false؛ attribute مسیرها true می‌دهند). */\n    coerce?: boolean;\n    /** فقط اولین issue (پیش‌فرض false). */\n    abortEarly?: boolean;\n    /** نام API برای پیام خطا (مثلاً `zen-chart`). */\n    name?: string;\n}\n/**\n * Represents the `ResolvedValidateOptions` API type.\n *\n * @public\n */\ntype ResolvedValidateOptions = Required<Omit<ValidateOptions, 'name'>> & {\n    /** The `name` property. */\n    name?: string;\n};\n/**\n * متادیتای یک directive برای `zenith.meta.json` / `html.customData.json`.\n *\n * @public\n */\ninterface DirectiveMeta {\n    /** The `name` property. */\n    readonly name: string;\n    /** The `description` property. */\n    readonly description: string;\n    /** امضای مختصر برای مستندات/ویرایشگر. */\n    readonly syntax?: string;\n    /** مقدارهای مجاز ساده (تکراری‌ها مثل enum). */\n    readonly values?: readonly string[];\n    /** زیر-attributeهای اختیاری (مثل zen-if-then). */\n    readonly attributes?: readonly string[];\n    /** لینک مستندات. */\n    readonly docs?: string;\n}\n/**\n * خروجی JSON Schema (Draft 2020-12) — ساختار باز؛ گیت با meta-schema تست می‌شود.\n *\n * @public\n */\ntype JsonSchema = Record<string, unknown>;\n/**\n * Represents the `SafeResult` API type.\n *\n * @public\n */\ntype SafeResult<T> = {\n    /** The `ok` property. */\n    ok: true; /** The `value` property. */\n    value: T;\n} | {\n    /** The `ok` property. */\n    ok: false; /** The `issues` property. */\n    issues: readonly Issue[];\n};\n/**\n * schema تایپ‌شده: همان `SchemaNode` با برند نوعِ خروجی `__type` (فقط در\n * سطح type؛ هیچ‌وقت در runtime مقدار نمی‌گیرد).\n *\n * @public\n */\ninterface Schema<T = unknown> {\n    /** The `kind` property. */\n    readonly kind: string;\n    /** Additional indexed entries. */\n    readonly [key: string]: unknown;\n    /** فانتوم‌تایپ — inference-only. */\n    readonly __type?: T;\n}\n/**\n * Represents the `Infer` API type.\n *\n * @public\n */\ntype Infer<S> = S extends Schema<infer T> ? T : never;\n/**\n * Represents the `ShapeOf` API type.\n *\n * @public\n */\ntype ShapeOf<S extends Record<string, Schema<unknown>>> = {\n    [K in keyof S]: Infer<S[K]>;\n};\n/**\n * Represents the `StringOpts` API type.\n *\n * @public\n */\ninterface StringOpts {\n    /** The `min` property. */\n    min?: number;\n    /** The `max` property. */\n    max?: number;\n    /** The `pattern` property. */\n    pattern?: string;\n}\n/**\n * Represents the `NumberOpts` API type.\n *\n * @public\n */\ninterface NumberOpts {\n    /** The `min` property. */\n    min?: number;\n    /** The `max` property. */\n    max?: number;\n    /** The `int` property. */\n    int?: boolean;\n}\n/**\n * سازنده‌های گره schema (SPEC §۲.۲ `s`).\n *\n * @public\n */\ndeclare const s: {\n    string(opts?: StringOpts): Schema<string>;\n    number(opts?: NumberOpts): Schema<number>;\n    boolean(): Schema<boolean>;\n    enum<const V extends readonly (string | number | boolean)[]>(values: V): Schema<V[number]>;\n    /** میلی‌ثانیهٔ `number ≥ 0`؛ با `coerce` رشته‌های `\"30s\"/\"5m\"/\"1h\"/\"500ms\"` هم پذیرفته می‌شوند. */\n    duration(opts?: {\n        min?: number;\n        max?: number;\n    }): Schema<number>;\n    fn(): Schema<(...args: never[]) => unknown>;\n    /** ظرف واکنش‌گرِ دارای `get()` — همان قرارداد `Readable` در shared (DEC-021، duck). */\n    signal<T = unknown>(): Schema<{\n        get(): T;\n    }>;\n    /** گره DOM با duck-type `nodeType === 1` (بدون وابستگی به instanceof در SSR). */\n    element(): Schema<{\n        nodeType: number;\n    }>;\n    array<S extends Schema<unknown>>(item: S): Schema<Infer<S>[]>;\n    record<S extends Schema<unknown>>(value: S): Schema<Record<string, Infer<S>>>;\n    object<S extends Record<string, Schema<unknown>>>(shape: S): Schema<ShapeOf<S>>;\n    union<A extends readonly [\n        Schema<unknown>,\n        Schema<unknown>,\n        ...Schema<unknown>[]\n    ]>(options: A): Schema<Infer<A[number]>>;\n    optional<S extends Schema<unknown>>(inner: S): Schema<Infer<S> | undefined>;\n    default<S extends Schema<unknown>>(inner: S, value: Infer<S>): Schema<Infer<S>>;\n    /** گره userland؛ `expected` در پیام/JSON Schema برای ابزارها نمایش داده می‌شود. */\n    custom<T = unknown>(check: (v: unknown) => boolean, expected?: string): Schema<T>;\n};\n/**\n * آیا مقدار یک گره schema معتبر است؟ (سازگار با serialize/JSON round-trip جز `custom`).\n *\n * @public\n */\ndeclare function isSchemaNode(value: unknown): value is SchemaNode;\n/**\n * Represents the `WarnReporter` API type.\n *\n * @public\n */\ntype WarnReporter = (message: string, issues: readonly Issue[]) => void;\n/**\n * اتصال reporter هشدار برای `mode:'warn'` (مثلاً `logger.warn`).\n * با `undefined` بازمی‌گردد به حالت پیش‌فرض (بی‌اثر — سکوت prod).\n *\n * @public\n */\ndeclare function setSchemaWarnReporter(fn: WarnReporter | undefined): void;\n/**\n * اعتبارسنجی بدون throw؛ `{ ok:true, value }` یا `{ ok:false, issues }`.\n *\n * @public\n */\ndeclare function safeValidate<T>(schema: Schema<T>, input: unknown, opts?: Omit<ValidateOptions, 'mode'>): SafeResult<T>;\n/**\n * اعتبارسنجی با رفتار `mode`:\n *  - throw (dev پیش‌فرض): ZEN-1001/1002/1004 با مسیر/انتظار/مقدار در details.\n *  - warn (prod پیش‌فرض): reporter تزریق‌شده را صدا می‌زند؛ مقدار خام برمی‌گردد.\n *  - result: بدون اثر جانبی؛ مقدار خام برمی‌گردد.\n *\n * @public\n */\ndeclare function validate<T>(schema: Schema<T>, input: unknown, opts?: ValidateOptions): T;\n/**\n * Represents the `DefinedOptions` API type.\n *\n * @public\n */\ninterface DefinedOptions<T> {\n    /** The `DEFAULTS` property. */\n    readonly DEFAULTS: Readonly<T>;\n    /** Handles the `resolve` operation. */\n    resolve(user?: unknown): T;\n    /** The `schema` property. */\n    readonly schema: Schema<T>;\n}\n/**\n * قرارداد SPEC §۰.۲: هر پکیج `DEFAULTS` فریزشده + resolveٔ اعتبارسنجی‌شده دارد.\n * `defaults` صریح بر مقادیر `s.default` در schema اولویت دارد.\n *\n * @public\n */\ndeclare function defineOptions<T>(name: string, schema: Schema<T>, defaults?: Partial<T>): DefinedOptions<T>;\n/**\n * خواندن JSON از attribute element با اعتبارسنجی schema.\n * نبود attribute ⇒ فقط پیش‌فرض‌های schema (resolve(\\{\\}))؛ JSON خراب ⇒ ZEN-1003.\n *\n * @public\n */\ndeclare function parseConfigAttr<T>(el: Element, attr: string, schema: Schema<T>): T;\n/** JSON Schema Draft 2020-12 معتبر از یک schema بده. @public */\ndeclare function toJsonSchema<T>(schema: Schema<T>): JsonSchema;\n/**\n * تبدیل JSON Schema (subset Draft 2020-12) به Schema. ورودی non-object ⇒\n * TypeError با پیشوند `[ZEN-1001]` (الگوی shared/assert.ts — خطای مصرفیِ\n * internal نیست که لازم باشد ZenithError باشد).\n * @public\n */\ndeclare function fromJsonSchema(doc: JsonSchema): Schema<unknown>;\n/**\n * ثبت و اعتبارسنجی یک متادیتا؛ خروجی عمیقاً فریزشده است.\n *\n * @public\n */\ndeclare function defineDirectiveMeta(meta: DirectiveMeta): DirectiveMeta;\n/**\n * کپی مرتب‌شدهٔ رجیستری ثبت‌شده (ورودی toDirectiveManifest در CI).\n *\n * @public\n */\ndeclare function getRegisteredDirectiveMetas(): DirectiveMeta[];\n/**\n * ساختار سند zenith.meta.json (نسخۀ ثابت — اسنپ‌شات CI).\n *\n * @public\n */\ninterface ZenithMetaDoc {\n    /** The `$schema` property. */\n    readonly $schema: './zenith.meta.schema.json';\n    /** The `version` property. */\n    readonly version: 1;\n    /** The `generatedFrom` property. */\n    readonly generatedFrom: 'defineDirectiveMeta registry';\n    /** The `directives` property. */\n    readonly directives: readonly DirectiveMeta[];\n}\n/**\n * Handles the `toDirectiveManifest` operation.\n *\n * @public\n */\ndeclare function toDirectiveManifest(metas: readonly DirectiveMeta[]): ZenithMetaDoc;\n/**\n * تبدیل manifest به فرمت VS Code html.customData (tags همیشگی [] است).\n *\n * @public\n */\ninterface HtmlCustomData {\n    /** The `version` property. */\n    version: 1;\n    /** The `tags` property. */\n    tags: unknown[];\n    /** The `globalAttributes` property. */\n    globalAttributes: Record<string, {\n        description: {\n            kind: 'markdown';\n            value: string;\n        };\n        references?: {\n            name: string;\n            url: string;\n        }[];\n    }>;\n}\n/**\n * Handles the `toHtmlCustomData` operation.\n *\n * @public\n */\ndeclare function toHtmlCustomData(metas: readonly DirectiveMeta[]): HtmlCustomData;\n/** @public */\n/**\n * #53: پیش‌فرض‌های منجمد برای `@zenith/schema` (`ValidateOptions`).\n * @public\n * @default \\{ strict: true, coerce: false \\}\n * @since 1.4.0\n */\ndeclare const DEFAULTS: Readonly<{\n    strict: true;\n    coerce: false;\n}>;\nexport { DEFAULTS, defineDirectiveMeta, defineOptions, fromJsonSchema, getRegisteredDirectiveMetas, isSchemaNode, parseConfigAttr, s, safeValidate, setSchemaWarnReporter, toDirectiveManifest, toHtmlCustomData, toJsonSchema, validate };\nexport type { DefinedOptions, DirectiveMeta, HtmlCustomData, Infer, Issue, IssueCode, JsonSchema, NumberOpts, ResolvedValidateOptions, SafeResult, Schema, SchemaKind, SchemaNode, ShapeOf, StringOpts, ValidateMode, ValidateOptions, WarnReporter, ZenithMetaDoc };\n"
       ]
     },
     {
@@ -35437,7 +35437,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "import { Disposable, Cleanup, Readable } from '@zenith/shared';\n/**\n * نام درایورهای内置 (SPEC §۲.۵).\n *\n * @public\n */\ntype DriverName = 'local' | 'session' | 'memory' | 'indexeddb' | 'cookie';\n/**\n * اینترفیس سطح پایین یک درایور (کی‌بنووردی رشته‌ای، هم‌شکل WebStorage).\n *\n * @public\n */\ninterface StorageDriver {\n    /** نام برای پیام‌ها/عیبیابی. */\n    readonly name: DriverName | string;\n    /** آیا این درایور در محیط فعلی قابل‌استفاده است؟ (بدون throw). */\n    available(): boolean;\n    /** Handles the `get` operation. */\n    get(key: string): string | undefined;\n    /** Handles the `set` operation. */\n    set(key: string, value: string): void;\n    /** Handles the `remove` operation. */\n    remove(key: string): void;\n    /** کلیدهای ذخیره‌شده (با namespace؛ فیلتر در لایهٔ createStorage). */\n    keys(): string[];\n    /** Handles the `clear` operation. */\n    clear(): void;\n    /** آماده‌سازی async (فقط indexeddb). */\n    ready?(): Promise<void>;\n}\n/**\n * گزینه‌های کوکی (SPEC §۲.۵). HttpOnly از کلاینت ممکن نیست — docs/security هشدار می‌دهد.\n *\n * @public\n */\ninterface CookieOptions {\n    /** The `path` property. */\n    path?: string;\n    /** The `domain` property. */\n    domain?: string;\n    /** The `sameSite` property. */\n    sameSite?: 'Strict' | 'Lax' | 'None';\n    /** The `secure` property. */\n    secure?: boolean;\n    /** عمر به ثانیه؛ نبودش یعنی کوکی جلسه‌ای. */\n    maxAge?: number;\n}\n/**\n * گزینه‌های درایور IndexedDB.\n *\n * @public\n */\ninterface IDBOptions {\n    /** نام دیتابیس. @default 'zenith-storage' */\n    db?: string;\n    /** نام object store. @default 'kv' */\n    store?: string;\n}\n/** سریال‌ساز قابل‌تزریق. @default JSON  @public */\ninterface Serializer {\n    /** Handles the `stringify` operation. */\n    stringify(value: unknown): string;\n    /** Handles the `parse` operation. */\n    parse(text: string): unknown;\n}\n/** سیاست مدیریت quota (SPEC §۲.۵). @default 'evict-oldest'  @public */\ntype QuotaPolicy = 'throw' | 'evict-oldest' | 'ignore';\n/**\n * اعتبارسنج دادهٔ decoded (SPEC §۲.۵ امنیت: داده دست‌کاری‌شده پذیرفته نشود).\n *\n * @public\n */\ntype DataValidator = ((value: unknown) => unknown) | {\n    validate(value: unknown): unknown;\n};\n/**\n * گزینه‌های `set` per-key.\n *\n * @public\n */\ninterface SetOptions {\n    /** ttl بر حسب ms؛ 0 یا `'never'` ⇒ بدون انقضا. */\n    ttl?: number | 'never';\n}\n/**\n * رویداد subscribe.\n *\n * @public\n */\ninterface StorageEventPayload<T = unknown> {\n    /** The `key` property. */\n    key: string;\n    /** The `value` property. */\n    value: T | undefined;\n    /** منشأ تغییر: local (همین instance)، tab (تب دیگر)، remove (حذف). */\n    origin: 'local' | 'tab' | 'remove';\n}\n/**\n * باس تزریق‌پذیر همگام‌سازی بین‌تب (پیش‌فرض: رویداد storage مرورگر؛ fake در تست).\n *\n * @public\n */\ninterface SyncBus {\n    /** Handles the `subscribe` operation. */\n    subscribe(onMessage: (key: string, removed: boolean, localWrite: boolean) => void): Cleanup;\n    /** Handles the `publish` operation. */\n    publish(key: string, removed: boolean): void;\n    /** Handles the `close` operation. */\n    close(): void;\n}\n/**\n * گزینه‌های `createStorage` (SPEC §۲.۵).\n *\n * @public\n */\ninterface StorageOptions {\n    /**\n     * The `driver` property.\n     *\n     * @default 'local' در مرورگر، 'memory' در سرور\n     */\n    driver?: DriverName | StorageDriver;\n    /** پیشوند کلیدها (`ns:key`). @default 'zen' */\n    namespace?: string;\n    /** نسخهٔ اسکیما. @default 1 */\n    version?: number;\n    /** تبدیل دادهٔ نسخهٔ قدیمی؛ بدون آن ⇒ دادهٔ کهنه دور ریخته می‌شود. */\n    migrate?: (old: unknown, fromVersion: number) => unknown;\n    /** The `serializer` property. */\n    serializer?: Serializer;\n    /** ttl پیش‌فرض (ms) یا `'never'`. @default 'never' */\n    ttl?: number | 'never';\n    /** همگام‌سازی بین تب‌ها. @default true */\n    sync?: boolean;\n    /** حساس ⇒ نوشتن در local/session/indexeddb ممنوع (fallback به memory). @default false */\n    sensitive?: boolean;\n    /**\n     * The `onQuotaExceeded` property.\n     *\n     * @default 'evict-oldest'\n     */\n    onQuotaExceeded?: QuotaPolicy;\n    /** گزینه‌های کوکی (driver=cookie). */\n    cookie?: CookieOptions;\n    /** گزینه‌های IndexedDB (driver=indexeddb). */\n    indexedDB?: IDBOptions;\n    /** ساعت تزریقی (ttl قطعی/تست). @default Date.now */\n    clock?: () => number;\n    /** مقادیر اولیه (SSR: تزریق از کوکی درخواست). */\n    seed?: Record<string, unknown>;\n    /** اعتبارسنجی اختیاری داده هنگام خواندن. */\n    validate?: DataValidator;\n    /** کارخانهٔ باس همگام‌سازی (تزریق fake در تست). */\n    syncBus?: () => SyncBus;\n}\n/**\n * هویت هر record درون درایور رشته‌ای:\n * `v` نسخه، `t` زمان نوشتن (ms؛ مبنای evict-oldest)، `e` زمان انقضا (null ⇒ never)، `d` داده.\n *\n * @public\n */\ninterface StorageRecord {\n    /** The `v` property. */\n    v: number;\n    /** The `t` property. */\n    t: number;\n    /** The `e` property. */\n    e: number | null;\n    /** The `d` property. */\n    d: unknown;\n}\n/**\n * سیگنال ذخیره‌سازی (زیرمسیر /signal و متد `storage.signal`) — ساختاری Readable.\n *\n * @public\n */\ninterface StorageSignal<T = unknown> extends Readable<T>, Disposable {\n    /** Handles the `set` operation. */\n    set(value: T): void;\n    /** Handles the `subscribe` operation. */\n    subscribe(cb: (value: T) => void): Cleanup;\n}\n/**\n * قرارداد SPEC §۲.۵ — `ZenithStorage` یک `Disposable` است.\n *\n * @public\n */\ninterface ZenithStorage extends Disposable {\n    /** Handles the `get` operation. */\n    get<T = unknown>(key: string, def?: T): T | undefined;\n    /** Handles the `set` operation. */\n    set<T = unknown>(key: string, options: {\n        value: T;\n        opts?: SetOptions;\n    }): void;\n    /**\n     * Handles the `set` operation.\n     *\n     * @deprecated #55 — positional form; use `set(key, { value, opts })`.\n     */\n    set<T = unknown>(key: string, value: T, opts?: SetOptions): void;\n    /** Handles the `remove` operation. */\n    remove(key: string): boolean;\n    /** Handles the `has` operation. */\n    has(key: string): boolean;\n    /** Handles the `keys` operation. */\n    keys(): string[];\n    /** Handles the `clear` operation. */\n    clear(): void;\n    /** Handles the `subscribe` operation. */\n    subscribe<T = unknown>(key: string, cb: (payload: StorageEventPayload<T>) => void): Cleanup;\n    /** سیگنال همگام با ذخیره و تب‌های دیگر (SPEC: `storage.signal(key, initial)`). */\n    signal<T = unknown>(key: string, initial: T): StorageSignal<T>;\n    /** آماده‌سازی async برای indexeddb؛ در سایر درایورها resolve فوری. */\n    ready: Promise<void>;\n    /** نام درایور مؤثر (پس از fallback). */\n    readonly driverName: string;\n}\n/**\n * شکل خروجی `parsePersistAttr` (attribute zen-persist، گرامر §۰.۳).\n *\n * @public\n */\ninterface PersistConfig {\n    /** The `key` property. */\n    key: string;\n    /** The `driver` property. */\n    driver?: DriverName;\n    /** The `ttl` property. */\n    ttl?: number | 'never';\n    /** The `version` property. */\n    version?: number;\n    /** The `debounce` property. */\n    debounce?: number;\n    /** ورودی نامعتبر ⇒ `invalid: true` (directive مسئول گزارش UI است، نه throw). */\n    invalid?: boolean;\n}\n/**\n * حداقل شکل ساختاری یک store برای `persistStore` (بدون یال به L1).\n *\n * @public\n */\ninterface PersistTarget<S = unknown> {\n    /** The `state` property. */\n    readonly state: S;\n    /** اشتراک تغییرات state (در \\@zenith/store: `store.$subscribe`). */\n    $subscribe(cb: (state: S) => void): Cleanup;\n    /** اعمال مقدار ذخیره‌شده هنگام hydrate (در \\@zenith/store: `$patch`). */\n    $patch(partial: Partial<S>): void;\n}\n/**\n * گزینه‌های `persistStore`.\n *\n * @public\n */\ninterface PersistOptions<S = unknown> {\n    /** instance هدف (پیش‌فرض: singleton `getDefaultStorage()`). */\n    storage?: ZenithStorage;\n    /** کلید ذخیره (required). */\n    key: string;\n    /** زیرمجموعهٔ state برای ذخیره. @default تمام state */\n    selector?: (state: S) => unknown;\n    /** تأخیر نوشتن (ms). @default 300 @unit ms */\n    debounce?: number;\n}\n/**\n * پیش‌فرض‌های فریزشده (SPEC §۰.۲).\n *\n * @public\n */\ndeclare const DEFAULTS: Readonly<{\n    namespace: string;\n    version: number;\n    ttl: number | \"never\";\n    sync: boolean;\n    sensitive: boolean;\n    onQuotaExceeded: \"evict-oldest\";\n    serializer: Serializer;\n    cookie: {\n        path: string;\n        sameSite: \"Strict\";\n        secure: boolean;\n    };\n}>;\n/**\n * Handles the `isStorageAvailable` operation.\n *\n * @public\n */\ndeclare function isStorageAvailable(driver: DriverName | StorageDriver): boolean;\n/**\n * Handles the `createStorage` operation.\n *\n * @public\n */\ndeclare function createStorage(options?: StorageOptions): ZenithStorage;\n/**\n * درایور حافظه‌ای فرّار (پیش‌فرض SSR و fallback).\n *\n * @public\n */\ndeclare function memoryDriver(): StorageDriver;\n/**\n * The `localDriver` constant.\n *\n * @public\n */\ndeclare const localDriver: StorageDriver;\n/**\n * The `sessionDriver` constant.\n *\n * @public\n */\ndeclare const sessionDriver: StorageDriver;\n/**\n * ساخت رشتهٔ کوکی از گزینه‌ها (SPEC: sameSite Strict، secure true، path /).\n *\n * @public\n */\ndeclare function buildCookieString(key: string, value: string, opts: Partial<CookieOptions> | undefined): string;\n/**\n * درایور کوکی (SPEC §۲.۵).\n * هشدار امنیتی: کوکی‌نویسی کلاینت هرگز HttpOnly نمی‌تواند باشد — توکن\n * sessions هرگز به این درایور سپرده نمی‌شود (docs/security/auth.md، #62).\n *\n * @public\n */\ndeclare function cookieDriver(opts?: CookieOptions): StorageDriver;\n/**\n * Represents the `IndexedDBDriver` API type.\n *\n * @public\n */\ninterface IndexedDBDriver extends StorageDriver {\n    /** subscribe به خطاهای نوشتن/تراکنش (createStorage به logger وصل می‌کند). */\n    onWriteError(cb: (err: unknown) => void): void;\n}\n/**\n * Handles the `indexedDBDriver` operation.\n *\n * @public\n */\ndeclare function indexedDBDriver(options?: IDBOptions): IndexedDBDriver;\n/** گزینه‌های `driverByName(name, options?)` (#55: آبجکت گزینه‌ها). @public */\ninterface DriverByNameOptions {\n    /** گزینه‌های درایور کوکی (فقط وقتی `name` برابر `'cookie'` است خوانده می‌شود). */\n    cookie?: CookieOptions;\n    /** گزینه‌های درایور IndexedDB (فقط وقتی `name` برابر `'indexeddb'` است خوانده می‌شود). */\n    indexedDB?: IDBOptions;\n}\n/** درایور نام‌دار (SPEC: گزینهٔ `driver` می‌تواند رشته باشد). @public */\ndeclare function driverByName(name: DriverName, options?: DriverByNameOptions): StorageDriver;\n/**\n * Handles the `driverByName` operation.\n *\n * @public @deprecated #55 — امضای positional؛ از `driverByName(name, { cookie, indexedDB })` استفاده کنید (ZEN-DEPR-106، حذف در ۲.۰).\n */\ndeclare function driverByName(name: DriverName, cookieOpts?: CookieOptions, idbOpts?: IDBOptions): StorageDriver;\n/**\n * Handles the `parsePersistAttr` operation.\n *\n * @public\n */\ndeclare function parsePersistAttr(key: string, attrs?: {\n    driver?: string | null;\n    ttl?: string | null;\n    version?: string | null;\n    debounce?: string | null;\n}): PersistConfig;\n/**\n * Handles the `persistStore` operation.\n *\n * @public\n */\ndeclare function persistStore<S extends object>(store: PersistTarget<S>, options: PersistOptions<S>): Cleanup;\n/**\n * نمونهٔ مشترک (lazy). برای تست `resetDefaultStorage()` را صدا بزنید.\n *\n * @public\n */\ndeclare function getDefaultStorage(): ZenithStorage;\n/**\n * آزادسازی نمونهٔ پیش‌فرض (تست/teardown). idempotent.\n *\n * @public\n */\ndeclare function resetDefaultStorage(): void;\nexport { DEFAULTS, buildCookieString, cookieDriver, createStorage, driverByName, getDefaultStorage, indexedDBDriver, isStorageAvailable, localDriver, memoryDriver, parsePersistAttr, persistStore, resetDefaultStorage, sessionDriver };\nexport type { CookieOptions, DataValidator, DriverByNameOptions, DriverName, IDBOptions, IndexedDBDriver, PersistConfig, PersistOptions, PersistTarget, QuotaPolicy, Serializer, SetOptions, StorageDriver, StorageEventPayload, StorageOptions, StorageRecord, StorageSignal, SyncBus, ZenithStorage };\n"
+        "import { Disposable, Cleanup, Readable } from '@zenith/shared';\n/**\n * نام درایورهای内置 (SPEC §۲.۵).\n *\n * @public\n */\ntype DriverName = 'local' | 'session' | 'memory' | 'indexeddb' | 'cookie';\n/**\n * اینترفیس سطح پایین یک درایور (کی‌بنووردی رشته‌ای، هم‌شکل WebStorage).\n *\n * @public\n */\ninterface StorageDriver {\n    /** نام برای پیام‌ها/عیبیابی. */\n    readonly name: DriverName | string;\n    /** آیا این درایور در محیط فعلی قابل‌استفاده است؟ (بدون throw). */\n    available(): boolean;\n    /** Handles the `get` operation. */\n    get(key: string): string | undefined;\n    /** Handles the `set` operation. */\n    set(key: string, value: string): void;\n    /** Handles the `remove` operation. */\n    remove(key: string): void;\n    /** کلیدهای ذخیره‌شده (با namespace؛ فیلتر در لایهٔ createStorage). */\n    keys(): string[];\n    /** Handles the `clear` operation. */\n    clear(): void;\n    /** آماده‌سازی async (فقط indexeddb). */\n    ready?(): Promise<void>;\n}\n/**\n * گزینه‌های کوکی (SPEC §۲.۵). HttpOnly از کلاینت ممکن نیست — docs/security هشدار می‌دهد.\n *\n * @public\n */\ninterface CookieOptions {\n    /** The `path` property. */\n    path?: string;\n    /** The `domain` property. */\n    domain?: string;\n    /** The `sameSite` property. */\n    sameSite?: 'Strict' | 'Lax' | 'None';\n    /** The `secure` property. */\n    secure?: boolean;\n    /** عمر به ثانیه؛ نبودش یعنی کوکی جلسه‌ای. */\n    maxAge?: number;\n}\n/**\n * گزینه‌های درایور IndexedDB.\n *\n * @public\n */\ninterface IDBOptions {\n    /** نام دیتابیس. @default 'zenith-storage' */\n    db?: string;\n    /** نام object store. @default 'kv' */\n    store?: string;\n}\n/** سریال‌ساز قابل‌تزریق. @default JSON  @public */\ninterface Serializer {\n    /** Handles the `stringify` operation. */\n    stringify(value: unknown): string;\n    /** Handles the `parse` operation. */\n    parse(text: string): unknown;\n}\n/** سیاست مدیریت quota (SPEC §۲.۵). @default 'evict-oldest'  @public */\ntype QuotaPolicy = 'throw' | 'evict-oldest' | 'ignore';\n/**\n * اعتبارسنج دادهٔ decoded (SPEC §۲.۵ امنیت: داده دست‌کاری‌شده پذیرفته نشود).\n *\n * @public\n */\ntype DataValidator = ((value: unknown) => unknown) | {\n    /** Handles the `validate` operation. */\n    validate(value: unknown): unknown;\n};\n/**\n * گزینه‌های `set` per-key.\n *\n * @public\n */\ninterface SetOptions {\n    /** ttl بر حسب ms؛ 0 یا `'never'` ⇒ بدون انقضا. */\n    ttl?: number | 'never';\n}\n/**\n * رویداد subscribe.\n *\n * @public\n */\ninterface StorageEventPayload<T = unknown> {\n    /** The `key` property. */\n    key: string;\n    /** The `value` property. */\n    value: T | undefined;\n    /** منشأ تغییر: local (همین instance)، tab (تب دیگر)، remove (حذف). */\n    origin: 'local' | 'tab' | 'remove';\n}\n/**\n * باس تزریق‌پذیر همگام‌سازی بین‌تب (پیش‌فرض: رویداد storage مرورگر؛ fake در تست).\n *\n * @public\n */\ninterface SyncBus {\n    /** Handles the `subscribe` operation. */\n    subscribe(onMessage: (key: string, removed: boolean, localWrite: boolean) => void): Cleanup;\n    /** Handles the `publish` operation. */\n    publish(key: string, removed: boolean): void;\n    /** Handles the `close` operation. */\n    close(): void;\n}\n/**\n * گزینه‌های `createStorage` (SPEC §۲.۵).\n *\n * @public\n */\ninterface StorageOptions {\n    /**\n     * The `driver` property.\n     *\n     * @default 'local' در مرورگر، 'memory' در سرور\n     */\n    driver?: DriverName | StorageDriver;\n    /** پیشوند کلیدها (`ns:key`). @default 'zen' */\n    namespace?: string;\n    /** نسخهٔ اسکیما. @default 1 */\n    version?: number;\n    /** تبدیل دادهٔ نسخهٔ قدیمی؛ بدون آن ⇒ دادهٔ کهنه دور ریخته می‌شود. */\n    migrate?: (old: unknown, fromVersion: number) => unknown;\n    /** The `serializer` property. */\n    serializer?: Serializer;\n    /** ttl پیش‌فرض (ms) یا `'never'`. @default 'never' */\n    ttl?: number | 'never';\n    /** همگام‌سازی بین تب‌ها. @default true */\n    sync?: boolean;\n    /** حساس ⇒ نوشتن در local/session/indexeddb ممنوع (fallback به memory). @default false */\n    sensitive?: boolean;\n    /**\n     * The `onQuotaExceeded` property.\n     *\n     * @default 'evict-oldest'\n     */\n    onQuotaExceeded?: QuotaPolicy;\n    /** گزینه‌های کوکی (driver=cookie). */\n    cookie?: CookieOptions;\n    /** گزینه‌های IndexedDB (driver=indexeddb). */\n    indexedDB?: IDBOptions;\n    /** ساعت تزریقی (ttl قطعی/تست). @default Date.now */\n    clock?: () => number;\n    /** مقادیر اولیه (SSR: تزریق از کوکی درخواست). */\n    seed?: Record<string, unknown>;\n    /** اعتبارسنجی اختیاری داده هنگام خواندن. */\n    validate?: DataValidator;\n    /** کارخانهٔ باس همگام‌سازی (تزریق fake در تست). */\n    syncBus?: () => SyncBus;\n}\n/**\n * هویت هر record درون درایور رشته‌ای:\n * `v` نسخه، `t` زمان نوشتن (ms؛ مبنای evict-oldest)، `e` زمان انقضا (null ⇒ never)، `d` داده.\n *\n * @public\n */\ninterface StorageRecord {\n    /** The `v` property. */\n    v: number;\n    /** The `t` property. */\n    t: number;\n    /** The `e` property. */\n    e: number | null;\n    /** The `d` property. */\n    d: unknown;\n}\n/**\n * سیگنال ذخیره‌سازی (زیرمسیر /signal و متد `storage.signal`) — ساختاری Readable.\n *\n * @public\n */\ninterface StorageSignal<T = unknown> extends Readable<T>, Disposable {\n    /** Handles the `set` operation. */\n    set(value: T): void;\n    /** Handles the `subscribe` operation. */\n    subscribe(cb: (value: T) => void): Cleanup;\n}\n/**\n * قرارداد SPEC §۲.۵ — `ZenithStorage` یک `Disposable` است.\n *\n * @public\n */\ninterface ZenithStorage extends Disposable {\n    /** Handles the `get` operation. */\n    get<T = unknown>(key: string, def?: T): T | undefined;\n    /** Handles the `set` operation. */\n    set<T = unknown>(key: string, options: {\n        value: T;\n        opts?: SetOptions;\n    }): void;\n    /**\n     * Handles the `set` operation.\n     *\n     * @deprecated #55 — positional form; use `set(key, { value, opts })`.\n     */\n    set<T = unknown>(key: string, value: T, opts?: SetOptions): void;\n    /** Handles the `remove` operation. */\n    remove(key: string): boolean;\n    /** Handles the `has` operation. */\n    has(key: string): boolean;\n    /** Handles the `keys` operation. */\n    keys(): string[];\n    /** Handles the `clear` operation. */\n    clear(): void;\n    /** Handles the `subscribe` operation. */\n    subscribe<T = unknown>(key: string, cb: (payload: StorageEventPayload<T>) => void): Cleanup;\n    /** سیگنال همگام با ذخیره و تب‌های دیگر (SPEC: `storage.signal(key, initial)`). */\n    signal<T = unknown>(key: string, initial: T): StorageSignal<T>;\n    /** آماده‌سازی async برای indexeddb؛ در سایر درایورها resolve فوری. */\n    ready: Promise<void>;\n    /** نام درایور مؤثر (پس از fallback). */\n    readonly driverName: string;\n}\n/**\n * شکل خروجی `parsePersistAttr` (attribute zen-persist، گرامر §۰.۳).\n *\n * @public\n */\ninterface PersistConfig {\n    /** The `key` property. */\n    key: string;\n    /** The `driver` property. */\n    driver?: DriverName;\n    /** The `ttl` property. */\n    ttl?: number | 'never';\n    /** The `version` property. */\n    version?: number;\n    /** The `debounce` property. */\n    debounce?: number;\n    /** ورودی نامعتبر ⇒ `invalid: true` (directive مسئول گزارش UI است، نه throw). */\n    invalid?: boolean;\n}\n/**\n * حداقل شکل ساختاری یک store برای `persistStore` (بدون یال به L1).\n *\n * @public\n */\ninterface PersistTarget<S = unknown> {\n    /** The `state` property. */\n    readonly state: S;\n    /** اشتراک تغییرات state (در \\@zenith/store: `store.$subscribe`). */\n    $subscribe(cb: (state: S) => void): Cleanup;\n    /** اعمال مقدار ذخیره‌شده هنگام hydrate (در \\@zenith/store: `$patch`). */\n    $patch(partial: Partial<S>): void;\n}\n/**\n * گزینه‌های `persistStore`.\n *\n * @public\n */\ninterface PersistOptions<S = unknown> {\n    /** instance هدف (پیش‌فرض: singleton `getDefaultStorage()`). */\n    storage?: ZenithStorage;\n    /** کلید ذخیره (required). */\n    key: string;\n    /** زیرمجموعهٔ state برای ذخیره. @default تمام state */\n    selector?: (state: S) => unknown;\n    /** تأخیر نوشتن (ms). @default 300 @unit ms */\n    debounce?: number;\n}\n/**\n * پیش‌فرض‌های فریزشده (SPEC §۰.۲).\n *\n * @public\n */\ndeclare const DEFAULTS: Readonly<{\n    namespace: string;\n    version: number;\n    ttl: number | \"never\";\n    sync: boolean;\n    sensitive: boolean;\n    onQuotaExceeded: \"evict-oldest\";\n    serializer: Serializer;\n    cookie: {\n        path: string;\n        sameSite: \"Strict\";\n        secure: boolean;\n    };\n}>;\n/**\n * Handles the `isStorageAvailable` operation.\n *\n * @public\n */\ndeclare function isStorageAvailable(driver: DriverName | StorageDriver): boolean;\n/**\n * Handles the `createStorage` operation.\n *\n * @public\n */\ndeclare function createStorage(options?: StorageOptions): ZenithStorage;\n/**\n * درایور حافظه‌ای فرّار (پیش‌فرض SSR و fallback).\n *\n * @public\n */\ndeclare function memoryDriver(): StorageDriver;\n/**\n * The `localDriver` constant.\n *\n * @public\n */\ndeclare const localDriver: StorageDriver;\n/**\n * The `sessionDriver` constant.\n *\n * @public\n */\ndeclare const sessionDriver: StorageDriver;\n/**\n * ساخت رشتهٔ کوکی از گزینه‌ها (SPEC: sameSite Strict، secure true، path /).\n *\n * @public\n */\ndeclare function buildCookieString(key: string, value: string, opts: Partial<CookieOptions> | undefined): string;\n/**\n * درایور کوکی (SPEC §۲.۵).\n * هشدار امنیتی: کوکی‌نویسی کلاینت هرگز HttpOnly نمی‌تواند باشد — توکن\n * sessions هرگز به این درایور سپرده نمی‌شود (docs/security/auth.md، #62).\n *\n * @public\n */\ndeclare function cookieDriver(opts?: CookieOptions): StorageDriver;\n/**\n * Represents the `IndexedDBDriver` API type.\n *\n * @public\n */\ninterface IndexedDBDriver extends StorageDriver {\n    /** subscribe به خطاهای نوشتن/تراکنش (createStorage به logger وصل می‌کند). */\n    onWriteError(cb: (err: unknown) => void): void;\n}\n/**\n * Handles the `indexedDBDriver` operation.\n *\n * @public\n */\ndeclare function indexedDBDriver(options?: IDBOptions): IndexedDBDriver;\n/** گزینه‌های `driverByName(name, options?)` (#55: آبجکت گزینه‌ها). @public */\ninterface DriverByNameOptions {\n    /** گزینه‌های درایور کوکی (فقط وقتی `name` برابر `'cookie'` است خوانده می‌شود). */\n    cookie?: CookieOptions;\n    /** گزینه‌های درایور IndexedDB (فقط وقتی `name` برابر `'indexeddb'` است خوانده می‌شود). */\n    indexedDB?: IDBOptions;\n}\n/** درایور نام‌دار (SPEC: گزینهٔ `driver` می‌تواند رشته باشد). @public */\ndeclare function driverByName(name: DriverName, options?: DriverByNameOptions): StorageDriver;\n/**\n * Handles the `driverByName` operation.\n *\n * @public @deprecated #55 — امضای positional؛ از `driverByName(name, { cookie, indexedDB })` استفاده کنید (ZEN-DEPR-106، حذف در ۲.۰).\n */\ndeclare function driverByName(name: DriverName, cookieOpts?: CookieOptions, idbOpts?: IDBOptions): StorageDriver;\n/**\n * Handles the `parsePersistAttr` operation.\n *\n * @public\n */\ndeclare function parsePersistAttr(key: string, attrs?: {\n    driver?: string | null;\n    ttl?: string | null;\n    version?: string | null;\n    debounce?: string | null;\n}): PersistConfig;\n/**\n * Handles the `persistStore` operation.\n *\n * @public\n */\ndeclare function persistStore<S extends object>(store: PersistTarget<S>, options: PersistOptions<S>): Cleanup;\n/**\n * نمونهٔ مشترک (lazy). برای تست `resetDefaultStorage()` را صدا بزنید.\n *\n * @public\n */\ndeclare function getDefaultStorage(): ZenithStorage;\n/**\n * آزادسازی نمونهٔ پیش‌فرض (تست/teardown). idempotent.\n *\n * @public\n */\ndeclare function resetDefaultStorage(): void;\nexport { DEFAULTS, buildCookieString, cookieDriver, createStorage, driverByName, getDefaultStorage, indexedDBDriver, isStorageAvailable, localDriver, memoryDriver, parsePersistAttr, persistStore, resetDefaultStorage, sessionDriver };\nexport type { CookieOptions, DataValidator, DriverByNameOptions, DriverName, IDBOptions, IndexedDBDriver, PersistConfig, PersistOptions, PersistTarget, QuotaPolicy, Serializer, SetOptions, StorageDriver, StorageEventPayload, StorageOptions, StorageRecord, StorageSignal, SyncBus, ZenithStorage };\n"
       ]
     },
     {
@@ -37454,7 +37454,7 @@
       "tag": "public",
       "deprecated": false,
       "signatures": [
-        "import { Disposable, Cleanup, Readable } from '@zenith/shared';\n/**\n * نام درایورهای内置 (SPEC §۲.۵).\n *\n * @public\n */\ntype DriverName = 'local' | 'session' | 'memory' | 'indexeddb' | 'cookie';\n/**\n * اینترفیس سطح پایین یک درایور (کی‌بنووردی رشته‌ای، هم‌شکل WebStorage).\n *\n * @public\n */\ninterface StorageDriver {\n    /** نام برای پیام‌ها/عیبیابی. */\n    readonly name: DriverName | string;\n    /** آیا این درایور در محیط فعلی قابل‌استفاده است؟ (بدون throw). */\n    available(): boolean;\n    /** Handles the `get` operation. */\n    get(key: string): string | undefined;\n    /** Handles the `set` operation. */\n    set(key: string, value: string): void;\n    /** Handles the `remove` operation. */\n    remove(key: string): void;\n    /** کلیدهای ذخیره‌شده (با namespace؛ فیلتر در لایهٔ createStorage). */\n    keys(): string[];\n    /** Handles the `clear` operation. */\n    clear(): void;\n    /** آماده‌سازی async (فقط indexeddb). */\n    ready?(): Promise<void>;\n}\n/**\n * گزینه‌های کوکی (SPEC §۲.۵). HttpOnly از کلاینت ممکن نیست — docs/security هشدار می‌دهد.\n *\n * @public\n */\ninterface CookieOptions {\n    /** The `path` property. */\n    path?: string;\n    /** The `domain` property. */\n    domain?: string;\n    /** The `sameSite` property. */\n    sameSite?: 'Strict' | 'Lax' | 'None';\n    /** The `secure` property. */\n    secure?: boolean;\n    /** عمر به ثانیه؛ نبودش یعنی کوکی جلسه‌ای. */\n    maxAge?: number;\n}\n/**\n * گزینه‌های درایور IndexedDB.\n *\n * @public\n */\ninterface IDBOptions {\n    /** نام دیتابیس. @default 'zenith-storage' */\n    db?: string;\n    /** نام object store. @default 'kv' */\n    store?: string;\n}\n/** سریال‌ساز قابل‌تزریق. @default JSON  @public */\ninterface Serializer {\n    /** Handles the `stringify` operation. */\n    stringify(value: unknown): string;\n    /** Handles the `parse` operation. */\n    parse(text: string): unknown;\n}\n/** سیاست مدیریت quota (SPEC §۲.۵). @default 'evict-oldest'  @public */\ntype QuotaPolicy = 'throw' | 'evict-oldest' | 'ignore';\n/**\n * اعتبارسنج دادهٔ decoded (SPEC §۲.۵ امنیت: داده دست‌کاری‌شده پذیرفته نشود).\n *\n * @public\n */\ntype DataValidator = ((value: unknown) => unknown) | {\n    validate(value: unknown): unknown;\n};\n/**\n * گزینه‌های `set` per-key.\n *\n * @public\n */\ninterface SetOptions {\n    /** ttl بر حسب ms؛ 0 یا `'never'` ⇒ بدون انقضا. */\n    ttl?: number | 'never';\n}\n/**\n * رویداد subscribe.\n *\n * @public\n */\ninterface StorageEventPayload<T = unknown> {\n    /** The `key` property. */\n    key: string;\n    /** The `value` property. */\n    value: T | undefined;\n    /** منشأ تغییر: local (همین instance)، tab (تب دیگر)، remove (حذف). */\n    origin: 'local' | 'tab' | 'remove';\n}\n/**\n * باس تزریق‌پذیر همگام‌سازی بین‌تب (پیش‌فرض: رویداد storage مرورگر؛ fake در تست).\n *\n * @public\n */\ninterface SyncBus {\n    /** Handles the `subscribe` operation. */\n    subscribe(onMessage: (key: string, removed: boolean, localWrite: boolean) => void): Cleanup;\n    /** Handles the `publish` operation. */\n    publish(key: string, removed: boolean): void;\n    /** Handles the `close` operation. */\n    close(): void;\n}\n/**\n * گزینه‌های `createStorage` (SPEC §۲.۵).\n *\n * @public\n */\ninterface StorageOptions {\n    /**\n     * The `driver` property.\n     *\n     * @default 'local' در مرورگر، 'memory' در سرور\n     */\n    driver?: DriverName | StorageDriver;\n    /** پیشوند کلیدها (`ns:key`). @default 'zen' */\n    namespace?: string;\n    /** نسخهٔ اسکیما. @default 1 */\n    version?: number;\n    /** تبدیل دادهٔ نسخهٔ قدیمی؛ بدون آن ⇒ دادهٔ کهنه دور ریخته می‌شود. */\n    migrate?: (old: unknown, fromVersion: number) => unknown;\n    /** The `serializer` property. */\n    serializer?: Serializer;\n    /** ttl پیش‌فرض (ms) یا `'never'`. @default 'never' */\n    ttl?: number | 'never';\n    /** همگام‌سازی بین تب‌ها. @default true */\n    sync?: boolean;\n    /** حساس ⇒ نوشتن در local/session/indexeddb ممنوع (fallback به memory). @default false */\n    sensitive?: boolean;\n    /**\n     * The `onQuotaExceeded` property.\n     *\n     * @default 'evict-oldest'\n     */\n    onQuotaExceeded?: QuotaPolicy;\n    /** گزینه‌های کوکی (driver=cookie). */\n    cookie?: CookieOptions;\n    /** گزینه‌های IndexedDB (driver=indexeddb). */\n    indexedDB?: IDBOptions;\n    /** ساعت تزریقی (ttl قطعی/تست). @default Date.now */\n    clock?: () => number;\n    /** مقادیر اولیه (SSR: تزریق از کوکی درخواست). */\n    seed?: Record<string, unknown>;\n    /** اعتبارسنجی اختیاری داده هنگام خواندن. */\n    validate?: DataValidator;\n    /** کارخانهٔ باس همگام‌سازی (تزریق fake در تست). */\n    syncBus?: () => SyncBus;\n}\n/**\n * هویت هر record درون درایور رشته‌ای:\n * `v` نسخه، `t` زمان نوشتن (ms؛ مبنای evict-oldest)، `e` زمان انقضا (null ⇒ never)، `d` داده.\n *\n * @public\n */\ninterface StorageRecord {\n    /** The `v` property. */\n    v: number;\n    /** The `t` property. */\n    t: number;\n    /** The `e` property. */\n    e: number | null;\n    /** The `d` property. */\n    d: unknown;\n}\n/**\n * سیگنال ذخیره‌سازی (زیرمسیر /signal و متد `storage.signal`) — ساختاری Readable.\n *\n * @public\n */\ninterface StorageSignal<T = unknown> extends Readable<T>, Disposable {\n    /** Handles the `set` operation. */\n    set(value: T): void;\n    /** Handles the `subscribe` operation. */\n    subscribe(cb: (value: T) => void): Cleanup;\n}\n/**\n * قرارداد SPEC §۲.۵ — `ZenithStorage` یک `Disposable` است.\n *\n * @public\n */\ninterface ZenithStorage extends Disposable {\n    /** Handles the `get` operation. */\n    get<T = unknown>(key: string, def?: T): T | undefined;\n    /** Handles the `set` operation. */\n    set<T = unknown>(key: string, options: {\n        value: T;\n        opts?: SetOptions;\n    }): void;\n    /**\n     * Handles the `set` operation.\n     *\n     * @deprecated #55 — positional form; use `set(key, { value, opts })`.\n     */\n    set<T = unknown>(key: string, value: T, opts?: SetOptions): void;\n    /** Handles the `remove` operation. */\n    remove(key: string): boolean;\n    /** Handles the `has` operation. */\n    has(key: string): boolean;\n    /** Handles the `keys` operation. */\n    keys(): string[];\n    /** Handles the `clear` operation. */\n    clear(): void;\n    /** Handles the `subscribe` operation. */\n    subscribe<T = unknown>(key: string, cb: (payload: StorageEventPayload<T>) => void): Cleanup;\n    /** سیگنال همگام با ذخیره و تب‌های دیگر (SPEC: `storage.signal(key, initial)`). */\n    signal<T = unknown>(key: string, initial: T): StorageSignal<T>;\n    /** آماده‌سازی async برای indexeddb؛ در سایر درایورها resolve فوری. */\n    ready: Promise<void>;\n    /** نام درایور مؤثر (پس از fallback). */\n    readonly driverName: string;\n}\n/**\n * شکل خروجی `parsePersistAttr` (attribute zen-persist، گرامر §۰.۳).\n *\n * @public\n */\ninterface PersistConfig {\n    /** The `key` property. */\n    key: string;\n    /** The `driver` property. */\n    driver?: DriverName;\n    /** The `ttl` property. */\n    ttl?: number | 'never';\n    /** The `version` property. */\n    version?: number;\n    /** The `debounce` property. */\n    debounce?: number;\n    /** ورودی نامعتبر ⇒ `invalid: true` (directive مسئول گزارش UI است، نه throw). */\n    invalid?: boolean;\n}\n/**\n * حداقل شکل ساختاری یک store برای `persistStore` (بدون یال به L1).\n *\n * @public\n */\ninterface PersistTarget<S = unknown> {\n    /** The `state` property. */\n    readonly state: S;\n    /** اشتراک تغییرات state (در \\@zenith/store: `store.$subscribe`). */\n    $subscribe(cb: (state: S) => void): Cleanup;\n    /** اعمال مقدار ذخیره‌شده هنگام hydrate (در \\@zenith/store: `$patch`). */\n    $patch(partial: Partial<S>): void;\n}\n/**\n * گزینه‌های `persistStore`.\n *\n * @public\n */\ninterface PersistOptions<S = unknown> {\n    /** instance هدف (پیش‌فرض: singleton `getDefaultStorage()`). */\n    storage?: ZenithStorage;\n    /** کلید ذخیره (required). */\n    key: string;\n    /** زیرمجموعهٔ state برای ذخیره. @default تمام state */\n    selector?: (state: S) => unknown;\n    /** تأخیر نوشتن (ms). @default 300 @unit ms */\n    debounce?: number;\n}\n/**\n * پیش‌فرض‌های فریزشده (SPEC §۰.۲).\n *\n * @public\n */\ndeclare const DEFAULTS: Readonly<{\n    namespace: string;\n    version: number;\n    ttl: number | \"never\";\n    sync: boolean;\n    sensitive: boolean;\n    onQuotaExceeded: \"evict-oldest\";\n    serializer: Serializer;\n    cookie: {\n        path: string;\n        sameSite: \"Strict\";\n        secure: boolean;\n    };\n}>;\n/**\n * Handles the `isStorageAvailable` operation.\n *\n * @public\n */\ndeclare function isStorageAvailable(driver: DriverName | StorageDriver): boolean;\n/**\n * Handles the `createStorage` operation.\n *\n * @public\n */\ndeclare function createStorage(options?: StorageOptions): ZenithStorage;\n/**\n * درایور حافظه‌ای فرّار (پیش‌فرض SSR و fallback).\n *\n * @public\n */\ndeclare function memoryDriver(): StorageDriver;\n/**\n * The `localDriver` constant.\n *\n * @public\n */\ndeclare const localDriver: StorageDriver;\n/**\n * The `sessionDriver` constant.\n *\n * @public\n */\ndeclare const sessionDriver: StorageDriver;\n/**\n * ساخت رشتهٔ کوکی از گزینه‌ها (SPEC: sameSite Strict، secure true، path /).\n *\n * @public\n */\ndeclare function buildCookieString(key: string, value: string, opts: Partial<CookieOptions> | undefined): string;\n/**\n * درایور کوکی (SPEC §۲.۵).\n * هشدار امنیتی: کوکی‌نویسی کلاینت هرگز HttpOnly نمی‌تواند باشد — توکن\n * sessions هرگز به این درایور سپرده نمی‌شود (docs/security/auth.md، #62).\n *\n * @public\n */\ndeclare function cookieDriver(opts?: CookieOptions): StorageDriver;\n/**\n * Represents the `IndexedDBDriver` API type.\n *\n * @public\n */\ninterface IndexedDBDriver extends StorageDriver {\n    /** subscribe به خطاهای نوشتن/تراکنش (createStorage به logger وصل می‌کند). */\n    onWriteError(cb: (err: unknown) => void): void;\n}\n/**\n * Handles the `indexedDBDriver` operation.\n *\n * @public\n */\ndeclare function indexedDBDriver(options?: IDBOptions): IndexedDBDriver;\n/** گزینه‌های `driverByName(name, options?)` (#55: آبجکت گزینه‌ها). @public */\ninterface DriverByNameOptions {\n    /** گزینه‌های درایور کوکی (فقط وقتی `name` برابر `'cookie'` است خوانده می‌شود). */\n    cookie?: CookieOptions;\n    /** گزینه‌های درایور IndexedDB (فقط وقتی `name` برابر `'indexeddb'` است خوانده می‌شود). */\n    indexedDB?: IDBOptions;\n}\n/** درایور نام‌دار (SPEC: گزینهٔ `driver` می‌تواند رشته باشد). @public */\ndeclare function driverByName(name: DriverName, options?: DriverByNameOptions): StorageDriver;\n/**\n * Handles the `driverByName` operation.\n *\n * @public @deprecated #55 — امضای positional؛ از `driverByName(name, { cookie, indexedDB })` استفاده کنید (ZEN-DEPR-106، حذف در ۲.۰).\n */\ndeclare function driverByName(name: DriverName, cookieOpts?: CookieOptions, idbOpts?: IDBOptions): StorageDriver;\n/**\n * Handles the `parsePersistAttr` operation.\n *\n * @public\n */\ndeclare function parsePersistAttr(key: string, attrs?: {\n    driver?: string | null;\n    ttl?: string | null;\n    version?: string | null;\n    debounce?: string | null;\n}): PersistConfig;\n/**\n * Handles the `persistStore` operation.\n *\n * @public\n */\ndeclare function persistStore<S extends object>(store: PersistTarget<S>, options: PersistOptions<S>): Cleanup;\n/**\n * نمونهٔ مشترک (lazy). برای تست `resetDefaultStorage()` را صدا بزنید.\n *\n * @public\n */\ndeclare function getDefaultStorage(): ZenithStorage;\n/**\n * آزادسازی نمونهٔ پیش‌فرض (تست/teardown). idempotent.\n *\n * @public\n */\ndeclare function resetDefaultStorage(): void;\nexport { DEFAULTS, buildCookieString, cookieDriver, createStorage, driverByName, getDefaultStorage, indexedDBDriver, isStorageAvailable, localDriver, memoryDriver, parsePersistAttr, persistStore, resetDefaultStorage, sessionDriver };\nexport type { CookieOptions, DataValidator, DriverByNameOptions, DriverName, IDBOptions, IndexedDBDriver, PersistConfig, PersistOptions, PersistTarget, QuotaPolicy, Serializer, SetOptions, StorageDriver, StorageEventPayload, StorageOptions, StorageRecord, StorageSignal, SyncBus, ZenithStorage };\n"
+        "import { Disposable, Cleanup, Readable } from '@zenith/shared';\n/**\n * نام درایورهای内置 (SPEC §۲.۵).\n *\n * @public\n */\ntype DriverName = 'local' | 'session' | 'memory' | 'indexeddb' | 'cookie';\n/**\n * اینترفیس سطح پایین یک درایور (کی‌بنووردی رشته‌ای، هم‌شکل WebStorage).\n *\n * @public\n */\ninterface StorageDriver {\n    /** نام برای پیام‌ها/عیبیابی. */\n    readonly name: DriverName | string;\n    /** آیا این درایور در محیط فعلی قابل‌استفاده است؟ (بدون throw). */\n    available(): boolean;\n    /** Handles the `get` operation. */\n    get(key: string): string | undefined;\n    /** Handles the `set` operation. */\n    set(key: string, value: string): void;\n    /** Handles the `remove` operation. */\n    remove(key: string): void;\n    /** کلیدهای ذخیره‌شده (با namespace؛ فیلتر در لایهٔ createStorage). */\n    keys(): string[];\n    /** Handles the `clear` operation. */\n    clear(): void;\n    /** آماده‌سازی async (فقط indexeddb). */\n    ready?(): Promise<void>;\n}\n/**\n * گزینه‌های کوکی (SPEC §۲.۵). HttpOnly از کلاینت ممکن نیست — docs/security هشدار می‌دهد.\n *\n * @public\n */\ninterface CookieOptions {\n    /** The `path` property. */\n    path?: string;\n    /** The `domain` property. */\n    domain?: string;\n    /** The `sameSite` property. */\n    sameSite?: 'Strict' | 'Lax' | 'None';\n    /** The `secure` property. */\n    secure?: boolean;\n    /** عمر به ثانیه؛ نبودش یعنی کوکی جلسه‌ای. */\n    maxAge?: number;\n}\n/**\n * گزینه‌های درایور IndexedDB.\n *\n * @public\n */\ninterface IDBOptions {\n    /** نام دیتابیس. @default 'zenith-storage' */\n    db?: string;\n    /** نام object store. @default 'kv' */\n    store?: string;\n}\n/** سریال‌ساز قابل‌تزریق. @default JSON  @public */\ninterface Serializer {\n    /** Handles the `stringify` operation. */\n    stringify(value: unknown): string;\n    /** Handles the `parse` operation. */\n    parse(text: string): unknown;\n}\n/** سیاست مدیریت quota (SPEC §۲.۵). @default 'evict-oldest'  @public */\ntype QuotaPolicy = 'throw' | 'evict-oldest' | 'ignore';\n/**\n * اعتبارسنج دادهٔ decoded (SPEC §۲.۵ امنیت: داده دست‌کاری‌شده پذیرفته نشود).\n *\n * @public\n */\ntype DataValidator = ((value: unknown) => unknown) | {\n    /** Handles the `validate` operation. */\n    validate(value: unknown): unknown;\n};\n/**\n * گزینه‌های `set` per-key.\n *\n * @public\n */\ninterface SetOptions {\n    /** ttl بر حسب ms؛ 0 یا `'never'` ⇒ بدون انقضا. */\n    ttl?: number | 'never';\n}\n/**\n * رویداد subscribe.\n *\n * @public\n */\ninterface StorageEventPayload<T = unknown> {\n    /** The `key` property. */\n    key: string;\n    /** The `value` property. */\n    value: T | undefined;\n    /** منشأ تغییر: local (همین instance)، tab (تب دیگر)، remove (حذف). */\n    origin: 'local' | 'tab' | 'remove';\n}\n/**\n * باس تزریق‌پذیر همگام‌سازی بین‌تب (پیش‌فرض: رویداد storage مرورگر؛ fake در تست).\n *\n * @public\n */\ninterface SyncBus {\n    /** Handles the `subscribe` operation. */\n    subscribe(onMessage: (key: string, removed: boolean, localWrite: boolean) => void): Cleanup;\n    /** Handles the `publish` operation. */\n    publish(key: string, removed: boolean): void;\n    /** Handles the `close` operation. */\n    close(): void;\n}\n/**\n * گزینه‌های `createStorage` (SPEC §۲.۵).\n *\n * @public\n */\ninterface StorageOptions {\n    /**\n     * The `driver` property.\n     *\n     * @default 'local' در مرورگر، 'memory' در سرور\n     */\n    driver?: DriverName | StorageDriver;\n    /** پیشوند کلیدها (`ns:key`). @default 'zen' */\n    namespace?: string;\n    /** نسخهٔ اسکیما. @default 1 */\n    version?: number;\n    /** تبدیل دادهٔ نسخهٔ قدیمی؛ بدون آن ⇒ دادهٔ کهنه دور ریخته می‌شود. */\n    migrate?: (old: unknown, fromVersion: number) => unknown;\n    /** The `serializer` property. */\n    serializer?: Serializer;\n    /** ttl پیش‌فرض (ms) یا `'never'`. @default 'never' */\n    ttl?: number | 'never';\n    /** همگام‌سازی بین تب‌ها. @default true */\n    sync?: boolean;\n    /** حساس ⇒ نوشتن در local/session/indexeddb ممنوع (fallback به memory). @default false */\n    sensitive?: boolean;\n    /**\n     * The `onQuotaExceeded` property.\n     *\n     * @default 'evict-oldest'\n     */\n    onQuotaExceeded?: QuotaPolicy;\n    /** گزینه‌های کوکی (driver=cookie). */\n    cookie?: CookieOptions;\n    /** گزینه‌های IndexedDB (driver=indexeddb). */\n    indexedDB?: IDBOptions;\n    /** ساعت تزریقی (ttl قطعی/تست). @default Date.now */\n    clock?: () => number;\n    /** مقادیر اولیه (SSR: تزریق از کوکی درخواست). */\n    seed?: Record<string, unknown>;\n    /** اعتبارسنجی اختیاری داده هنگام خواندن. */\n    validate?: DataValidator;\n    /** کارخانهٔ باس همگام‌سازی (تزریق fake در تست). */\n    syncBus?: () => SyncBus;\n}\n/**\n * هویت هر record درون درایور رشته‌ای:\n * `v` نسخه، `t` زمان نوشتن (ms؛ مبنای evict-oldest)، `e` زمان انقضا (null ⇒ never)، `d` داده.\n *\n * @public\n */\ninterface StorageRecord {\n    /** The `v` property. */\n    v: number;\n    /** The `t` property. */\n    t: number;\n    /** The `e` property. */\n    e: number | null;\n    /** The `d` property. */\n    d: unknown;\n}\n/**\n * سیگنال ذخیره‌سازی (زیرمسیر /signal و متد `storage.signal`) — ساختاری Readable.\n *\n * @public\n */\ninterface StorageSignal<T = unknown> extends Readable<T>, Disposable {\n    /** Handles the `set` operation. */\n    set(value: T): void;\n    /** Handles the `subscribe` operation. */\n    subscribe(cb: (value: T) => void): Cleanup;\n}\n/**\n * قرارداد SPEC §۲.۵ — `ZenithStorage` یک `Disposable` است.\n *\n * @public\n */\ninterface ZenithStorage extends Disposable {\n    /** Handles the `get` operation. */\n    get<T = unknown>(key: string, def?: T): T | undefined;\n    /** Handles the `set` operation. */\n    set<T = unknown>(key: string, options: {\n        value: T;\n        opts?: SetOptions;\n    }): void;\n    /**\n     * Handles the `set` operation.\n     *\n     * @deprecated #55 — positional form; use `set(key, { value, opts })`.\n     */\n    set<T = unknown>(key: string, value: T, opts?: SetOptions): void;\n    /** Handles the `remove` operation. */\n    remove(key: string): boolean;\n    /** Handles the `has` operation. */\n    has(key: string): boolean;\n    /** Handles the `keys` operation. */\n    keys(): string[];\n    /** Handles the `clear` operation. */\n    clear(): void;\n    /** Handles the `subscribe` operation. */\n    subscribe<T = unknown>(key: string, cb: (payload: StorageEventPayload<T>) => void): Cleanup;\n    /** سیگنال همگام با ذخیره و تب‌های دیگر (SPEC: `storage.signal(key, initial)`). */\n    signal<T = unknown>(key: string, initial: T): StorageSignal<T>;\n    /** آماده‌سازی async برای indexeddb؛ در سایر درایورها resolve فوری. */\n    ready: Promise<void>;\n    /** نام درایور مؤثر (پس از fallback). */\n    readonly driverName: string;\n}\n/**\n * شکل خروجی `parsePersistAttr` (attribute zen-persist، گرامر §۰.۳).\n *\n * @public\n */\ninterface PersistConfig {\n    /** The `key` property. */\n    key: string;\n    /** The `driver` property. */\n    driver?: DriverName;\n    /** The `ttl` property. */\n    ttl?: number | 'never';\n    /** The `version` property. */\n    version?: number;\n    /** The `debounce` property. */\n    debounce?: number;\n    /** ورودی نامعتبر ⇒ `invalid: true` (directive مسئول گزارش UI است، نه throw). */\n    invalid?: boolean;\n}\n/**\n * حداقل شکل ساختاری یک store برای `persistStore` (بدون یال به L1).\n *\n * @public\n */\ninterface PersistTarget<S = unknown> {\n    /** The `state` property. */\n    readonly state: S;\n    /** اشتراک تغییرات state (در \\@zenith/store: `store.$subscribe`). */\n    $subscribe(cb: (state: S) => void): Cleanup;\n    /** اعمال مقدار ذخیره‌شده هنگام hydrate (در \\@zenith/store: `$patch`). */\n    $patch(partial: Partial<S>): void;\n}\n/**\n * گزینه‌های `persistStore`.\n *\n * @public\n */\ninterface PersistOptions<S = unknown> {\n    /** instance هدف (پیش‌فرض: singleton `getDefaultStorage()`). */\n    storage?: ZenithStorage;\n    /** کلید ذخیره (required). */\n    key: string;\n    /** زیرمجموعهٔ state برای ذخیره. @default تمام state */\n    selector?: (state: S) => unknown;\n    /** تأخیر نوشتن (ms). @default 300 @unit ms */\n    debounce?: number;\n}\n/**\n * پیش‌فرض‌های فریزشده (SPEC §۰.۲).\n *\n * @public\n */\ndeclare const DEFAULTS: Readonly<{\n    namespace: string;\n    version: number;\n    ttl: number | \"never\";\n    sync: boolean;\n    sensitive: boolean;\n    onQuotaExceeded: \"evict-oldest\";\n    serializer: Serializer;\n    cookie: {\n        path: string;\n        sameSite: \"Strict\";\n        secure: boolean;\n    };\n}>;\n/**\n * Handles the `isStorageAvailable` operation.\n *\n * @public\n */\ndeclare function isStorageAvailable(driver: DriverName | StorageDriver): boolean;\n/**\n * Handles the `createStorage` operation.\n *\n * @public\n */\ndeclare function createStorage(options?: StorageOptions): ZenithStorage;\n/**\n * درایور حافظه‌ای فرّار (پیش‌فرض SSR و fallback).\n *\n * @public\n */\ndeclare function memoryDriver(): StorageDriver;\n/**\n * The `localDriver` constant.\n *\n * @public\n */\ndeclare const localDriver: StorageDriver;\n/**\n * The `sessionDriver` constant.\n *\n * @public\n */\ndeclare const sessionDriver: StorageDriver;\n/**\n * ساخت رشتهٔ کوکی از گزینه‌ها (SPEC: sameSite Strict، secure true، path /).\n *\n * @public\n */\ndeclare function buildCookieString(key: string, value: string, opts: Partial<CookieOptions> | undefined): string;\n/**\n * درایور کوکی (SPEC §۲.۵).\n * هشدار امنیتی: کوکی‌نویسی کلاینت هرگز HttpOnly نمی‌تواند باشد — توکن\n * sessions هرگز به این درایور سپرده نمی‌شود (docs/security/auth.md، #62).\n *\n * @public\n */\ndeclare function cookieDriver(opts?: CookieOptions): StorageDriver;\n/**\n * Represents the `IndexedDBDriver` API type.\n *\n * @public\n */\ninterface IndexedDBDriver extends StorageDriver {\n    /** subscribe به خطاهای نوشتن/تراکنش (createStorage به logger وصل می‌کند). */\n    onWriteError(cb: (err: unknown) => void): void;\n}\n/**\n * Handles the `indexedDBDriver` operation.\n *\n * @public\n */\ndeclare function indexedDBDriver(options?: IDBOptions): IndexedDBDriver;\n/** گزینه‌های `driverByName(name, options?)` (#55: آبجکت گزینه‌ها). @public */\ninterface DriverByNameOptions {\n    /** گزینه‌های درایور کوکی (فقط وقتی `name` برابر `'cookie'` است خوانده می‌شود). */\n    cookie?: CookieOptions;\n    /** گزینه‌های درایور IndexedDB (فقط وقتی `name` برابر `'indexeddb'` است خوانده می‌شود). */\n    indexedDB?: IDBOptions;\n}\n/** درایور نام‌دار (SPEC: گزینهٔ `driver` می‌تواند رشته باشد). @public */\ndeclare function driverByName(name: DriverName, options?: DriverByNameOptions): StorageDriver;\n/**\n * Handles the `driverByName` operation.\n *\n * @public @deprecated #55 — امضای positional؛ از `driverByName(name, { cookie, indexedDB })` استفاده کنید (ZEN-DEPR-106، حذف در ۲.۰).\n */\ndeclare function driverByName(name: DriverName, cookieOpts?: CookieOptions, idbOpts?: IDBOptions): StorageDriver;\n/**\n * Handles the `parsePersistAttr` operation.\n *\n * @public\n */\ndeclare function parsePersistAttr(key: string, attrs?: {\n    driver?: string | null;\n    ttl?: string | null;\n    version?: string | null;\n    debounce?: string | null;\n}): PersistConfig;\n/**\n * Handles the `persistStore` operation.\n *\n * @public\n */\ndeclare function persistStore<S extends object>(store: PersistTarget<S>, options: PersistOptions<S>): Cleanup;\n/**\n * نمونهٔ مشترک (lazy). برای تست `resetDefaultStorage()` را صدا بزنید.\n *\n * @public\n */\ndeclare function getDefaultStorage(): ZenithStorage;\n/**\n * آزادسازی نمونهٔ پیش‌فرض (تست/teardown). idempotent.\n *\n * @public\n */\ndeclare function resetDefaultStorage(): void;\nexport { DEFAULTS, buildCookieString, cookieDriver, createStorage, driverByName, getDefaultStorage, indexedDBDriver, isStorageAvailable, localDriver, memoryDriver, parsePersistAttr, persistStore, resetDefaultStorage, sessionDriver };\nexport type { CookieOptions, DataValidator, DriverByNameOptions, DriverName, IDBOptions, IndexedDBDriver, PersistConfig, PersistOptions, PersistTarget, QuotaPolicy, Serializer, SetOptions, StorageDriver, StorageEventPayload, StorageOptions, StorageRecord, StorageSignal, SyncBus, ZenithStorage };\n"
       ]
     },
     {

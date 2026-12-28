@@ -49,7 +49,7 @@ import {
 } from '@zenith/expressions';
 ```
 
-زیرمسیر `@zenith/expressions/internal` برای استفادهٔ پیشرفتهٔ داخلی فریم‌ورک صادر می‌شود.
+زیرمسیر `@zenith/expressions/internal` برای استفادهٔ پیشرفتهٔ داخلی فریم‌ورک صادر می‌شود (نام‌های underscore-prefixed: `_lex`، `_TokenType`، `_Token`، `_Parser`، `_ASTNode`).
 
 ## شروع سریع
 

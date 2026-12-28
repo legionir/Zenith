@@ -452,7 +452,7 @@ export const quickStart = {
 | `unregisterAuth` | `(name) => boolean` | حذف ارجاع؛ فقط موتورهای پیش‌فرضِ ساخته‌شدهٔ خودکار dispose می‌شوند |
 | `clearAuth` | `() => void` | **منسوخ** (`ZEN-DEPR-056`)؛ در تست‌ها از `resetForTesting()` استفاده کنید. `clearAuthInternal` از ریشه صادر نمی‌شود |
 
-- `@zenith/auth/internal` فقط `setAuthRegistryOwner` (پل لایهٔ بالاتر) و تایپ `AuthRegistryStore` را دارد؛ مصرف‌کنندهٔ برنامه نباید از آن استفاده کند.
+- `@zenith/auth/internal` فقط `_setAuthRegistryOwner` (پل لایهٔ بالاتر) و تایپ‌های `_AuthRegistryOwner` / `_AuthRegistryStore` را دارد؛ مصرف‌کنندهٔ برنامه نباید از آن استفاده کند.
 - استفاده از facade تابعی در `@zenith/reactivity`/runtime یک پل lazy به `defaultApp().registries.auth` نصب می‌کند؛ صرف import خودکار App نمی‌سازد.
 
 ## لایهٔ سازگاری تابعی

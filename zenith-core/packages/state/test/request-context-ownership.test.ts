@@ -12,7 +12,10 @@ import {
   setOwner,
   signal,
 } from '../src';
-import { setEffectContextStore, type EffectContext } from '@zenith/state/internal';
+import {
+  _setEffectContextStore as setEffectContextStore,
+  type _EffectContext as EffectContext,
+} from '@zenith/state/internal';
 
 const context = (): EffectContext => ({
   owner: null,

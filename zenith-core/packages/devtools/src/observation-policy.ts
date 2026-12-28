@@ -1,5 +1,5 @@
 import { untrack } from '@zenith/state';
-import { isGlobalObservationEnabled } from '@zenith/state/internal';
+import { _isGlobalObservationEnabled as isGlobalObservationEnabled } from '@zenith/state/internal';
 
 /** Private compatibility guard; native host policy takes precedence over DOM existence. @internal */
 export function canObserveHost(): boolean {

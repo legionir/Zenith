@@ -18,7 +18,7 @@ import {
 import { registerAction, clearActions } from '@zenith/actions';
 import { addSink, type LogEntry } from '@zenith/logger';
 import { resetDeprecationWarnings } from '@zenith/errors';
-import { setHostPrinter } from '@zenith/errors/internal';
+import { _setHostPrinter as setHostPrinter } from '@zenith/errors/internal';
 
 /** modifier → where it is covered below. Adding a built-in without a test fails the first test. */
 const COVERAGE: Record<string, string> = {

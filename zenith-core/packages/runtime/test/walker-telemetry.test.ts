@@ -2,7 +2,10 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { createRoot, effect, signal } from '@zenith/state';
 import { flushSync } from '@zenith/scheduler';
-import { setEffectContextStore, type EffectContext } from '@zenith/state/internal';
+import {
+  _setEffectContextStore as setEffectContextStore,
+  type _EffectContext as EffectContext,
+} from '@zenith/state/internal';
 import { trackDirective } from '../src/walker-telemetry';
 afterEach(() => {
   setEffectContextStore(null);

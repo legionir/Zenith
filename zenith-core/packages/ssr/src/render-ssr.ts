@@ -5,7 +5,7 @@
 import { cloneRequestState } from './request-state';
 import { createHead as createRequestHead, type HeadManager } from '@zenith/head';
 import { isReadable, createDisposer, createReferenceRegistry } from '@zenith/shared';
-import type { RegistryOwner } from '@zenith/shared/internal';
+import type { _RegistryOwner as RegistryOwner } from '@zenith/shared/internal';
 import { flushSync } from '@zenith/scheduler';
 import { createOwner, disposeOwner, setOwner, type Owner } from '@zenith/state';
 import { logger } from '@zenith/logger';
@@ -17,7 +17,7 @@ import {
 } from './server-component';
 import { ssrEnvironmentError, ZenithError, ErrorCode, createReservedError } from '@zenith/errors';
 import { bindSSRCallback, type DOMGlobals } from './dom-context';
-import { domAls } from '@zenith/ssr/internal';
+import { _domAls as domAls } from '@zenith/ssr/internal';
 import { raceWithTimeout, setEffectContextStoreOnce } from './render-await';
 import { createAbortError, raceWithAbort } from './render-abort';
 import { safeScriptValue, isRouteSafe, type SSRResult } from './render-serialize';

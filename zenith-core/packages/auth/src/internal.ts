@@ -9,7 +9,10 @@
 // ./registry.ts), so the root bundle and this entry never diverge on the
 // installed owner.
 /** @internal */
-export { setAuthRegistryOwner, type AuthRegistryOwner } from './registry';
+export {
+  setAuthRegistryOwner as _setAuthRegistryOwner,
+  type AuthRegistryOwner as _AuthRegistryOwner,
+} from './registry';
 /**
  * Re-exported (GH#56) so the internal entry's signatures can name it;
  * `AuthRegistryStore` itself is public API (see `./registry-contract`). The

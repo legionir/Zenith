@@ -7,7 +7,7 @@
 import * as _zenith_schema from '@zenith/schema';
 
 // @internal
-export function clearDevtoolsRegistryInternal(): void;
+export function _clearDevtoolsRegistryInternal(): void;
 
 // @internal
 export interface _DevtoolsCoreOptions {
@@ -19,7 +19,7 @@ export interface _DevtoolsCoreOptions {
 }
 
 // @internal
-export const devtoolsCoreOptions: _zenith_schema.DefinedOptions<Required<_DevtoolsCoreOptions>>;
+export const _devtoolsCoreOptions: _zenith_schema.DefinedOptions<Required<_DevtoolsCoreOptions>>;
 
 // (No @packageDocumentation comment for this package)
 

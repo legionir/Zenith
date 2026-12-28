@@ -43,7 +43,7 @@ import {
 } from '@zenith/scheduler';
 ```
 
-زیرمسیر `@zenith/scheduler/internal` برای مصرف داخلی فریم‌ورک صادر می‌شود.
+زیرمسیر `@zenith/scheduler/internal` برای مصرف داخلی فریم‌ورک صادر می‌شود (`_resetSchedulerInstanceTrackingForTesting`).
 
 ## شروع سریع
 

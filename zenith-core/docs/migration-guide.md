@@ -237,7 +237,7 @@ try {
 ```typescript
 // 1.0.0 implementation (داخلی):
 const globals = { window: dom.window, document: dom.window.document, ... };
-await domAls.run(globals, () => {
+await _domAls.run(globals, () => {
   Zen.start(root, state);
   // ...
 });
@@ -247,7 +247,7 @@ await domAls.run(globals, () => {
 ### Migration checklist
 
 - [ ] **API تغییر نکرده** — `renderToString(html, state, options)` همچنان همان است.
-- [ ] اگر کد سفارشی SSR دارید که `globalThis` را mutate می‌کند، آن را به `domAls.run` تغییر دهید.
+- [ ] اگر کد سفارشی SSR دارید که `globalThis` را mutate می‌کند، آن را به `_domAls.run` تغییر دهید.
 - [ ] در ۱۰۰+ concurrent requests، race condition برطرف شده.
 
 ### مثال: کد سفارشی SSR
@@ -262,9 +262,9 @@ try {
 }
 
 // 1.0.0 (safe در concurrent):
-import { domAls } from '@zenith/ssr/internal';
+import { _domAls } from '@zenith/ssr/internal';
 const globals = { document: dom.window.document, /* ... */ };
-await domAls.run(globals, () => {
+await _domAls.run(globals, () => {
   // render
 });
 ```
@@ -412,7 +412,7 @@ npx tsc --noEmit
 
 **علت**: کد سفارشی SSR دارید که `globalThis` را mutate می‌کند.
 
-**راه‌حل**: کد را به `domAls.run` تغییر دهید (به [گام ۵](#گام-۵-بررسی-ssr) مراجعه کنید).
+**راه‌حل**: کد را به `_domAls.run` تغییر دهید (به [گام ۵](#گام-۵-بررسی-ssr) مراجعه کنید).
 
 ---
 
@@ -457,7 +457,7 @@ npx tsc --noEmit
 
 ### ۱. مهاجرت از `v1.0.x / v1.1.x` به `v1.2.x`
 - **امنیت SSR (`SEC-A1`)**: تابع `renderToString` و `renderToStream` کاراکترهای خطرناک `<`, `>`, `U+2028`, `U+2029` را در اسکریپت Hydration خنثی می‌کنند و مسیرهای حاوی `</` را با خطای `ZEN-401` رد می‌کنند.
-- **ایزولاسیون `EffectContext` در SSR (`BUG-22`)**: دیگر نیازی به مدیریت دستی سیگنال‌ها بین درخواست‌های همزمان SSR نیست؛ `domAls` به‌طور خودکار `EffectContext` هر درخواست را ایزوله می‌کند.
+- **ایزولاسیون `EffectContext` در SSR (`BUG-22`)**: دیگر نیازی به مدیریت دستی سیگنال‌ها بین درخواست‌های همزمان SSR نیست؛ `_domAls` به‌طور خودکار `EffectContext` هر درخواست را ایزوله می‌کند.
 
 ### ۲. مهاجرت از `v1.2.x` به `v1.3.x`
 - **پشتیبانی `AbortSignal` در `renderToStream`**: می‌توانید `signal: abortController.signal` را به `renderToStream` بدهید تا در صورت قطع اتصال کلاینت، رندر بلافاصله متوقف شود.

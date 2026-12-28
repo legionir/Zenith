@@ -5,13 +5,13 @@
 ```ts
 
 import { Priority } from '@zenith/scheduler';
-import { resetErrorHubForTesting } from '@zenith/errors/internal';
+import { _resetErrorHubForTesting } from '@zenith/errors/internal';
 
 // @internal
 export function _clearRegistryInternal(): void;
 
 // @internal
-export interface EffectContext {
+export interface _EffectContext {
     activeCleanupRegistration: ((cleanup: () => void) => void | (() => void)) | null;
     activeEffect: _EffectSubscriber | null;
     bind?: <Args extends unknown[], T>(callback: (...args: Args) => T) => (...args: Args) => T;
@@ -28,7 +28,7 @@ export type _EffectSubscriber = () => void;
 export function _getAllSignalsInternal(): _SignalInfo[];
 
 // @internal
-export function getEffectPriority(effectFn: _EffectSubscriber): Priority;
+export function _getEffectPriority(effectFn: _EffectSubscriber): Priority;
 
 // @internal
 export function _getSignalInfoInternal(id: number): _SignalInfo | undefined;
@@ -40,7 +40,7 @@ export function _getStateTimelineInternal(limit?: number): _StateChange[];
 export type _InspectedSignal = Pick<_Signal<unknown>, 'get' | 'peek' | 'subscriberCount' | 'removeSubscriber' | 'dispose'>;
 
 // @internal
-export function isGlobalObservationEnabled(): boolean;
+export function _isGlobalObservationEnabled(): boolean;
 
 // @internal
 export function _nameSignalInternal(sig: _InspectedSignal, name: string): void;
@@ -64,15 +64,15 @@ export function _recordStateChangeInternal(sig: _InspectedSignal, oldValue: unkn
 export function _registerSignalInternal(sig: _InspectedSignal, name?: string): number;
 
 // @internal
-export function registerStateInstance(token?: object): number;
+export function _registerStateInstance(token?: object): number;
 
-export { resetErrorHubForTesting }
-
-// @internal
-export function resetStateInstanceTrackingForTesting(): void;
+export { _resetErrorHubForTesting }
 
 // @internal
-export function setEffectContextStore(provider: (() => EffectContext | null) | null): void;
+export function _resetStateInstanceTrackingForTesting(): void;
+
+// @internal
+export function _setEffectContextStore(provider: (() => _EffectContext | null) | null): void;
 
 // @internal
 export class _Signal<T> {

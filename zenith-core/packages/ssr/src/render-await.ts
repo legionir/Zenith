@@ -5,9 +5,12 @@
 
 import { ZenithError, deprecate } from '@zenith/errors';
 import { bindSSRCallback } from './dom-context';
-import { domAls } from '@zenith/ssr/internal';
-import { registerRegistryOwnerProvider } from '@zenith/shared/internal';
-import { setEffectContextStore, type EffectContext } from '@zenith/state/internal';
+import { _domAls as domAls } from '@zenith/ssr/internal';
+import { _registerRegistryOwnerProvider as registerRegistryOwnerProvider } from '@zenith/shared/internal';
+import {
+  _setEffectContextStore as setEffectContextStore,
+  type _EffectContext as EffectContext,
+} from '@zenith/state/internal';
 import { setComponentRegistryStore, setActionRegistryStore, ActionRegistry } from '@zenith/runtime';
 
 function createSSRTimeoutError(timeoutMs: number): ZenithError {

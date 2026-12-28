@@ -8,7 +8,7 @@ import {
   restore,
   snapshot,
 } from '../src';
-import { clearDevtoolsRegistryInternal } from '../src/internal';
+import { _clearDevtoolsRegistryInternal as clearDevtoolsRegistryInternal } from '../src/internal';
 const cleanups: Array<() => void> = [];
 afterEach(() => {
   for (const cleanup of cleanups.splice(0).reverse()) cleanup();

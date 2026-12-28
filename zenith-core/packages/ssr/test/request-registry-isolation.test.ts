@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { createApp } from '@zenith/runtime-core';
 import { clearScheduler, Priority } from '@zenith/scheduler';
 // #56: the devtools registry reset moved to `@zenith/devtools-core/internal`.
-import { clearDevtoolsRegistryInternal } from '@zenith/devtools-core/internal';
+import { _clearDevtoolsRegistryInternal as clearDevtoolsRegistryInternal } from '@zenith/devtools-core/internal';
 import { getCurrentPriority, setCurrentPriority, signal } from '@zenith/state';
 import {
   _clearRegistryInternal as clearRegistry,

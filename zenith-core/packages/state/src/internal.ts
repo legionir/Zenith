@@ -10,17 +10,17 @@
 // here for state-internal consumers, as the root used to do.
 /** @internal */
 export {
-  setEffectContextStore,
-  isGlobalObservationEnabled,
-  resetStateInstanceTrackingForTesting,
-  type EffectContext,
+  setEffectContextStore as _setEffectContextStore,
+  isGlobalObservationEnabled as _isGlobalObservationEnabled,
+  resetStateInstanceTrackingForTesting as _resetStateInstanceTrackingForTesting,
+  type EffectContext as _EffectContext,
 } from './context';
 /** @internal */
-export { getEffectPriority } from './effect';
+export { getEffectPriority as _getEffectPriority } from './effect';
 /** @internal */
-export { registerStateInstance } from './error';
+export { registerStateInstance as _registerStateInstance } from './error';
 /** @internal */
-export { resetErrorHubForTesting } from '@zenith/errors/internal';
+export { _resetErrorHubForTesting } from '@zenith/errors/internal';
 /** @internal */
 export {
   _registerSignalInternal,

@@ -1,6 +1,9 @@
 import { installDiagnosticLogger } from '@zenith/logger';
 import type { Cleanup, Disposer } from '@zenith/shared';
-import { registerRegistryOwnerProvider, type RegistryOwner } from '@zenith/shared/internal';
+import {
+  _registerRegistryOwnerProvider as registerRegistryOwnerProvider,
+  type _RegistryOwner as RegistryOwner,
+} from '@zenith/shared/internal';
 import { createReservedError } from '@zenith/errors';
 import { defineDirectiveMeta } from '@zenith/schema';
 import type { App, DirectiveDefinition, Plugin } from './types';

@@ -24,12 +24,12 @@ export interface _ReferenceRegistry<T> extends _Disposable {
 }
 
 // @internal
-export function registerRegistryOwnerProvider(provider: () => RegistryOwner | null, options?: {
+export function _registerRegistryOwnerProvider(provider: () => _RegistryOwner | null, options?: {
     priority?: number;
 }): _Cleanup;
 
 // @internal
-export interface RegistryOwner {
+export interface _RegistryOwner {
     addCleanup(cleanup: _Cleanup): void;
     registries: Readonly<Record<string, _ReferenceRegistry<unknown>>>;
 }

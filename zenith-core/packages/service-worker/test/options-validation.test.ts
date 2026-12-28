@@ -1,7 +1,7 @@
 // #52 — اعتبارسنجی گزینه‌های @zenith/service-worker در مرز ورودی (SWConfig / RouteConfig / RegisterSWOptions / SWRuntimeConfig)
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { ZenithError, resetDeprecationWarnings } from '@zenith/errors';
-import { setHostPrinter } from '@zenith/errors/internal';
+import { _setHostPrinter as setHostPrinter } from '@zenith/errors/internal';
 import { retryWithBackoff } from '../src/sw-retry';
 import {
   registerSW,

@@ -12,7 +12,7 @@ import {
   type SSRHeadInput,
   type SSRI18nInput,
 } from '@zenith/ssr';
-import { isAsyncLocalStorageAvailable } from '@zenith/ssr/internal';
+import { _isAsyncLocalStorageAvailable as isAsyncLocalStorageAvailable } from '@zenith/ssr/internal';
 import { logger } from '@zenith/logger';
 import type { App } from '@zenith/runtime-core';
 import { createReservedError, developerError } from '@zenith/errors';

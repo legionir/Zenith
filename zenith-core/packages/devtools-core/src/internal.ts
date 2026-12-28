@@ -7,9 +7,9 @@
 // cannot resolve them. The registry module registers its own
 // onGlobalReset hook (see ./core-registry.ts).
 /** @internal */
-export { clearDevtoolsRegistryInternal } from './core-registry';
+export { clearDevtoolsRegistryInternal as _clearDevtoolsRegistryInternal } from './core-registry';
 /** @internal */
-export { devtoolsCoreOptions } from './core-options';
+export { devtoolsCoreOptions as _devtoolsCoreOptions } from './core-options';
 /**
  * Re-exported (GH#56) so the internal entry's signatures can name it;
  * `DevtoolsCoreOptions` itself is public API (see `./core-options`). The

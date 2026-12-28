@@ -1,5 +1,5 @@
 import { untrack } from '@zenith/state';
-import { isGlobalObservationEnabled } from '@zenith/state/internal';
+import { _isGlobalObservationEnabled as isGlobalObservationEnabled } from '@zenith/state/internal';
 
 /** Private host/environment policy, not a public configuration or payload decoder. @internal */
 export function isGlobalDiagnosticsAllowed(): boolean {

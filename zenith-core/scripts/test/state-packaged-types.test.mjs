@@ -36,16 +36,16 @@ it('compiles both packaged root/internal declaration consumers in NodeNext', () 
     );
     const consumer = `
 import { signal, effect, Priority, type EffectSubscriber, type Owner, type ReadonlySignal } from '@zenith/state';
-import { setEffectContextStore, getEffectPriority, isGlobalObservationEnabled, type EffectContext } from '@zenith/state/internal';
+import { _setEffectContextStore, _getEffectPriority, _isGlobalObservationEnabled, type _EffectContext } from '@zenith/state/internal';
 const owner: Owner = { children: new Set(), cleanup: new Set(), disposed: false };
-const context: EffectContext = { owner, activeEffect: null, activeCleanupRegistration: null, globalObservation: false,
+const context: _EffectContext = { owner, activeEffect: null, activeCleanupRegistration: null, globalObservation: false,
   bind: callback => (...args) => callback(...args), registerDisposal: callback => { void callback; } };
-setEffectContextStore(() => context);
+_setEffectContextStore(() => context);
 const actual = signal({ count: 1 });
 const readonly: ReadonlySignal<{ count: number }> = actual;
 const stop = effect(() => { readonly.get().count; }, { priority: Priority.high });
-const subscriber: EffectSubscriber = () => {}; const priority: Priority = getEffectPriority(subscriber);
-const allowed: boolean = isGlobalObservationEnabled(); void priority; void allowed;
+const subscriber: EffectSubscriber = () => {}; const priority: Priority = _getEffectPriority(subscriber);
+const allowed: boolean = _isGlobalObservationEnabled(); void priority; void allowed;
 // @ts-expect-error The readable capability does not manufacture a setter.
 readonly.set({ count: 2 });
 // @ts-expect-error Root nominal Signal value types remain specific.
@@ -56,7 +56,7 @@ if (context.bind) {
  // @ts-expect-error The internal declaration must retain the real argument order.
  bound(1, 'invalid');
 }
-stop(); actual.dispose(); setEffectContextStore(null);
+stop(); actual.dispose(); _setEffectContextStore(null);
 `;
     for (const extension of ['mts', 'cts'])
       writeFileSync(join(directory, `consumer.${extension}`), consumer);

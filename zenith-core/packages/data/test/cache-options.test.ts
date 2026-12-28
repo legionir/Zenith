@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { clearFetchCache, getCachedData, setCachedData, invalidateFetchCache } from '../src';
 import { readFetchCache } from '../src/fetch-cache';
 import { resetDeprecationWarnings } from '@zenith/errors';
-import { setHostPrinter } from '@zenith/errors/internal';
+import { _setHostPrinter as setHostPrinter } from '@zenith/errors/internal';
 const printerReleases: Array<() => void> = [];
 afterEach(() => {
   clearFetchCache();

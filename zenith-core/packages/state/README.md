@@ -64,7 +64,7 @@ import {
 ```
 
 - ورودی اصلی `.` (ESM + CJS).
-- **`@zenith/state/internal`** فقط برای میزبان/تست است (`entryLevels` آن `internal` است): `setEffectContextStore`، `isGlobalObservationEnabled`، `resetStateInstanceTrackingForTesting`، `getEffectPriority`، `registerStateInstance`، `resetErrorHubForTesting`، و تایپ‌های `EffectContext`، `Owner`، `EffectSubscriber`. در اپلیکیشن استفاده نکنید.
+- **`@zenith/state/internal`** فقط برای میزبان/تست است (`entryLevels` آن `internal` است) و نام‌های آن underscore-prefixed هستند: `_setEffectContextStore`، `_isGlobalObservationEnabled`، `_resetStateInstanceTrackingForTesting`، `_getEffectPriority`، `_registerStateInstance`، `_resetErrorHubForTesting`، رجیستری میراث `_registerSignalInternal`/… و تایپ‌های `_EffectContext`، `_Owner`، `_EffectSubscriber`، `_SignalInfo`، `_StateChange`، `_InspectedSignal`. در اپلیکیشن استفاده نکنید.
 - `@zenith/state` خودش هیچ API مربوط به Node/DOM import نمی‌کند.
 
 ## شروع سریع
@@ -277,7 +277,7 @@ const removeObserver = setSignalObserver(observer);
 getSignalObserver();
 removeObserver();
 
-// رجیستری میراث در ۲.۰ حذف شد (ZEN-DEPR-027..034) و فقط در `@zenith/state/internal` می‌ماند.
+// رجیستری میراث در ۲.۰ حذف شد (ZEN-DEPR-027..034) و فقط با نام‌های underscore-prefixed در `@zenith/state/internal` می‌ماند.
 const inspected: InspectedSignal = count;
 void inspected;
 
@@ -444,12 +444,12 @@ interface SignalObserver {
 
 - `setSignalObserver(observer | null)` یک Cleanup idempotent برای **همان نصب** برمی‌گرداند (نه برابری شیء). نصب‌های هم‌زمان همان شیء مستقل‌اند؛ حذف خارج از ترتیب فقط نصب خودش را برمی‌دارد؛ `null` موقتاً بی‌صدا می‌کند. هر نصب باید Cleanup خود را آزاد کند.
 - `getSignalObserver()` observer فعلی را برمی‌گرداند.
-- `isGlobalObservationEnabled()` (داخلی) سیاست میزبان را به observerها منتقل می‌کند؛ Node SSR پیش از ساخت Signalها اطلاع‌رسانی سراسری را خاموش می‌کند.
+- `_isGlobalObservationEnabled()` (داخلی) سیاست میزبان را به observerها منتقل می‌کند؛ Node SSR پیش از ساخت Signalها اطلاع‌رسانی سراسری را خاموش می‌کند.
 - `__ZENITH_DEVTOOLS__ = false` می‌تواند رجیستری میراث را حتی در dev خاموش کند.
 
 ### رجیستری میراث (حذف‌شده در ۲.۰)
 
-این APIها در نسخهٔ ۲.۰ از ریشهٔ پکیج حذف شده‌اند (کدهای `ZEN-DEPR-027..034` در کاتالوگ رزرو می‌مانند) و فقط به‌صورت داخلی در `@zenith/state/internal` برای میزبان/DevTools باقی مانده‌اند. جانشین عمومی: APIهای `@zenith/devtools-core`.
+این APIها در نسخهٔ ۲.۰ از ریشهٔ پکیج حذف شده‌اند (کدهای `ZEN-DEPR-027..034` در کاتالوگ رزرو می‌مانند) و فقط به‌صورت داخلی با نام‌های underscore-prefixed (`_registerSignalInternal`، `_recordStateChangeInternal`، …) در `@zenith/state/internal` برای میزبان/DevTools باقی مانده‌اند. جانشین عمومی: APIهای `@zenith/devtools-core`.
 
 | نماد | کد رزروشده | معادل در devtools-core |
 |---|---|---|
@@ -462,10 +462,10 @@ interface SignalObserver {
 | `nameSignal(sig, name)` | `ZEN-DEPR-033` | `nameSignal` |
 | `clearRegistry()` | `ZEN-DEPR-034` | `clearRegistry` |
 
-- تایپ‌های `SignalInfo` و `StateChange` دیگر از ریشه صادر نمی‌شوند و فقط داخلی‌اند. `InspectedSignal = Pick<Signal<unknown>, 'get' \| 'peek' \| 'subscriberCount' \| 'removeSubscriber' \| 'dispose'>` هنوز از ریشه صادر می‌شود.
+- تایپ‌های `_SignalInfo` و `_StateChange` دیگر از ریشه صادر نمی‌شوند و فقط داخلی‌اند. `InspectedSignal = Pick<Signal<unknown>, 'get' \| 'peek' \| 'subscriberCount' \| 'removeSubscriber' \| 'dispose'>` هنوز از ریشه صادر می‌شود.
 - رجیستری یک **نمای Context-محور** است نه process-wide؛ Signal مشترک بین Contextها در weak association نگه داشته می‌شود و نوشتن‌ها به viewهای زندهٔ ثبت‌شده اطلاع می‌دهند. `recordStateChange` دستی در view انتخاب‌شده ثبت می‌کند.
 - IDها در کل process افزایشی‌اند و با clear به عقب برنمی‌گردند؛ حداکثر timeline ۱۰۰۰ رکورد است؛ پاک‌سازی Signalهای disposeشده هر ۶۰ ثانیه؛ خواندن‌های تشخیصی untrack هستند. handlerهای listener با token ثبت می‌شوند؛ reset/حذف در حین dispatch snapshot اثر می‌کند و افزوده‌ها از رویداد بعدی فعال می‌شوند.
-- میزبان‌ها می‌توانند `EffectContext.registerDisposal` را برای کل عمر میزبان تأمین کنند؛ بازنشستگی رکوردها/timeline/listenerها را پاک و فعال‌سازی مجدد را رد می‌کند.
+- میزبان‌ها می‌توانند `_EffectContext.registerDisposal` را برای کل عمر میزبان تأمین کنند؛ بازنشستگی رکوردها/timeline/listenerها را پاک و فعال‌سازی مجدد را رد می‌کند.
 
 ## DEFAULTS
 
@@ -481,14 +481,14 @@ DEFAULTS = Object.freeze({ immediate: true, flush: 'sync' })
 
 ## Context میزبان (`@zenith/state/internal`)
 
-`EffectContext` شامل `{ owner, activeEffect, priority?, globalObservation?, registerDisposal?, bind?, activeCleanupRegistration }` است. میزبان می‌تواند با `setEffectContextStore(provider)` برای هر درخواست/دامنه Context جدا بدهد (به‌خصوص SSR هم‌زمان). `bind` در صورت نیاز Context اجرایی native را در زمان **ثبت** می‌گیرد و باید تابع همگامی برگرداند که callback را همگام با همان نتیجه/استثنا اجرا کند. State خودش هیچ API مربوط به Node/DOM import نمی‌کند.
+`_EffectContext` شامل `{ owner, activeEffect, priority?, globalObservation?, registerDisposal?, bind?, activeCleanupRegistration }` است. میزبان می‌تواند با `_setEffectContextStore(provider)` برای هر درخواست/دامنه Context جدا بدهد (به‌خصوص SSR هم‌زمان). `bind` در صورت نیاز Context اجرایی native را در زمان **ثبت** می‌گیرد و باید تابع همگامی برگرداند که callback را همگام با همان نتیجه/استثنا اجرا کند. State خودش هیچ API مربوط به Node/DOM import نمی‌کند.
 
 ## خطاها و کدها
 
 | کد | نماد | توضیح |
 |---|---|---|
 | `ZEN-907` | `INTERNAL_DEVELOPER_ERROR` | `set` روی Signal فقط‌خواندنی، مقداردهی computed disposeشده، مقداردهی بازگشتی computed، ساخت async زیر owner disposeشده، خواندن/ارزیابی computed disposeشده |
-| `ZEN-0301` | هشدار runtime | بارگذاری بیش از یک نسخهٔ `@zenith/state` در یک process (از `registerStateInstance` داخلی) |
+| `ZEN-0301` | هشدار runtime | بارگذاری بیش از یک نسخهٔ `@zenith/state` در یک process (از `_registerStateInstance` داخلی) |
 
 ## محدودیت‌ها و نکات
 

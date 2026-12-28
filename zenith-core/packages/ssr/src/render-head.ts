@@ -3,7 +3,7 @@
 // رندر head و useHead — استخراج مکانیکی از render.ts، بدون تغییر رفتار (#40).
 
 import { renderHead as renderManagedHead, type HeadManager } from '@zenith/head';
-import { domAls } from '@zenith/ssr/internal';
+import { _domAls as domAls } from '@zenith/ssr/internal';
 import { ZenithError, deprecate } from '@zenith/errors';
 import type { SSRHeadInput, SSRI18nInput } from './render-serialize';
 

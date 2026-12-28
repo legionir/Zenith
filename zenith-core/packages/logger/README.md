@@ -12,7 +12,7 @@
 - **مقاوم در برابر sink خراب:** خطای sync یا rejection یک sink ⇒ آن sink حذف می‌شود، **یک‌بار** `ZEN-1091` از sinkهای سالم باقی‌مانده گزارش می‌شود و برنامه نمی‌شکند.
 - **`warnOnce`:** سراسری (`key`) یا per-instance (`logger.warnOnce(key, msg)`).
 - **`warnDeprecated`:** هشدار یک‌باره به‌ازای هر کد ثبت‌شده در `DEPRECATION_CODES` از `@zenith/errors`؛ در prod خاموش.
-- **پل تشخیص:** `installDiagnosticLogger()` پیام‌های تشخیصی `@zenith/errors` را به فیلتر/redact/sinkهای لاگر انتخابی وصل می‌کند (بدون import از `errors` به `logger` یا برعکس؛ از طریق `setHostPrinter`).
+- **پل تشخیص:** `installDiagnosticLogger()` پیام‌های تشخیصی `@zenith/errors` را به فیلتر/redact/sinkهای لاگر انتخابی وصل می‌کند (بدون import از `errors` به `logger` یا برعکس؛ از طریق `_setHostPrinter`).
 - ** گزارش خطا:** `logger.error(zenithError)` کد، پیام و suggestion را در ورودی می‌گذارد و در صورت وجود `globalThis.reportError` خطا را به مسیر گزارش خطا (error-boundary) هم می‌فرستد.
 - **بدون اثر جانبی import:** در سطح ماژول به `window`/`document` دسترسی ندارد؛ isomorphic.
 
@@ -223,7 +223,7 @@ interface LogEntry {
 - **`logger.error(zenithError)`:** اگر `globalThis.reportError` تابع باشد، همان خطای اصلی به آن سپرده می‌شود (بدون import از error-boundary).
 - **`warnDeprecated`:** کد متناظر را از `DEPRECATION_CODES` (`@zenith/errors`) پیدا می‌کند؛ اگر نام ثبت نشده باشد از پیش‌کنج `ZEN-DEPR-999` استفاده می‌شود. پیام در `logger.child('deprecate')` چاپ می‌شود. دوباره‌فراخوانی برای همان کد ⇒ یک‌بار.
 - **`warnOnce` سراسری:** ست ماژولی بر اساس `key`؛ `deprecate` هم `warnOnce('ZEN-DEPR-050', ...)` را برای خودش صدا می‌زند.
-- **پل تشخیصی:** `installDiagnosticLogger` فراخوانی `setHostPrinter` را برمی‌گرداند که warning ⇒ `next.warn`، error ⇒ `next.error` و سایر ⇒ `next.info` را با `title` و `details` (payload آبجکتی) صدا می‌زند. `setLogLevel` فقط یک‌بار در عمر ماژول پل پیش‌فرض را نصب می‌کند. `createLogger` و re-exportها هنگام import پلی نصب نمی‌کنند.
+- **پل تشخیصی:** `installDiagnosticLogger` فراخوانی `_setHostPrinter` را برمی‌گرداند که warning ⇒ `next.warn`، error ⇒ `next.error` و سایر ⇒ `next.info` را با `title` و `details` (payload آبجکتی) صدا می‌زند. `setLogLevel` فقط یک‌بار در عمر ماژول پل پیش‌فرض را نصب می‌کند. `createLogger` و re-exportها هنگام import پلی نصب نمی‌کنند.
 - **`dispose`:** sinkهای دارای `dispose` (مثل `beaconSink`) صدا زده می‌شوند، خطاهای آن‌ها خورده می‌شود، فهرست sinkها خالی و `addSink`های بعدی no-op می‌شوند. فرزندان همان core را دارند و بعد از dispose بی‌صدا هستند.
 
 ## SSR
@@ -247,7 +247,7 @@ const requestLogger = createLogger({
 
 ## مستندات مرتبط
 
-- [`@zenith/errors`](../errors/README.md) — `ZenithError`، `DEPRECATION_CODES` و `setHostPrinter`
+- [`@zenith/errors`](../errors/README.md) — `ZenithError`، `DEPRECATION_CODES` و `_setHostPrinter`
 - [`@zenith/shared`](../shared/README.md) — `createDisposer`، `Cleanup` و `Disposable`
 - [README ریشه](../../README.md)
 

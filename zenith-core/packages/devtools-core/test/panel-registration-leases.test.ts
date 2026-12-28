@@ -7,7 +7,7 @@ import {
   registerDevtoolsCache,
   registerDevtoolsStore,
 } from '../src';
-import { clearDevtoolsRegistryInternal } from '../src/internal';
+import { _clearDevtoolsRegistryInternal as clearDevtoolsRegistryInternal } from '../src/internal';
 
 afterEach(() => {
   clearDevtoolsRegistryInternal();

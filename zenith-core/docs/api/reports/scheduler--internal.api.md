@@ -5,7 +5,7 @@
 ```ts
 
 // @internal
-export function resetSchedulerInstanceTrackingForTesting(): void;
+export function _resetSchedulerInstanceTrackingForTesting(): void;
 
 // (No @packageDocumentation comment for this package)
 

@@ -7,4 +7,4 @@
 // whichever copy of the registry loaded. Direct relative import: this
 // name is no longer exported from the package root.
 /** @internal */
-export { resetCachesInternal } from './registry';
+export { resetCachesInternal as _resetCachesInternal } from './registry';

@@ -271,18 +271,19 @@ it('keeps deep-watch observation graphs out of the State public facade', () => {
 it('keeps State host hooks internal through the self-package facade, without copying private owners', () => {
   const root = extractPackageExports(join(process.cwd(), 'packages/state/src/index.ts'));
   const facade = extractPackageExports(join(process.cwd(), 'packages/state/src/internal.ts'));
+  // Every export of the internal entry is underscore-prefixed (DEC-065/Z-43).
   const internalNames = [
-    'EffectContext',
-    'setEffectContextStore',
-    'isGlobalObservationEnabled',
-    'getEffectPriority',
-    'registerStateInstance',
-    'resetStateInstanceTrackingForTesting',
+    '_EffectContext',
+    '_setEffectContextStore',
+    '_isGlobalObservationEnabled',
+    '_getEffectPriority',
+    '_registerStateInstance',
+    '_resetStateInstanceTrackingForTesting',
     // #56: owned by `@zenith/errors`, re-exported here as the root used to do.
-    'resetErrorHubForTesting',
+    '_resetErrorHubForTesting',
     // 2.0: legacy registry API stays internal-only behind @zenith/state/internal.
-    'SignalInfo',
-    'StateChange',
+    '_SignalInfo',
+    '_StateChange',
     '_registerSignalInternal',
     '_recordStateChangeInternal',
     '_getAllSignalsInternal',
@@ -292,51 +293,34 @@ it('keeps State host hooks internal through the self-package facade, without cop
     '_nameSignalInternal',
     '_clearRegistryInternal',
   ];
-  // GH#56: public types the internal entry's signatures must name
-  // (`EffectContext` references both); re-exported, not internal — and
-  // they ARE root exports too (public API), so they are pinned separately.
-  const publicReexports = ['EffectSubscriber', 'Owner'];
-  const names = [...internalNames, ...publicReexports];
+  // Public declarations re-exported under internal aliases keep their public
+  // declaration tag at source level, which the extractor reports as
+  // `conflicting`; the published internal bundle normalizes these aliases to
+  // `@internal` (verified by the declaration-surface snapshot). They ARE root
+  // exports too (public API), so they are pinned separately.
+  const aliasNames = ['_EffectSubscriber', '_InspectedSignal', '_Owner', '_Signal'];
+  const names = [...internalNames, ...aliasNames];
   // #56: the host hooks moved OUT of the root entirely; the internal entry
   // is their canonical home now (direct relative re-exports, so their
   // origin is `local`, not a self-package facade).
-  for (const name of internalNames) expect(root.has(name), name).toBe(false);
-  for (const name of publicReexports) expect(root.has(name), name).toBe(true);
+  for (const name of names) expect(root.has(name), name).toBe(false);
+  for (const name of ['EffectSubscriber', 'InspectedSignal', 'Owner', 'Signal'])
+    expect(root.has(name), name).toBe(true);
   expect([...facade.keys()].sort()).toEqual([...names].sort());
-  // The host hooks are `@internal`; the two re-exported types are `@public`
-  // (their declarations carry the tag) — both are pinned, not just assumed.
   for (const name of internalNames) {
     expect(facade.get(name), name).toMatchObject({ tag: 'internal', deprecated: false });
   }
-  for (const name of publicReexports) {
-    expect(facade.get(name), name).toMatchObject({ tag: 'public', deprecated: false });
+  for (const name of aliasNames) {
+    expect(facade.get(name), name).toMatchObject({ tag: 'conflicting', deprecated: false });
   }
   for (const name of [
-    'EffectContext',
-    'setEffectContextStore',
-    'isGlobalObservationEnabled',
-    'getEffectPriority',
-    'registerStateInstance',
-    'resetStateInstanceTrackingForTesting',
-    // GH#56: the two public re-exports are direct relative re-exports too.
-    'EffectSubscriber',
-    'Owner',
-    // 2.0: internal registry types/helpers are direct relative re-exports too.
-    'SignalInfo',
-    'StateChange',
-    '_registerSignalInternal',
-    '_recordStateChangeInternal',
-    '_getAllSignalsInternal',
-    '_getSignalInfoInternal',
-    '_getStateTimelineInternal',
-    '_onStateChangeInternal',
-    '_nameSignalInternal',
-    '_clearRegistryInternal',
+    ...internalNames.filter((name) => name !== '_resetErrorHubForTesting'),
+    ...aliasNames,
   ]) {
     expect(facade.get(name), name).toMatchObject({ origin: 'local' });
     expect('from' in (facade.get(name) ?? {}), name).toBe(false);
   }
-  expect(facade.get('resetErrorHubForTesting')).toMatchObject({
+  expect(facade.get('_resetErrorHubForTesting')).toMatchObject({
     origin: 'facade',
     from: 'errors',
   });

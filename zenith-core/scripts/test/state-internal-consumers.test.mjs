@@ -33,39 +33,39 @@ it('uses the canonical built internal entry for each ESM/CJS condition without a
     const source = root.signal(0);
     assert.equal(created, 1); restoreObserver();
     // The root no longer exports the host hooks (#56); the internal entry is canonical.
-    for (const name of ['setEffectContextStore', 'getEffectPriority', 'isGlobalObservationEnabled', 'registerStateInstance', 'resetStateInstanceTrackingForTesting', 'resetErrorHubForTesting'])
+    for (const name of ['_setEffectContextStore', '_getEffectPriority', '_isGlobalObservationEnabled', '_registerStateInstance', '_resetStateInstanceTrackingForTesting', '_resetErrorHubForTesting'])
       assert.equal(root[name], undefined, name);
     const cjsRoot = require(${JSON.stringify(join(directory, 'index.cjs'))});
     const cjsInternal = require(${JSON.stringify(join(directory, 'internal.cjs'))});
     for (const [canonical, facade] of [[root, internal], [cjsRoot, cjsInternal]]) {
       assert.deepEqual(Object.keys(facade).sort(), [
-        '_clearRegistryInternal', '_getAllSignalsInternal', '_getSignalInfoInternal',
-        '_getStateTimelineInternal', '_nameSignalInternal', '_onStateChangeInternal',
-        '_recordStateChangeInternal', '_registerSignalInternal',
-        'getEffectPriority', 'isGlobalObservationEnabled', 'registerStateInstance',
-        'resetErrorHubForTesting', 'resetStateInstanceTrackingForTesting', 'setEffectContextStore',
+        '_Signal', '_clearRegistryInternal', '_getAllSignalsInternal', '_getEffectPriority',
+        '_getSignalInfoInternal', '_getStateTimelineInternal', '_isGlobalObservationEnabled',
+        '_nameSignalInternal', '_onStateChangeInternal', '_recordStateChangeInternal',
+        '_registerSignalInternal', '_registerStateInstance', '_resetErrorHubForTesting',
+        '_resetStateInstanceTrackingForTesting', '_setEffectContextStore',
       ]);
       const context = { owner: null, activeEffect: null, activeCleanupRegistration: null };
-      facade.setEffectContextStore(() => context);
+      facade._setEffectContextStore(() => context);
       let observedPriority;
       const stop = canonical.effect(() => {
-        observedPriority = facade.getEffectPriority(context.activeEffect);
+        observedPriority = facade._getEffectPriority(context.activeEffect);
         source.get();
       }, { priority: canonical.Priority.urgent });
       assert.equal(observedPriority, canonical.Priority.urgent);
       assert.equal(context.activeEffect, null);
       stop(); assert.equal(source.subscriberCount, 0);
-      facade.setEffectContextStore(null);
+      facade._setEffectContextStore(null);
     }
     // This fixture covers context/ownership, not root constructor identity.
     // Other shared channels have separate built runtime-consumer fixtures.
     const context = { owner: null, activeEffect: null, activeCleanupRegistration: null };
-    internal.setEffectContextStore(() => context);
+    internal._setEffectContextStore(() => context);
     const owner = root.createOwner(null); root.setOwner(owner);
     assert.equal(cjsRoot.getOwner(), owner);
     const child = cjsRoot.createOwner(); assert.equal(child.parent, owner);
     cjsRoot.disposeOwner(owner); assert.equal(child.disposed, true);
-    root.setOwner(null); internal.setEffectContextStore(null);
+    root.setOwner(null); internal._setEffectContextStore(null);
   `,
     ],
     { encoding: 'utf8', timeout: 15_000 },
@@ -88,7 +88,7 @@ it('keeps internal declarations as canonical internal references in both formats
     // root-owned constructors stay out of the internal entry's exports.
     // (GH#56: `EffectSubscriber` / `Owner` share the export list, so the
     // match must allow sibling names.)
-    expect(declarations).toMatch(/export\s+type\s*\{[^}]*\bEffectContext\b[^}]*\}/);
+    expect(declarations).toMatch(/export\s+type\s*\{[^}]*\b_EffectContext\b[^}]*\}/);
     expect(declarations).not.toMatch(
       /export\s+(?:class|interface|type)\s+(?:Signal|Computed|Owner)\b/,
     );

@@ -13,7 +13,7 @@ import {
 } from '@zenith/expressions';
 // #56: `lex` / `Parser` are internal-only now; the canonical home is
 // `@zenith/expressions/internal`.
-import { lex, Parser } from '@zenith/expressions/internal';
+import { _lex as lex, _Parser as Parser } from '@zenith/expressions/internal';
 
 beforeEach(() => clearCache());
 

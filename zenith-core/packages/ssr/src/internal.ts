@@ -8,14 +8,14 @@
 // instance adapters read is the one the renderer writes.
 /** @internal */
 export {
-  domAls,
-  getDOMGlobals,
-  installDOMGlobalGetters,
-  isAsyncLocalStorageAvailable,
-  createAsyncContextStore,
-  getSSRRuntimeEnv,
-  type AsyncContextStore,
-  type DOMGlobals,
+  domAls as _domAls,
+  getDOMGlobals as _getDOMGlobals,
+  installDOMGlobalGetters as _installDOMGlobalGetters,
+  isAsyncLocalStorageAvailable as _isAsyncLocalStorageAvailable,
+  createAsyncContextStore as _createAsyncContextStore,
+  getSSRRuntimeEnv as _getSSRRuntimeEnv,
+  type AsyncContextStore as _AsyncContextStore,
+  type DOMGlobals as _DOMGlobals,
 } from './dom-context';
 /**
  * Re-exported (GH#56) so the internal entry's signatures can name them; both

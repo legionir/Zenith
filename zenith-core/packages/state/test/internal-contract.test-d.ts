@@ -1,10 +1,10 @@
 import { expectTypeOf } from 'vitest';
 import { effect, type EffectSubscriber, type Owner } from '@zenith/state';
 import {
-  setEffectContextStore,
-  getEffectPriority,
-  isGlobalObservationEnabled,
-  type EffectContext,
+  _setEffectContextStore as setEffectContextStore,
+  _getEffectPriority as getEffectPriority,
+  _isGlobalObservationEnabled as isGlobalObservationEnabled,
+  type _EffectContext as EffectContext,
 } from '@zenith/state/internal';
 
 const owner: Owner = { children: new Set(), cleanup: new Set(), disposed: false };

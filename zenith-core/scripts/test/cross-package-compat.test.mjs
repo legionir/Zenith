@@ -9,11 +9,11 @@ import {
   clearErrorHistory,
 } from '../../packages/state/src/index.ts';
 import {
-  registerStateInstance,
-  resetStateInstanceTrackingForTesting,
+  _registerStateInstance,
+  _resetStateInstanceTrackingForTesting,
 } from '../../packages/state/src/internal.ts';
 import { flushSync, registerSchedulerInstance } from '../../packages/scheduler/src/index.ts';
-import { resetSchedulerInstanceTrackingForTesting } from '../../packages/scheduler/src/internal.ts';
+import { _resetSchedulerInstanceTrackingForTesting } from '../../packages/scheduler/src/internal.ts';
 import { createForm } from '../../packages/form/src/index.ts';
 import { defineStore } from '../../packages/store/src/index.ts';
 import { createSuspense } from '../../packages/suspense/src/index.ts';
@@ -21,20 +21,20 @@ import { createSuspense } from '../../packages/suspense/src/index.ts';
 describe('Cross-package version & singleton compatibility (#34)', () => {
   beforeEach(() => {
     clearErrorHistory();
-    resetStateInstanceTrackingForTesting();
-    resetSchedulerInstanceTrackingForTesting();
+    _resetStateInstanceTrackingForTesting();
+    _resetSchedulerInstanceTrackingForTesting();
   });
 
   it('emits ZEN-0301 warning when a second instance of @zenith/state is loaded', () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const count = registerStateInstance({ duplicateModule: true });
+    const count = _registerStateInstance({ duplicateModule: true });
     expect(count).toBe(2);
     expect(warnSpy).toHaveBeenCalledTimes(1);
     expect(String(warnSpy.mock.calls[0]?.[0] ?? '')).toContain('ZEN-0301');
     expect(getErrorHistory().some((e) => e.code === 'ZEN-0301')).toBe(true);
 
     // Subsequent duplicate loads only warn once
-    registerStateInstance({ duplicateModule: 3 });
+    _registerStateInstance({ duplicateModule: 3 });
     expect(warnSpy).toHaveBeenCalledTimes(1);
     warnSpy.mockRestore();
   });

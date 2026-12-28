@@ -11,17 +11,17 @@
 // diverge on shared state.
 /** @internal */
 export {
-  hydrateText,
-  hydrateTextExpr,
-  hydrateHtml,
-  hydrateHtmlExpr,
-  hydrateHtmlTrusted,
-  hydrateShow,
-  hydrateShowExpr,
-  hydrateIf,
-  hydrateBind,
-  hydrateBindExpr,
-  hydrateModel,
+  hydrateText as _hydrateText,
+  hydrateTextExpr as _hydrateTextExpr,
+  hydrateHtml as _hydrateHtml,
+  hydrateHtmlExpr as _hydrateHtmlExpr,
+  hydrateHtmlTrusted as _hydrateHtmlTrusted,
+  hydrateShow as _hydrateShow,
+  hydrateShowExpr as _hydrateShowExpr,
+  hydrateIf as _hydrateIf,
+  hydrateBind as _hydrateBind,
+  hydrateBindExpr as _hydrateBindExpr,
+  hydrateModel as _hydrateModel,
 } from './hydration-values';
 /**
  * Re-exported (GH#56) so the internal entry's signatures can name them; both

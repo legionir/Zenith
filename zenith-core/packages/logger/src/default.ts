@@ -1,4 +1,4 @@
-import { setHostPrinter } from '@zenith/errors/internal';
+import { _setHostPrinter as setHostPrinter } from '@zenith/errors/internal';
 import type { Cleanup } from '@zenith/shared';
 import type { Logger } from './types';
 // packages/logger/src/default.ts

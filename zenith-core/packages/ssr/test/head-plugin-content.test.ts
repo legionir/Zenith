@@ -3,7 +3,7 @@ import { createApp } from '@zenith/runtime-core';
 import { headPlugin } from '@zenith/head';
 import { renderToString, renderToStream, renderSSRHead } from '../src';
 import { resetDeprecationWarnings } from '@zenith/errors';
-import { setHostPrinter } from '@zenith/errors/internal';
+import { _setHostPrinter as setHostPrinter } from '@zenith/errors/internal';
 afterEach(() => {
   resetDeprecationWarnings();
 });

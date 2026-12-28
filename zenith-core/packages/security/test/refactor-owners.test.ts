@@ -8,7 +8,7 @@ import * as csp from '../src/csp';
 import * as trusted from '../src/trusted-types';
 import { sanitizeHTMLTrusted } from '../src/trusted-html';
 import { resetDeprecationWarnings } from '@zenith/errors';
-import { setHostPrinter } from '@zenith/errors/internal';
+import { _setHostPrinter as setHostPrinter } from '@zenith/errors/internal';
 const cleanups: Array<() => void> = [];
 afterEach(() => {
   for (const stop of cleanups.splice(0).reverse()) stop();

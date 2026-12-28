@@ -8,9 +8,9 @@
 // `TokenType` compares by value), so the root bundle's internal copy and
 // this entry cannot diverge on shared state.
 /** @internal */
-export { lex, TokenType, type Token } from './lexer';
+export { lex as _lex, TokenType as _TokenType, type Token as _Token } from './lexer';
 /** @internal */
-export { Parser } from './parser';
+export { Parser as _Parser } from './parser';
 /**
  * Re-exported (GH#56) so the internal entry's signatures can name it;
  * `ASTNode` itself is public API (see `./parser`). The internal alias is

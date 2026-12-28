@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it } from 'vitest';
-import { setHostPrinter } from '@zenith/errors/internal';
+import { _setHostPrinter as setHostPrinter } from '@zenith/errors/internal';
 import { resetDeprecationWarnings } from '@zenith/errors';
 import { render, testDirective, type TestDirectiveDefinition } from '../src';
 const cleanups: Array<() => void> = [];
