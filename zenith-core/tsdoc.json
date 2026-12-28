@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/tsdoc/v0/tsdoc.schema.json",
+  "extends": ["@microsoft/api-extractor/extends/tsdoc-base.json"],
+  "tagDefinitions": [
+    { "tagName": "@default", "syntaxKind": "block" },
+    { "tagName": "@since", "syntaxKind": "block" },
+    { "tagName": "@unit", "syntaxKind": "block" },
+    { "tagName": "@property", "syntaxKind": "block" }
+  ],
+  "supportForTags": {
+    "@default": true,
+    "@since": true,
+    "@unit": true,
+    "@property": true
+  }
+}

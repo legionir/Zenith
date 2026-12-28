@@ -1,4 +1,5 @@
 import { Extractor, ExtractorConfig } from '@microsoft/api-extractor';
+import { TSDocConfigFile } from '@microsoft/tsdoc-config';
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -55,12 +56,16 @@ export function runApiReports({ root = ROOT, update = false, strict = false } = 
   if (!entries.length) throw new Error('No public declaration entries found');
   mkdirSync(join(root, 'docs/api/reports'), { recursive: true });
   mkdirSync(join(root, 'artifacts/api-reports'), { recursive: true });
+  const tsdocPath = join(root, 'tsdoc.json');
+  const tsdocConfigFile = existsSync(tsdocPath) ? TSDocConfigFile.loadFile(tsdocPath) : undefined;
+  if (tsdocConfigFile?.hasErrors) throw new Error(tsdocConfigFile.getErrorSummary());
   let failed = 0;
   for (const entry of entries) {
     const config = ExtractorConfig.prepare({
       configObject: extractorConfig(entry, root),
       configObjectFullPath: join(root, 'packages', entry.directory, 'api-extractor.json'),
       packageJsonFullPath: join(root, 'packages', entry.directory, 'package.json'),
+      ...(tsdocConfigFile ? { tsdocConfigFile } : {}),
     });
     const result = Extractor.invoke(config, {
       localBuild: update,
