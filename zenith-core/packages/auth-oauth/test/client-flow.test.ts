@@ -39,7 +39,7 @@ async function generateRsa(hash: 'SHA-256' | 'SHA-384' | 'SHA-512' = 'SHA-256') 
   return { privateKey: pair.privateKey, jwk };
 }
 
-async function generateEc(curve: 'P-256' | 'P-384', hash: 'SHA-256' | 'SHA-384') {
+async function generateEc(curve: 'P-256' | 'P-384') {
   const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: curve }, true, [
     'sign',
     'verify',
@@ -486,7 +486,7 @@ describe('@zenith/auth-oauth full client flows', () => {
       ['P-256', 'ES256', 'SHA-256'],
       ['P-384', 'ES384', 'SHA-384'],
     ] as const) {
-      const ec = await generateEc(curve, hash);
+      const ec = await generateEc(curve);
       const signed = await signJwt({ alg, kid: 'ec-1' }, claims, ec.privateKey, 'ECDSA', hash);
       const ecFetch = (async () =>
         jsonResponse({ keys: [{ ...ec.jwk, kid: 'ec-1' }] })) as unknown as typeof fetch;

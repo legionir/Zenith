@@ -1,6 +1,6 @@
 // packages/feature-flags/test/flags-extra.test.ts
 // @vitest-environment jsdom
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { createFlags, flagsPlugin, stableHashRollout } from '../src/index';
 
 describe('@zenith/feature-flags edge inputs', () => {
@@ -42,9 +42,8 @@ describe('@zenith/feature-flags edge inputs', () => {
     expect(stableHashRollout('x', 'user-1')).toBeGreaterThanOrEqual(0);
     expect(stableHashRollout('x', 'user-1')).toBeLessThan(100);
 
-    const origRandom = Math.random;
+    const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0.99);
     try {
-      Math.random = () => 0.99;
       const random = createFlags({
         source: { middle: { enabled: true, rollout: 50 } },
         rollout: 'random',
@@ -52,7 +51,7 @@ describe('@zenith/feature-flags edge inputs', () => {
       expect(random.flag('middle').get()).toBe(false);
       random.dispose();
     } finally {
-      Math.random = origRandom;
+      randomSpy.mockRestore();
     }
     rollouts.dispose();
   });

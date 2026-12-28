@@ -7,7 +7,7 @@
 //   • RuntimeGraph و رجیستری پنل (registerCache/registerStore/registerApp)
 //   • هشدار deprecation یک‌باره روی بازصادرات میراث در @zenith/state
 
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { signal, setSignalObserver, getSignalObserver } from '@zenith/state';
 import { ZenithError } from '@zenith/errors';
 import type { Disposable } from '@zenith/shared';
