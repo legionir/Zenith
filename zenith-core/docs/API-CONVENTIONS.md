@@ -236,6 +236,13 @@ export const DEFAULTS = defineDefaults({ ttl: 0, maxSize: 100 });
 | `leaveTransition(el, name, duration, onComplete)` | `leaveTransition(el, { name, duration, onComplete })` | `ZEN-DEPR-003` |
 | `animateGroup(els, direction, name, duration, stagger)` | `animateGroup(els, { direction, name, duration, staggerDelay })` | `ZEN-DEPR-004` |
 | `createMutation(fn, options)` / `createInfiniteQuery(key, fn, opts)` | `createMutation({ fn, ... })` / `createInfiniteQuery({ key, fn, ... })` | `ZEN-DEPR-035/036` |
+| `handler(request, env, executionContext)` (adapter-edge) | `handler(request, { env, executionContext })` | `ZEN-DEPR-109` |
+| `handler(req, res, next)` (adapter-node) | `handler(req, { res, next })` | `ZEN-DEPR-110` |
+| `onEvict(key, value, reason)` | `onEvict(key, { value, reason })` | `ZEN-DEPR-111` |
+| `processComponent children (node, context, disposes, isSlotContent)` | `(node, { context, disposes, isSlotContent })` | `ZEN-DEPR-112` |
+| `processFetch children (node, context, disposes)` | `(node, { context, disposes })` | `ZEN-DEPR-113` |
+| `processSuspense children (node, context, disposes)` | `(node, { context, disposes })` | `ZEN-DEPR-114` |
+| `SyncBus.subscribe onMessage(key, removed, localWrite)` | `onMessage(key, { removed, localWrite })` | `ZEN-DEPR-115` |
 
 هر overload قدیمی در ۲.۰ حذف شد (DEC-026)؛ کدهای `ZEN-DEPR-NNN` در
 کاتالوگ `@zenith/errors` reserve می‌مانند و بازاستفاده نمی‌شوند.

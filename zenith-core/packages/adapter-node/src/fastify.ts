@@ -37,8 +37,7 @@ export type FastifyHandler = (request: FastifyRawRequest, reply: FastifyRawReply
 export function toFastifyHandler(handler: NodeHandler): FastifyHandler {
   const invoke = handler as unknown as (
     request: IncomingMessage,
-    response: ServerResponse,
-    proceed?: () => void,
+    options: { res: ServerResponse; next?: () => void },
   ) => Promise<void>;
   return (request, reply) => {
     try {
@@ -52,7 +51,7 @@ export function toFastifyHandler(handler: NodeHandler): FastifyHandler {
     };
     let done: Promise<void>;
     try {
-      done = invoke(request.raw, reply.raw, next);
+      done = invoke(request.raw, { res: reply.raw, next });
     } catch (error) {
       try {
         if (!reply.raw.headersSent && !reply.raw.destroyed) reply.send?.(error);

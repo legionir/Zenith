@@ -88,7 +88,13 @@ export interface MutationOptions<TData = unknown, TVariables = void, TError = Er
 }
 
 // @public
-export function processFetch(el: HTMLElement, expr: string, context: Record<string, unknown>, processChildren: (node: HTMLElement, context: Record<string, unknown>, disposes: (() => void)[]) => void, disposes: (() => void)[]): () => void;
+export function processFetch(el: HTMLElement, expr: string, context: Record<string, unknown>, processChildren: {
+    (node: HTMLElement, options: {
+        context: Record<string, unknown>;
+        disposes: (() => void)[];
+    }): void;
+    (node: HTMLElement, context: Record<string, unknown>, disposes: (() => void)[]): void;
+}, disposes: (() => void)[]): () => void;
 
 // @public
 export function processFetchWithCache(url: string, options?: ProcessFetchWithCacheOptions): Promise<unknown>;

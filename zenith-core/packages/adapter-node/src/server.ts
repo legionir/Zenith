@@ -89,7 +89,7 @@ export function createNodeServer(options: NodeServerOptions): NodeServer {
   const handler = createNodeHandler(handlerOptions);
   const sockets = new Set<Socket>();
   const server = createServer((req, res) => {
-    void handler(req, res).catch(() => {
+    void handler(req, { res }).catch(() => {
       if (!res.destroyed) res.destroy();
     });
   });

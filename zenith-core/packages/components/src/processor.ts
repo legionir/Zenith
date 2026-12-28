@@ -34,7 +34,7 @@
 //     - هیچ کپی سطحی انجام نشود (getter های reactive حفظ می‌شوند).
 
 import { getComponent, trackComponentLifecycle } from './registry';
-import { developerError, ErrorCode, reportError } from '@zenith/errors';
+import { deprecate, developerError, ErrorCode, reportError } from '@zenith/errors';
 import { logger } from '@zenith/logger';
 import { buildComponentContext } from './processor-props';
 import { buildSlotContents, fillSlots } from './processor-slots';
@@ -54,6 +54,59 @@ import { lifecycleHooks } from './processor-lifecycle';
 // recursing infinitely.
 const _processingStack = new Set<string>();
 
+type ProcessComponentChildrenOptions = {
+  context: Record<string, unknown>;
+  disposes: (() => void)[];
+  isSlotContent: boolean;
+};
+
+function createChildrenOptions(
+  context: Record<string, unknown>,
+  disposes: (() => void)[],
+  isSlotContent: boolean,
+): ProcessComponentChildrenOptions {
+  return new Proxy(context, {
+    get(target, property, receiver) {
+      if (property === 'context') return context;
+      if (property === 'disposes') return disposes;
+      if (property === 'isSlotContent') return isSlotContent;
+      return Reflect.get(target, property, receiver);
+    },
+    has(target, property) {
+      if (property === 'context' || property === 'disposes' || property === 'isSlotContent')
+        return true;
+      return Reflect.has(target, property);
+    },
+  }) as ProcessComponentChildrenOptions;
+}
+
+function callChildren(
+  processChildren: {
+    (node: HTMLElement, options: ProcessComponentChildrenOptions): void;
+    (
+      node: HTMLElement,
+      context: Record<string, unknown>,
+      disposes: (() => void)[],
+      isSlotContent: boolean,
+    ): void;
+  },
+  node: HTMLElement,
+  context: Record<string, unknown>,
+  disposes: (() => void)[],
+  isSlotContent: boolean,
+): void {
+  if ((processChildren as unknown as { length: number }).length > 2) {
+    deprecate(
+      'ZEN-DEPR-112',
+      'processComponent children callback (node, context, disposes, isSlotContent)',
+      'processComponent children callback (node, { context, disposes, isSlotContent })',
+    );
+    processChildren(node, context, disposes, isSlotContent);
+    return;
+  }
+  processChildren(node, createChildrenOptions(context, disposes, isSlotContent));
+}
+
 /**
  * پردازش یک تگ کامپوننت سفارشی.
  *
@@ -72,7 +125,7 @@ const _processingStack = new Set<string>();
  * @param el - تگ کامپوننت.
  * @param parentContext - Context والد.
  * @param processChildren - callback برای walk فرزندان.
- *                        امضا: (node, context, disposes, isSlotContent) =\> void
+ *                        امضا: (node, \{ context, disposes, isSlotContent \}) =\> void
  *                        - isSlotContent=true: محتوا با parentContext walk می‌شود.
  *                        - isSlotContent=false: محتوا با localContext walk می‌شود.
  * @param disposes - آرایه‌ی dispose functions (برای Memory Leak Prevention).
@@ -86,12 +139,28 @@ const _processingStack = new Set<string>();
 export function processComponent(
   el: HTMLElement,
   parentContext: Record<string, unknown>,
-  processChildren: (
-    node: HTMLElement,
-    context: Record<string, unknown>,
-    disposes: (() => void)[],
-    isSlotContent: boolean,
-  ) => void,
+  processChildren: {
+    /** Callable signature. */
+    (
+      node: HTMLElement,
+      options: {
+        context: Record<string, unknown>;
+        disposes: (() => void)[];
+        isSlotContent: boolean;
+      },
+    ): void;
+    /**
+     * Callable signature.
+     *
+     * @deprecated #55 — positional form; use `(node, { context, disposes, isSlotContent })`.
+     */
+    (
+      node: HTMLElement,
+      context: Record<string, unknown>,
+      disposes: (() => void)[],
+      isSlotContent: boolean,
+    ): void;
+  },
   disposes: (() => void)[],
 ): () => void {
   const tagName = el.tagName.toLowerCase();
@@ -178,7 +247,13 @@ export function processComponent(
     for (const child of Array.from(el.children)) {
       const childEl = child as HTMLElement;
       const isSlot = slotNodes.has(childEl);
-      processChildren(childEl, isSlot ? parentContext : localContext, componentDisposes, isSlot);
+      callChildren(
+        processChildren,
+        childEl,
+        isSlot ? parentContext : localContext,
+        componentDisposes,
+        isSlot,
+      );
     }
 
     // IMP-COM-02 (v1.3.0): Lifecycle hooks — call onMount after the

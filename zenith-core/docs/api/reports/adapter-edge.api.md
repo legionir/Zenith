@@ -11,14 +11,26 @@ import { HeadInput } from '@zenith/head';
 
 // @public
 export function createCloudflareHandler<Env = unknown>(options: EdgeHandlerOptions<Env>): {
-    fetch: (request: Request, env?: Env | undefined, context?: EdgeExecutionContext) => Promise<Response>;
+    fetch: {
+        (request: Request, options?: {
+            env?: Env;
+            executionContext?: EdgeExecutionContext;
+        }): Promise<Response>;
+        (request: Request, env?: Env, context?: EdgeExecutionContext): Promise<Response>;
+    };
 };
 
 // @public
 export function createDenoHandler(options: EdgeHandlerOptions): (request: Request) => Promise<Response>;
 
 // @public
-export function createFetchHandler<Env = unknown>(options: EdgeHandlerOptions<Env>): (request: Request, env?: Env, context?: EdgeExecutionContext) => Promise<Response>;
+export function createFetchHandler<Env = unknown>(options: EdgeHandlerOptions<Env>): {
+    (request: Request, options?: {
+        env?: Env;
+        executionContext?: EdgeExecutionContext;
+    }): Promise<Response>;
+    (request: Request, env?: Env, context?: EdgeExecutionContext): Promise<Response>;
+};
 
 // @public
 export const DEFAULTS: Readonly<{

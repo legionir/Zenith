@@ -240,6 +240,13 @@
 | `ZEN-DEPR-106` | deprecation → `driverByName(name, { cookie, indexedDB })` | [ZEN-DEPR-106](./ZEN-DEPR-106.md) |
 | `ZEN-DEPR-107` | deprecation → `renderSSRHead(head, { i18n, fallbackLocale })` | [ZEN-DEPR-107](./ZEN-DEPR-107.md) |
 | `ZEN-DEPR-108` | deprecation → `hydrate(root, init?) (@zenith/runtime-core)` | [ZEN-DEPR-108](./ZEN-DEPR-108.md) |
+| `ZEN-DEPR-109` | deprecation → `Edge fetch handler (request, { env, executionContext })` | [ZEN-DEPR-109](./ZEN-DEPR-109.md) |
+| `ZEN-DEPR-110` | deprecation → `Node handler (req, { res, next })` | [ZEN-DEPR-110](./ZEN-DEPR-110.md) |
+| `ZEN-DEPR-111` | deprecation → `onEvict(key, { value, reason })` | [ZEN-DEPR-111](./ZEN-DEPR-111.md) |
+| `ZEN-DEPR-112` | deprecation → `processComponent children callback (node, { context, disposes, isSlotContent })` | [ZEN-DEPR-112](./ZEN-DEPR-112.md) |
+| `ZEN-DEPR-113` | deprecation → `processFetch children callback (node, { context, disposes })` | [ZEN-DEPR-113](./ZEN-DEPR-113.md) |
+| `ZEN-DEPR-114` | deprecation → `processSuspense children callback (node, { context, disposes })` | [ZEN-DEPR-114](./ZEN-DEPR-114.md) |
+| `ZEN-DEPR-115` | deprecation → `SyncBus.subscribe(onMessage(key, { removed, localWrite }))` | [ZEN-DEPR-115](./ZEN-DEPR-115.md) |
 
 ## منابع مرتبط
 

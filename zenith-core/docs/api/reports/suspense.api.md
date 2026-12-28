@@ -23,7 +23,13 @@ export const DEFAULTS: Readonly<{
 }>;
 
 // @public
-export function processSuspense(el: HTMLElement, processChildren: (node: HTMLElement, ctx: Record<string, unknown>, disposes: (() => void)[]) => void, context: Record<string, unknown>, disposes: (() => void)[]): () => void;
+export function processSuspense(el: HTMLElement, processChildren: {
+    (node: HTMLElement, options: {
+        context: Record<string, unknown>;
+        disposes: (() => void)[];
+    }): void;
+    (node: HTMLElement, context: Record<string, unknown>, disposes: (() => void)[]): void;
+}, context: Record<string, unknown>, disposes: (() => void)[]): () => void;
 
 // @public
 export interface SuspenseContext {

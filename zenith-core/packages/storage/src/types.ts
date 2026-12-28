@@ -124,7 +124,16 @@ export interface StorageEventPayload<T = unknown> {
  */
 export interface SyncBus {
   /** Handles the `subscribe` operation. */
-  subscribe(onMessage: (key: string, removed: boolean, localWrite: boolean) => void): Cleanup;
+  subscribe(onMessage: {
+    /** Callable signature. */
+    (key: string, options: { removed: boolean; localWrite: boolean }): void;
+    /**
+     * Callable signature.
+     *
+     * @deprecated #55 — positional form; use `(key, { removed, localWrite })`.
+     */
+    (key: string, removed: boolean, localWrite: boolean): void;
+  }): Cleanup;
   /** Handles the `publish` operation. */
   publish(key: string, removed: boolean): void;
   /** Handles the `close` operation. */

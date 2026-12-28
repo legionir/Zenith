@@ -21,7 +21,13 @@ interface Cache_2<V = unknown, K = string> extends Disposable_2 {
     isStale(key: K): boolean;
     keys(): K[];
     readonly name?: string;
-    onEvict(cb: (key: K, value: V | undefined, reason: EvictReason) => void): Cleanup;
+    onEvict(cb: {
+        (key: K, options: {
+            value: V | undefined;
+            reason: EvictReason;
+        }): void;
+        (key: K, value: V | undefined, reason: EvictReason): void;
+    }): Cleanup;
     peek(key: K): V | undefined;
     revalidate(key: K, value: V): boolean;
     set(key: K, value: V, opts?: EntryOptions): V;
@@ -42,7 +48,13 @@ export interface CacheOptions<V = unknown, K = string> {
     maxBytes?: number;
     maxSize?: number;
     name?: string;
-    onEvict?: (key: K, value: V | undefined, reason: EvictReason) => void;
+    onEvict?: {
+        (key: K, options: {
+            value: V | undefined;
+            reason: EvictReason;
+        }): void;
+        (key: K, value: V | undefined, reason: EvictReason): void;
+    };
     policy?: 'lru' | 'fifo';
     sizeOf?: (value: V) => number;
     staleWhileRevalidate?: number;

@@ -70,7 +70,16 @@ export interface CacheOptions<V = unknown, K = string> {
   /** نام برای رجیستری devtools (auto-register). */
   name?: string;
   /** callback خروج (SPEC §۲.۴). */
-  onEvict?: (key: K, value: V | undefined, reason: EvictReason) => void;
+  onEvict?: {
+    /** Callable signature. */
+    (key: K, options: { value: V | undefined; reason: EvictReason }): void;
+    /**
+     * Callable signature.
+     *
+     * @deprecated #55 — positional form; use `(key, { value, reason })`.
+     */
+    (key: K, value: V | undefined, reason: EvictReason): void;
+  };
 }
 
 /**
@@ -174,7 +183,16 @@ export interface Cache<V = unknown, K = string> extends Disposable {
   /** Handles the `stats` operation. */
   stats(): CacheStats;
   /** Handles the `onEvict` operation. */
-  onEvict(cb: (key: K, value: V | undefined, reason: EvictReason) => void): Cleanup;
+  onEvict(cb: {
+    /** Callable signature. */
+    (key: K, options: { value: V | undefined; reason: EvictReason }): void;
+    /**
+     * Callable signature.
+     *
+     * @deprecated #55 — positional form; use `(key, { value, reason })`.
+     */
+    (key: K, value: V | undefined, reason: EvictReason): void;
+  }): Cleanup;
   /** Handles the `signal` operation. */
   signal(key: K): Readable<V | undefined>;
 }

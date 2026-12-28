@@ -3,7 +3,7 @@
 // helperهای createStorage (پیش‌فرض‌ها، اعتبارسنجی، sync-bus) — استخراج
 // مکانیکی از storage.ts، بدون تغییر رفتار (#40).
 
-import { createReservedError } from '@zenith/errors';
+import { createReservedError, deprecate } from '@zenith/errors';
 import { defineDefaults, isServer } from '@zenith/shared';
 import { driverByName } from './drivers';
 import type { DataValidator, DriverName, Serializer, StorageDriver, SyncBus } from './types';
@@ -39,11 +39,24 @@ export function runValidate(validate: DataValidator | undefined, value: unknown)
 // باس پیش‌فرض: رویداد StorageEvent مرورگر (فقط DOM؛ publish no-op).
 /** Handles the `defaultSyncBus` operation. */
 export function defaultSyncBus(): SyncBus {
-  const cbs = new Set<(key: string, removed: boolean, localWrite: boolean) => void>();
+  type SyncSubscriber = Parameters<SyncBus['subscribe']>[0];
+  const cbs = new Set<SyncSubscriber>();
+  const notify = (cb: SyncSubscriber, key: string, removed: boolean, localWrite: boolean): void => {
+    if ((cb as unknown as { length: number }).length >= 3) {
+      deprecate(
+        'ZEN-DEPR-115',
+        'SyncBus.subscribe(onMessage(key, removed, localWrite))',
+        'SyncBus.subscribe(onMessage(key, { removed, localWrite }))',
+      );
+      cb(key, removed, localWrite);
+      return;
+    }
+    cb(key, { removed, localWrite });
+  };
   // storage event هرگز در تبِ ناشر fire نمی‌شود ⇒ localWrite=false
   const handler = (event: Event) => {
     const e = event as StorageEvent;
-    if (e.key) for (const cb of [...cbs]) cb(e.key, e.newValue === null, false);
+    if (e.key) for (const cb of [...cbs]) notify(cb, e.key, e.newValue === null, false);
   };
   let attached = false;
   return {

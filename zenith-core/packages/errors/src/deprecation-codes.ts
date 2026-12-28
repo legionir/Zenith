@@ -557,4 +557,40 @@ export const DEPRECATION_CODES: Readonly<
     replacement: 'hydrate(root, init?) (@zenith/runtime-core)',
     removedIn: '2.0.0',
   },
+  // #55 — positional-config منتشرشده: handler/callbackهای باقی‌مانده
+  'ZEN-DEPR-109': {
+    api: 'Edge fetch handler (request, env, executionContext)',
+    replacement: 'Edge fetch handler (request, { env, executionContext })',
+    removedIn: '2.0.0',
+  },
+  'ZEN-DEPR-110': {
+    api: 'Node handler (req, res, next)',
+    replacement: 'Node handler (req, { res, next })',
+    removedIn: '2.0.0',
+  },
+  'ZEN-DEPR-111': {
+    api: 'onEvict(key, value, reason)',
+    replacement: 'onEvict(key, { value, reason })',
+    removedIn: '2.0.0',
+  },
+  'ZEN-DEPR-112': {
+    api: 'processComponent children callback (node, context, disposes, isSlotContent)',
+    replacement: 'processComponent children callback (node, { context, disposes, isSlotContent })',
+    removedIn: '2.0.0',
+  },
+  'ZEN-DEPR-113': {
+    api: 'processFetch children callback (node, context, disposes)',
+    replacement: 'processFetch children callback (node, { context, disposes })',
+    removedIn: '2.0.0',
+  },
+  'ZEN-DEPR-114': {
+    api: 'processSuspense children callback (node, context, disposes)',
+    replacement: 'processSuspense children callback (node, { context, disposes })',
+    removedIn: '2.0.0',
+  },
+  'ZEN-DEPR-115': {
+    api: 'SyncBus.subscribe(onMessage(key, removed, localWrite))',
+    replacement: 'SyncBus.subscribe(onMessage(key, { removed, localWrite }))',
+    removedIn: '2.0.0',
+  },
 };

@@ -15,7 +15,7 @@
 //     اینولید همان کلید حین بارگذاری، شمارنده را بالا می‌برد و commit معلق
 //     بی‌اثر می‌شود (آخرین نوشتن برنده). شمارنده‌ها فقط تا عمر pending
 //     در-flight زنده‌اند ⇒ رشد بی‌پایان ندارند (تست نشت: limits-registry).
-import { createReservedError, isZenithError } from '@zenith/errors';
+import { createReservedError, deprecate, isZenithError } from '@zenith/errors';
 import { invariant } from '@zenith/shared';
 import { getSignalAdapter, registerCache, unregisterCache } from './registry';
 import type {
@@ -28,6 +28,22 @@ import type {
   EntryTtl,
   EvictReason,
 } from './types';
+
+type EvictCallback<V, K> = NonNullable<CacheOptions<V, K>['onEvict']>;
+
+function notifyEvict<V, K>(
+  cb: EvictCallback<V, K>,
+  key: K,
+  value: V | undefined,
+  reason: EvictReason,
+): void {
+  if ((cb as unknown as { length: number }).length >= 3) {
+    deprecate('ZEN-DEPR-111', 'onEvict(key, value, reason)', 'onEvict(key, { value, reason })');
+    cb(key, value, reason);
+    return;
+  }
+  cb(key, { value, reason });
+}
 
 interface Entry<V> {
   v: V;
@@ -83,7 +99,7 @@ export function createCache<V = unknown, K = string>(
   const tagIndex = new Map<string, Set<K>>();
   const pending = new Map<K, Promise<V>>();
   const bumps = new Map<K, number>(); // فقط برای کلیدهای در-flight (تست نشت)
-  const evictCbs: Array<(key: K, value: V | undefined, reason: EvictReason) => void> = [];
+  const evictCbs: Array<EvictCallback<V, K>> = [];
   if (options.onEvict) evictCbs.push(options.onEvict);
 
   let bytes = 0;
@@ -151,7 +167,7 @@ export function createCache<V = unknown, K = string>(
     bytes -= entrySize(entry);
     untag(key, entry);
     evictions++;
-    for (const cb of [...evictCbs]) cb(key, entry.v, reason);
+    for (const cb of [...evictCbs]) notifyEvict(cb, key, entry.v, reason);
   }
 
   /** lazy sweep + enforce maxSize/maxBytes (از قدیمی‌ترینِ ترتیب Map). */

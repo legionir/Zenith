@@ -25,7 +25,13 @@ export function createExpressMiddleware(options: NodeHandlerOptions): ExpressMid
 export function createFastifyHandler(options: NodeHandlerOptions): FastifyHandler;
 
 // @public
-export function createNodeHandler(rawOptions: NodeHandlerOptions): (req: IncomingMessage, res: ServerResponse, next?: () => void) => Promise<void>;
+export function createNodeHandler(rawOptions: NodeHandlerOptions): {
+    (req: IncomingMessage, options: {
+        res: ServerResponse;
+        next?: () => void;
+    }): Promise<void>;
+    (req: IncomingMessage, res: ServerResponse, next?: () => void): Promise<void>;
+};
 
 // @public
 export function createNodeServer(options: NodeServerOptions): NodeServer;

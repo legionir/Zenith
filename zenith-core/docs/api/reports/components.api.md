@@ -82,7 +82,14 @@ export function preloadVisibleComponents(): void;
 export function processAsyncComponent(el: HTMLElement, context: Record<string, unknown>, processChildren: AsyncProcessChildren): () => void;
 
 // @public
-export function processComponent(el: HTMLElement, parentContext: Record<string, unknown>, processChildren: (node: HTMLElement, context: Record<string, unknown>, disposes: (() => void)[], isSlotContent: boolean) => void, disposes: (() => void)[]): () => void;
+export function processComponent(el: HTMLElement, parentContext: Record<string, unknown>, processChildren: {
+    (node: HTMLElement, options: {
+        context: Record<string, unknown>;
+        disposes: (() => void)[];
+        isSlotContent: boolean;
+    }): void;
+    (node: HTMLElement, context: Record<string, unknown>, disposes: (() => void)[], isSlotContent: boolean): void;
+}, disposes: (() => void)[]): () => void;
 
 // @public
 export function registerComponent(name: string, template: HTMLTemplateElement): () => void;

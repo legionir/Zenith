@@ -292,6 +292,49 @@ export type { FetchState };
 // Process fetch directive (point d'entrée)
 // ═══════════════════════════════════════════════════════════════════════
 
+type ProcessFetchChildrenOptions = {
+  context: Record<string, unknown>;
+  disposes: (() => void)[];
+};
+
+function createFetchChildrenOptions(
+  context: Record<string, unknown>,
+  disposes: (() => void)[],
+): ProcessFetchChildrenOptions {
+  return new Proxy(context, {
+    get(target, property, receiver) {
+      if (property === 'context') return context;
+      if (property === 'disposes') return disposes;
+      return Reflect.get(target, property, receiver);
+    },
+    has(target, property) {
+      if (property === 'context' || property === 'disposes') return true;
+      return Reflect.has(target, property);
+    },
+  }) as ProcessFetchChildrenOptions;
+}
+
+function callFetchChildren(
+  processChildren: {
+    (node: HTMLElement, options: ProcessFetchChildrenOptions): void;
+    (node: HTMLElement, context: Record<string, unknown>, disposes: (() => void)[]): void;
+  },
+  node: HTMLElement,
+  context: Record<string, unknown>,
+  disposes: (() => void)[],
+): void {
+  if ((processChildren as unknown as { length: number }).length > 2) {
+    deprecate(
+      'ZEN-DEPR-113',
+      'processFetch children callback (node, context, disposes)',
+      'processFetch children callback (node, { context, disposes })',
+    );
+    processChildren(node, context, disposes);
+    return;
+  }
+  processChildren(node, createFetchChildrenOptions(context, disposes));
+}
+
 /**
  * پردازش دایرکتیو zen-fetch.
  *
@@ -309,7 +352,7 @@ export type { FetchState };
  * @param expr - Expression URL (مثلا `"/api/users"` یا `"/api/products/${$route.params.id}"`).
  * @param context - Context والد.
  * @param processChildren - callback برای walk فرزندان.
- *                        امضا: (node, context, disposes) =\> void
+ *                        امضا: (node, \{ context, disposes \}) =\> void
  * @param disposes - آرایه‌ی dispose functions والد (سازگاری — #116).
  * @returns Cleanup تابعی idempotent (#116: همهٔ `process*` → `Cleanup`).
  *
@@ -319,11 +362,19 @@ export function processFetch(
   el: HTMLElement,
   expr: string,
   context: Record<string, unknown>,
-  processChildren: (
-    node: HTMLElement,
-    context: Record<string, unknown>,
-    disposes: (() => void)[],
-  ) => void,
+  processChildren: {
+    /** Callable signature. */
+    (
+      node: HTMLElement,
+      options: { context: Record<string, unknown>; disposes: (() => void)[] },
+    ): void;
+    /**
+     * Callable signature.
+     *
+     * @deprecated #55 — positional form; use `(node, { context, disposes })`.
+     */
+    (node: HTMLElement, context: Record<string, unknown>, disposes: (() => void)[]): void;
+  },
   disposes: (() => void)[],
 ): () => void {
   // ── ۱. گرفتن attributeها ──
@@ -356,7 +407,7 @@ export function processFetch(
   // fetchStateSignal subscribe کنند.
   const childDisposes: (() => void)[] = [];
   for (const child of Array.from(el.children)) {
-    processChildren(child as HTMLElement, localContext, childDisposes);
+    callFetchChildren(processChildren, child as HTMLElement, localContext, childDisposes);
   }
 
   // ── ۵. Effect: watch URL و fetch ──

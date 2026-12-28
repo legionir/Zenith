@@ -6,6 +6,22 @@
 
 ---
 
+## [Unreleased]
+
+### 🧭 Deprecated
+
+- **positional-config منتشرشده (#55 / DEC-065):** امضاهای چندپارامتری باقی‌مانده با
+  overload قدیمیِ `@deprecated` و هشدار یک‌بارهٔ runtime به options-object مهاجرت کردند:
+  - `createFetchHandler` / `createCloudflareHandler().fetch` / `createDenoHandler()`: `handler(request, { env, executionContext })` — `ZEN-DEPR-109`
+  - `createNodeHandler()` / `NodeHandler` / `createNodeServer().handler`: `handler(req, { res, next })` — `ZEN-DEPR-110`
+  - `CacheOptions.onEvict` و `Cache.onEvict`: `onEvict(key, { value, reason })` — `ZEN-DEPR-111`
+  - `processComponent` children callback: `(node, { context, disposes, isSlotContent })` — `ZEN-DEPR-112`
+  - `processFetch` children callback: `(node, { context, disposes })` — `ZEN-DEPR-113`
+  - `processSuspense` children callback: `(node, { context, disposes })` — `ZEN-DEPR-114`
+  - `SyncBus.subscribe` onMessage: `(key, { removed, localWrite })` — `ZEN-DEPR-115`
+
+---
+
 ## [2.0.0] — ۲۰۲۶-۱۲-۲۳
 
 ### خلاصه

@@ -1,16 +1,68 @@
 import { effect } from '@zenith/state';
 import { secureId } from '@zenith/security';
 import { reportError } from '@zenith/error-boundary';
+import { deprecate } from '@zenith/errors';
 import { createSuspenseContext } from './context';
 import type { SuspenseContext } from './types';
+type ProcessSuspenseChildrenOptions = {
+  context: Record<string, unknown>;
+  disposes: (() => void)[];
+};
+
+function createSuspenseChildrenOptions(
+  context: Record<string, unknown>,
+  disposes: (() => void)[],
+): ProcessSuspenseChildrenOptions {
+  return new Proxy(context, {
+    get(target, property, receiver) {
+      if (property === 'context') return context;
+      if (property === 'disposes') return disposes;
+      return Reflect.get(target, property, receiver);
+    },
+    has(target, property) {
+      if (property === 'context' || property === 'disposes') return true;
+      return Reflect.has(target, property);
+    },
+  }) as ProcessSuspenseChildrenOptions;
+}
+
+function callSuspenseChildren(
+  processChildren: {
+    (node: HTMLElement, options: ProcessSuspenseChildrenOptions): void;
+    (node: HTMLElement, context: Record<string, unknown>, disposes: (() => void)[]): void;
+  },
+  node: HTMLElement,
+  context: Record<string, unknown>,
+  disposes: (() => void)[],
+): void {
+  if ((processChildren as unknown as { length: number }).length > 2) {
+    deprecate(
+      'ZEN-DEPR-114',
+      'processSuspense children callback (node, context, disposes)',
+      'processSuspense children callback (node, { context, disposes })',
+    );
+    processChildren(node, context, disposes);
+    return;
+  }
+  processChildren(node, createSuspenseChildrenOptions(context, disposes));
+}
+
 /** Bind the established nested boundary protocol with caller-owned unknown context. @public */
 export function processSuspense(
   el: HTMLElement,
-  processChildren: (
-    node: HTMLElement,
-    ctx: Record<string, unknown>,
-    disposes: (() => void)[],
-  ) => void,
+  processChildren: {
+    /** Callable signature. */
+    (
+      node: HTMLElement,
+      options: { context: Record<string, unknown>; disposes: (() => void)[] },
+    ): void;
+    /**
+     * Callable signature.
+     *
+     * @deprecated #55 — positional form; use `(node, { context, disposes })`.
+     */
+    (node: HTMLElement, context: Record<string, unknown>, disposes: (() => void)[]): void;
+  },
   context: Record<string, unknown>,
   disposes: (() => void)[],
 ): () => void {
@@ -132,7 +184,7 @@ export function processSuspense(
   // callback (در خط ۳۱۰) parent را هم‌زمان مطلع می‌کند.
   const childDisposes: (() => void)[] = [];
   for (const child of Array.from(contentEl.children)) {
-    processChildren(child as HTMLElement, childContext, childDisposes);
+    callSuspenseChildren(processChildren, child as HTMLElement, childContext, childDisposes);
   }
 
   // ── ۷. Effect: watch suspense state و toggle visibility ──

@@ -25,10 +25,9 @@ export function toExpressMiddleware(handler: NodeHandler): ExpressMiddleware {
       const done = (
         handler as unknown as (
           request: IncomingMessage,
-          response: ServerResponse,
-          proceed?: () => void,
+          options: { res: ServerResponse; next?: () => void },
         ) => Promise<void>
-      )(req as IncomingMessage, res as ServerResponse, next);
+      )(req as IncomingMessage, { res: res as ServerResponse, next });
       void Promise.resolve(done).catch(next);
     } catch (error) {
       next(error);

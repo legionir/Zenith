@@ -558,11 +558,6 @@
           "params": ["key: K", "value: V", "opts?: EntryOptions"]
         },
         {
-          "pkg": "cache",
-          "name": "CacheOptions.onEvict",
-          "params": ["key: K", "value: V | undefined", "reason: EvictReason"]
-        },
-        {
           "pkg": "components",
           "name": "AsyncProcessChildren",
           "params": [

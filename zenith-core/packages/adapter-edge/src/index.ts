@@ -1,6 +1,6 @@
 /** Request-isolated Fetch adapters, without importing the Node SSR entry. */
 import { renderToString, type EdgeRenderContext, type EdgeI18nInput } from '@zenith/ssr/edge';
-import { createReservedError } from '@zenith/errors';
+import { createReservedError, deprecate } from '@zenith/errors';
 import { logger } from '@zenith/logger';
 import type { App } from '@zenith/runtime-core';
 import { createDisposer } from '@zenith/shared';
@@ -143,7 +143,16 @@ function nonce(): string {
  */
 export function createFetchHandler<Env = unknown>(
   options: EdgeHandlerOptions<Env>,
-): (request: Request, env?: Env, context?: EdgeExecutionContext) => Promise<Response> {
+): {
+  (
+    request: Request,
+    options?: { env?: Env; executionContext?: EdgeExecutionContext },
+  ): Promise<Response>;
+  /**
+   * @deprecated #55 — positional form; use `handler(request, { env, executionContext })`.
+   */
+  (request: Request, env?: Env, context?: EdgeExecutionContext): Promise<Response>;
+} {
   if (
     typeof globalThis.Request !== 'function' ||
     typeof globalThis.Response !== 'function' ||
@@ -156,7 +165,11 @@ export function createFetchHandler<Env = unknown>(
   if (options.domImpl === 'happy-dom' && !options.createDOM) throw createReservedError('ZEN-1811');
   if (options.domImpl && !['linkedom', 'happy-dom'].includes(options.domImpl))
     throw createReservedError('ZEN-1811');
-  return async (request, env, executionContext) => {
+  const invoke = async (
+    request: Request,
+    env?: Env,
+    executionContext?: EdgeExecutionContext,
+  ): Promise<Response> => {
     const url = new URL(request.url);
     const method = request.method.toUpperCase();
     const headers = new Headers({ 'X-Content-Type-Options': 'nosniff' });
@@ -348,9 +361,61 @@ export function createFetchHandler<Env = unknown>(
       }
     }
   };
+  type EdgeCallOptions = { env?: Env; executionContext?: EdgeExecutionContext };
+  const handler = ((
+    request: Request,
+    optionsOrEnv?: EdgeCallOptions | Env,
+    legacyContext?: EdgeExecutionContext,
+  ): Promise<Response> => {
+    let env: Env | undefined;
+    let executionContext: EdgeExecutionContext | undefined;
+    const candidate = optionsOrEnv as Record<string, unknown> | null | undefined;
+    const isOptions =
+      candidate !== null &&
+      typeof candidate === 'object' &&
+      !(candidate instanceof Request) &&
+      legacyContext === undefined &&
+      Object.keys(candidate).every((key) => key === 'env' || key === 'executionContext');
+    if (isOptions) {
+      const callOptions = optionsOrEnv as EdgeCallOptions | undefined;
+      env = callOptions?.env;
+      executionContext = callOptions?.executionContext;
+    } else {
+      env = optionsOrEnv as Env | undefined;
+      executionContext = legacyContext;
+      if (optionsOrEnv !== undefined || legacyContext !== undefined) {
+        deprecate(
+          'ZEN-DEPR-109',
+          'handler(request, env, executionContext)',
+          'handler(request, { env, executionContext })',
+        );
+      }
+    }
+    return invoke(request, env, executionContext);
+  }) as {
+    (
+      request: Request,
+      options?: { env?: Env; executionContext?: EdgeExecutionContext },
+    ): Promise<Response>;
+    (request: Request, env?: Env, context?: EdgeExecutionContext): Promise<Response>;
+  };
+  return handler;
 }
 /** Cloudflare module-worker shape. @public */
-export function createCloudflareHandler<Env = unknown>(options: EdgeHandlerOptions<Env>) {
+export function createCloudflareHandler<Env = unknown>(
+  options: EdgeHandlerOptions<Env>,
+): {
+  fetch: {
+    (
+      request: Request,
+      options?: { env?: Env; executionContext?: EdgeExecutionContext },
+    ): Promise<Response>;
+    /**
+     * @deprecated #55 — positional form; use `fetch(request, { env, executionContext })`.
+     */
+    (request: Request, env?: Env, context?: EdgeExecutionContext): Promise<Response>;
+  };
+} {
   return { fetch: createFetchHandler(options) };
 }
 /** Deno.serve-compatible function, without importing Deno or Node globals. @public */

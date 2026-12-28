@@ -167,8 +167,12 @@ function walk(
       // برای هر فرزند، walk را با Context مناسب فراخوانی می‌کند.
       // - isSlotContent=true → parentContext (محل استفاده)
       // - isSlotContent=false → localContext (داخل قالب کامپوننت)
-      (childNode, childContext, childDisposes, _isSlotContent) => {
-        walk(childNode, childContext, state, childDisposes);
+      (childNode, children) => {
+        const options = children as {
+          context: Record<string, unknown>;
+          disposes: (() => void)[];
+        };
+        walk(childNode, options.context, state, options.disposes);
       },
       disposes,
     );
@@ -194,8 +198,12 @@ function walk(
     processSuspense(
       el,
       // processChildren callback:
-      (childNode, childContext, childDisposes) => {
-        walk(childNode, childContext, state, childDisposes);
+      (childNode, children) => {
+        const options = children as {
+          context: Record<string, unknown>;
+          disposes: (() => void)[];
+        };
+        walk(childNode, options.context, state, options.disposes);
       },
       context,
       disposes,
@@ -318,8 +326,12 @@ function walk(
       // فرزندان با Context محلی (شامل $<stateName>) walk می‌شوند.
       // نکته: از walk روی خود childNode استفاده می‌کنیم (نه فقط فرزندانش)
       // تا دایرکتیوهای structural مثل zen-if روی childNode هم پردازش شوند.
-      (childNode, childContext, childDisposes) => {
-        walk(childNode, childContext, state, childDisposes);
+      (childNode, children) => {
+        const options = children as {
+          context: Record<string, unknown>;
+          disposes: (() => void)[];
+        };
+        walk(childNode, options.context, state, options.disposes);
       },
       disposes,
     );

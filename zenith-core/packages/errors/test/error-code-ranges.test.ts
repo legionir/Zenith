@@ -182,7 +182,7 @@ describe('reserved 4-digit catalog (#171)', () => {
 });
 
 describe('ZEN-DEPR registry (#171 formalizes DEC-019)', () => {
-  it('contains exactly the issued codes with api/replacement (106 issued; 047/048 never issued)', () => {
+  it('contains exactly the issued codes with api/replacement (113 issued; 047/048 never issued)', () => {
     expect(Object.keys(DEPRECATION_CODES).sort()).toEqual([
       'ZEN-DEPR-001',
       'ZEN-DEPR-002',
@@ -300,6 +300,13 @@ describe('ZEN-DEPR registry (#171 formalizes DEC-019)', () => {
       'ZEN-DEPR-106',
       'ZEN-DEPR-107',
       'ZEN-DEPR-108',
+      'ZEN-DEPR-109',
+      'ZEN-DEPR-110',
+      'ZEN-DEPR-111',
+      'ZEN-DEPR-112',
+      'ZEN-DEPR-113',
+      'ZEN-DEPR-114',
+      'ZEN-DEPR-115',
     ]);
     expect(DEPRECATION_CODES['ZEN-DEPR-001'].api).toBe('processVirtualList');
     expect(DEPRECATION_CODES['ZEN-DEPR-002'].api).toBe('enterTransition');

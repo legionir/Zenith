@@ -259,6 +259,13 @@ createReservedError('ZEN-1821'); // ← پیام به زبان انتخاب‌ش
 | `ZEN-DEPR-106` | `driverByName(name, cookieOpts, idbOpts)` | `driverByName(name, { cookie, indexedDB })` | 2.0.0 | [صفحه](./errors/ZEN-DEPR-106.md) |
 | `ZEN-DEPR-107` | `renderSSRHead(head, i18n, fallbackLocale)` | `renderSSRHead(head, { i18n, fallbackLocale })` | 2.0.0 | [صفحه](./errors/ZEN-DEPR-107.md) |
 | `ZEN-DEPR-108` | `hydrate(root, initFn) (@zenith/ssr)` | `hydrate(root, init?) (@zenith/runtime-core)` | 2.0.0 | [صفحه](./errors/ZEN-DEPR-108.md) |
+| `ZEN-DEPR-109` | `Edge fetch handler (request, env, executionContext)` | `Edge fetch handler (request, { env, executionContext })` | 2.0.0 | [صفحه](./errors/ZEN-DEPR-109.md) |
+| `ZEN-DEPR-110` | `Node handler (req, res, next)` | `Node handler (req, { res, next })` | 2.0.0 | [صفحه](./errors/ZEN-DEPR-110.md) |
+| `ZEN-DEPR-111` | `onEvict(key, value, reason)` | `onEvict(key, { value, reason })` | 2.0.0 | [صفحه](./errors/ZEN-DEPR-111.md) |
+| `ZEN-DEPR-112` | `processComponent children callback (node, context, disposes, isSlotContent)` | `processComponent children callback (node, { context, disposes, isSlotContent })` | 2.0.0 | [صفحه](./errors/ZEN-DEPR-112.md) |
+| `ZEN-DEPR-113` | `processFetch children callback (node, context, disposes)` | `processFetch children callback (node, { context, disposes })` | 2.0.0 | [صفحه](./errors/ZEN-DEPR-113.md) |
+| `ZEN-DEPR-114` | `processSuspense children callback (node, context, disposes)` | `processSuspense children callback (node, { context, disposes })` | 2.0.0 | [صفحه](./errors/ZEN-DEPR-114.md) |
+| `ZEN-DEPR-115` | `SyncBus.subscribe(onMessage(key, removed, localWrite))` | `SyncBus.subscribe(onMessage(key, { removed, localWrite }))` | 2.0.0 | [صفحه](./errors/ZEN-DEPR-115.md) |
 
 ## قوانین `zenith check` (CLI)
 

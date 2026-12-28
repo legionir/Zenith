@@ -386,13 +386,21 @@ export function createStorage(options: StorageOptions = {}): ZenithStorage {
 
   if (sync) {
     bus = (options.syncBus ?? defaultSyncBus)();
-    busOff = bus.subscribe((rawKey, removed, localWrite) => {
+    const onBusMessage = (
+      rawKey: string,
+      optionsOrRemoved: { removed: boolean; localWrite: boolean } | boolean,
+      ...legacyLocalWrite: [boolean?]
+    ): void => {
+      const isOptions = optionsOrRemoved !== null && typeof optionsOrRemoved === 'object';
+      const removed = isOptions ? optionsOrRemoved.removed : optionsOrRemoved;
+      const localWrite = isOptions ? optionsOrRemoved.localWrite : (legacyLocalWrite[0] ?? false);
       if (localWrite) return;
       const key = bareOf(rawKey);
       if (key === null) return; // بیرون namespace ⇒ بی‌ربط
       const value = removed ? undefined : readValue(key, true);
       notify(key, { key, value, origin: 'tab' });
-    });
+    };
+    busOff = bus.subscribe(onBusMessage as Parameters<SyncBus['subscribe']>[0]);
   }
 
   // seed (SSR: تزریق مقادیر از کوکی درخواست) — بدون announce.

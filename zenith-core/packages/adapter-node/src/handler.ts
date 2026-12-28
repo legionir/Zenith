@@ -15,7 +15,7 @@ import {
 import { _isAsyncLocalStorageAvailable as isAsyncLocalStorageAvailable } from '@zenith/ssr/internal';
 import { logger } from '@zenith/logger';
 import type { App } from '@zenith/runtime-core';
-import { createReservedError, developerError } from '@zenith/errors';
+import { createReservedError, deprecate, developerError } from '@zenith/errors';
 import { serveStatic, type StaticOptions } from './static';
 import { encodingFor, type Compression } from './compression';
 import { nodeHandlerOptions } from './options';
@@ -133,7 +133,13 @@ export interface NodeHandlerOptions {
   };
 }
 /** Uses the shared SSR engine and native transport backpressure. @public */
-export function createNodeHandler(rawOptions: NodeHandlerOptions) {
+export function createNodeHandler(rawOptions: NodeHandlerOptions): {
+  (req: IncomingMessage, options: { res: ServerResponse; next?: () => void }): Promise<void>;
+  /**
+   * @deprecated #55 — positional form; use `handler(req, { res, next })`.
+   */
+  (req: IncomingMessage, res: ServerResponse, next?: () => void): Promise<void>;
+} {
   const resolved = nodeHandlerOptions.resolve(rawOptions);
   if (!isAsyncLocalStorageAvailable()) throw createReservedError('ZEN-1803');
   if (typeof resolved.template === 'string' && !resolved.template.includes('<!--zen-outlet-->'))
@@ -149,7 +155,11 @@ export function createNodeHandler(rawOptions: NodeHandlerOptions) {
       ? serveStatic(options.static)
       : undefined;
   const log = options.logger ?? logger;
-  return async (req: IncomingMessage, res: ServerResponse, next?: () => void): Promise<void> => {
+  const invoke = async (
+    req: IncomingMessage,
+    res: ServerResponse,
+    next?: () => void,
+  ): Promise<void> => {
     if (res.writableEnded || res.destroyed) return;
     const requestId = randomUUID(),
       start = Date.now();
@@ -407,6 +417,29 @@ export function createNodeHandler(rawOptions: NodeHandlerOptions) {
       if (res.writableEnded || res.destroyed) complete();
     }
   };
+  type NodeCallOptions = { res: ServerResponse; next?: () => void };
+  const handler = ((
+    req: IncomingMessage,
+    optionsOrRes: NodeCallOptions | ServerResponse,
+    legacyNext?: () => void,
+  ): Promise<void> => {
+    const candidate = optionsOrRes as NodeCallOptions | null | undefined;
+    const isOptions =
+      candidate !== null &&
+      typeof candidate === 'object' &&
+      'res' in candidate &&
+      candidate.res !== undefined;
+    if (isOptions) {
+      const callOptions = candidate as NodeCallOptions;
+      return invoke(req, callOptions.res, callOptions.next);
+    }
+    deprecate('ZEN-DEPR-110', 'handler(req, res, next)', 'handler(req, { res, next })');
+    return invoke(req, optionsOrRes as ServerResponse, legacyNext);
+  }) as {
+    (req: IncomingMessage, options: { res: ServerResponse; next?: () => void }): Promise<void>;
+    (req: IncomingMessage, res: ServerResponse, next?: () => void): Promise<void>;
+  };
+  return handler;
 }
 /**
  * Represents the `NodeAdapterOptions` API type.

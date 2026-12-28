@@ -200,7 +200,13 @@ export interface StorageSignal<T = unknown> extends Readable<T>, Disposable_2 {
 export interface SyncBus {
     close(): void;
     publish(key: string, removed: boolean): void;
-    subscribe(onMessage: (key: string, removed: boolean, localWrite: boolean) => void): Cleanup;
+    subscribe(onMessage: {
+        (key: string, options: {
+            removed: boolean;
+            localWrite: boolean;
+        }): void;
+        (key: string, removed: boolean, localWrite: boolean): void;
+    }): Cleanup;
 }
 
 // @public
