@@ -58,13 +58,6 @@ export const BEHAVIORAL_ALLOWLIST = {
   'packages/cli/src/lighthouse.ts': {
     stop: 'tooling-only server handle (DEC-032)',
   },
-  // SWController.destroy: alias منسوخ برای dispose() در یک اعلان type-only؛
-  // فراخوانی deprecate('ZEN-DEPR-024', ...) در پیاده‌سازی (sw-register.ts) است،
-  // و interface نمی‌تواند آن را صدا بزند.
-  'packages/service-worker/src/sw-types.ts': {
-    destroy:
-      'deprecated alias for dispose() in a type-only declaration; deprecate() call lives in sw-register.ts (DEC-032)',
-  },
   // شکل res در آداپتور SSR آینهٔ API گرهٔ Node است (destroyed/destroy)؛ عضو Zenith نیست.
   'packages/ssr/src/render-adapters.ts': {
     destroy: 'Node ServerResponse shape mirror, not a Zenith lifecycle member (DEC-032)',

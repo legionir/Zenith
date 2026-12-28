@@ -21,7 +21,7 @@ import type { EffectSubscriber } from './effect-subscriber';
 import { scheduleEffect } from '@zenith/scheduler';
 import { notifySignalCreate, notifySignalChange, notifySignalDispose } from './observer';
 // Bug Fix #2: برای خواندن priority ذخیره‌شده روی هر Effect.
-import { getEffectPriority } from '@zenith/state/internal';
+import { getEffectPriority } from './effect';
 // BUG-05 FIX (v1.3.0): Context functions از ماژول مجزای context.ts
 // برای شکستن circular dependency با effect.ts.
 import { _getMutableContext, registerCleanup } from './context';

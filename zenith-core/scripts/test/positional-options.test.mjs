@@ -12,7 +12,7 @@ describe('options-object signatures for >2 param functions (#55)', () => {
     vi.restoreAllMocks();
   });
 
-  it('createMutation supports { fn, ...options } and deprecates positional createMutation(fn, options)', async () => {
+  it('createMutation supports { fn, ...options } as the only signature', async () => {
     const onSuccess = vi.fn();
     const mutation = createMutation({
       fn: async (x) => x * 2,
@@ -23,13 +23,19 @@ describe('options-object signatures for >2 param functions (#55)', () => {
     expect(mutation.data.get()).toBe(42);
     expect(onSuccess).toHaveBeenCalledWith(42, 21);
 
-    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const legacy = createMutation(async (x) => x + 1, {});
-    expect(await legacy.mutate(9)).toBe(10);
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('ZEN-DEPR-035'));
+    const onError = vi.fn();
+    const failing = createMutation({
+      fn: async () => {
+        throw new Error('boom');
+      },
+      onError,
+    });
+    await expect(failing.mutate(1)).rejects.toThrow('boom');
+    expect(failing.error.get()?.message).toBe('boom');
+    expect(onError).toHaveBeenCalledTimes(1);
   });
 
-  it('createInfiniteQuery supports { key, fn, ...options } and deprecates positional createInfiniteQuery(key, fn, options)', async () => {
+  it('createInfiniteQuery supports { key, fn, ...options } as the only signature', async () => {
     const query = createInfiniteQuery({
       key: 'posts',
       initialPageParam: 1,
@@ -45,14 +51,12 @@ describe('options-object signatures for >2 param functions (#55)', () => {
     expect(query.pages.get()).toHaveLength(2);
     expect(query.hasNextPage.get()).toBe(false);
 
-    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    createInfiniteQuery('legacy-posts', async (p) => p, {
-      getNextPageParam: () => null,
-    });
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('ZEN-DEPR-036'));
+    query.reset();
+    expect(query.pages.get()).toEqual([]);
+    expect(query.hasNextPage.get()).toBe(true);
   });
 
-  it('trackPromise and withTimeout accept options objects and deprecate positional args', async () => {
+  it('trackPromise and withTimeout accept options objects as the only signature', async () => {
     const ctx = createSuspenseContext({ timeoutMs: 0 });
     const result = await trackPromise(Promise.resolve('done'), {
       suspense: ctx,
@@ -69,15 +73,15 @@ describe('options-object signatures for >2 param functions (#55)', () => {
       }),
     ).rejects.toThrow('Custom timeout message');
 
-    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    await trackPromise(Promise.resolve(1), ctx, 'legacy-key', 100);
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('ZEN-DEPR-037'));
-
-    await withTimeout(Promise.resolve('ok'), 100, 'legacy');
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('ZEN-DEPR-038'));
+    await expect(
+      trackPromise(Promise.reject(new Error('track-fail')), { suspense: ctx, key: 'fail-1' }),
+    ).rejects.toThrow('track-fail');
+    await expect(withTimeout(Promise.resolve('ok'), { ms: 100, message: 'unused' })).resolves.toBe(
+      'ok',
+    );
   });
 
-  it('animate, animateEnter, and animateLeave accept options objects and deprecate positional args', async () => {
+  it('animate, animateEnter, and animateLeave accept options objects as the only signature', async () => {
     const el = document.createElement('div');
     document.body.appendChild(el);
     const onFinish = vi.fn();
@@ -96,14 +100,12 @@ describe('options-object signatures for >2 param functions (#55)', () => {
     leaveRun.cancel();
 
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    await animate(el, [{ opacity: 0 }, { opacity: 1 }], 20, 'ease');
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('ZEN-DEPR-039'));
-
-    animateEnter(el, 'fade', 10).cancel();
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('ZEN-DEPR-040'));
-
-    animateLeave(el, 'fade', 10).cancel();
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('ZEN-DEPR-041'));
+    const enterAgain = animateEnter(el, { name: 'fade', duration: 10 });
+    const leaveAgain = animateLeave(el, { name: 'fade', duration: 10 });
+    enterAgain.cancel();
+    leaveAgain.cancel();
+    await Promise.all([enterAgain.finished, leaveAgain.finished]);
+    expect(warnSpy).not.toHaveBeenCalled();
 
     el.remove();
   });

@@ -61,10 +61,20 @@ export function auditUniqueTypeNames(rootDir = process.cwd()) {
     'HydrationMismatch',
   ]);
 
+  // 2.0 moved the legacy state registry records behind the internal entry;
+  // these names are no longer public from @zenith/state, so only the public
+  // @zenith/devtools-core protocol types count as public duplicates.
+  const INTERNAL_ONLY_DUPLICATES = new Map([
+    ['SignalInfo', new Set(['devtools-core', 'state'])],
+    ['StateChange', new Set(['devtools-core', 'state'])],
+  ]);
+
   const conflicts = [];
   for (const [typeName, entries] of exportedTypes.entries()) {
     if (ALLOWED_SHARED_TYPES.has(typeName)) continue;
     const activeEntries = entries.filter((e) => !e.deprecated);
+    const internalOnly = INTERNAL_ONLY_DUPLICATES.get(typeName);
+    if (internalOnly && activeEntries.every((e) => internalOnly.has(e.pkg))) continue;
     if (activeEntries.length > 1) {
       conflicts.push({
         typeName,

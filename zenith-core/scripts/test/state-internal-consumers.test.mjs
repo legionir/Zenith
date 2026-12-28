@@ -39,6 +39,9 @@ it('uses the canonical built internal entry for each ESM/CJS condition without a
     const cjsInternal = require(${JSON.stringify(join(directory, 'internal.cjs'))});
     for (const [canonical, facade] of [[root, internal], [cjsRoot, cjsInternal]]) {
       assert.deepEqual(Object.keys(facade).sort(), [
+        '_clearRegistryInternal', '_getAllSignalsInternal', '_getSignalInfoInternal',
+        '_getStateTimelineInternal', '_nameSignalInternal', '_onStateChangeInternal',
+        '_recordStateChangeInternal', '_registerSignalInternal',
         'getEffectPriority', 'isGlobalObservationEnabled', 'registerStateInstance',
         'resetErrorHubForTesting', 'resetStateInstanceTrackingForTesting', 'setEffectContextStore',
       ]);

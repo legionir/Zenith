@@ -43,10 +43,12 @@ describe('BUG/IMP/SEC regression suite (#31)', () => {
 
   it('BUG-03 / BUG-10 / BUG-SEC-01 / BUG-SEC-02 / BUG-SEC-03 / BUG-SEC-04 / SEC-A3 / SEC-A4: HTML & CSS sanitizer blocks XSS vectors', () => {
     const dirty = `<img src=x onerror="alert(1)"><a href="javascript:alert(2)">click</a><svg onload="evil()"></svg>`;
+    // D-08 (Z-19): without a DOM parser the default is fail-closed escaped text.
     const clean = sanitizeHTML(dirty);
-    expect(clean).not.toContain('onerror');
-    expect(clean).not.toContain('javascript:');
-    expect(clean).not.toContain('onload');
+    expect(clean).not.toContain('<img');
+    expect(clean).not.toContain('<a ');
+    expect(clean).not.toContain('<svg');
+    expect(clean).toContain('&lt;img');
     expect(sanitizeCSS('background: url(javascript:alert(1))')).not.toContain('javascript:');
   });
 

@@ -161,12 +161,26 @@ it('keeps Form canonical validation/method options public, bridges deprecated, a
   ])
     expect(exports.has(name), name).toBe(false);
 });
-it('keeps State heterogeneous capability types live and legacy registry record lifecycle independent', () => {
+it('keeps State heterogeneous capability types live and removes the legacy registry API from the root', () => {
   const exports = extractPackageExports(join(process.cwd(), 'packages/state/src/index.ts'));
-  for (const name of ['EffectSubscriber', 'WritableCapability', 'isWritable', 'InspectedSignal'])
+  for (const name of ['EffectSubscriber', 'WritableCapability', 'isWritable'])
     expect(exports.get(name), name).toMatchObject({ tag: 'public', deprecated: false });
-  for (const name of ['SignalInfo', 'StateChange', 'registerSignal', 'recordStateChange'])
-    expect(exports.get(name), name).toMatchObject({ tag: 'public', deprecated: true });
+  // InspectedSignal stays a public capability view; its missing release tag is tracked in DEC-065.
+  expect(exports.has('InspectedSignal'), 'InspectedSignal').toBe(true);
+  expect(exports.get('InspectedSignal')?.deprecated, 'InspectedSignal').toBe(false);
+  for (const name of [
+    'SignalInfo',
+    'StateChange',
+    'registerSignal',
+    'recordStateChange',
+    'getAllSignals',
+    'getSignalInfo',
+    'getStateTimeline',
+    'onStateChange',
+    'nameSignal',
+    'clearRegistry',
+  ])
+    expect(exports.has(name), name).toBe(false);
   // #56: getEffectPriority moved out of the root entirely (canonical home
   // `@zenith/state/internal`); the root no longer exports it at all.
   expect(exports.has('getEffectPriority'), 'getEffectPriority').toBe(false);
@@ -266,6 +280,17 @@ it('keeps State host hooks internal through the self-package facade, without cop
     'resetStateInstanceTrackingForTesting',
     // #56: owned by `@zenith/errors`, re-exported here as the root used to do.
     'resetErrorHubForTesting',
+    // 2.0: legacy registry API stays internal-only behind @zenith/state/internal.
+    'SignalInfo',
+    'StateChange',
+    '_registerSignalInternal',
+    '_recordStateChangeInternal',
+    '_getAllSignalsInternal',
+    '_getSignalInfoInternal',
+    '_getStateTimelineInternal',
+    '_onStateChangeInternal',
+    '_nameSignalInternal',
+    '_clearRegistryInternal',
   ];
   // GH#56: public types the internal entry's signatures must name
   // (`EffectContext` references both); re-exported, not internal — and
@@ -296,6 +321,17 @@ it('keeps State host hooks internal through the self-package facade, without cop
     // GH#56: the two public re-exports are direct relative re-exports too.
     'EffectSubscriber',
     'Owner',
+    // 2.0: internal registry types/helpers are direct relative re-exports too.
+    'SignalInfo',
+    'StateChange',
+    '_registerSignalInternal',
+    '_recordStateChangeInternal',
+    '_getAllSignalsInternal',
+    '_getSignalInfoInternal',
+    '_getStateTimelineInternal',
+    '_onStateChangeInternal',
+    '_nameSignalInternal',
+    '_clearRegistryInternal',
   ]) {
     expect(facade.get(name), name).toMatchObject({ origin: 'local' });
     expect('from' in (facade.get(name) ?? {}), name).toBe(false);

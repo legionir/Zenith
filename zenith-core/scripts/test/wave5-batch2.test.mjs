@@ -116,8 +116,11 @@ describe('Wave 5 Batch 2: پنج پکیج L2 جدید (#161,#162,#168,#169,#170)
     const hostile =
       '<path d="M0 0h10"/><script>alert(1)</script><circle onload="x()" r="2"></circle>';
     const clean = sanitizeIconBody(hostile);
-    expect(clean).not.toContain('script');
-    expect(clean).toContain('d="M0 0h10"');
+    // D-08 (Z-19): non-DOM environments fail closed by escaping the input.
+    expect(clean).not.toContain('<script');
+    expect(clean).not.toContain('<circle');
+    expect(clean).toContain('&lt;script&gt;');
+    expect(clean).toContain('M0 0h10');
     expect(Object.keys(BASIC_ICONS).length).toBeGreaterThanOrEqual(5);
     const dispose = defineIconSet('brand', { logo: { body: '<rect width="8" height="8" />' } });
     expect(hasIcon('logo', { registry: 'brand' })).toBe(true);

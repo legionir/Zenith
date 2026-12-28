@@ -146,17 +146,18 @@ describe('#117 behavioral unifications', () => {
     });
   });
 
-  it('scheduler exports schedule as a @deprecated wrapper over scheduleEffect', () => {
-    const src = readFileSync(join(ROOT, 'packages/scheduler/src/scheduler.ts'), 'utf8');
-    expect(src).toMatch(/@deprecated[^\n]*scheduleEffect/);
-    expect(src).toContain("deprecate('ZEN-DEPR-025', 'schedule()', 'scheduleEffect()')");
+  it('scheduler exports scheduleEffect canonically and no longer carries the removed schedule wrapper', () => {
+    const index = readFileSync(join(ROOT, 'packages/scheduler/src/index.ts'), 'utf8');
+    const src = readFileSync(join(ROOT, 'packages/scheduler/src/scheduler-schedule.ts'), 'utf8');
+    expect(index).toContain('scheduleEffect');
+    expect(index).not.toMatch(/\bschedule\s*,/);
+    expect(src).not.toContain("deprecate('ZEN-DEPR-025'");
   });
 
-  it('stateful has a single implementation path (plugin canonical, alias delegates)', () => {
+  it('stateful has a single implementation path (plugin canonical, removed alias)', () => {
     const src = readFileSync(join(ROOT, 'packages/stateful/src/index.ts'), 'utf8');
-    expect(src).toContain(
-      "deprecate('ZEN-DEPR-026', 'installStatefulComponents()', 'Zen.use(ZenithStatefulPlugin)')",
-    );
+    expect(src).toContain('ZenithStatefulPlugin');
+    expect(src).not.toMatch(/export\s+(?:function|const)\s+installStatefulComponents\b/);
     // یک نقطهٔ ثبت مشترک؛ دیگر حلقهٔ تکراری در install وجود ندارد
     const registerPoints = src.match(/registerCustomDirective\(directive\.name/g) || [];
     expect(registerPoints).toHaveLength(1);

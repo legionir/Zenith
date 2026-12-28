@@ -2,7 +2,7 @@
 
 > این فایل **خودکار** از گراف واقعی importها تولید می‌شود (dependency-cruiser).
 > ویرایش دستی بی‌فایده است: گیت CI آن را کهنه تشخیص می‌دهد.
-> مقیاس فعلی: **64 پکیج** و **281 یال** یکتا (fold‌شده در سطح پکیج).
+> مقیاس فعلی: **64 پکیج** و **279 یال** یکتا (fold‌شده در سطح پکیج).
 
 ## نمودار (Mermaid)
 
@@ -295,7 +295,6 @@ graph LR
   state --> logger
   state --> scheduler
   stateful --> actions
-  stateful --> errors
   stateful --> logger
   stateful --> runtime
   stateful --> state
@@ -341,7 +340,6 @@ graph LR
   unplugin_zenith --> logger
   unplugin_zenith --> schema
   virtual_list --> errors
-  virtual_list --> expressions
   virtual_list --> state
   vite_plugin --> unplugin_zenith
   zenith --> a11y

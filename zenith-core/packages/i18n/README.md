@@ -1,8 +1,8 @@
 # @zenith/i18n
 
-موتور چندزبانگی زنیت — پیام‌ها با زیرمجموعه‌ای از ICU MessageFormat (`plural`/`select`/`number`/`date`/لینک `@:`)، locale و جهت واکنشی (`dir`)، تشخیص خودکار locale، بارگذاری تنبل، همگام‌سازی `lang`/`dir` روی `<html>`، دایرکتیوها و expressionهای `zen-t*`/`$t…`، به‌همراه ابزارهای RTL/CSS منطقی و aliasهای سازگاری جلالی/فارسی. وابستگی‌ها: `@zenith/cache`، `@zenith/errors`، `@zenith/jalali`، `@zenith/logger`، `@zenith/schema`، `@zenith/shared`؛ peer: `@zenith/state ^2.0.0-rc.1`.
+موتور چندزبانگی زنیت — پیام‌ها با زیرمجموعه‌ای از ICU MessageFormat (`plural`/`select`/`number`/`date`/لینک `@:`)، locale و جهت واکنشی (`dir`)، تشخیص خودکار locale، بارگذاری تنبل، همگام‌سازی `lang`/`dir` روی `<html>`، دایرکتیوها و expressionهای `zen-t*`/`$t…`، به‌همراه ابزارهای RTL/CSS منطقی و aliasهای سازگاری فارسی. وابستگی‌ها: `@zenith/cache`، `@zenith/errors`، `@zenith/jalali`، `@zenith/logger`، `@zenith/schema`، `@zenith/shared`؛ peer: `@zenith/state ^2.0.0-rc.1`.
 
-> ⚠️ **مهاجرت:** تابع‌های تقویم جلالی به `@zenith/jalali` منتقل شده‌اند؛ aliasهای این پکیج با deprecation (`ZEN-DEPR-006..015`) تا نسخهٔ 2.0 کار می‌کنند. موتور جدید (`createI18n`) جایگزین توصیه‌شده است.
+> ⚠️ **مهاجرت:** تابع‌های تقویم جلالی در ۲.۰ از این پکیج حذف شدند (کدهای `ZEN-DEPR-006..015` رزرو می‌مانند)؛ از `@zenith/jalali` استفاده کنید. موتور جدید (`createI18n`) جایگزین توصیه‌شده است.
 
 ## ویژگی‌ها
 
@@ -31,9 +31,7 @@ import {
   formatLocaleNumber, formatCurrency, formatRelativeTime, formatDateTime, formatList,
   RTL_LOCALES, detectTextDirection, getDirection, applyDocumentDirection, isolateBidi,
   resolveHorizontalStep, LOGICAL_CSS_MAP, toLogicalCss, DEFAULTS,
-  toPersianNums, toArabicNums, toJalali, jalaliNow, formatNumber, formatPrice, isRTL,
-  parseJalaliParts, fromJalali, compareJalali, addDaysJalali, isJalaliLeap,
-  jalaliMonthDays, formatJalali, jalaliMonthName,
+  toPersianNums, toArabicNums, formatNumber, formatPrice, isRTL,
   type I18n, type I18nOptions, type I18nParams, type I18nSignal, type I18nReadonlySignal,
   type Messages, type SsrI18nData, type MissingStrategy, type DetectSource,
   type CalendarName, type NumberingSystem, type DetectContext, type TCallOptions,
@@ -81,19 +79,9 @@ import {
   DEFAULTS,
   toPersianNums,
   toArabicNums,
-  toJalali,
-  jalaliNow,
   formatNumber,
   formatPrice,
   isRTL,
-  parseJalaliParts,
-  fromJalali,
-  compareJalali,
-  addDaysJalali,
-  isJalaliLeap,
-  jalaliMonthDays,
-  formatJalali,
-  jalaliMonthName,
   type I18n,
   type I18nOptions,
   type I18nParams,
@@ -201,22 +189,12 @@ const step: -1 | 0 | 1 = resolveHorizontalStep('ArrowRight', 'rtl');
 const mapped: string | undefined = LOGICAL_CSS_MAP['margin-left'];
 const logicalCss: string = toLogicalCss('margin-left: 8px; text-align: left;');
 
-// ── aliasهای legacy جلالی/فارسی (منسوخ) ──
+// ── aliasهای legacy فارسی (منسوخ) ──
 const persian: string = toPersianNums(123);
 const arabic: string = toArabicNums(123);
-const jalali: string = toJalali(new Date());
-const nowJalali: string = jalaliNow();
 const legacyNum: string = formatNumber(123);
 const legacyPrice: string = formatPrice(1000);
 const rtlText: boolean = isRTL('سلام');
-const parts: [number, number, number] | null = parseJalaliParts(new Date());
-const gregorian: Date = fromJalali(1403, 1, 1);
-const compared: number = compareJalali({ y: 1403, m: 1, d: 1 }, { y: 1403, m: 1, d: 5 });
-const added: Date | null = addDaysJalali(new Date(), 7);
-const leap: boolean = isJalaliLeap(1403);
-const monthDays: number = jalaliMonthDays(1403, 1);
-const formattedJalali: string = formatJalali(new Date(), 'YYYY/MM/DD');
-const monthName: string = jalaliMonthName(1);
 
 // ── ثابت‌ها ──
 const legacyDefaults: Readonly<{ locale: string; direction: 'rtl' | 'ltr'; currency: string }> = DEFAULTS;
@@ -278,19 +256,9 @@ export const quickStart = {
   logicalCss,
   persian,
   arabic,
-  jalali,
-  nowJalali,
   legacyNum,
   legacyPrice,
   rtlText,
-  parts,
-  gregorian,
-  compared,
-  added,
-  leap,
-  monthDays,
-  formattedJalali,
-  monthName,
   legacyDefaults,
   engineDefaults,
   lang,
@@ -465,25 +433,21 @@ export const quickStart = {
 | `ZEN-1312` | `formatTemplate`/`icuInvalid` | قالب ICU نامعتبر (tolerant: warn + `''`) |
 | `ZEN-1313` | `setLocale`/`useI18n` | locale ناشناخته بدون `loadMessages`؛ یا `useI18n()` بدون نمونه |
 | `ZEN-1314` | `setLocale` | `loadMessages` شکست خورد (خطای اصلی در `cause`) |
-| `ZEN-DEPR-006..015` | aliasهای جلالی | هشدار مهاجرت به `@zenith/jalali` |
+| `ZEN-DEPR-006..015` | (رزرو) | کدهای حذف‌شدهٔ aliasهای جلالی در ۲.۰؛ از `@zenith/jalali` استفاده کنید |
 | `ZEN-DEPR-069` | `te`/`tm` (شکل positional) | جانشین `{ locale }` |
 | `ZEN-DEPR-074..078` | `formatLocaleNumber`/`formatCurrency`/`formatRelativeTime`/`formatDateTime`/`formatList` | شکل options-محور |
 | `logger.warn` | دایرکتیوها/پلاگین | کلید خالی، `zen-t-params` نامعتبر، `zen-t-count` غیرعدد، قالب بد `zen-t-attr`، خطای ترجمه، `dispose` پس از dispose |
 | اعتبارسنجی schema | `createI18n` | `i18nOptionsSchema.resolve` ورودی نامعتبر را رد می‌کند |
 
-## ابزارهای Legacy جلالی/فارسی (منسوخ تا 2.0)
+## ابزارهای Legacy فارسی (منسوخ تا 3.0)
 
-توابع زیر هنوز از ریشهٔ پکیج export می‌شوند اما همه aliasهایی روی `@zenith/jalali` (یا رفتار legacy) هستند و هر یک یک‌بار `ZEN-DEPR-006..015` هشدار می‌دهند. برای کد جدید مستقیم از `@zenith/jalali` استفاده کنید.
+توابع تقویم جلالی در ۲.۰ حذف شدند؛ برای کد جدید مستقیم از `@zenith/jalali` استفاده کنید. aliasهای فارسی زیر هنوز از ریشهٔ پکیج export می‌شوند و بدون runtime warning می‌مانند؛ حذف‌شان زودتر از `3.0.0` نخواهد بود.
 
 | نماد | توضیح کوتاه |
 |---|---|
 | `toPersianNums`, `toArabicNums` | تبدیل ارقام |
-| `toJalali`, `jalaliNow` | تاریخ جلالی امروز/رشته |
 | `formatNumber`, `formatPrice` | قالب‌بندی عدد/قیمت legacy |
 | `isRTL` | تشخیص RTL (پایهٔ `getDirection`/`applyDocumentDirection`) |
-| `parseJalaliParts`, `fromJalali`, `compareJalali`, `addDaysJalali`, `isJalaliLeap`, `jalaliMonthDays`, `formatJalali`, `jalaliMonthName` | توابع تقویم جلالی (جزئیات در README `@zenith/jalali`) |
-
-> ورودی نامعتبر در aliasها همان قرارداد legacy را دارد (`''`/`null`)؛ سال‌های میلادی ۶۲۲..۹۹۹ مسیر legacy (warn و `''`) و سال جلالی ≥۱۰۰۰ به الگوریتم Borkowski در `@zenith/jalali` واگذار می‌شود.
 
 ## مستندات مرتبط
 

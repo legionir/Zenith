@@ -13,7 +13,7 @@ import {
 import { readFileSync } from 'node:fs';
 import { resetDeprecationWarnings } from '../../packages/errors/src';
 import { createSuspenseContext } from '../../packages/suspense/src';
-import { enterTransition, leaveTransition, animateGroup } from '../../packages/transition/src';
+import * as transition from '../../packages/transition/src';
 import { processFetchWithCache } from '../../packages/data/src';
 
 const ROOT = process.cwd();
@@ -277,43 +277,35 @@ describe('#55 — positional config is frozen and new APIs take options objects'
     fetchSpy.mockRestore();
   });
 
-  it('enterTransition/leaveTransition accept { name, duration } and keep the positional overload working', () => {
+  it('removed enterTransition/leaveTransition/animateGroup no longer export; createTransition options object stays', async () => {
     const el = document.createElement('div');
     document.body.appendChild(el);
+    expect(transition.enterTransition).toBeUndefined();
+    expect(transition.leaveTransition).toBeUndefined();
+    expect(transition.animateGroup).toBeUndefined();
+
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-
-    const enter = enterTransition(el, { name: 'fade', duration: 10 });
-    enter();
-    const leave = leaveTransition(el, { name: 'fade', duration: 10 });
-    leave();
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('ZEN-DEPR-002'));
-
-    resetDeprecationWarnings();
-    warnSpy.mockClear();
-    enterTransition(el, 'fade', 10)();
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('ZEN-DEPR-002'));
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('enterTransition(el, { name'));
-    resetDeprecationWarnings();
-    warnSpy.mockClear();
-    leaveTransition(el, 'fade', 10)();
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('ZEN-DEPR-003'));
+    const controller = transition.createTransition('fade', { duration: 10 });
+    const enterRun = controller.enter(el);
+    enterRun.cancel();
+    const leaveRun = controller.leave(el);
+    leaveRun.cancel();
+    await Promise.all([enterRun.finished, leaveRun.finished]);
+    expect(warnSpy).not.toHaveBeenCalled();
     el.remove();
   });
 
-  it('animateGroup accepts { direction, name, duration, staggerDelay } with the same result', async () => {
+  it('animateEnter/animateLeave accept options objects as the replacement for removed animateGroup', async () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const els = [document.createElement('div'), document.createElement('div')];
     els.forEach((el) => document.body.appendChild(el));
 
-    await expect(
-      animateGroup(els, { direction: 'enter', name: 'fade', duration: 10, staggerDelay: 1 }),
-    ).resolves.toBeUndefined();
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('ZEN-DEPR-004'));
-
-    resetDeprecationWarnings();
-    warnSpy.mockClear();
-    await expect(animateGroup(els, 'enter', 'fade', 10, 1)).resolves.toBeUndefined();
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('ZEN-DEPR-004'));
+    const enterRun = transition.animateEnter(els[0], { name: 'fade', duration: 10 });
+    const leaveRun = transition.animateLeave(els[1], { name: 'fade', duration: 10 });
+    enterRun.cancel();
+    leaveRun.cancel();
+    await Promise.all([enterRun.finished, leaveRun.finished]);
+    expect(warnSpy).not.toHaveBeenCalled();
     els.forEach((el) => el.remove());
   });
 

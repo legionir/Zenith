@@ -104,14 +104,6 @@ import {
   Priority,
   setSignalObserver,
   getSignalObserver,
-  registerSignal,
-  recordStateChange,
-  getAllSignals,
-  getSignalInfo,
-  getStateTimeline,
-  onStateChange,
-  nameSignal,
-  clearRegistry,
   DEFAULTS,
   type ReadonlySignal,
   type EffectOptions,
@@ -285,16 +277,8 @@ const removeObserver = setSignalObserver(observer);
 getSignalObserver();
 removeObserver();
 
-// رجیستری میراث منسوخ است (ZEN-DEPR-027..034) — فقط برای سازگاری می‌ماند.
+// رجیستری میراث در ۲.۰ حذف شد (ZEN-DEPR-027..034) و فقط در `@zenith/state/internal` می‌ماند.
 const inspected: InspectedSignal = count;
-void registerSignal;
-void recordStateChange;
-void getAllSignals;
-void getSignalInfo;
-void getStateTimeline;
-void onStateChange;
-void nameSignal;
-void clearRegistry;
 void inspected;
 
 const defaults: { readonly immediate: boolean; readonly flush: 'sync' } = DEFAULTS;
@@ -463,11 +447,11 @@ interface SignalObserver {
 - `isGlobalObservationEnabled()` (داخلی) سیاست میزبان را به observerها منتقل می‌کند؛ Node SSR پیش از ساخت Signalها اطلاع‌رسانی سراسری را خاموش می‌کند.
 - `__ZENITH_DEVTOOLS__ = false` می‌تواند رجیستری میراث را حتی در dev خاموش کند.
 
-### رجیستری میراث (همه منسوخ — #147، حذف در ۲.۰)
+### رجیستری میراث (حذف‌شده در ۲.۰)
 
-جانشین: APIهای `@zenith/devtools-core`.
+این APIها در نسخهٔ ۲.۰ از ریشهٔ پکیج حذف شده‌اند (کدهای `ZEN-DEPR-027..034` در کاتالوگ رزرو می‌مانند) و فقط به‌صورت داخلی در `@zenith/state/internal` برای میزبان/DevTools باقی مانده‌اند. جانشین عمومی: APIهای `@zenith/devtools-core`.
 
-| نماد | کد منسوخ‌سازی | معادل در devtools-core |
+| نماد | کد رزروشده | معادل در devtools-core |
 |---|---|---|
 | `registerSignal(sig, name?)` | `ZEN-DEPR-027` | `registerSignal` / `installDevtoolsCore` |
 | `recordStateChange(...)` | `ZEN-DEPR-028` | `recordStateChange` |
@@ -478,7 +462,7 @@ interface SignalObserver {
 | `nameSignal(sig, name)` | `ZEN-DEPR-033` | `nameSignal` |
 | `clearRegistry()` | `ZEN-DEPR-034` | `clearRegistry` |
 
-- تایپ‌های `SignalInfo` و `StateChange` نیز منسوخ‌اند (به ترتیب `ZEN-DEPR-029` و `ZEN-DEPR-031`). `InspectedSignal = Pick<Signal<unknown>, 'get' \| 'peek' \| 'subscriberCount' \| 'removeSubscriber' \| 'dispose'>`.
+- تایپ‌های `SignalInfo` و `StateChange` دیگر از ریشه صادر نمی‌شوند و فقط داخلی‌اند. `InspectedSignal = Pick<Signal<unknown>, 'get' \| 'peek' \| 'subscriberCount' \| 'removeSubscriber' \| 'dispose'>` هنوز از ریشه صادر می‌شود.
 - رجیستری یک **نمای Context-محور** است نه process-wide؛ Signal مشترک بین Contextها در weak association نگه داشته می‌شود و نوشتن‌ها به viewهای زندهٔ ثبت‌شده اطلاع می‌دهند. `recordStateChange` دستی در view انتخاب‌شده ثبت می‌کند.
 - IDها در کل process افزایشی‌اند و با clear به عقب برنمی‌گردند؛ حداکثر timeline ۱۰۰۰ رکورد است؛ پاک‌سازی Signalهای disposeشده هر ۶۰ ثانیه؛ خواندن‌های تشخیصی untrack هستند. handlerهای listener با token ثبت می‌شوند؛ reset/حذف در حین dispatch snapshot اثر می‌کند و افزوده‌ها از رویداد بعدی فعال می‌شوند.
 - میزبان‌ها می‌توانند `EffectContext.registerDisposal` را برای کل عمر میزبان تأمین کنند؛ بازنشستگی رکوردها/timeline/listenerها را پاک و فعال‌سازی مجدد را رد می‌کند.

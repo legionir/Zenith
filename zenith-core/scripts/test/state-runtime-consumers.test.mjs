@@ -25,7 +25,7 @@ for (const firstFormat of ['esm', 'cjs']) {
       // #56: the effect-context host hooks live in the internal entry now.
       const firstInternal = ${firstFormat === 'esm' ? `await import(${JSON.stringify(internalEsm)})` : `require(${JSON.stringify(internalCjs)})`};
       const secondInternal = ${firstFormat === 'esm' ? `require(${JSON.stringify(internalCjs)})` : `await import(${JSON.stringify(internalEsm)})`};
-      first.clearRegistry();
+      firstInternal._clearRegistryInternal();
       const created = [], changed = [], named = [], disposed = [];
       const observer = {
         onCreate: signal => created.push(signal),
@@ -34,20 +34,20 @@ for (const firstFormat of ['esm', 'cjs']) {
         onDispose: signal => disposed.push(signal),
       };
       const detach = first.setSignalObserver(observer);
-      const early = first.signal(1), earlyId = first.registerSignal(early, 'early');
+      const early = first.signal(1), earlyId = firstInternal._registerSignalInternal(early, 'early');
       const second = ${firstFormat === 'esm' ? 'loadCjs()' : 'await loadEsm()'};
       assert.equal(second.getSignalObserver(), observer);
-      assert.equal(second.getSignalInfo(earlyId).signalRef.deref(), early);
-      const later = second.signal(2), laterId = second.registerSignal(later, 'later');
-      assert.notEqual(laterId, earlyId); assert.equal(first.getSignalInfo(laterId).signalRef.deref(), later);
+      assert.equal(secondInternal._getSignalInfoInternal(earlyId).signalRef.deref(), early);
+      const later = second.signal(2), laterId = secondInternal._registerSignalInternal(later, 'later');
+      assert.notEqual(laterId, earlyId); assert.equal(firstInternal._getSignalInfoInternal(laterId).signalRef.deref(), later);
       assert.deepEqual(created, [early, later]);
       assert.equal(first.isReadable(later), true); assert.equal(second.isReadable(early), true);
       const events = [];
-      const stopEvents = first.onStateChange(change => events.push(change));
+      const stopEvents = firstInternal._onStateChangeInternal(change => events.push(change));
       later.set(3); assert.equal(changed.length, 1); assert.equal(changed[0].signal, later);
       assert.equal(events.length, 1); assert.equal(events[0].signalId, laterId);
-      assert.equal(second.getStateTimeline().length, 1);
-      second.nameSignal(early, 'renamed'); assert.equal(first.getSignalInfo(earlyId).name, 'renamed');
+      assert.equal(secondInternal._getStateTimelineInternal().length, 1);
+      secondInternal._nameSignalInternal(early, 'renamed'); assert.equal(firstInternal._getSignalInfoInternal(earlyId).name, 'renamed');
       assert.equal(named.at(-1).signal, early);
       later.dispose(); assert.equal(disposed.at(-1), later);
       stopEvents(); detach(); assert.equal(second.getSignalObserver(), null);
@@ -72,17 +72,17 @@ for (const firstFormat of ['esm', 'cjs']) {
       stop(); assert.equal(firstInternal.getEffectPriority(subscriber), first.Priority.normal);
       assert.equal(early.subscriberCount, 0); first.setCurrentPriority(previous); firstInternal.setEffectContextStore(null);
 
-      first.clearRegistry(); assert.deepEqual(second.getAllSignals(), []);
-      early.set(5); assert.deepEqual(second.getStateTimeline(), []);
-      const newId = second.registerSignal(early); assert.ok(newId > laterId);
-      early.set(6); assert.equal(first.getStateTimeline().length, 1);
-      assert.equal(first.getStateTimeline()[0].signalId, newId);
+      firstInternal._clearRegistryInternal(); assert.deepEqual(secondInternal._getAllSignalsInternal(), []);
+      early.set(5); assert.deepEqual(secondInternal._getStateTimelineInternal(), []);
+      const newId = secondInternal._registerSignalInternal(early); assert.ok(newId > laterId);
+      early.set(6); assert.equal(firstInternal._getStateTimelineInternal().length, 1);
+      assert.equal(firstInternal._getStateTimelineInternal()[0].signalId, newId);
       const { installDevtoolsCore, getAllSignals, hook } = await import('@zenith/devtools-core');
       const coreA = installDevtoolsCore({ enabled: true }), coreB = installDevtoolsCore({ enabled: true });
       coreA.dispose(); assert.equal(globalThis.__ZENITH_DEVTOOLS_HOOK__, hook);
       const modern = second.signal('modern'); assert.ok(getAllSignals().some(info => info.signalRef.deref() === modern));
       coreB.dispose(); assert.equal(first.getSignalObserver(), null);
-      modern.dispose(); early.dispose(); first.clearRegistry();
+      modern.dispose(); early.dispose(); firstInternal._clearRegistryInternal();
       // Real shared data channels, not a claim that the two constructors or
       // nominal declaration graphs have become the same JavaScript value.
     `,

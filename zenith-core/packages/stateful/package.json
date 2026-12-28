@@ -58,7 +58,6 @@
   "dependencies": {
     "@zenith/actions": "2.0.0-rc.1",
     "@zenith/auth": "2.0.0-rc.1",
-    "@zenith/errors": "2.0.0-rc.1",
     "@zenith/logger": "2.0.0-rc.1",
     "@zenith/resource": "2.0.0-rc.1",
     "@zenith/runtime": "2.0.0-rc.1"

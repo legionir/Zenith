@@ -36,7 +36,6 @@ import {
   addResponseInterceptor,
   addErrorInterceptor,
   clearHttpCache,
-  clearCache,
   cancelRequest,
   cancelAllRequests,
   mockHttp,
@@ -79,7 +78,6 @@ import {
   addResponseInterceptor,
   addErrorInterceptor,
   clearHttpCache,
-  clearCache,
   cancelRequest,
   cancelAllRequests,
   mockHttp,
@@ -182,7 +180,6 @@ cancelAllRequests();
 // ── کش ──
 clearHttpCache();
 clearHttpCache(['users']);
-clearCache(['users']); // منسوخ: ZEN-DEPR-005
 
 // ── mock برای تست ──
 const removeMock = mockHttp((url, init) => ({
@@ -251,7 +248,6 @@ export const quickStart = {
 | `addResponseInterceptor` | `(fn: ResponseInterceptor) => () => void` | ثبت رهگیر پاسخ موفق |
 | `addErrorInterceptor` | `(fn: ErrorInterceptor) => () => void` | ثبت رهگیر خطای HTTP (پاسخ غیر 2xx) |
 | `clearHttpCache` | `(tags?: string[]) => void` | پاک‌سازی کامل کش یا فقط ورودی‌های دارای برچسب‌ها |
-| `clearCache` | `(tags?: string[]) => void` | منسوخ (`ZEN-DEPR-005`)؛ جانشین `clearHttpCache` |
 | `cancelRequest` | `(key: string) => void` | لغو درخواست در حال اجرا با کلید `GET:/url` یا `cacheKey` سفارشی |
 | `cancelAllRequests` | `() => void` | لغو همهٔ درخواست‌های در حال اجرا و پاک‌کردن صف |
 | `mockHttp` | `(handler) => () => void` | جایگزینی `fetch` در تست؛ handler می‌تواند `Response` یا `{ status?, headers?, data? }` برگرداند |
@@ -331,7 +327,8 @@ cancelRequest('GET:https://api.example.com/users'); // یا کلید سفارش�
 | `ZEN-1600` | `request` | درخواست پیش از شروع یا در میانهٔ کار abort شده (مهلت، `cancelRequest` یا `AbortSignal` ورودی) |
 | `HttpError` | `request` | پاسخ غیر 2xx؛ شامل `status` و در صورت امکان `data` (JSON خطا) |
 | خطای اسکیما | `resolve*` / `setHttpConfig` | ورودی نامعتبر در مرز ورودی رد می‌شود |
-| `ZEN-DEPR-005` | `clearCache` | استفاده از نام منسوخ؛ `clearHttpCache` جایگزین است |
+
+> `ZEN-DEPR-005`: نام منسوخ `clearCache` در ۲.۰ حذف شد؛ از `clearHttpCache` استفاده کنید.
 
 ### `createRealtime` / `createWebSocket` / `createSSE` (منسوخ)
 این سه تابع از `@zenith/realtime/legacy` بازصادر می‌شوند و در JSDoc منسوخ علامت‌گذاری شده‌اند. برای انتقال‌های واقعی و API جدید از [`@zenith/realtime`](../realtime/README.md) استفاده کنید؛ تاریخچه و محدودیت‌ها در README همان پکیج آمده است.
