@@ -1,4 +1,8 @@
-/** @public */
+/**
+ * Handles the `sanitizeCSS` operation.
+ *
+ * @public
+ */
 export function sanitizeCSS(css: string): string {
   if (!css || typeof css !== 'string') return '';
   return (

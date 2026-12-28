@@ -8,10 +8,10 @@ import { Disposable as Disposable_2 } from '@zenith/shared';
 import { ReadonlySignal } from '@zenith/state';
 import { Signal } from '@zenith/state';
 
-// @public (undocumented)
+// @public
 export function base64url(bytes: Uint8Array): string;
 
-// @public (undocumented)
+// @public
 export function createOAuthClient(options: OAuthClientOptions): OAuthClient;
 
 // @public
@@ -25,59 +25,40 @@ export const DEFAULTS: Readonly<{
     clockSkew: 60;
 }>;
 
-// @public (undocumented)
+// @public
 export function discover(issuer: string, fetchImpl?: typeof fetch): Promise<DiscoveryDoc>;
 
-// @public (undocumented)
+// @public
 export interface DiscoveryDoc {
-    // (undocumented)
     authorization_endpoint: string;
-    // (undocumented)
     end_session_endpoint?: string;
-    // (undocumented)
     issuer?: string;
-    // (undocumented)
     jwks_uri: string;
-    // (undocumented)
     token_endpoint: string;
 }
 
-// @public (undocumented)
+// @public
 export function getActiveOAuthClient(): OAuthClient | null;
 
-// @public (undocumented)
+// @public
 export interface JwtClaims {
-    // (undocumented)
     [key: string]: unknown;
-    // (undocumented)
     aud?: string | string[];
-    // (undocumented)
     exp?: number;
-    // (undocumented)
     iat?: number;
-    // (undocumented)
     iss?: string;
-    // (undocumented)
     nbf?: number;
-    // (undocumented)
     nonce?: string;
-    // (undocumented)
     sub?: string;
 }
 
-// @public (undocumented)
+// @public
 export interface JwtVerifyOptions {
-    // (undocumented)
     audience: string;
-    // (undocumented)
     clockSkew?: number;
-    // (undocumented)
     expectedNonce?: string;
-    // (undocumented)
     issuer?: string;
-    // (undocumented)
     jwksUri?: string;
-    // (undocumented)
     now?: number;
 }
 
@@ -89,129 +70,95 @@ export function oauthAuthAdapter(client: OAuthClient): {
     }): () => void;
 };
 
-// @public (undocumented)
+// @public
 export interface OAuthClient extends Disposable_2 {
-    // (undocumented)
     dispose(): void;
-    // (undocumented)
     getAccessToken(): string | null;
-    // (undocumented)
     handleCallback(url?: string): Promise<OAuthTokens>;
-    // (undocumented)
     readonly idTokenClaims: ReadonlySignal<JwtClaims | null>;
-    // (undocumented)
     login(opts?: {
         provider?: string;
         scopes?: string[];
         prompt?: string;
         loginHint?: string;
     }): Promise<string>;
-    // (undocumented)
     logout(opts?: {
         federated?: boolean;
     }): void;
-    // (undocumented)
     refresh(): Promise<OAuthTokens>;
-    // (undocumented)
     readonly status: Signal<OAuthStatus>;
-    // (undocumented)
     readonly user: ReadonlySignal<OAuthUser | null>;
 }
 
-// @public (undocumented)
+// @public
 export interface OAuthClientOptions {
-    // (undocumented)
     authorizationEndpoint?: string;
-    // (undocumented)
     clientId: string;
-    // (undocumented)
     clockSkew?: number;
-    // (undocumented)
     endSessionEndpoint?: string;
-    // (undocumented)
     extraParams?: Record<string, string>;
-    // (undocumented)
     fetchImpl?: typeof fetch;
-    // (undocumented)
     issuer?: string;
-    // (undocumented)
     jwksUri?: string;
-    // (undocumented)
     pkce?: boolean;
-    // (undocumented)
     redirectUri: string;
-    // (undocumented)
     renewBefore?: number;
-    // (undocumented)
     responseType?: string;
-    // (undocumented)
     scopes?: string[];
     silentRenew?: boolean;
-    // (undocumented)
     stateTtl?: number;
-    // (undocumented)
     tokenEndpoint?: string;
 }
 
-// @public (undocumented)
+// @public
 export type OAuthStatus = 'idle' | 'awaiting-redirect' | 'authenticated' | 'error';
 
-// @public (undocumented)
+// @public
 export interface OAuthTokens {
-    // (undocumented)
     accessToken: string;
-    // (undocumented)
     expiresAt?: number;
-    // (undocumented)
     idToken?: string;
-    // (undocumented)
     refreshToken?: string;
-    // (undocumented)
     scope?: string;
-    // (undocumented)
     tokenType: string;
 }
 
-// @public (undocumented)
+// @public
 export interface OAuthUser {
-    // (undocumented)
     [claim: string]: unknown;
-    // (undocumented)
     email?: string;
-    // (undocumented)
     name?: string;
-    // (undocumented)
     sub: string;
 }
 
-// @public (undocumented)
+// @public
 export function parseJwt(token: string): {
     header: Record<string, unknown>;
     claims: JwtClaims;
 };
 
-// @public (undocumented)
+// @public
 export function pkceChallenge(verifier: string): Promise<string>;
 
-// @public (undocumented)
+// @public
 export function processOAuthCallback(_el: HTMLElement, _expr: string): () => void;
 
-// @public (undocumented)
+// @public
 export function processOAuthLogin(el: HTMLElement, _provider: string): () => void;
 
-// @public (undocumented)
+// @public
 export function processOAuthLogout(el: HTMLElement, _expr: string): () => void;
 
-// @public (undocumented)
+// @public
 export function randomToken(byteLength?: number): string;
 
-// @public (undocumented)
+// @public
 export function setActiveOAuthClient(client: OAuthClient | null): void;
 
-// @public (undocumented)
+// @public
 export function validateClaims(claims: JwtClaims, opts: JwtVerifyOptions): void;
 
-// @public (undocumented)
+// @public
 export function verifyIdToken(idToken: string, opts: JwtVerifyOptions & {
     fetchImpl?: typeof fetch;
 }): Promise<JwtClaims>;

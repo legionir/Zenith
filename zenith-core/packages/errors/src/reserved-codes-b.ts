@@ -5,7 +5,11 @@
 
 import type { ReservedErrorMeta } from './reserved-codes';
 
-/** @public */
+/**
+ * The `RESERVED_ERROR_CODES_B` constant.
+ *
+ * @public
+ */
 export const RESERVED_ERROR_CODES_B: Readonly<Record<string, ReservedErrorMeta>> = {
   'ZEN-1902': {
     domain: 'analytics',

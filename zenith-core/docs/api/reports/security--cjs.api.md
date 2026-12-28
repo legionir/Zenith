@@ -6,10 +6,10 @@
 
 import { secureId } from '@zenith/shared';
 
-// @public (undocumented)
+// @public
 export function createTrustedTypesPolicy(): TrustedTypePolicy | null;
 
-// @public (undocumented)
+// @public
 export interface CSPOptions {
     allowInlineScript?: boolean;
     allowInlineStyle?: boolean;
@@ -29,36 +29,34 @@ export const DEFAULTS: Readonly<{
     requireTrustedTypes: false;
 }>;
 
-// @public (undocumented)
+// @public
 export function generateCSP(options?: CSPOptions): string;
 
-// @public (undocumented)
+// @public
 export function resetTrustedTypesPolicyCache(): void;
 
 // @public
 export interface SafeInnerHTMLOptions {
-    // (undocumented)
     html: string;
-    // (undocumented)
     trusted?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export function sanitizeCSS(css: string): string;
 
 // @public
 export function sanitizeHTML(dirty: string, options?: SanitizeOptions): string;
 
-// @public (undocumented)
+// @public
 export function sanitizeHTMLInDocument(dirty: string, document: Document): string;
 
-// @public (undocumented)
+// @public
 export function sanitizeHTMLTrusted(html: string): string;
 
 // @public
 export function sanitizeHTMLWithOptions(dirty: string, options?: SanitizeOptions): string;
 
-// @public (undocumented)
+// @public
 export interface SanitizeOptions {
     allowForms?: boolean;
     allowTags?: string[];
@@ -68,23 +66,20 @@ export interface SanitizeOptions {
 
 export { secureId }
 
-// @public (undocumented)
+// @public
 export function setSafeInnerHTML(el: Element, options: SafeInnerHTMLOptions): void;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function setSafeInnerHTML(el: Element, html: string, trusted?: boolean): void;
 
 // @public
 export interface TrustedTypePolicy {
-    // (undocumented)
     createHTML(input: string): unknown;
-    // (undocumented)
     createScriptURL(input: string): unknown;
 }
 
 // @public
 export interface TrustedTypePolicyFactory {
-    // (undocumented)
     createPolicy(name: string, rules: {
         createHTML?: (input: string) => string;
         createScriptURL?: (input: string) => string;

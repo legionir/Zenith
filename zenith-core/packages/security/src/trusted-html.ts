@@ -1,5 +1,9 @@
 import { logger } from '@zenith/logger';
-/** @public */
+/**
+ * Handles the `sanitizeHTMLTrusted` operation.
+ *
+ * @public
+ */
 export function sanitizeHTMLTrusted(html: string): string {
   // Explicit development-marker diagnostic through the central logger only.
   // The logger's configured level controls output; this does not enable a sink

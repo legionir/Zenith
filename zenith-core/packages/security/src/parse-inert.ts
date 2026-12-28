@@ -13,12 +13,20 @@ type InertWrap = (html: string) => unknown;
 
 let inertWrap: InertWrap | null = null;
 
-/** @internal Set by createTrustedTypesPolicy(); not part of the public API. */
+/**
+ * Handles the `setInertParseWrapper` operation.
+ *
+ * @internal Set by createTrustedTypesPolicy(); not part of the public API.
+ */
 export function setInertParseWrapper(wrap: InertWrap | null): void {
   inertWrap = wrap;
 }
 
-/** @internal Parse untrusted HTML into an inert document for sanitizing. */
+/**
+ * Handles the `parseInertHTML` operation.
+ *
+ * @internal Parse untrusted HTML into an inert document for sanitizing.
+ */
 export function parseInertHTML(dirty: string): Document {
   const parser = new DOMParser();
   const input = inertWrap ? inertWrap(dirty) : dirty;

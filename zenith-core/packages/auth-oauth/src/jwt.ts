@@ -9,25 +9,47 @@
 
 import { createReservedError } from '@zenith/errors';
 
-/** @public */
+/**
+ * Represents the `JwtClaims` API type.
+ *
+ * @public
+ */
 export interface JwtClaims {
+  /** The `iss` property. */
   iss?: string;
+  /** The `aud` property. */
   aud?: string | string[];
+  /** The `exp` property. */
   exp?: number;
+  /** The `nbf` property. */
   nbf?: number;
+  /** The `iat` property. */
   iat?: number;
+  /** The `nonce` property. */
   nonce?: string;
+  /** The `sub` property. */
   sub?: string;
+  /** Additional indexed entries. */
   [key: string]: unknown;
 }
 
-/** @public */
+/**
+ * Represents the `JwtVerifyOptions` API type.
+ *
+ * @public
+ */
 export interface JwtVerifyOptions {
+  /** The `issuer` property. */
   issuer?: string;
+  /** The `audience` property. */
   audience: string;
+  /** The `expectedNonce` property. */
   expectedNonce?: string;
+  /** The `clockSkew` property. */
   clockSkew?: number;
+  /** The `jwksUri` property. */
   jwksUri?: string;
+  /** The `now` property. */
   now?: number;
 }
 
@@ -43,7 +65,11 @@ function decodeSegment(seg: string): Uint8Array {
   return bytes;
 }
 
-/** @public */
+/**
+ * Handles the `parseJwt` operation.
+ *
+ * @public
+ */
 export function parseJwt(token: string): { header: Record<string, unknown>; claims: JwtClaims } {
   const parts = token.split('.');
   if (parts.length !== 3) {
@@ -58,7 +84,11 @@ export function parseJwt(token: string): { header: Record<string, unknown>; clai
   }
 }
 
-/** @public */
+/**
+ * Handles the `validateClaims` operation.
+ *
+ * @public
+ */
 export function validateClaims(claims: JwtClaims, opts: JwtVerifyOptions): void {
   const now = Math.floor((opts.now ?? Date.now()) / 1000);
   const skew = opts.clockSkew ?? 60;
@@ -160,8 +190,9 @@ function jwkToCryptoKey(jwk: JsonWebKey, alg: string): Promise<CryptoKey> {
 /**
  * اعتبارسنجی کامل id_token با JWKS.
  * اگر jwksUri داده نشود (فقط در flow‌های ضعیف legacy) فقط claim validation انجام می‌شود — در prod توصیه نمی‌شود.
+ *
+ * @public
  */
-/** @public */
 export async function verifyIdToken(
   idToken: string,
   opts: JwtVerifyOptions & { fetchImpl?: typeof fetch },

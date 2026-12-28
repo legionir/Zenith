@@ -31,6 +31,7 @@ export class SessionStorage {
     typeof window === 'undefined' ||
     (typeof document !== 'undefined' &&
       (document as Document & { __zenithSSR__?: boolean }).__zenithSSR__ === true);
+  /** The `key` property. */
   readonly key: string;
 
   constructor(private readonly config: Required<AuthConfig>) {
@@ -74,6 +75,7 @@ export class SessionStorage {
     return (this.remembered ??= this.makeStore('local'));
   }
 
+  /** The `shared` property. */
   get shared(): boolean {
     return (
       !this.server &&
@@ -83,6 +85,7 @@ export class SessionStorage {
     );
   }
 
+  /** Handles the `restore` operation. */
   restore(allowRemembered = false): AuthTokens | null {
     if (this.server) return this.store.get<AuthTokens>(this.key) ?? null;
     let tokens: AuthTokens | null;
@@ -113,6 +116,7 @@ export class SessionStorage {
     }
   }
 
+  /** Handles the `save` operation. */
   save(tokens: AuthTokens, remember?: boolean): void {
     if (!isAuthTokens(tokens)) return;
     if (remember !== undefined && this.config.tokenStorage === 'memory') {
@@ -130,6 +134,7 @@ export class SessionStorage {
     this.removeLegacyKeys();
   }
 
+  /** Handles the `clear` operation. */
   clear(): void {
     this.store.remove(this.key);
     // Explicit logout also removes a remembered session not restored in this tab.
@@ -139,6 +144,7 @@ export class SessionStorage {
     this.removeLegacyKeys();
   }
 
+  /** Handles the `dispose` operation. */
   dispose(): void {
     this.store.dispose();
     this.remembered?.dispose();

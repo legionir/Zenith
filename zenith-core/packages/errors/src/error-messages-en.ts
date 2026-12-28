@@ -7,8 +7,9 @@
  * نمونهٔ انگلیسی message/suggestion هر کد رزورشده (#102).
  * fa همچنان اولیه و کانونیک است؛ کلیدها باید با RESERVED_ERROR_CODES یکسان باشند
  * (تست یکتایی در wave6-batch5 این را قفل می‌کند).
+ *
+ * @public
  */
-/** @public */
 export const ERROR_MESSAGES_EN: Readonly<Record<string, { message: string; suggestion: string }>> =
   {
     'ZEN-1001': {

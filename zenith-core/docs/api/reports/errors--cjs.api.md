@@ -4,36 +4,36 @@
 
 ```ts
 
-// @public (undocumented)
+// @public
 export function clearErrorHandlers(): void;
 
-// @public (undocumented)
+// @public
 export function clearErrorHistory(): void;
 
-// @public (undocumented)
+// @public
 export function compileMissingImportError(importName: string, available?: string[]): ZenithError;
 
-// @public (undocumented)
+// @public
 export function compileSyntaxError(source: string, line: number, column?: number, details?: Record<string, unknown>): ZenithError;
 
-// @public (undocumented)
+// @public
 export function createReservedError(code: keyof typeof RESERVED_ERROR_CODES | string, opts?: {
     details?: Record<string, unknown>;
     context?: Record<string, unknown>;
     cause?: unknown;
 }): ZenithError;
 
-// @public (undocumented)
+// @public
 export function deprecate(code: string, oldName: string, replacement: string, hint?: string): void;
 
-// @public (undocumented)
+// @public
 export const DEPRECATION_CODES: Readonly<Record<string, {
     api: string;
     replacement: string;
     removedIn: string;
 }>>;
 
-// @public (undocumented)
+// @public
 export function developerError(message: string, code?: string, opts?: {
     category?: ErrorCategory;
     suggestion?: string;
@@ -42,10 +42,10 @@ export function developerError(message: string, code?: string, opts?: {
     cause?: unknown;
 }): ZenithError;
 
-// @public (undocumented)
+// @public
 export function emitError<T extends ZenithError = ZenithError>(input: EmitErrorInput): T;
 
-// @public (undocumented)
+// @public
 export type EmitErrorInput = ZenithError | {
     message: string;
     code?: string;
@@ -60,22 +60,22 @@ export type EmitErrorInput = ZenithError | {
     recoverable?: boolean;
 };
 
-// @public (undocumented)
+// @public
 export const ERROR_CODE_PATTERN: RegExp;
 
-// @public (undocumented)
+// @public
 export const ERROR_CODE_RANGES: readonly ErrorCodeRange[];
 
-// @public (undocumented)
+// @public
 export const ERROR_MESSAGES_EN: Readonly<Record<string, {
     message: string;
     suggestion: string;
 }>>;
 
-// @public (undocumented)
+// @public
 export type ErrorCategory = 'Expression' | 'Runtime' | 'Resource' | 'SSR' | 'Security' | 'Compiler' | 'Router' | 'Form' | 'Component' | 'Internal' | 'Validation' | 'Network';
 
-// @public (undocumented)
+// @public
 export const ErrorCode: {
     readonly EXPRESSION_VARIABLE_NOT_DEFINED: "ZEN-001";
     readonly EXPRESSION_SECURITY_FORBIDDEN_PROPERTY: "ZEN-002";
@@ -125,46 +125,44 @@ export const ErrorCode: {
     readonly INTERNAL_HYDRATION_MISMATCH: "ZEN-908";
 };
 
-// @public (undocumented)
+// @public
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
 
-// @public (undocumented)
+// @public
 export interface ErrorCodeRange {
     domain: string;
-    // (undocumented)
     from: number;
-    // (undocumented)
     to: number;
 }
 
-// @public (undocumented)
+// @public
 export function errorDocsUrl(code: string): string;
 
-// @public (undocumented)
+// @public
 export type ErrorHandler = (error: ZenithError) => void;
 
-// @public (undocumented)
+// @public
 export type ErrorLocale = 'fa' | 'en';
 
-// @public (undocumented)
+// @public
 export type ErrorLogSink = (severity: ErrorSeverity | 'devgroup', title: string, payload?: Record<string, unknown>) => void;
 
-// @public (undocumented)
+// @public
 export type ErrorSeverity = 'error' | 'warning' | 'info';
 
-// @public (undocumented)
+// @public
 export function expressionSyntaxError(expr: string, position: number, unexpectedToken: string): ZenithError;
 
-// @public (undocumented)
+// @public
 export function findClosestMatch(input: string, candidates: string[], maxDistance?: number): string | null;
 
-// @public (undocumented)
+// @public
 export function getErrorHistory(): ReadonlyArray<ZenithError>;
 
-// @public (undocumented)
+// @public
 export function getErrorLocale(): ErrorLocale;
 
-// @public (undocumented)
+// @public
 export function getErrorMessage(code: string, opts?: {
     locale?: ErrorLocale;
 }): {
@@ -172,31 +170,31 @@ export function getErrorMessage(code: string, opts?: {
     suggestion: string;
 } | undefined;
 
-// @public (undocumented)
+// @public
 export type GlobalResetHook = () => void;
 
-// @public (undocumented)
+// @public
 export function isDevMode(): boolean;
 
-// @public (undocumented)
+// @public
 export function isZenithError(err: unknown): err is ZenithError;
 
-// @public (undocumented)
+// @public
 export function jsVmRuntimeError(originalError: Error, expression?: string): ZenithError;
 
-// @public (undocumented)
+// @public
 export function jsVmTimeoutError(expression: string, timeoutMs: number): ZenithError;
 
-// @public (undocumented)
+// @public
 export const LEGACY_ERROR_MESSAGES_EN: Readonly<Record<string, string>>;
 
-// @public (undocumented)
+// @public
 export function onError(handler: ErrorHandler): () => void;
 
-// @public (undocumented)
+// @public
 export function onGlobalReset(hook: GlobalResetHook): () => void;
 
-// @public (undocumented)
+// @public
 function reportError_2(error: unknown, source: string, context?: {
     expression?: string;
     element?: unknown;
@@ -204,64 +202,60 @@ function reportError_2(error: unknown, source: string, context?: {
 }): ZenithError;
 export { reportError_2 as reportError }
 
-// @public (undocumented)
+// @public
 export const RESERVED_ERROR_CODES: Readonly<Record<string, ReservedErrorMeta>>;
 
-// @public (undocumented)
+// @public
 export interface ReservedErrorMeta {
-    // (undocumented)
     category: ErrorCategory;
-    // (undocumented)
     domain: string;
-    // (undocumented)
     message: string;
-    // (undocumented)
     suggestion: string;
 }
 
-// @public (undocumented)
+// @public
 export function resetDeprecationWarnings(): void;
 
-// @public (undocumented)
+// @public
 export function resourceDestroyedError(resourceName: string, operation: string, destroyStack?: string): ZenithError;
 
-// @public (undocumented)
+// @public
 export function resourceHttpError(url: string, status: number, statusText: string): ZenithError;
 
-// @public (undocumented)
+// @public
 export function routerNavigationAbortedError(from: string, to: string, reason?: string): ZenithError;
 
-// @public (undocumented)
+// @public
 export function runGlobalResets(): number;
 
-// @public (undocumented)
+// @public
 export function securityError(code: 'ZEN-002' | 'ZEN-003' | 'ZEN-401', property: string, isRuntime?: boolean): ZenithError;
 
-// @public (undocumented)
+// @public
 export function setDevMode(enabled: boolean): void;
 
-// @public (undocumented)
+// @public
 export function setErrorLocale(locale: ErrorLocale): void;
 
 // @public
 export function setErrorLogger(next: ErrorLogSink | null): void;
 
-// @public (undocumented)
+// @public
 export function ssrEnvironmentError(issue: 'jsdom-missing' | 'als-unavailable' | 'no-root', details?: Record<string, unknown>): ZenithError;
 
-// @public (undocumented)
+// @public
 export function toZenithError(err: unknown): ZenithError;
 
-// @public (undocumented)
+// @public
 export function variableNotDefinedError(varName: string, availableVars?: string[]): ZenithError;
 
-// @public (undocumented)
+// @public
 export function zenForInvalidSyntaxError(expr: string): ZenithError;
 
-// @public (undocumented)
+// @public
 export function zenForNoZenKeyError(expr: string): ZenithError;
 
-// @public (undocumented)
+// @public
 export class ZenithError extends Error {
     constructor(opts: {
         code: string;
@@ -273,23 +267,17 @@ export class ZenithError extends Error {
         docsUrl?: string;
         cause?: unknown;
     });
-    // (undocumented)
     readonly category: ErrorCategory;
-    // (undocumented)
     readonly code: string;
-    // (undocumented)
     readonly context?: Record<string, unknown>;
-    // (undocumented)
     readonly details?: Record<string, unknown>;
     readonly docsUrl: string;
     element?: unknown;
     expression?: string;
     hint?: string;
-    // (undocumented)
     readonly isDevMode: boolean;
     severity?: ErrorSeverity;
     source?: string;
-    // (undocumented)
     readonly suggestion?: string;
     timestamp: number;
     toJSON(): Record<string, unknown>;

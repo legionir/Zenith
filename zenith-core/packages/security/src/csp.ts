@@ -1,4 +1,8 @@
-/** @public */
+/**
+ * Represents the `CSPOptions` API type.
+ *
+ * @public
+ */
 export interface CSPOptions {
   /** آیا اسکریپت‌های inline مجاز باشند؟ (پیش‌فرض: false) */
   allowInlineScript?: boolean;
@@ -20,7 +24,11 @@ export interface CSPOptions {
   allowWebSockets?: boolean;
 }
 
-/** @public */
+/**
+ * Handles the `generateCSP` operation.
+ *
+ * @public
+ */
 export function generateCSP(options?: CSPOptions): string {
   const scriptParts = [
     `'self'`,

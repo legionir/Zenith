@@ -17,12 +17,13 @@ import { printToHost } from './print';
  *   تنظیم نشده باشد) — الگوی یکسان با ZEN-404 در auth (#62).
  * - به‌ازای هر `code` حداکثر یک‌بار لاگ می‌شود (Set سراسری).
  *
- * @param code کد ZEN-DEPR-xxx
- * @param oldName نام API قدیمی
- * @param replacement نام/API جایگزین
- * @param hint راهنمای اضافی اختیاری
+ * @param code - کد ZEN-DEPR-xxx
+ * @param oldName - نام API قدیمی
+ * @param replacement - نام/API جایگزین
+ * @param hint - راهنمای اضافی اختیاری
+ *
+ * @public
  */
-/** @public */
 export function deprecate(code: string, oldName: string, replacement: string, hint?: string): void {
   // #57: the `globalThis.__ZENITH_DEV__` form (not `Reflect.get` with a
   // string key) so the production build's esbuild `define` strips this.
@@ -44,8 +45,9 @@ const warnedDeprecations = new Set<string>();
 
 /**
  * پاک‌سازی وضعیت «یک‌بار» هشدارها — فقط برای تست.
+ *
+ * @public
  */
-/** @public */
 export function resetDeprecationWarnings(): void {
   warnedDeprecations.clear();
 }

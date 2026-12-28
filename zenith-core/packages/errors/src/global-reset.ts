@@ -28,10 +28,10 @@
  * from `@zenith/shared`, and a local alias referenced by an exported
  * signature would be a forgotten export. Structural equality with shared's
  * `Cleanup` is still type-tested in `packages/shared/test/types.test-d.ts`.
+ * امضای هوک پاک‌سازی سراسری (idempotent، بدون آرگومان).
+ *
+ * @public
  */
-
-/** امضای هوک پاک‌سازی سراسری (idempotent، بدون آرگومان). */
-/** @public */
 export type GlobalResetHook = () => void;
 
 /**
@@ -70,11 +70,12 @@ function registry(): Set<GlobalResetHook> {
  * /* @__PURE__ * / onGlobalReset(clearActionsInternal);
  * ```
  *
- * @param hook تابع پاک‌سازی سراسری.
+ * @param hook - تابع پاک‌سازی سراسری.
  * @returns `Cleanup` که فقط همان هوک را حذف می‌کند (idempotent؛ صدازدن دوباره
  *          بی‌اثر است) و بدون آرگومان قابل صدا زدن است.
+ *
+ * @public
  */
-/** @public */
 export function onGlobalReset(hook: GlobalResetHook): () => void {
   const hooks = registry();
   hooks.add(hook);
@@ -90,8 +91,9 @@ export function onGlobalReset(hook: GlobalResetHook): () => void {
  * اجرای همهٔ هوک‌های ثبت‌شده (ترتیب پایدار نیست؛ هر هوک در try/catch جدا).
  *
  * @returns تعداد هوک‌هایی که **موفق** اجرا شدند (هوک خطادار شمرده نمی‌شود).
+ *
+ * @public
  */
-/** @public */
 export function runGlobalResets(): number {
   let succeeded = 0;
   for (const hook of [...registry()]) {

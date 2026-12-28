@@ -17,10 +17,15 @@ export type { AuthRegistryStore } from './registry-contract';
 
 /** Reference registry of Auth engines; registering never transfers ownership. @public */
 export interface AuthRegistry extends Disposable {
+  /** Handles the `register` operation. */
   register(name: string, auth: Auth): Cleanup;
+  /** Handles the `get` operation. */
   get(name: string): Auth | undefined;
+  /** Handles the `has` operation. */
   has(name: string): boolean;
+  /** Handles the `list` operation. */
   list(): string[];
+  /** Handles the `unregister` operation. */
   unregister(name: string): boolean;
 }
 
@@ -100,12 +105,17 @@ export function createAuthRegistry(store?: AuthRegistryStore): AuthRegistry {
   };
 }
 
-/** Structural App host; avoids an L2 -> runtime-core dependency. @public */
+/** Structural App host; avoids an L2 -\> runtime-core dependency. @public */
 export interface AuthAppHost {
+  /** The `registries` property. */
   registries: { auth: AuthRegistryStore };
 }
 
-/** @public */
+/**
+ * Represents the `AuthPluginOptions` API type.
+ *
+ * @public
+ */
 export interface AuthPluginOptions {
   /** Registry name of the engine. @default 'default' */
   name?: string;
@@ -113,7 +123,11 @@ export interface AuthPluginOptions {
   crossTab?: boolean;
 }
 
-/** @public */
+/**
+ * The `authPluginOptions` constant.
+ *
+ * @public
+ */
 export const authPluginOptions = defineOptions<Required<AuthPluginOptions>>(
   'AuthPluginOptions',
   s.object({

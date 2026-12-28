@@ -1,4 +1,5 @@
 import type { AuthConfig, FunctionalAuthConfig } from './types';
+/** Handles the `toCanonical` operation. */
 export function toCanonical(config: Required<FunctionalAuthConfig>): AuthConfig {
   return {
     loginUrl: config.endpoints.login || '/api/auth/login',

@@ -7,11 +7,18 @@
 // Error Categories
 // ─────────────────────────────────────────────────────────────
 
-/** شدت خطای زمان اجرا (#115). */
-/** @public */
+/**
+ * شدت خطای زمان اجرا (#115).
+ *
+ * @public
+ */
 export type ErrorSeverity = 'error' | 'warning' | 'info';
 
-/** @public */
+/**
+ * Represents the `ErrorCategory` API type.
+ *
+ * @public
+ */
 export type ErrorCategory =
   | 'Expression'
   | 'Runtime'
@@ -32,7 +39,11 @@ export type ErrorCategory =
 // Error Codes
 // ─────────────────────────────────────────────────────────────
 
-/** @public */
+/**
+ * The `ErrorCode` constant.
+ *
+ * @public
+ */
 export const ErrorCode = {
   // Expression / Validator (ZEN-001 to ZEN-099)
   EXPRESSION_VARIABLE_NOT_DEFINED: 'ZEN-001',
@@ -110,7 +121,11 @@ export const ErrorCode = {
   INTERNAL_HYDRATION_MISMATCH: 'ZEN-908',
 } as const;
 
-/** @public */
+/**
+ * Represents the `ErrorCode` API type.
+ *
+ * @public
+ */
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
 
 // ─────────────────────────────────────────────────────────────
@@ -123,26 +138,39 @@ export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
  *  - `ZEN-NNNN` چهاررقمی: بازه‌های پکیج‌های جدید (جدول `ERROR_CODE_RANGES`).
  *  - `ZEN-DEPR-NNN`: هشدارهای deprecation (DEC-019/DEC-026؛ حذف در ۲.۰).
  * هیچ regex قالب‌محور سه‌رقمی در مصرف‌کننده‌ها مجاز نیست (تست گیت #171).
+ *
+ * @public
  */
-/** @public */
 export const ERROR_CODE_PATTERN = /^ZEN-(?:\d{3}|\d{4}|DEPR-\d{3})$/;
 
-/** لینک مستندات هر کد (SPEC §۰.۴). */
-/** @public */
+/**
+ * لینک مستندات هر کد (SPEC §۰.۴).
+ *
+ * @public
+ */
 export function errorDocsUrl(code: string): string {
   return `https://zenith.dev/errors/${code}`;
 }
 
-/** @public */
+/**
+ * Represents the `ErrorCodeRange` API type.
+ *
+ * @public
+ */
 export interface ErrorCodeRange {
   /** دامنه (نام پکیج/حوزه) — با `domain` هر catalog entry یکی باید باشد. */
   domain: string;
+  /** The `from` property. */
   from: number;
+  /** The `to` property. */
   to: number;
 }
 
-/** جدول بازههای ۴رقمی — SPEC §۰.۴ (DEC-020) + بازهٔ CLI (#102). */
-/** @public */
+/**
+ * جدول بازههای ۴رقمی — SPEC §۰.۴ (DEC-020) + بازهٔ CLI (#102).
+ *
+ * @public
+ */
 export const ERROR_CODE_RANGES: readonly ErrorCodeRange[] = [
   { domain: 'schema', from: 1000, to: 1099 },
   { domain: 'storage', from: 1100, to: 1199 },
@@ -164,10 +192,18 @@ export const ERROR_CODE_RANGES: readonly ErrorCodeRange[] = [
   { domain: 'cli', from: 9000, to: 9099 },
 ] as const;
 
-/** @public */
+/**
+ * Represents the `ReservedErrorMeta` API type.
+ *
+ * @public
+ */
 export interface ReservedErrorMeta {
+  /** The `domain` property. */
   domain: string;
+  /** The `category` property. */
   category: ErrorCategory;
+  /** The `message` property. */
   message: string;
+  /** The `suggestion` property. */
   suggestion: string;
 }

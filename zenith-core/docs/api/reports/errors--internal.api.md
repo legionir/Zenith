@@ -4,28 +4,28 @@
 
 ```ts
 
-// @internal (undocumented)
+// @internal
 export function errorHubGeneration(): number;
 
 // @internal
 export type HostPrinter = (severity: HostSeverity, options: {
-    title: string;
+    title: string; /** The `payload` property. */
     payload?: unknown;
 }) => void;
 
 // @internal
 export type HostSeverity = 'devgroup' | 'info' | 'warning' | 'error';
 
-// @internal (undocumented)
+// @internal
 export function isErrorRouted(err: unknown): boolean;
 
 // @internal
 export function levenshteinDistance(a: string, b: string): number;
 
-// @internal (undocumented)
+// @internal
 export function markErrorRouted(err: unknown): void;
 
-// @internal (undocumented)
+// @internal
 export function resetErrorHubForTesting(): void;
 
 // @internal

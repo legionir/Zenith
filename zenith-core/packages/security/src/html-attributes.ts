@@ -12,13 +12,22 @@ const LEADING_CONTROL_OR_SPACE = /^[\s\x00-\x20]+/;
 // eslint-disable-next-line no-control-regex -- deliberate security match for NUL (DEC-003 pattern; see above)
 const CONTROL_OR_SPACE = /[\s\x00-\x20]+/g;
 
-/** @internal */
+/**
+ * Handles the `isAttributeDangerous` operation.
+ *
+ * @internal
+ */
 export function isAttributeDangerous(
   attrName: string,
   options: { value: string; el?: Element },
 ): boolean;
-/** @deprecated #55 — positional form; use `isAttributeDangerous(attrName, { value, el })`. @internal */
+/**
+ * Handles the `isAttributeDangerous` operation.
+ *
+ * @deprecated #55 — positional form; use `isAttributeDangerous(attrName, { value, el })`. @internal
+ */
 export function isAttributeDangerous(attrName: string, attrValue: string, el?: Element): boolean;
+/** Handles the `isAttributeDangerous` operation. */
 export function isAttributeDangerous(
   attrName: string,
   valueOrOptions: string | { value: string; el?: Element },

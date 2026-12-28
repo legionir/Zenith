@@ -6,12 +6,14 @@ interface SessionDecodeOptions {
   previousRefreshToken(): string | null;
   previousUser(): AuthUser | null;
 }
+/** Handles the `asAuthRecord` operation. */
 export function asAuthRecord(value: unknown): Record<string, unknown> | null {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : null;
 }
 
+/** Handles the `decodeAuthUser` operation. */
 export function decodeAuthUser(value: unknown): AuthUser | null {
   const user = asAuthRecord(value);
   if (!user || (typeof user.id !== 'number' && typeof user.id !== 'string')) return null;
@@ -31,6 +33,7 @@ export function decodeAuthUser(value: unknown): AuthUser | null {
   };
 }
 
+/** Handles the `decodeAuthSession` operation. */
 export function decodeAuthSession(
   value: unknown,
   options: SessionDecodeOptions,

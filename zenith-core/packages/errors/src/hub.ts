@@ -27,17 +27,23 @@ import {
 } from './core';
 import { printToHost } from './print';
 
-/** امضای listener سراسری — همان آبجکت `ZenithError` به همه می‌رسد. */
-/** @public */
+/**
+ * امضای listener سراسری — همان آبجکت `ZenithError` به همه می‌رسد.
+ *
+ * @public
+ */
 export type ErrorHandler = (error: ZenithError) => void;
 
-/** sink لاگ تزریق‌پذیر (#115: جلوگیری از چاپ مستقیم در error-path).
+/**
+ * sink لاگ تزریق‌پذیر (#115: جلوگیری از چاپ مستقیم در error-path).
  * Positional by design, not configuration: the hub is the sole caller and
  * invokes sinks as `sink(severity, title, payload)`; a callback type cannot
  * be migrated to `(main, options?)` by overloading — a dual-signature
  * interface is unimplementable (neither form alone satisfies both call
- * signatures), so this signature is allowlisted for #55 instead. */
-/** @public */
+ * signatures), so this signature is allowlisted for #55 instead.
+ *
+ * @public
+ */
 export type ErrorLogSink = (
   severity: ErrorSeverity | 'devgroup',
   title: string,
@@ -73,7 +79,11 @@ function getHubState(): ErrorHubState {
  * emit نمی‌کند (وگرنه هر خطای effect دو بار در history ثبت می‌شد).
  */
 const ROUTED = Symbol.for('zenith.error.routed');
-/** @internal */
+/**
+ * Handles the `markErrorRouted` operation.
+ *
+ * @internal
+ */
 export function markErrorRouted(err: unknown): void {
   if (err && (typeof err === 'object' || typeof err === 'function')) {
     try {
@@ -83,7 +93,11 @@ export function markErrorRouted(err: unknown): void {
     }
   }
 }
-/** @internal */
+/**
+ * Handles the `isErrorRouted` operation.
+ *
+ * @internal
+ */
 export function isErrorRouted(err: unknown): boolean {
   return !!(err && typeof err === 'object' && (err as unknown as Record<symbol, boolean>)[ROUTED]);
 }
@@ -152,8 +166,9 @@ function logError(err: ZenithError): void {
  * ثبت listener سراسری خطا. تنها `onError` عمومی اکوسیستم (#115).
  *
  * @returns تابع حذف (Cleanup) — idempotent.
+ *
+ * @public
  */
-/** @public */
 export function onError(handler: ErrorHandler): () => void {
   getHubState().handlers.add(handler);
   return () => {
@@ -164,12 +179,15 @@ export function onError(handler: ErrorHandler): () => void {
 /**
  * ورودی `emitError`: یا یک `ZenithError` کامل، یا آبجکت partial هم‌نام
  * (سازگاری با فراخوانی‌های سبک قدیمی state/error-boundary).
+ *
+ * @public
  */
-/** @public */
 export type EmitErrorInput =
   | ZenithError
   | {
+      /** The `message` property. */
       message: string;
+      /** The `code` property. */
       code?: string;
       /**
        * مدل واحد: ErrorCategory (PascalCase). رشته‌های سبک قدیمی state
@@ -178,14 +196,23 @@ export type EmitErrorInput =
        */
       category?:
         ErrorCategory | 'reactivity' | 'expression' | 'directive' | 'runtime' | 'ssr' | 'security';
+      /** The `severity` property. */
       severity?: ErrorSeverity;
+      /** The `hint` property. */
       hint?: string;
+      /** The `suggestion` property. */
       suggestion?: string;
+      /** The `details` property. */
       details?: Record<string, unknown>;
+      /** The `context` property. */
       context?: Record<string, unknown>;
+      /** The `stack` property. */
       stack?: string;
+      /** The `cause` property. */
       cause?: unknown;
       /**
+       * The `recoverable` property.
+       *
        * @deprecated #115: فیلد `recoverable` مدل جدید نیست؛ برای سازگاری با
        * فراخوانی‌های قدیمی state پذیرفته و نادیده گرفته می‌شود.
        */
@@ -232,8 +259,9 @@ function normalize(input: EmitErrorInput): ZenithError {
 /**
  * انتشار یک خطا در hub: history + listenerها + log (devMode یا severity).
  * خطای listener حلقهٔ لاگ نمی‌سازد و بقیه listenerها را نمی‌شکند.
+ *
+ * @public
  */
-/** @public */
 export function emitError<T extends ZenithError = ZenithError>(input: EmitErrorInput): T {
   const err = normalize(input) as T;
   const state = getHubState();
@@ -264,8 +292,9 @@ export function emitError<T extends ZenithError = ZenithError>(input: EmitErrorI
  * اگر خودِ خطا از قبل `ZenithError` باشد، همان instance غنی‌سازی و منتشر
  * می‌شود (directiveهایی مثل zen-error به هویت آبجکت وابسته‌اند — کلون نکردن
  * الزامی است). `expression`/`element` روی فیلدهای مخصوص ست می‌شوند.
+ *
+ * @public
  */
-/** @public */
 export function reportError(
   error: unknown,
   source: string,
@@ -311,14 +340,20 @@ function categoryFromSource(source: string): ErrorCategory {
   }
 }
 
-/** تاریخچهٔ حلقوی آخرین ۵۰ خطا. */
-/** @public */
+/**
+ * تاریخچهٔ حلقوی آخرین ۵۰ خطا.
+ *
+ * @public
+ */
 export function getErrorHistory(): ReadonlyArray<ZenithError> {
   return [...getHubState().history];
 }
 
-/** پاکسازی تاریخچه (تست/resetForTesting). */
-/** @public */
+/**
+ * پاکسازی تاریخچه (تست/resetForTesting).
+ *
+ * @public
+ */
 export function clearErrorHistory(): void {
   getHubState().history = [];
 }
@@ -327,33 +362,47 @@ export function clearErrorHistory(): void {
  * شمارهٔ «نسل» hub — هر clearErrorHandlers/resetErrorHubForTesting آن را
  * زیاد می‌کند. ماژول‌هایی که فید داخلی دارند (error-boundary) با تغییرش
  * می‌فهمند listenerشان پاک شده و دوباره ثبت می‌کنند (#115).
+ *
+ * @internal
  */
-/** @internal */
 export function errorHubGeneration(): number {
   return getHubState().generation;
 }
 
-/** حذف تمام listenerها — فقط برای ایزوله‌سازی تست. */
-/** @public */
+/**
+ * حذف تمام listenerها — فقط برای ایزوله‌سازی تست.
+ *
+ * @public
+ */
 export function clearErrorHandlers(): void {
   const state = getHubState();
   state.handlers.clear();
   state.generation++;
 }
 
-/** حالت توسعه: پیام‌های غنی‌تر در sink. */
-/** @public */
+/**
+ * حالت توسعه: پیام‌های غنی‌تر در sink.
+ *
+ * @public
+ */
 export function setDevMode(enabled: boolean): void {
   getHubState().devMode = enabled;
 }
 
-/** @public */
+/**
+ * Handles the `isDevMode` operation.
+ *
+ * @public
+ */
 export function isDevMode(): boolean {
   return getHubState().devMode;
 }
 
-/** بازنشانی کامل hub (تست) — تاریخچه + listener؛ devMode و sink دست نمی‌خورد. */
-/** @internal */
+/**
+ * بازنشانی کامل hub (تست) — تاریخچه + listener؛ devMode و sink دست نمی‌خورد.
+ *
+ * @internal
+ */
 export function resetErrorHubForTesting(): void {
   clearErrorHistory();
   clearErrorHandlers();

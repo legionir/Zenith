@@ -49,15 +49,19 @@ export class Auth implements Disposable {
     if (this._config.tokenStorage !== 'memory') void this.init();
   }
 
+  /** The `signal` property. */
   get signal(): Signal<AuthState> {
     return this._signal;
   }
+  /** The `isAuthenticated` property. */
   get isAuthenticated(): boolean {
     return this._signal.get().isAuthenticated;
   }
+  /** The `user` property. */
   get user(): AuthUser | null {
     return this._signal.get().user;
   }
+  /** The `token` property. */
   get token(): string | null {
     return this._signal.get().token;
   }
@@ -138,6 +142,7 @@ export class Auth implements Disposable {
     return lease;
   }
 
+  /** Handles the `login` operation. */
   async login(
     credentials: Record<string, unknown>,
     options?: { remember?: boolean },
@@ -145,6 +150,7 @@ export class Auth implements Disposable {
     return this._authenticate(this._config.loginUrl, credentials, options?.remember, 'login');
   }
 
+  /** Handles the `register` operation. */
   async register(
     data: Record<string, unknown>,
     options?: { remember?: boolean },
@@ -212,6 +218,7 @@ export class Auth implements Disposable {
   }
 
   // BUG-AUT-03: خروج امن با navigator.sendBeacon و fallback به fetch با keepalive.
+  /** Handles the `secureLogout` operation. */
   async secureLogout(url = this._config.logoutUrl): Promise<void> {
     if (this._destroyed) return;
     this._clearLocalState();
@@ -245,6 +252,7 @@ export class Auth implements Disposable {
     });
   }
 
+  /** Handles the `dispose` operation. */
   dispose(): void {
     if (this._destroyed) return;
     this._destroyed = true;
@@ -259,6 +267,7 @@ export class Auth implements Disposable {
     this._signal.dispose();
   }
 
+  /** Handles the `fetchUser` operation. */
   async fetchUser(): Promise<boolean> {
     if (this._destroyed || !this.token || !this._config.meUrl) return false;
     const generation = this._generation;
@@ -291,6 +300,7 @@ export class Auth implements Disposable {
     }
   }
 
+  /** Handles the `refresh` operation. */
   refresh(): Promise<boolean> {
     if (this._destroyed) return Promise.resolve(false);
     if (this._refreshPromise) return this._refreshPromise;
@@ -352,6 +362,7 @@ export class Auth implements Disposable {
     }, 30_000);
   }
 
+  /** Handles the `authHeaders` operation. */
   authHeaders(): Record<string, string> {
     return {
       ...this._config.headers,
@@ -359,6 +370,7 @@ export class Auth implements Disposable {
     };
   }
 
+  /** Handles the `isTokenExpiringSoon` operation. */
   isTokenExpiringSoon(): boolean {
     const expiry = this._signal.get().tokenExpiry;
     return expiry !== null && Date.now() + this._config.refreshThreshold * 1000 >= expiry;
@@ -485,6 +497,7 @@ export class Auth implements Disposable {
     });
   }
 
+  /** Handles the `on` operation. */
   on(event: AuthEvent, listener: AuthEventListener): () => void {
     if (this._destroyed) return () => {};
     const listeners = this._listeners.get(event) ?? new Set<AuthEventListener>();
@@ -494,6 +507,7 @@ export class Auth implements Disposable {
       listeners.delete(listener);
     };
   }
+  /** Handles the `off` operation. */
   off(event: AuthEvent, listener: AuthEventListener): void {
     this._listeners.get(event)?.delete(listener);
   }

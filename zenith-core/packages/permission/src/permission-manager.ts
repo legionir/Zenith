@@ -9,8 +9,9 @@ import { deepFreeze, type PermissionState } from './permission-foundation';
 
 /**
  * کلاس Permission — مدیریت authorization.
+ *
+ * @public
  */
-/** @public */
 export class PermissionManager {
   private _signal: Signal<PermissionState>;
   private _superAdminRole: string;
@@ -178,7 +179,7 @@ export class PermissionManager {
    * syntax is `any(...)` / `all(...)` (parenthesised) which cannot collide.
    * The old syntax is still accepted but logs a deprecation warning.
    *
-   * @param expr Expression دسترسی.
+   * @param expr - Expression دسترسی.
    * @returns true اگر دسترسی دارد.
    */
   checkPermission(expr: string): boolean {
@@ -237,7 +238,7 @@ export class PermissionManager {
    *
    * SEC FIX (v1.2.6): SEC-A6 — see checkPermission() for rationale.
    *
-   * @param expr Expression role.
+   * @param expr - Expression role.
    * @returns true اگر دسترسی دارد.
    */
   checkRole(expr: string): boolean {

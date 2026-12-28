@@ -13,47 +13,33 @@ import * as _zenith_schema from '@zenith/schema';
 // @public
 export class Auth implements Disposable_2 {
     constructor(config: AuthConfig);
-    // (undocumented)
     authHeaders(): Record<string, string>;
     configure(config: Partial<AuthConfig>): void;
-    // (undocumented)
     dispose(): void;
     enableCrossTabSync(channelName?: string): () => void;
-    // (undocumented)
     fetchUser(): Promise<boolean>;
     getConfig(): Required<AuthConfig>;
     init(): Promise<void>;
-    // (undocumented)
     get isAuthenticated(): boolean;
-    // (undocumented)
     isTokenExpiringSoon(): boolean;
-    // (undocumented)
     login(credentials: Record<string, unknown>, options?: {
         remember?: boolean;
     }): Promise<boolean>;
     logout(notifyServer?: boolean): Promise<void>;
-    // (undocumented)
     off(event: AuthEvent, listener: AuthEventListener): void;
-    // (undocumented)
     on(event: AuthEvent, listener: AuthEventListener): () => void;
-    // (undocumented)
     refresh(): Promise<boolean>;
-    // (undocumented)
     register(data: Record<string, unknown>, options?: {
         remember?: boolean;
     }): Promise<boolean>;
-    // (undocumented)
     secureLogout(url?: string): Promise<void>;
-    // (undocumented)
     get signal(): Signal<AuthState>;
-    // (undocumented)
     get token(): string | null;
-    // (undocumented)
     get user(): AuthUser | null;
     verifyMfa(code: string, verifyUrl?: string): Promise<boolean>;
 }
 
-// @public (undocumented)
+// @public
 export const auth: FunctionalAuthState & {
     login: typeof login;
     logout: typeof logout;
@@ -70,28 +56,24 @@ export const auth: FunctionalAuthState & {
     init: typeof initAuth;
 };
 
-// @public (undocumented)
+// @public
 export const AUTH_CONFIG_DEFAULTS: Readonly<Required<AuthConfig>>;
 
 // @public
 export interface AuthAppHost {
-    // (undocumented)
     registries: {
         auth: AuthRegistryStore;
     };
 }
 
-// @public (undocumented)
+// @public
 export interface AuthConfig {
     autoRefresh?: boolean;
     expiresInField?: string;
     headers?: Record<string, string>;
-    // (undocumented)
     loginPath?: string;
-    // (undocumented)
     loginRedirect?: string;
     loginUrl: string;
-    // (undocumented)
     logoutRedirect?: string;
     logoutUrl?: string;
     meUrl?: string;
@@ -108,16 +90,16 @@ export interface AuthConfig {
     userField?: string;
 }
 
-// @public (undocumented)
+// @public
 export const authConfigOptions: _zenith_schema.DefinedOptions<Required<AuthConfig>>;
 
-// @public (undocumented)
+// @public
 export const authConfigSchema: _zenith_schema.Schema<Required<AuthConfig>>;
 
-// @public (undocumented)
+// @public
 export type AuthEvent = 'login' | 'logout' | 'token-refresh' | 'token-expired' | 'error';
 
-// @public (undocumented)
+// @public
 export type AuthEventListener = (event: AuthEvent, data?: unknown) => void;
 
 // @public
@@ -126,45 +108,35 @@ export function authPlugin(config: AuthConfig, options?: AuthPluginOptions): {
     install(app: AuthAppHost): Cleanup;
 };
 
-// @public (undocumented)
+// @public
 export interface AuthPluginOptions {
     crossTab?: boolean;
     name?: string;
 }
 
-// @public (undocumented)
+// @public
 export const authPluginOptions: _zenith_schema.DefinedOptions<Required<AuthPluginOptions>>;
 
 // @public
 export interface AuthRegistry extends Disposable_2 {
-    // (undocumented)
     get(name: string): Auth | undefined;
-    // (undocumented)
     has(name: string): boolean;
-    // (undocumented)
     list(): string[];
-    // (undocumented)
     register(name: string, auth: Auth): Cleanup;
-    // (undocumented)
     unregister(name: string): boolean;
 }
 
 // @public
 export interface AuthRegistryStore {
-    // (undocumented)
     get(name: string): unknown;
-    // (undocumented)
     has(name: string): boolean;
-    // (undocumented)
     list(): string[];
-    // (undocumented)
     register(name: string, value: unknown): Cleanup;
     subscribe?(listener: (name: string | null) => void): Cleanup;
-    // (undocumented)
     unregister(name: string): boolean;
 }
 
-// @public (undocumented)
+// @public
 export interface AuthState {
     error: string | null;
     isAuthenticated: boolean;
@@ -175,61 +147,50 @@ export interface AuthState {
     user: AuthUser | null;
 }
 
-// @public (undocumented)
+// @public
 export interface AuthTokens {
-    // (undocumented)
     accessToken: string;
-    // (undocumented)
     expiresAt?: number;
-    // (undocumented)
     refreshToken?: string;
 }
 
-// @public (undocumented)
+// @public
 export interface AuthUser {
-    // (undocumented)
     [key: string]: unknown;
-    // (undocumented)
     email: string;
-    // (undocumented)
     id: string | number;
-    // (undocumented)
     name: string;
-    // (undocumented)
     permissions?: string[];
-    // (undocumented)
     roles?: string[];
 }
 
-// @public (undocumented)
+// @public
 export function canActivateRoute(guard: RouteGuard): Promise<{
     allowed: boolean;
     redirectTo?: string;
 }>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function clearAuth(): void;
 
-// @public (undocumented)
+// @public
 export function configureAuth(cfg: Partial<FunctionalAuthConfig>): void;
 
-// @public (undocumented)
+// @public
 export function createAuth(config: AuthConfig): Auth;
 
 // @public
 export function createAuthRegistry(store?: AuthRegistryStore): AuthRegistry;
 
-// @public (undocumented)
+// @public
 export function fetchCurrentUser(): Promise<User | null>;
 
-// @public (undocumented)
+// @public
 export const FUNCTIONAL_AUTH_CONFIG_DEFAULTS: Readonly<Required<FunctionalAuthConfig>>;
 
-// @public (undocumented)
+// @public
 export interface FunctionalAuthConfig {
-    // (undocumented)
     autoRefresh?: boolean;
-    // (undocumented)
     endpoints?: {
         login?: string;
         logout?: string;
@@ -237,149 +198,120 @@ export interface FunctionalAuthConfig {
         refresh?: string;
         me?: string;
     };
-    // (undocumented)
     loginPath?: string;
-    // (undocumented)
     loginRedirect?: string;
-    // (undocumented)
     logoutRedirect?: string;
-    // (undocumented)
     storageKey?: string;
 }
 
-// @public (undocumented)
+// @public
 export const functionalAuthConfigOptions: _zenith_schema.DefinedOptions<Required<FunctionalAuthConfig>>;
 
-// @public (undocumented)
+// @public
 export const functionalAuthConfigSchema: _zenith_schema.Schema<Required<FunctionalAuthConfig>>;
 
-// @public (undocumented)
+// @public
 export interface FunctionalAuthState {
-    // (undocumented)
     error: Signal<string | null>;
-    // (undocumented)
     isAuthenticated: ReadonlySignal<boolean>;
-    // (undocumented)
     isLoading: Signal<boolean>;
-    // (undocumented)
     permissions: ReadonlySignal<string[]>;
-    // (undocumented)
     roles: ReadonlySignal<string[]>;
-    // (undocumented)
     tokens: Signal<AuthTokens | null>;
-    // (undocumented)
     user: Signal<User | null>;
 }
 
 // @public
 export function getAppAuth(app: AuthAppHost, name?: string): Auth | undefined;
 
-// @public (undocumented)
+// @public
 export function getAuth(name?: string): Auth | undefined;
 
-// @public (undocumented)
+// @public
 export function getAuthConfig(): Required<FunctionalAuthConfig>;
 
-// @public (undocumented)
+// @public
 export function getDefaultAuth(): Auth;
 
-// @public (undocumented)
+// @public
 export function hasAllRoles(roleList: string[]): boolean;
 
-// @public (undocumented)
+// @public
 export function hasAnyPermission(permList: string[]): boolean;
 
-// @public (undocumented)
+// @public
 export function hasAnyRole(roleList: string[]): boolean;
 
-// @public (undocumented)
+// @public
 export function hasAuth(name?: string): boolean;
 
-// @public (undocumented)
+// @public
 export function hasPermission(permission: string): boolean;
 
-// @public (undocumented)
+// @public
 export function hasRole(role: string): boolean;
 
-// @public (undocumented)
+// @public
 export function initAuth(): Promise<void>;
 
-// @public (undocumented)
+// @public
 export function listAuths(): string[];
 
-// @public (undocumented)
+// @public
 export function login(credentials: LoginCredentials): Promise<User | null>;
 
-// @public (undocumented)
+// @public
 export interface LoginCredentials {
-    // (undocumented)
     email: string;
-    // (undocumented)
     password: string;
-    // (undocumented)
     remember?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export function logout(notifyServer?: boolean): Promise<void>;
 
-// @public (undocumented)
+// @public
 export function refreshToken(): Promise<AuthTokens | null>;
 
-// @public (undocumented)
+// @public
 export function register(data: RegisterData): Promise<User | null>;
 
-// @public (undocumented)
+// @public
 export function registerAuth(name: string, auth: Auth): () => void;
 
-// @public (undocumented)
+// @public
 export interface RegisterData {
-    // (undocumented)
     [key: string]: unknown;
-    // (undocumented)
     email: string;
-    // (undocumented)
     name: string;
-    // (undocumented)
     password: string;
 }
 
-// @public (undocumented)
+// @public
 export const resolveAuthConfig: (config: unknown) => Required<AuthConfig>;
 
-// @public (undocumented)
+// @public
 export const resolveFunctionalAuthConfig: (cfg?: unknown) => Required<FunctionalAuthConfig>;
 
-// @public (undocumented)
+// @public
 export interface RouteGuard {
-    // (undocumented)
     canActivate?: () => boolean | Promise<boolean>;
-    // (undocumented)
     permissions?: string[];
-    // (undocumented)
     redirectTo?: string;
-    // (undocumented)
     requiresAuth?: boolean;
-    // (undocumented)
     roles?: string[];
 }
 
-// @public (undocumented)
+// @public
 export function unregisterAuth(name: string): boolean;
 
-// @public (undocumented)
+// @public
 export interface User {
-    // (undocumented)
     [key: string]: unknown;
-    // (undocumented)
     email: string;
-    // (undocumented)
     id: string | number;
-    // (undocumented)
     name: string;
-    // (undocumented)
     permissions: string[];
-    // (undocumented)
     roles: string[];
 }
 

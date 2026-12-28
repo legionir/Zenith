@@ -12,20 +12,29 @@ import type { OAuthClient } from './types';
 
 let activeClient: OAuthClient | null = null;
 
-/** @public */
+/**
+ * Handles the `setActiveOAuthClient` operation.
+ *
+ * @public
+ */
 export function setActiveOAuthClient(client: OAuthClient | null): void {
   activeClient = client;
 }
 
-/** @public */
+/**
+ * Handles the `getActiveOAuthClient` operation.
+ *
+ * @public
+ */
 export function getActiveOAuthClient(): OAuthClient | null {
   return activeClient;
 }
 
 /**
  * #162: `zen-oauth-login` — ریدایرکت به صفحهٔ ورود IdP (authorization code + PKCE).
+ *
+ * @public
  */
-/** @public */
 export function processOAuthLogin(el: HTMLElement, _provider: string): () => void {
   const client = activeClient;
   if (!client) return () => {};
@@ -54,8 +63,9 @@ export function processOAuthLogin(el: HTMLElement, _provider: string): () => voi
 
 /**
  * #162: `zen-oauth-logout` — پایان session محلی (و اختیاری federated).
+ *
+ * @public
  */
-/** @public */
 export function processOAuthLogout(el: HTMLElement, _expr: string): () => void {
   const client = activeClient;
   if (!client) return () => {};
@@ -70,8 +80,9 @@ export function processOAuthLogout(el: HTMLElement, _expr: string): () => void {
 
 /**
  * #162: `zen-oauth-callback` — هنگام mount، handleCallback فعلی استفاده می‌شود.
+ *
+ * @public
  */
-/** @public */
 export function processOAuthCallback(_el: HTMLElement, _expr: string): () => void {
   const client = activeClient;
   if (!client) return () => {};

@@ -32,10 +32,10 @@ import { sanitizeHTML } from '@zenith/security';
 /**
  * پردازش دایرکتیو zen-permission.
  *
- * @param el    عنصر.
- * @param expr  Expression دسترسی (مثل "users:delete" یا "any:a,b").
+ * @param el - عنصر.
+ * @param expr - Expression دسترسی (مثل "users:delete" یا "any:a,b").
  * @returns تابع dispose.
- 
+ *
  * @public
  */
 export function processPermission(el: HTMLElement, expr: string): () => void {
@@ -109,10 +109,10 @@ export function processPermission(el: HTMLElement, expr: string): () => void {
 /**
  * پردازش دایرکتیو zen-role.
  *
- * @param el    عنصر.
- * @param expr  Expression role (مثل "admin" یا "any:admin,editor").
+ * @param el - عنصر.
+ * @param expr - Expression role (مثل "admin" یا "any:admin,editor").
  * @returns تابع dispose.
- 
+ *
  * @public
  */
 export function processRole(el: HTMLElement, expr: string): () => void {

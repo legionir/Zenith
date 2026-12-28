@@ -10,8 +10,9 @@ import { levenshteinDistance } from './levenshtein';
 
 /**
  * FEATURE (v1.0.0): خطای syntax برای expression.
+ *
+ * @public
  */
-/** @public */
 export function expressionSyntaxError(
   expr: string,
   position: number,
@@ -35,8 +36,9 @@ export function expressionSyntaxError(
 
 /**
  * FEATURE (v1.0.0): خطای zen-for invalid syntax.
+ *
+ * @public
  */
-/** @public */
 export function zenForInvalidSyntaxError(expr: string): ZenithError {
   return new ZenithError({
     code: ErrorCode.RUNTIME_ZEN_FOR_INVALID_SYNTAX,
@@ -59,8 +61,9 @@ export function zenForInvalidSyntaxError(expr: string): ZenithError {
 /**
  * خطای کامپایلر: syntax error در source.
  * ZEN-503: COMPILE_SYNTAX_ERROR
+ *
+ * @public
  */
-/** @public */
 export function compileSyntaxError(
   source: string,
   line: number,
@@ -79,8 +82,9 @@ export function compileSyntaxError(
 /**
  * خطای کامپایلر: import گم‌شده.
  * ZEN-504: COMPILE_MISSING_IMPORT
+ *
+ * @public
  */
-/** @public */
 export function compileMissingImportError(importName: string, available?: string[]): ZenithError {
   const suggestion = available
     ? `importهای موجود: ${available.join(', ')}`
@@ -97,8 +101,9 @@ export function compileMissingImportError(importName: string, available?: string
 /**
  * خطای runtime در evaluation Expression.
  * ZEN-551: JS_VM_RUNTIME_ERROR
+ *
+ * @public
  */
-/** @public */
 export function jsVmRuntimeError(originalError: Error, expression?: string): ZenithError {
   return new ZenithError({
     code: ErrorCode.JS_VM_RUNTIME_ERROR,
@@ -116,8 +121,9 @@ export function jsVmRuntimeError(originalError: Error, expression?: string): Zen
 /**
  * خطای timeout در evaluation Expression.
  * ZEN-552: JS_VM_TIMEOUT
+ *
+ * @public
  */
-/** @public */
 export function jsVmTimeoutError(expression: string, timeoutMs: number): ZenithError {
   return new ZenithError({
     code: ErrorCode.JS_VM_TIMEOUT,
@@ -131,8 +137,9 @@ export function jsVmTimeoutError(expression: string, timeoutMs: number): ZenithE
 /**
  * خطای مسیریابی: ناوبری لغو شد.
  * ZEN-603: ROUTER_NAVIGATION_ABORTED
+ *
+ * @public
  */
-/** @public */
 export function routerNavigationAbortedError(
   from: string,
   to: string,
@@ -154,12 +161,13 @@ export function routerNavigationAbortedError(
 /**
  * یافتن نزدیک‌ترین تطابق با استفاده از Levenshtein distance.
  *
- * @param input نام متغیر ورودی (مثلاً "$usr")
- * @param candidates لیست متغیرهای موجود (مثلاً ["$user", "$data"])
- * @param maxDistance حداکثر فاصله مجاز (پیش‌فرض: ۵۰٪ طول رشته بلندتر، حداقل ۱)
+ * @param input - نام متغیر ورودی (مثلاً "$usr")
+ * @param candidates - لیست متغیرهای موجود (مثلاً ["$user", "$data"])
+ * @param maxDistance - حداکثر فاصله مجاز (پیش‌فرض: ۵۰٪ طول رشته بلندتر، حداقل ۱)
  * @returns نزدیک‌ترین تطابق یا null
+ *
+ * @public
  */
-/** @public */
 export function findClosestMatch(
   input: string,
   candidates: string[],
@@ -204,10 +212,11 @@ export function findClosestMatch(
  * استفاده می‌کند. بررسی `code.startsWith('ZEN-')` احتمال false positive
  * را کاهش می‌دهد.
  *
- * @param err مقدار مورد بررسی
+ * @param err - مقدار مورد بررسی
  * @returns `true` اگر مقدار ZenithError باشد
+ *
+ * @public
  */
-/** @public */
 export function isZenithError(err: unknown): err is ZenithError {
   if (err instanceof ZenithError) return true;
   // Duck typing برای cross-realm (iframe, VM context)
@@ -225,8 +234,9 @@ export function isZenithError(err: unknown): err is ZenithError {
 
 /**
  * تبدیل هر خطایی به ZenithError (اگر قبلاً نیست).
+ *
+ * @public
  */
-/** @public */
 export function toZenithError(err: unknown): ZenithError {
   if (isZenithError(err)) return err;
   if (err instanceof Error) {
@@ -252,8 +262,9 @@ export function toZenithError(err: unknown): ZenithError {
  *
  * @example
  *   throw developerError('[zen-for] Element must have a parent node.', ErrorCode.RUNTIME_ZEN_IF_NO_PARENT);
+ *
+ * @public
  */
-/** @public */
 export function developerError(
   message: string,
   code: string = 'ZEN-907',

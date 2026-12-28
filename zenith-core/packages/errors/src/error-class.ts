@@ -19,13 +19,23 @@
  */
 import { errorDocsUrl, type ErrorCategory, type ErrorSeverity } from './error-kinds';
 
-/** @public */
+/**
+ * Represents the `ZenithError` API type.
+ *
+ * @public
+ */
 export class ZenithError extends Error {
+  /** The `code` property. */
   readonly code: string;
+  /** The `category` property. */
   readonly category: ErrorCategory;
+  /** The `suggestion` property. */
   readonly suggestion?: string;
+  /** The `details` property. */
   readonly details?: Record<string, unknown>;
+  /** The `context` property. */
   readonly context?: Record<string, unknown>;
+  /** The `isDevMode` property. */
   readonly isDevMode: boolean;
   /**
    * لینک مستندات خطا (SPEC §۰.۴: `https://zenith.dev/errors/<code>`) — #171.

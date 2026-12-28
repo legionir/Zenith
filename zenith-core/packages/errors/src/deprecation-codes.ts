@@ -7,8 +7,9 @@
  * رجیستری رسمی هشدارهای deprecation (DEC-019؛ سیاست #58؛ حذف در ۲.۰ طبق DEC-026).
  * `deprecate()` همین کدها را مصرف می‌کند؛ ثبت‌کردنشان در errors یعنی #171
  * فضای `ZEN-DEPR-xxx` را رسمی کرده است.
+ *
+ * @public
  */
-/** @public */
 export const DEPRECATION_CODES: Readonly<
   Record<string, { api: string; replacement: string; removedIn: string }>
 > = {

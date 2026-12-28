@@ -9,22 +9,16 @@ import { Cleanup } from '@zenith/shared';
 // @internal
 export interface AuthRegistryOwner {
     onDispose(cleanup: () => void): () => void;
-    // (undocumented)
     registry: AuthRegistryStore;
 }
 
 // @public
 export interface AuthRegistryStore {
-    // (undocumented)
     get(name: string): unknown;
-    // (undocumented)
     has(name: string): boolean;
-    // (undocumented)
     list(): string[];
-    // (undocumented)
     register(name: string, value: unknown): Cleanup;
     subscribe?(listener: (name: string | null) => void): Cleanup;
-    // (undocumented)
     unregister(name: string): boolean;
 }
 

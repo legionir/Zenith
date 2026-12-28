@@ -42,7 +42,7 @@ export { secureId } from './secure-id';
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/security` (`SanitizeOptions` / `CSPOptions`).
- * @default { allowDataAttributes: true, strictDynamic: false, requireTrustedTypes: false }
+ * @default \{ allowDataAttributes: true, strictDynamic: false, requireTrustedTypes: false \}
  * @since 1.4.0
  * @public
  */

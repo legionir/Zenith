@@ -7,10 +7,10 @@
 import { ReadonlySignal } from '@zenith/state';
 import { Signal } from '@zenith/state';
 
-// @public (undocumented)
+// @public
 export function can(permission: string, managerName?: string): ReadonlySignal<boolean>;
 
-// @public (undocumented)
+// @public
 export function clearPermissionManagers(): void;
 
 // @public
@@ -19,12 +19,12 @@ export function createGuard(permissionOrRole: string, options?: {
     failOpen?: boolean;
 }): () => boolean;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function createGuard(permissionOrRole: string, type: 'permission' | 'role', options?: {
     failOpen?: boolean;
 }): () => boolean;
 
-// @public (undocumented)
+// @public
 export function createPermissionManager(name?: string, config?: {
     superAdminRole?: string;
 }): PermissionManager;
@@ -32,16 +32,16 @@ export function createPermissionManager(name?: string, config?: {
 // @public
 export function deepFreeze<T>(obj: T): T;
 
-// @public (undocumented)
+// @public
 export function getPermissionManager(name?: string): PermissionManager | undefined;
 
-// @public (undocumented)
+// @public
 export function hasPermissionManager(name?: string): boolean;
 
-// @public (undocumented)
+// @public
 export function listPermissionManagers(): string[];
 
-// @public (undocumented)
+// @public
 export class PermissionManager {
     constructor(config?: {
         superAdminRole?: string;
@@ -62,7 +62,7 @@ export class PermissionManager {
     get signal(): Signal<PermissionState_2>;
 }
 
-// @public (undocumented)
+// @public
 interface PermissionState_2 {
     isSuperAdmin: boolean;
     permissions: string[];
@@ -76,7 +76,7 @@ export function processPermission(el: HTMLElement, expr: string): () => void;
 // @public
 export function processRole(el: HTMLElement, expr: string): () => void;
 
-// @public (undocumented)
+// @public
 export function registerPermissionManager(name: string, manager: PermissionManager): () => void;
 
 // @public
@@ -85,7 +85,7 @@ export function requirePermission(permission: string, redirectTo?: string): (to:
 // @public
 export function requireRole(role: string, redirectTo?: string): (to: string, from: string) => true | string;
 
-// @public (undocumented)
+// @public
 export function unregisterPermissionManager(name: string): boolean;
 
 // (No @packageDocumentation comment for this package)

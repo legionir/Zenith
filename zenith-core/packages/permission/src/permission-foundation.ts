@@ -9,9 +9,9 @@
  * immutable at the JS engine level as a second line of defence after
  * the `_frozen` boolean flag.
  *
- * @param obj Any object to freeze.
+ * @param obj - Any object to freeze.
  * @returns The same reference, now deeply frozen.
- 
+ *
  * @public
  */
 export function deepFreeze<T>(obj: T): T {
@@ -33,8 +33,9 @@ export function deepFreeze<T>(obj: T): T {
 
 /**
  * وضعیت Permission.
+ *
+ * @public
  */
-/** @public */
 export interface PermissionState {
   /** Role های کاربر فعلی. */
   roles: string[];

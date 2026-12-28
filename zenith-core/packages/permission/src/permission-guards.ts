@@ -13,18 +13,18 @@ import { getPermissionManager } from './permission-registry';
  * PermissionManager for the required permission. If the user lacks access,
  * the guard redirects to `/unauthorized` (or a custom fallback path).
  *
- * Usage with @zenith/router's beforeEach():
+ * Usage with \@zenith/router's beforeEach():
  *
- *   import { requirePermission } from '@zenith/permission';
- *   import { beforeEach } from '@zenith/router';
+ *   import \{ requirePermission \} from '\@zenith/permission';
+ *   import \{ beforeEach \} from '\@zenith/router';
  *
  *   beforeEach(requirePermission('admin:access'));
  *   beforeEach(requirePermission('any(users:edit,users:create)'));
  *
- * @param permission The permission expression to check.
- * @param redirectTo The fallback path when access is denied (default: '/unauthorized').
- * @returns Navigation guard function: (to, from) => true | string.
- 
+ * @param permission - The permission expression to check.
+ * @param redirectTo - The fallback path when access is denied (default: '/unauthorized').
+ * @returns Navigation guard function: (to, from) =\> true | string.
+ *
  * @public
  */
 export function requirePermission(
@@ -57,15 +57,15 @@ export function requirePermission(
  *
  * Usage:
  *
- *   import { requireRole } from '@zenith/permission';
- *   import { beforeEach } from '@zenith/router';
+ *   import \{ requireRole \} from '\@zenith/permission';
+ *   import \{ beforeEach \} from '\@zenith/router';
  *
  *   beforeEach(requireRole('admin'));
  *
- * @param role The role expression to check (e.g. 'admin', 'any(admin,editor)').
- * @param redirectTo The fallback path when access is denied (default: '/unauthorized').
- * @returns Navigation guard function: (to, from) => true | string.
- 
+ * @param role - The role expression to check (e.g. 'admin', 'any(admin,editor)').
+ * @param redirectTo - The fallback path when access is denied (default: '/unauthorized').
+ * @returns Navigation guard function: (to, from) =\> true | string.
+ *
  * @public
  */
 export function requireRole(
@@ -97,24 +97,29 @@ export function requireRole(
  *
  * استفاده:
  *   const guard = createPermissionGuard('admin');
- *   if (!guard()) { Zen.navigate('/login'); }
+ *   if (!guard()) \{ Zen.navigate('/login'); \}
  *
- * @param permissionOrRole permission یا role مورد نیاز.
- * @param options نوع گارد (`type`: 'permission' یا 'role') و `failOpen`.
+ * @param permissionOrRole - permission یا role مورد نیاز.
+ * @param options - نوع گارد (`type`: 'permission' یا 'role') و `failOpen`.
  * @returns تابع guard.
- 
+ *
  * @public
  */
 export function createGuard(
   permissionOrRole: string,
   options?: { type?: 'permission' | 'role'; failOpen?: boolean },
 ): () => boolean;
-/** @deprecated #55 — positional form; use `createGuard(permissionOrRole, { type, failOpen })`.  @public */
+/**
+ * Handles the `createGuard` operation.
+ *
+ * @deprecated #55 — positional form; use `createGuard(permissionOrRole, { type, failOpen })`.  @public
+ */
 export function createGuard(
   permissionOrRole: string,
   type: 'permission' | 'role',
   options?: { failOpen?: boolean },
 ): () => boolean;
+/** Handles the `createGuard` operation. */
 export function createGuard(
   permissionOrRole: string,
   typeOrOptions:

@@ -1,5 +1,8 @@
-/** Preserve the sanitizer policy independently of optional shared-policy APIs. */
-/** @internal */
+/**
+ * Preserve the sanitizer policy independently of optional shared-policy APIs.
+ *
+ * @internal
+ */
 export const FORBIDDEN_TAGS = new Set([
   'SCRIPT', // اجرای کد
   'IFRAME', // بارگذاری صفحات خارجی
@@ -41,8 +44,9 @@ export const FORBIDDEN_TAGS = new Set([
  *
  * این فهرست عمداً محافظه‌کارانه است و فقط عناصر محتوایی بی‌خطر HTML را
  * شامل می‌شود. برای افزودن تگ‌های بیشتر از `options.allowTags` استفاده کنید.
+ *
+ * @internal
  */
-/** @internal */
 export const ALLOWED_TAGS = new Set([
   // ریشه و بخش‌بندی
   'BODY',
@@ -121,11 +125,23 @@ export const ALLOWED_TAGS = new Set([
   'TRACK',
 ]);
 
-/** @internal */
+/**
+ * The `EVENT_ATTR_REGEX` constant.
+ *
+ * @internal
+ */
 export const EVENT_ATTR_REGEX = /^on/i;
 
-/** @internal */
+/**
+ * The `DANGEROUS_PROTOCOLS` constant.
+ *
+ * @internal
+ */
 export const DANGEROUS_PROTOCOLS = ['javascript:', 'vbscript:', 'data:'];
 
-/** @internal */
+/**
+ * The `FORBIDDEN_ATTR_NAMES` constant.
+ *
+ * @internal
+ */
 export const FORBIDDEN_ATTR_NAMES = ['__proto__', 'constructor', 'prototype'];

@@ -8,17 +8,19 @@ import type { AuthConfig } from './types';
 import type { AuthRegistryStore } from './registry-contract';
 /**
  * ساخت یک Auth instance.
+ *
+ * @public
  */
-/** @public */
 export function createAuth(config: AuthConfig): Auth {
   return new Auth(config);
 }
 
 /**
  * Registry از Auth instances.
+ * Structural lifecycle owner supplied by the higher runtime layer. @internal
  */
-/** Structural lifecycle owner supplied by the higher runtime layer. @internal */
 export interface AuthRegistryOwner {
+  /** The `registry` property. */
   registry: AuthRegistryStore;
   /** Subscribe to disposal. The returned cleanup only detaches this callback. */
   onDispose(cleanup: () => void): () => void;
@@ -237,8 +239,11 @@ function activeAuthOwner(): AuthRegistryOwner | null {
   return owner;
 }
 
-/** Borrowed reference registration; lifecycle belongs to the creator. */
-/** @public */
+/**
+ * Borrowed reference registration; lifecycle belongs to the creator.
+ *
+ * @public
+ */
 export function registerAuth(name: string, auth: Auth): () => void {
   invariant(
     typeof name === 'string' && name.trim().length > 0,
@@ -247,23 +252,38 @@ export function registerAuth(name: string, auth: Auth): () => void {
   const entry = registerInOwner(activeAuthOwner(), name, auth, false);
   return () => entry.release();
 }
-/** @public */
+/**
+ * Handles the `getAuth` operation.
+ *
+ * @public
+ */
 export function getAuth(name = 'default'): Auth | undefined {
   const registry = activeAuthOwner()?.registry ?? fallbackRegistry;
   const value = registry.get(name);
   return value instanceof Auth ? value : undefined;
 }
-/** @public */
+/**
+ * Handles the `hasAuth` operation.
+ *
+ * @public
+ */
 export function hasAuth(name = 'default'): boolean {
   return getAuth(name) !== undefined;
 }
-/** @public */
+/**
+ * Handles the `listAuths` operation.
+ *
+ * @public
+ */
 export function listAuths(): string[] {
   const registry = activeAuthOwner()?.registry ?? fallbackRegistry;
   return registry.list().filter((name) => registry.get(name) instanceof Auth);
 }
-/** Unregister references; only automatically created defaults are implicitly owned. */
-/** @public */
+/**
+ * Unregister references; only automatically created defaults are implicitly owned.
+ *
+ * @public
+ */
 export function unregisterAuth(name: string): boolean {
   const registry = activeAuthOwner()?.registry ?? fallbackRegistry;
   const existing = registry.get(name);
@@ -284,7 +304,11 @@ export function unregisterAuth(name: string): boolean {
   return removed;
 }
 
-/** @public @deprecated Use resetForTesting() (@zenith/testing). ZEN-DEPR-056; removed in 2.0. */
+/**
+ * Handles the `clearAuth` operation.
+ *
+ * @public @deprecated Use resetForTesting() (\@zenith/testing). ZEN-DEPR-056; removed in 2.0.
+ */
 export function clearAuth(): void {
   deprecate('ZEN-DEPR-056', 'clearAuth', 'resetForTesting() (@zenith/testing)');
   clearAuthInternal();
@@ -323,8 +347,11 @@ onGlobalReset(clearAuthInternal);
 
 // Deprecated functional surface: compatibility views on the canonical default engine.
 
-/** All legacy helpers resolve this registry's default canonical engine. */
-/** @public */
+/**
+ * All legacy helpers resolve this registry's default canonical engine.
+ *
+ * @public
+ */
 export function getDefaultAuth(): Auth {
   const existing = getAuth();
   if (existing) {

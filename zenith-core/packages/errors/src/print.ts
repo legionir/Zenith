@@ -1,12 +1,23 @@
-/** Dependency-inverted diagnostic transport. An installed host printer owns
+/**
+ * Dependency-inverted diagnostic transport. An installed host printer owns
  * delivery; with no printer installed, diagnostics fall back to the host
- * console so warnings/errors are visible instead of silently dropped. */
-/** @internal Host-only transport; canonical entry is `@zenith/errors/internal`. */
+ * console so warnings/errors are visible instead of silently dropped.
+ *
+ * @internal Host-only transport; canonical entry is `@zenith/errors/internal`.
+ */
 export type HostSeverity = 'devgroup' | 'info' | 'warning' | 'error';
-/** @internal Host-only transport; canonical entry is `@zenith/errors/internal`. */
+/**
+ * Represents the `HostPrinter` API type.
+ *
+ * @internal Host-only transport; canonical entry is `@zenith/errors/internal`.
+ */
 export type HostPrinter = (
   severity: HostSeverity,
-  options: { title: string; payload?: unknown },
+  options: {
+    /** The `title` property. */
+    title: string; /** The `payload` property. */
+    payload?: unknown;
+  },
 ) => void;
 interface Lease {
   printer: HostPrinter;
@@ -16,8 +27,11 @@ interface Lease {
 const slot = Symbol.for('@zenith/errors/diagnostic-printer');
 // Subpath/root bundles and ESM/CJS copies share the transport, not error history.
 const host = globalThis as typeof globalThis & { [slot]?: Lease };
-/** Internal integration point; stale/out-of-order cleanup never revives a dead sink. */
-/** @internal Host-only transport; canonical entry is `@zenith/errors/internal`. */
+/**
+ * Internal integration point; stale/out-of-order cleanup never revives a dead sink.
+ *
+ * @internal Host-only transport; canonical entry is `@zenith/errors/internal`.
+ */
 export function setHostPrinter(printer: HostPrinter): () => void {
   const lease: Lease = { printer, active: true, previous: host[slot] };
   host[slot] = lease;
@@ -31,8 +45,11 @@ export function setHostPrinter(printer: HostPrinter): () => void {
     else delete host[slot];
   };
 }
-/** Without a configured transport error history/throws still work, silently. */
-/** @public */
+/**
+ * Without a configured transport error history/throws still work, silently.
+ *
+ * @public
+ */
 export function printToHost(severity: HostSeverity, title: string, payload?: unknown): void {
   const lease = host[slot];
   if (lease) {

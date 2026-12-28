@@ -16,8 +16,9 @@ const permissionRegistry = createScopedRegistry<PermissionManager>('permissions'
 
 /**
  * ساخت یک PermissionManager.
+ *
+ * @public
  */
-/** @public */
 export function createPermissionManager(
   name: string = 'default',
   config?: { superAdminRole?: string },
@@ -36,38 +37,54 @@ export function createPermissionManager(
 
 /**
  * دریافت PermissionManager با نام.
+ *
+ * @public
  */
-/** @public */
 export function getPermissionManager(name: string = 'default'): PermissionManager | undefined {
   return permissionRegistry.get(name);
 }
 
-/** #118 / #135: ثبت PermissionManager در رجیستری با بازگشت Cleanup idempotent. */
-/** @public */
+/**
+ * #118 / #135: ثبت PermissionManager در رجیستری با بازگشت Cleanup idempotent.
+ *
+ * @public
+ */
 export function registerPermissionManager(name: string, manager: PermissionManager): () => void {
   return permissionRegistry.register(name, manager);
 }
 
-/** #118 / #135: بررسی وجود PermissionManager در رجیستری (`hasX`). */
-/** @public */
+/**
+ * #118 / #135: بررسی وجود PermissionManager در رجیستری (`hasX`).
+ *
+ * @public
+ */
 export function hasPermissionManager(name: string = 'default'): boolean {
   return permissionRegistry.has(name);
 }
 
-/** #118 / #135: فهرست نام تمام PermissionManagerهای ثبت‌شده (`listXs`). */
-/** @public */
+/**
+ * #118 / #135: فهرست نام تمام PermissionManagerهای ثبت‌شده (`listXs`).
+ *
+ * @public
+ */
 export function listPermissionManagers(): string[] {
   return Array.from(permissionRegistry.keys());
 }
 
-/** #118 / #135: حذف یک PermissionManager با نام از رجیستری (`unregisterX`). */
-/** @public */
+/**
+ * #118 / #135: حذف یک PermissionManager با نام از رجیستری (`unregisterX`).
+ *
+ * @public
+ */
 export function unregisterPermissionManager(name: string): boolean {
   return permissionRegistry.delete(name);
 }
 
-/** #135: تابع سطح بالای واکنش‌گرا برای بررسی دسترسی در رجیستری پیش‌فرض. */
-/** @public */
+/**
+ * #135: تابع سطح بالای واکنش‌گرا برای بررسی دسترسی در رجیستری پیش‌فرض.
+ *
+ * @public
+ */
 export function can(permission: string, managerName: string = 'default'): ReadonlySignal<boolean> {
   return computed(() => {
     const mgr = permissionRegistry.get(managerName);
@@ -77,8 +94,9 @@ export function can(permission: string, managerName: string = 'default'): Readon
 
 /**
  * پاکسازی همه‌ی PermissionManager instances (برای تست‌ها).
+ *
+ * @public
  */
-/** @public */
 export function clearPermissionManagers(): void {
   deprecate('ZEN-DEPR-057', 'clearPermissionManagers', 'resetForTesting() (@zenith/testing)');
   clearPermissionManagersInternal();

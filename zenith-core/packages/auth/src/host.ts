@@ -1,5 +1,6 @@
 import { developerError, ErrorCode } from '@zenith/errors';
 
+/** Handles the `assertAuthEndpoint` operation. */
 export function assertAuthEndpoint(url: string): void {
   const base = typeof location !== 'undefined' ? location.href : 'http://localhost/';
   const endpoint = new URL(url, base);
@@ -19,6 +20,7 @@ export function assertAuthEndpoint(url: string): void {
   }
 }
 
+/** Handles the `sendLogoutBeacon` operation. */
 export function sendLogoutBeacon(url: string): boolean {
   try {
     return (

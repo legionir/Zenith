@@ -6,12 +6,15 @@ import { setInertParseWrapper } from './parse-inert';
 
 /** Browser policy capability; outputs may be opaque native TrustedHTML/TrustedScriptURL. @public */
 export interface TrustedTypePolicy {
+  /** Handles the `createHTML` operation. */
   createHTML(input: string): unknown;
+  /** Handles the `createScriptURL` operation. */
   createScriptURL(input: string): unknown;
 }
 
 /** Trusted Types factory capability consumed by the optional window integration. @public */
 export interface TrustedTypePolicyFactory {
+  /** Handles the `createPolicy` operation. */
   createPolicy(
     name: string,
     rules: {
@@ -29,7 +32,11 @@ declare global {
 
 let cachedTrustedTypesPolicy: TrustedTypePolicy | null = null;
 
-/** @public */
+/**
+ * Handles the `createTrustedTypesPolicy` operation.
+ *
+ * @public
+ */
 export function createTrustedTypesPolicy(): TrustedTypePolicy | null {
   if (typeof window === 'undefined' || !window.trustedTypes || !window.trustedTypes.createPolicy) {
     return null;
@@ -79,7 +86,11 @@ export function createTrustedTypesPolicy(): TrustedTypePolicy | null {
   }
 }
 
-/** @public */
+/**
+ * Handles the `resetTrustedTypesPolicyCache` operation.
+ *
+ * @public
+ */
 export function resetTrustedTypesPolicyCache(): void {
   cachedTrustedTypesPolicy = null;
   setInertParseWrapper(null);
@@ -87,17 +98,28 @@ export function resetTrustedTypesPolicyCache(): void {
 
 /** HTML sink configuration, separate from the Element operand. @public */
 export interface SafeInnerHTMLOptions {
+  /** The `html` property. */
   html: string;
+  /** The `trusted` property. */
   trusted?: boolean;
 }
 const safeInnerHTMLOptions = /* @__PURE__ */ defineOptions<SafeInnerHTMLOptions>(
   'SafeInnerHTMLOptions',
   s.object({ html: s.string(), trusted: s.optional(s.boolean()) }),
 );
-/** @public */
+/**
+ * Handles the `setSafeInnerHTML` operation.
+ *
+ * @public
+ */
 export function setSafeInnerHTML(el: Element, options: SafeInnerHTMLOptions): void;
-/** @public @deprecated Use setSafeInnerHTML(el, { html, trusted }) (ZEN-DEPR-092; removal in 2.0). */
+/**
+ * Handles the `setSafeInnerHTML` operation.
+ *
+ * @public @deprecated Use setSafeInnerHTML(el, \{ html, trusted \}) (ZEN-DEPR-092; removal in 2.0).
+ */
 export function setSafeInnerHTML(el: Element, html: string, trusted?: boolean): void;
+/** Handles the `setSafeInnerHTML` operation. */
 export function setSafeInnerHTML(
   el: Element,
   optionsOrHTML: SafeInnerHTMLOptions | string,

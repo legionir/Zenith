@@ -16,8 +16,9 @@ import { findClosestMatch } from './error-factories-b';
  *
  * پیام اصلی: `Variable '$x' is not defined in context.`
  * پیام بهبودیافته: لیست متغیرهای available + پیشنهاد typo correction.
+ *
+ * @public
  */
-/** @public */
 export function variableNotDefinedError(
   varName: string,
   availableVars: string[] = [],
@@ -49,8 +50,9 @@ export function variableNotDefinedError(
 
 /**
  * FEATURE (v1.0.0): خطای «zen-key وجود ندارد» با مثال.
+ *
+ * @public
  */
-/** @public */
 export function zenForNoZenKeyError(expr: string): ZenithError {
   return new ZenithError({
     code: ErrorCode.RUNTIME_ZEN_FOR_NO_ZEN_KEY,
@@ -67,8 +69,9 @@ export function zenForNoZenKeyError(expr: string): ZenithError {
 
 /**
  * FEATURE (v1.0.0): خطای «Resource destroyed» با راهنمای ردیابی.
+ *
+ * @public
  */
-/** @public */
 export function resourceDestroyedError(
   resourceName: string,
   operation: string,
@@ -94,8 +97,9 @@ export function resourceDestroyedError(
 
 /**
  * FEATURE (v1.0.0): خطای SSR با تشخیص محیط.
+ *
+ * @public
  */
-/** @public */
 export function ssrEnvironmentError(
   issue: 'jsdom-missing' | 'als-unavailable' | 'no-root',
   details?: Record<string, unknown>,
@@ -167,8 +171,9 @@ export function ssrEnvironmentError(
 
 /**
  * FEATURE (v1.0.0): خطای امنیتی برای دسترسی ممنوعه.
+ *
+ * @public
  */
-/** @public */
 export function securityError(
   code: 'ZEN-002' | 'ZEN-003' | 'ZEN-401',
   property: string,
@@ -206,8 +211,9 @@ export function securityError(
 
 /**
  * FEATURE (v1.0.0): خطای HTTP برای Resource.
+ *
+ * @public
  */
-/** @public */
 export function resourceHttpError(url: string, status: number, statusText: string): ZenithError {
   const suggestion =
     status === 404

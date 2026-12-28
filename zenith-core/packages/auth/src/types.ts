@@ -1,17 +1,30 @@
 import type { Signal, ReadonlySignal } from '@zenith/state';
 
-/** Canonical session/configuration and legacy compatibility contracts; no engine imports. */
-/** @public */
+/**
+ * Canonical session/configuration and legacy compatibility contracts; no engine imports.
+ *
+ * @public
+ */
 export interface AuthUser {
+  /** The `id` property. */
   id: string | number;
+  /** The `name` property. */
   name: string;
+  /** The `email` property. */
   email: string;
+  /** The `roles` property. */
   roles?: string[];
+  /** The `permissions` property. */
   permissions?: string[];
+  /** Additional indexed entries. */
   [key: string]: unknown;
 }
 
-/** @public */
+/**
+ * Represents the `AuthState` API type.
+ *
+ * @public
+ */
 export interface AuthState {
   /** کاربر فعلی (null اگر لاگین نکرده). */
   user: AuthUser | null;
@@ -29,7 +42,11 @@ export interface AuthState {
   error: string | null;
 }
 
-/** @public */
+/**
+ * Represents the `AuthConfig` API type.
+ *
+ * @public
+ */
 export interface AuthConfig {
   /** URL لاگین. */
   loginUrl: string;
@@ -75,58 +92,109 @@ export interface AuthConfig {
   registerUrl?: string;
   /** Versioned session-record key; persistence still requires an explicit storage choice/remember. */
   storageKey?: string;
+  /** The `loginRedirect` property. */
   loginRedirect?: string;
+  /** The `logoutRedirect` property. */
   logoutRedirect?: string;
+  /** The `loginPath` property. */
   loginPath?: string;
   /** هدرهای اضافی. */
   headers?: Record<string, string>;
 }
 
-/** @public */
+/**
+ * Represents the `User` API type.
+ *
+ * @public
+ */
 export interface User {
+  /** The `id` property. */
   id: string | number;
+  /** The `name` property. */
   name: string;
+  /** The `email` property. */
   email: string;
+  /** The `roles` property. */
   roles: string[];
+  /** The `permissions` property. */
   permissions: string[];
+  /** Additional indexed entries. */
   [key: string]: unknown;
 }
 
-/** @public */
+/**
+ * Represents the `AuthTokens` API type.
+ *
+ * @public
+ */
 export interface AuthTokens {
+  /** The `accessToken` property. */
   accessToken: string;
+  /** The `refreshToken` property. */
   refreshToken?: string;
+  /** The `expiresAt` property. */
   expiresAt?: number;
 }
 
-/** @public */
+/**
+ * Represents the `FunctionalAuthState` API type.
+ *
+ * @public
+ */
 export interface FunctionalAuthState {
+  /** The `user` property. */
   user: Signal<User | null>;
+  /** The `tokens` property. */
   tokens: Signal<AuthTokens | null>;
+  /** The `isAuthenticated` property. */
   isAuthenticated: ReadonlySignal<boolean>;
+  /** The `isLoading` property. */
   isLoading: Signal<boolean>;
+  /** The `error` property. */
   error: Signal<string | null>;
+  /** The `roles` property. */
   roles: ReadonlySignal<string[]>;
+  /** The `permissions` property. */
   permissions: ReadonlySignal<string[]>;
 }
 
-/** @public */
+/**
+ * Represents the `LoginCredentials` API type.
+ *
+ * @public
+ */
 export interface LoginCredentials {
+  /** The `email` property. */
   email: string;
+  /** The `password` property. */
   password: string;
+  /** The `remember` property. */
   remember?: boolean;
 }
 
-/** @public */
+/**
+ * Represents the `RegisterData` API type.
+ *
+ * @public
+ */
 export interface RegisterData {
+  /** The `name` property. */
   name: string;
+  /** The `email` property. */
   email: string;
+  /** The `password` property. */
   password: string;
+  /** Additional indexed entries. */
   [key: string]: unknown;
 }
 
-/** @public */
+/**
+ * Represents the `FunctionalAuthConfig` API type.
+ *
+ * @public
+ */
 export interface FunctionalAuthConfig {
+  /** The `endpoints` property. */
   endpoints?: {
     login?: string;
     logout?: string;
@@ -134,24 +202,46 @@ export interface FunctionalAuthConfig {
     refresh?: string;
     me?: string;
   };
+  /** The `storageKey` property. */
   storageKey?: string;
+  /** The `autoRefresh` property. */
   autoRefresh?: boolean;
+  /** The `loginRedirect` property. */
   loginRedirect?: string;
+  /** The `logoutRedirect` property. */
   logoutRedirect?: string;
+  /** The `loginPath` property. */
   loginPath?: string;
 }
 
-/** @public */
+/**
+ * Represents the `RouteGuard` API type.
+ *
+ * @public
+ */
 export interface RouteGuard {
+  /** The `requiresAuth` property. */
   requiresAuth?: boolean;
+  /** The `roles` property. */
   roles?: string[];
+  /** The `permissions` property. */
   permissions?: string[];
+  /** The `canActivate` property. */
   canActivate?: () => boolean | Promise<boolean>;
+  /** The `redirectTo` property. */
   redirectTo?: string;
 }
 
-/** @public */
+/**
+ * Represents the `AuthEvent` API type.
+ *
+ * @public
+ */
 export type AuthEvent = 'login' | 'logout' | 'token-refresh' | 'token-expired' | 'error';
 
-/** @public */
+/**
+ * Represents the `AuthEventListener` API type.
+ *
+ * @public
+ */
 export type AuthEventListener = (event: AuthEvent, data?: unknown) => void;

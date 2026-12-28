@@ -5,7 +5,11 @@
 
 import type { ReservedErrorMeta } from './reserved-codes';
 
-/** @public */
+/**
+ * The `RESERVED_ERROR_CODES_A` constant.
+ *
+ * @public
+ */
 export const RESERVED_ERROR_CODES_A: Readonly<Record<string, ReservedErrorMeta>> = {
   // schema / options validation (ZEN-1000..1099)
   'ZEN-1001': {

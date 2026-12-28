@@ -34,7 +34,11 @@ export function sanitizeHTML(dirty: string, options: SanitizeOptions = {}): stri
   return nonDomSanitize(dirty, options);
 }
 
-/** @public */
+/**
+ * Handles the `sanitizeHTMLInDocument` operation.
+ *
+ * @public
+ */
 export function sanitizeHTMLInDocument(dirty: string, document: Document): string {
   if (!dirty || typeof dirty !== 'string') return '';
   const root = document.createElement('div');
@@ -43,13 +47,17 @@ export function sanitizeHTMLInDocument(dirty: string, document: Document): strin
   return root.innerHTML;
 }
 
-/** @public */
+/**
+ * Represents the `SanitizeOptions` API type.
+ *
+ * @public
+ */
 export interface SanitizeOptions {
   /** تگ‌های اضافی که باید مجاز باشند (از لیست ممنوعه خارج شوند). */
   allowTags?: string[];
   /** تگ‌های اضافی که باید ممنوع باشند. */
   forbidTags?: string[];
-  /** آیا <form> مجاز باشد؟ (پیش‌فرض: false) */
+  /** آیا \<form\> مجاز باشد؟ (پیش‌فرض: false) */
   allowForms?: boolean;
   /**
    * D-08: opt-in to the unsafe legacy regex fallback when `DOMParser` is

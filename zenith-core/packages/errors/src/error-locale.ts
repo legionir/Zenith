@@ -17,20 +17,29 @@ import { ERROR_MESSAGES_EN } from './error-messages-en';
 // Locale لایهٔ ترجمهٔ پیام‌ها (#102)
 // ─────────────────────────────────────────────────────────────
 
-/** زبان پیام‌های خطا (fa پیش‌فرض کانونیک؛ en ترجمهٔ کاتالوگ). */
-/** @public */
+/**
+ * زبان پیام‌های خطا (fa پیش‌فرض کانونیک؛ en ترجمهٔ کاتالوگ).
+ *
+ * @public
+ */
 export type ErrorLocale = 'fa' | 'en';
 
 let currentLocale: ErrorLocale = 'fa';
 
-/** #102: انتخاب زبان پیام‌های کاتالوگ (اثر global؛ به‌کارگیری در ابزارها/CLI). */
-/** @public */
+/**
+ * #102: انتخاب زبان پیام‌های کاتالوگ (اثر global؛ به‌کارگیری در ابزارها/CLI).
+ *
+ * @public
+ */
 export function setErrorLocale(locale: ErrorLocale): void {
   currentLocale = locale;
 }
 
-/** #102: زبان جاری پیام‌های خطا. */
-/** @public */
+/**
+ * #102: زبان جاری پیام‌های خطا.
+ *
+ * @public
+ */
 export function getErrorLocale(): ErrorLocale {
   return currentLocale;
 }
@@ -39,8 +48,9 @@ export function getErrorLocale(): ErrorLocale {
  * توضیح استاتیک انگلیسی کدهای سه‌رقمی قدیمی (#102).
  * پیام runtime این کدها template/پارامتری است (مثل نام متغیر) و همچنان فارسی
  * ساخته می‌شود؛ این نقشه برای مستندات و layout ترجمهٔ سطح کد است.
+ *
+ * @public
  */
-/** @public */
 export const LEGACY_ERROR_MESSAGES_EN: Readonly<Record<string, string>> = {
   'ZEN-001': 'Variable is not defined in the context.',
   'ZEN-002': 'Access to a forbidden property in the expression (security).',
@@ -94,8 +104,9 @@ export const LEGACY_ERROR_MESSAGES_EN: Readonly<Record<string, string>> = {
  * #102: message/suggestion یک کد رزورشده بر اساس زبان.
  * اگر `locale` حذف شود از زبان جاری (setErrorLocale) استفاده می‌کند. کدهای
  * ناشناخته undefined برمی‌گردانند.
+ *
+ * @public
  */
-/** @public */
 export function getErrorMessage(
   code: string,
   opts?: { locale?: ErrorLocale },
@@ -108,7 +119,11 @@ export function getErrorMessage(
   return { message: meta.message, suggestion: meta.suggestion };
 }
 
-/** @public */
+/**
+ * Handles the `createReservedError` operation.
+ *
+ * @public
+ */
 export function createReservedError(
   code: keyof typeof RESERVED_ERROR_CODES | string,
   opts?: { details?: Record<string, unknown>; context?: Record<string, unknown>; cause?: unknown },
