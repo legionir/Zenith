@@ -1,6 +1,7 @@
 /** Environment selection and lazy per-parser import ownership. @internal */
 import { developerError, ErrorCode } from '@zenith/errors';
 
+/** Handles the `createParser` operation. */
 export function createParser(): (html: string) => Document | Promise<Document> {
   if (typeof DOMParser !== 'undefined') {
     return (html: string) => new DOMParser().parseFromString(html, 'text/html');

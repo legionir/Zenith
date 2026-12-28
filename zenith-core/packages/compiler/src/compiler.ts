@@ -30,7 +30,11 @@ export interface CompilerOptions {
   stateTypes?: TemplateStateTypes;
 }
 
-/** @public @deprecated Use CompilerOptions. */
+/**
+ * Represents the `CompileOptions` API type.
+ *
+ * @public @deprecated Use CompilerOptions.
+ */
 export type CompileOptions = CompilerOptions;
 
 /**

@@ -74,7 +74,7 @@ export { APP_OPTIONS_DEFAULTS }
 
 export { AppOptions }
 
-// @public (undocumented)
+// @public
 export function assertCompatible(overrides?: Record<string, string>): void;
 
 export { auth }
@@ -93,7 +93,7 @@ export { computed }
 
 export { createApp }
 
-// @public (undocumented)
+// @public
 export function createZenith(options?: ZenithOptions): App;
 
 export { defineDirective }
@@ -112,7 +112,7 @@ export { flushSync }
 
 export { form }
 
-// @public (undocumented)
+// @public
 export const fullPreset: Plugin_2;
 
 export { head }
@@ -135,14 +135,14 @@ export { isWritable }
 
 export { jalali }
 
-// @public (undocumented)
+// @public
 export const LOCKSTEP_PACKAGES: Readonly<Record<string, string>>;
 
 export { logger }
 
 export { MaybeSignal }
 
-// @public (undocumented)
+// @public
 export const minimalPreset: Plugin_2;
 
 export { notifications }
@@ -173,7 +173,7 @@ export { Signal }
 
 export { signal }
 
-// @public (undocumented)
+// @public
 export const spaPreset: Plugin_2;
 
 export { startFromSSR }
@@ -192,18 +192,18 @@ export { untrack }
 
 export { useApp }
 
-// @public (undocumented)
+// @public
 export function watch<T>(source: WatchSource<T>, callback: (value: T, oldValue: T | undefined) => void | Cleanup, options?: WatchOptions): Cleanup;
 
-// @public (undocumented)
+// @public
 export interface WatchOptions {
     immediate?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export type WatchSource<T> = Readable<T> | ReadonlySignal<T> | (() => T);
 
-// @public (undocumented)
+// @public
 export const ZENITH_OPTIONS_DEFAULTS: Readonly<{
     state: Readonly<{}>;
     plugins: readonly never[];
@@ -219,17 +219,17 @@ export const ZENITH_OPTIONS_DEFAULTS: Readonly<{
 
 export { ZENITH_RUNTIME_CORE_VERSION }
 
-// @public (undocumented)
+// @public
 export const ZENITH_VERSION = "2.0.0-rc.1";
 
 export { ZenithError }
 
-// @public (undocumented)
+// @public
 export interface ZenithOptions extends AppOptions {
     preset?: ZenithPresetName;
 }
 
-// @public (undocumented)
+// @public
 export type ZenithPresetName = 'minimal' | 'spa' | 'full';
 
 // (No @packageDocumentation comment for this package)

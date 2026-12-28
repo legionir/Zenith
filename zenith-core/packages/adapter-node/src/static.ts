@@ -8,13 +8,22 @@ import { createReservedError } from '@zenith/errors';
 import { encodingFor, type Compression } from './compression';
 /** Static middleware options. maxAge is seconds; default zero. @public */
 export interface StaticOptions {
+  /** The `prefix` property. */
   prefix?: string;
+  /** The `maxAge` property. */
   maxAge?: number;
+  /** The `immutable` property. */
   immutable?: boolean;
+  /** The `compression` property. */
   compression?: Compression;
+  /** The `etag` property. */
   etag?: boolean;
 }
-/** @public */
+/**
+ * Represents the `StaticHandler` API type.
+ *
+ * @public
+ */
 export type StaticHandler = (
   req: IncomingMessage,
   res: ServerResponse,
@@ -41,8 +50,13 @@ function within(root: string, file: string): boolean {
 }
 /** Traversal/symlink-safe streaming middleware; false means a clean miss. @public */
 export function serveStatic(directory: string, options?: StaticOptions): StaticHandler;
-/** @deprecated Use serveStatic(directory, options).  @public */
+/**
+ * Handles the `serveStatic` operation.
+ *
+ * @deprecated Use serveStatic(directory, options).  @public
+ */
 export function serveStatic(options: StaticOptions & { root: string }): StaticHandler;
+/** Handles the `serveStatic` operation. */
 export function serveStatic(
   input: string | (StaticOptions & { root: string }),
   settings: StaticOptions = {},

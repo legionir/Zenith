@@ -17,10 +17,10 @@ export function announceRouteChange(titleOrPath: string, doc?: Document | undefi
 // @public
 export function beforeEach(guard: NavigationGuard): () => void;
 
-// @public (undocumented)
+// @public
 export function cleanupRouter(): void;
 
-// @public (undocumented)
+// @public
 export function clearRouteCache(): void;
 
 // @public
@@ -29,7 +29,7 @@ export const DEFAULTS: Readonly<{
     replace: false;
 }>;
 
-// @public (undocumented)
+// @public
 export function defineRoutes(routes: Route[]): Route[];
 
 // @public
@@ -40,89 +40,73 @@ export function findMatchingRoute<T extends {
     params: Record<string, string>;
 } | null;
 
-// @public (undocumented)
+// @public
 export function installPopstateListener(): void;
 
 // @public
 export function installRouteAnnouncer(options?: RouterRouteAnnouncerOptions): () => void;
 
-// @public (undocumented)
+// @public
 export function matchRoute(pattern: string, path: string): Record<string, string> | null;
 
-// @public (undocumented)
+// @public
 export function navigate(path: string, options?: NavigateOptions): Promise<void>;
 
-// @public (undocumented)
+// @public
 export interface NavigateOptions {
     replace?: boolean;
     transition?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export type NavigationAfterHook = (to: string, from: string) => void | Promise<void>;
 
 // @public
 export type NavigationGuard = (to: string, from: string) => boolean | string | Promise<boolean | string>;
 
-// @public (undocumented)
+// @public
 export function prefetchRoute(src: string): void;
 
-// @public (undocumented)
+// @public
 export function processRouter(el: HTMLElement, processChildren: (node: HTMLElement, disposes: (() => void)[]) => void, parentDisposes: (() => void)[]): () => void;
 
 // @public
 export function registerRouterCleanup(fn: () => void): () => void;
 
-// @public (undocumented)
+// @public
 export interface Route {
-    // (undocumented)
     children?: Route[];
-    // (undocumented)
     component?: string | (() => Promise<unknown>);
-    // (undocumented)
     guard?: (params: Record<string, string>) => boolean | Promise<boolean>;
-    // (undocumented)
     lazy?: boolean;
     meta?: Record<string, unknown>;
-    // (undocumented)
     path: string;
-    // (undocumented)
     prefetch?: boolean;
 }
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export type RouteAnnouncerOptions = RouterRouteAnnouncerOptions;
 
-// @public (undocumented)
+// @public
 export interface RouteContext {
-    // (undocumented)
     name?: string;
-    // (undocumented)
     params: Record<string, string>;
-    // (undocumented)
     path: string;
-    // (undocumented)
     query: Record<string, string>;
 }
 
 // @public
 export interface RouterRouteAnnouncerOptions extends LiveRegionOptions {
-    // (undocumented)
     focusMain?: boolean;
-    // @deprecated (undocumented)
+    // @deprecated
     focusSelector?: string;
-    // @deprecated (undocumented)
+    // @deprecated
     formatAnnouncement?: (to: string) => string;
     head?: HeadManager;
-    // (undocumented)
     mainSelector?: string;
-    // (undocumented)
     message?: (title: string) => string;
-    // (undocumented)
     routes?: readonly Route[];
-    // (undocumented)
     title?: (to: string) => string;
-    // (undocumented)
     titleTemplate?: string;
 }
 
@@ -131,9 +115,7 @@ export const routeSignal: Signal<RouteState>;
 
 // @public
 export interface RouteState {
-    // (undocumented)
     params: Record<string, string>;
-    // (undocumented)
     path: string;
 }
 
@@ -143,9 +125,8 @@ export function runWithRoute<T>(initialPath: string, fn: () => Promise<T> | T): 
 // @public
 export function runWithRouteSync<T>(initialPath: string, fn: () => T): T;
 
-// @public (undocumented)
+// @public
 export interface ScrollBehaviorFn {
-    // (undocumented)
     (to: string, options: {
         from: string;
         savedPosition: ScrollPosition | null;
@@ -153,18 +134,16 @@ export interface ScrollBehaviorFn {
         el: string;
         behavior?: ScrollBehavior;
     } | false | null | undefined;
-    // @deprecated (undocumented)
+    // @deprecated
     (to: string, from: string, savedPosition: ScrollPosition | null): ScrollPosition | {
         el: string;
         behavior?: ScrollBehavior;
     } | false | null | undefined;
 }
 
-// @public (undocumented)
+// @public
 export interface ScrollPosition {
-    // (undocumented)
     left: number;
-    // (undocumented)
     top: number;
 }
 
@@ -174,10 +153,10 @@ export function setRouteParams(params: Record<string, string>): void;
 // @public
 export function setScrollBehavior(fn: ScrollBehaviorFn | null): () => void;
 
-// @public (undocumented)
+// @public
 export function syncActiveRouteLinks(currentPath: string, root?: ParentNode | undefined): void;
 
-// @public (undocumented)
+// @public
 export function useRoute(): RouteContext;
 
 // (No @packageDocumentation comment for this package)

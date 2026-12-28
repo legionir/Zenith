@@ -9,8 +9,13 @@ export function injectRealtimeMessage<T>(
   client: Realtime<T>,
   options: { data: T; topic?: string },
 ): void;
-/** @deprecated Use `injectRealtimeMessage(client, { data, topic })`.  @public */
+/**
+ * Handles the `injectRealtimeMessage` operation.
+ *
+ * @deprecated Use `injectRealtimeMessage(client, { data, topic })`.  @public
+ */
 export function injectRealtimeMessage<T>(client: Realtime<T>, data: T, topic?: string): void;
+/** Handles the `injectRealtimeMessage` operation. */
 export function injectRealtimeMessage<T>(
   client: Realtime<T>,
   dataOrOptions: T | { data: T; topic?: string },

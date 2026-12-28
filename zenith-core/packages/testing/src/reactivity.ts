@@ -3,7 +3,11 @@ import type { Signal, ReadonlySignal } from '@zenith/state';
 import { flushSync, nextTick } from '@zenith/scheduler';
 import { developerError, ErrorCode } from '@zenith/errors';
 
-/** @public */
+/**
+ * Represents the `TestHarness` API type.
+ *
+ * @public
+ */
 export interface TestHarness {
   /** Root dispose function - cleans up all effects/signals created inside */
   dispose: () => void;
@@ -24,15 +28,15 @@ export interface TestHarness {
  * All signals/effects created inside are owned by this root and disposed together.
  *
  * @example
- * it('reacts to changes', () => {
+ * it('reacts to changes', () =\> \{
  *   using test = createTestHarness();
  *   const count = test.signal(0);
  *   let rendered = 0;
- *   test.effect(() => { count.get(); rendered++; });
+ *   test.effect(() =\> \{ count.get(); rendered++; \});
  *   count.set(1);
  *   test.flush();
  *   expect(rendered).toBe(2);
- * });
+ * \});
  * @public
  */
 export function createTestHarness(): TestHarness & Disposable {
@@ -63,10 +67,17 @@ export function createTestHarness(): TestHarness & Disposable {
 // Effect tracking & assertions
 // ============================================================
 
-/** @public */
+/**
+ * Represents the `TrackedEffect` API type.
+ *
+ * @public
+ */
 export interface TrackedEffect<T = unknown> {
+  /** The `runCount` property. */
   runCount: number;
+  /** The `lastValue` property. */
   lastValue: T | undefined;
+  /** The `values` property. */
   values: T[];
 }
 
@@ -175,10 +186,17 @@ export async function expectSignal<T>(
 // Resource / Fetch mocking
 // ============================================================
 
-/** @public */
+/**
+ * Represents the `MockResource` API type.
+ *
+ * @public
+ */
 export interface MockResource<T> {
+  /** The `data` property. */
   data: Signal<T | null>;
+  /** The `loading` property. */
   loading: Signal<boolean>;
+  /** The `error` property. */
   error: Signal<Error | null>;
   /** Resolve the pending request with data */
   resolve: (data: T) => void;

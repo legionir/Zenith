@@ -32,20 +32,20 @@ export { components }
 
 export { createApp }
 
-// @public (undocumented)
+// @public
 export function createFullApp(options?: AppOptions): App;
 
 export { definePlugin }
 
-// @public (undocumented)
+// @public
 export const fullPreset: Plugin_2;
 
 export { jalali }
 
-// @public (undocumented)
+// @public
 export const PRESET_FULL_MODULES: readonly ["runtime-core", "events", "security", "router", "http", "resource", "store", "form", "error-boundary", "notifications", "i18n", "auth", "cache", "storage", "jalali", "components", "suspense", "transition", "actions", "a11y", "head", "ui"];
 
-// @public (undocumented)
+// @public
 export const spaPreset: Plugin_2;
 
 export { storage }

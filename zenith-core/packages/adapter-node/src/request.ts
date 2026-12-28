@@ -7,6 +7,7 @@ import { registerRegistryOwnerProvider, type RegistryOwner } from '@zenith/share
 const owners = new AsyncLocalStorage<RegistryOwner>();
 // App (100) and the renderer's DOM scope (0, installed later) take precedence.
 registerRegistryOwnerProvider(() => owners.getStore() ?? null, { priority: -100 });
+/** Handles the `requestOwner` operation. */
 export function requestOwner() {
   const cleanup = createDisposer();
   let closed = false;
@@ -45,11 +46,13 @@ export function requestOwner() {
     },
   };
 }
+/** Handles the `abortError` operation. */
 export function abortError(): Error {
   const error = new Error('Request aborted.');
   error.name = 'AbortError';
   return error;
 }
+/** Handles the `untilAbort` operation. */
 export async function untilAbort<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
   if (signal.aborted) {
     void promise.catch(() => {});
@@ -66,6 +69,7 @@ export async function untilAbort<T>(promise: Promise<T>, signal: AbortSignal): P
     signal.removeEventListener('abort', abort);
   }
 }
+/** Represents the `InvalidRequestURL` API type. */
 export class InvalidRequestURL extends Error {}
 /** Forwarded headers have no effect unless the operator trusts the upstream. */
 export function requestURL(req: IncomingMessage, trustProxy: boolean): { url: URL; ip?: string } {

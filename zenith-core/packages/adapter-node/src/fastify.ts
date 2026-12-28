@@ -3,14 +3,19 @@ import { createNodeHandler, type NodeHandler, type NodeHandlerOptions } from './
 
 /** Minimal Fastify request shape; only `raw` is consumed. Fastify is not a dependency. @public */
 export interface FastifyRawRequest {
+  /** The `raw` property. */
   readonly raw: IncomingMessage;
 }
 
 /** Minimal Fastify reply shape; only `raw` plus optional helpers are used. @public */
 export interface FastifyRawReply {
+  /** The `raw` property. */
   readonly raw: ServerResponse;
+  /** Handles the `hijack` operation. */
   hijack?(): void;
+  /** Handles the `callNotFound` operation. */
   callNotFound?(): void;
+  /** Handles the `send` operation. */
   send?(payload: unknown): unknown;
 }
 

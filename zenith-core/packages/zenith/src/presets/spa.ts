@@ -20,7 +20,11 @@ import * as errorBoundary from '@zenith/error-boundary';
 import * as notifications from '@zenith/notifications';
 import * as i18n from '@zenith/i18n';
 
-/** @public */
+/**
+ * The `PRESET_SPA_MODULES` constant.
+ *
+ * @public
+ */
 export const PRESET_SPA_MODULES = /* @__PURE__ */ Object.freeze([
   'runtime-core',
   'events',
@@ -35,7 +39,11 @@ export const PRESET_SPA_MODULES = /* @__PURE__ */ Object.freeze([
   'i18n',
 ] as const);
 
-/** @public */
+/**
+ * The `spaPreset` constant.
+ *
+ * @public
+ */
 export const spaPreset: Plugin = /* @__PURE__ */ definePlugin({
   name: 'zenith:preset:spa',
   install(app: App) {
@@ -52,7 +60,11 @@ export const spaPreset: Plugin = /* @__PURE__ */ definePlugin({
   },
 });
 
-/** @public */
+/**
+ * Handles the `createSpaApp` operation.
+ *
+ * @public
+ */
 export function createSpaApp(options?: AppOptions): App {
   const app = createApp(options);
   app.use(spaPreset);

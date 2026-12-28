@@ -51,19 +51,35 @@ import { minimalPreset } from './presets/minimal';
 import { spaPreset } from './presets/spa';
 import { fullPreset } from './presets/full';
 
-/** @public */
+/**
+ * Represents the `ZenithPresetName` API type.
+ *
+ * @public
+ */
 export type ZenithPresetName = 'minimal' | 'spa' | 'full';
 
-/** @public */
+/**
+ * Represents the `ZenithOptions` API type.
+ *
+ * @public
+ */
 export interface ZenithOptions extends AppOptions {
   /** Preset bundle to install on the created app (default: `'minimal'`). */
   preset?: ZenithPresetName;
 }
 
-/** @public */
+/**
+ * The `ZENITH_VERSION` constant.
+ *
+ * @public
+ */
 export const ZENITH_VERSION = '2.0.0-rc.1';
 
-/** @public */
+/**
+ * The `ZENITH_OPTIONS_DEFAULTS` constant.
+ *
+ * @public
+ */
 export const ZENITH_OPTIONS_DEFAULTS = /* @__PURE__ */ Object.freeze({
   state: /* @__PURE__ */ Object.freeze({}),
   plugins: /* @__PURE__ */ Object.freeze([]),
@@ -76,7 +92,11 @@ export const ZENITH_OPTIONS_DEFAULTS = /* @__PURE__ */ Object.freeze({
 
 const ZenithPresetSchema = /* @__PURE__ */ s.enum(['minimal', 'spa', 'full'] as const);
 
-/** @public */
+/**
+ * The `LOCKSTEP_PACKAGES` constant.
+ *
+ * @public
+ */
 export const LOCKSTEP_PACKAGES: Readonly<Record<string, string>> = /* @__PURE__ */ Object.freeze({
   zenith: ZENITH_VERSION,
   '@zenith/runtime-core': ZENITH_RUNTIME_CORE_VERSION,
@@ -100,8 +120,9 @@ export const LOCKSTEP_PACKAGES: Readonly<Record<string, string>> = /* @__PURE__ 
 /**
  * Verify that all loaded `@zenith/*` packages match the lockstep version (`2.0.0-rc.1`).
  * Throws `ZEN-2320` (`ZenithError`) on any version mismatch.
+ *
+ * @public
  */
-/** @public */
 export function assertCompatible(overrides?: Record<string, string>): void {
   assertCoreCompatible(overrides);
   const versions: Record<string, string> = {
@@ -138,8 +159,9 @@ function getPresetOptionContract() {
 /**
  * Create a Zenith `App` configured with a preset (`'minimal' | 'spa' | 'full'`, default `'minimal'`)
  * and any additional `AppOptions` (`state`, `plugins`, `strictParity`, ...).
+ *
+ * @public
  */
-/** @public */
 export function createZenith(options?: ZenithOptions): App {
   const contract = getPresetOptionContract();
   if (

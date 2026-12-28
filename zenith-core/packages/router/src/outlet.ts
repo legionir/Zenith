@@ -131,7 +131,11 @@ function cleanupCurrentContent(el: HTMLElement, disposes: (() => void)[]): void 
 // ── Prefetch Engine ──
 const prefetchedUrls = new Set<string>();
 
-/** @public */
+/**
+ * Handles the `prefetchRoute` operation.
+ *
+ * @public
+ */
 export function prefetchRoute(src: string): void {
   ensureOutletCleanupRegistered();
   if (prefetchedUrls.has(src)) return;
@@ -146,6 +150,7 @@ let prefetchInstalled = false;
 // during cleanupRouter(). Without this the mouseover listener survives on
 // the document after HMR or page teardown, leaking DOM references.
 let _prefetchMouseoverHandler: ((e: MouseEvent) => void) | null = null;
+/** Handles the `installPrefetch` operation. */
 export function installPrefetch(): void {
   ensureOutletCleanupRegistered();
   if (prefetchInstalled) return;
@@ -173,8 +178,9 @@ const routeSrcRegistry = new Map<string, string>();
 /**
  * #116 cleanup protocol: خروجی یک `Cleanup` idempotent است؛ آرایهٔ
  * `parentDisposes` هم برای سازگاری با گذشته پر می‌شود.
+ *
+ * @public
  */
-/** @public */
 export function processRouter(
   el: HTMLElement,
   processChildren: (node: HTMLElement, disposes: (() => void)[]) => void,
@@ -304,8 +310,11 @@ export function processRouter(
   return idempotentCleanup;
 }
 
-/** Clear route cache (for HMR or manual refresh). */
-/** @public */
+/**
+ * Clear route cache (for HMR or manual refresh).
+ *
+ * @public
+ */
 export function clearRouteCache(): void {
   routeCache.clear();
   _routeTimestamps.clear();

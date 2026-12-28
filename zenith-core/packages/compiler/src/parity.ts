@@ -6,42 +6,69 @@ import { defineOptions, s } from '@zenith/schema';
  *
  * Ensures that every directive behaves identically in both runtime walker
  * and ahead-of-time compiled modes.
+ *
+ * @public
  */
-
-/** @public */
 export interface ParityTestContext {
+  /** The `state` property. */
   state: Record<string, unknown>;
+  /** The `html` property. */
   html: string;
 }
 
-/** @public */
+/**
+ * Represents the `ParityResult` API type.
+ *
+ * @public
+ */
 export interface ParityResult {
+  /** The `directive` property. */
   directive: string;
+  /** The `runtimeOutput` property. */
   runtimeOutput: string;
+  /** The `compilerOutput` property. */
   compilerOutput: string;
+  /** The `match` property. */
   match: boolean;
+  /** The `details` property. */
   details?: string;
 }
 
-/** @public */
+/**
+ * Represents the `ParityReport` API type.
+ *
+ * @public
+ */
 export interface ParityReport {
+  /** The `total` property. */
   total: number;
+  /** The `passed` property. */
   passed: number;
+  /** The `failed` property. */
   failed: number;
+  /** The `results` property. */
   results: ParityResult[];
 }
 
-/** @public */
+/**
+ * Represents the `ParityTestSuite` API type.
+ *
+ * @public
+ */
 export interface ParityTestSuite {
+  /** The `name` property. */
   name: string;
+  /** The `directive` property. */
   directive: string;
+  /** The `cases` property. */
   cases: ParityTestContext[];
 }
 
 /**
  * Known directives that must behave identically in both modes
+ *
+ * @public
  */
-/** @public */
 export const CORE_DIRECTIVES = [
   'zen-bind',
   'zen-text',
@@ -73,8 +100,9 @@ export const CORE_DIRECTIVES = [
  * Standard test suites for core directives
  *
  * These are executed against BOTH runtime and compiler to verify parity.
+ *
+ * @public
  */
-/** @public */
 export const STANDARD_TEST_SUITES: ParityTestSuite[] = [
   {
     name: 'zen-text basic rendering',
@@ -146,12 +174,18 @@ export const STANDARD_TEST_SUITES: ParityTestSuite[] = [
 
 /**
  * Run a single parity test by comparing runtime and compiler outputs
+ * Callback operands are retained, not wrapped or decoded. @public
  */
-/** Callback operands are retained, not wrapped or decoded. @public */
 export type ParityRunner = (ctx: ParityTestContext) => string;
-/** @public */
+/**
+ * Represents the `ParityRunnerOptions` API type.
+ *
+ * @public
+ */
 export interface ParityRunnerOptions {
+  /** The `runtimeRunner` property. */
   runtimeRunner: ParityRunner;
+  /** The `compilerRunner` property. */
   compilerRunner: ParityRunner;
 }
 // Only callability is validated. The callback signature/return type is the
@@ -180,14 +214,23 @@ function resolveRunners(
   return parityRunnerOptions.resolve(optionsOrRunner);
 }
 
-/** @public */
+/**
+ * Handles the `runParityTest` operation.
+ *
+ * @public
+ */
 export function runParityTest(suite: ParityTestSuite, options: ParityRunnerOptions): ParityResult[];
-/** @public @deprecated Use runParityTest(suite, { runtimeRunner, compilerRunner }) (ZEN-DEPR-090; removal in 2.0). */
+/**
+ * Handles the `runParityTest` operation.
+ *
+ * @public @deprecated Use runParityTest(suite, \{ runtimeRunner, compilerRunner \}) (ZEN-DEPR-090; removal in 2.0).
+ */
 export function runParityTest(
   suite: ParityTestSuite,
   runtimeRunner: ParityRunner,
   compilerRunner: ParityRunner,
 ): ParityResult[];
+/** Handles the `runParityTest` operation. */
 export function runParityTest(
   suite: ParityTestSuite,
   optionsOrRunner: ParityRunnerOptions | ParityRunner,
@@ -235,14 +278,20 @@ function normalizeOutput(html: string): string {
 
 /**
  * Run all standard parity test suites and return full report
+ *
+ * @public
  */
-/** @public */
 export function runAllParityTests(options: ParityRunnerOptions): ParityReport;
-/** @public @deprecated Use runAllParityTests({ runtimeRunner, compilerRunner }) (ZEN-DEPR-091; removal in 2.0). */
+/**
+ * Handles the `runAllParityTests` operation.
+ *
+ * @public @deprecated Use runAllParityTests(\{ runtimeRunner, compilerRunner \}) (ZEN-DEPR-091; removal in 2.0).
+ */
 export function runAllParityTests(
   runtimeRunner: ParityRunner,
   compilerRunner: ParityRunner,
 ): ParityReport;
+/** Handles the `runAllParityTests` operation. */
 export function runAllParityTests(
   optionsOrRunner: ParityRunnerOptions | ParityRunner,
   legacyCompiler?: ParityRunner,
@@ -275,8 +324,9 @@ export function runAllParityTests(
 
 /**
  * Generate a human-readable parity report
+ *
+ * @public
  */
-/** @public */
 export function generateParityReport(report: ParityReport): string {
   const rule = '═'.repeat(60);
   const thinRule = '─'.repeat(60);

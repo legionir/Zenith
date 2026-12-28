@@ -3,8 +3,9 @@ import { createDisposer, type Cleanup } from '@zenith/shared';
 import { bindRealtime, type RealtimeBindContext } from './directive';
 import type { RealtimeOptions } from './types';
 
-/** Structural host avoids an L2 -> runtime-core dependency. @public */
+/** Structural host avoids an L2 -\> runtime-core dependency. @public */
 export interface RealtimeAppHost {
+  /** Handles the `directive` operation. */
   directive(definition: {
     name: string;
     structural: boolean;
@@ -14,7 +15,11 @@ export interface RealtimeAppHost {
     bind(el: HTMLElement, context: RealtimeBindContext): Cleanup;
   }): Cleanup;
 }
-/** @public */
+/**
+ * The `REALTIME_DIRECTIVE_META` constant.
+ *
+ * @public
+ */
 export const REALTIME_DIRECTIVE_META: readonly DirectiveMeta[] = Object.freeze(
   ['ws', 'sse'].map((name) =>
     Object.freeze({

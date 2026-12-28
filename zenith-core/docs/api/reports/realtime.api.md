@@ -16,13 +16,13 @@ export function bindRealtime(el: HTMLElement, context: RealtimeBindContext): Cle
 // @public
 export function createRealtime<T = unknown>(options: RealtimeOptions<T>): Realtime<T>;
 
-// @public (undocumented)
+// @public
 export function createSSE<T = unknown>(url: string | (() => string), options?: Omit<RealtimeOptions<T>, 'url' | 'transport'>): Realtime<T>;
 
-// @public (undocumented)
+// @public
 export function createWebSocket<T = unknown>(url: string | (() => string), options?: Omit<RealtimeOptions<T>, 'url' | 'transport'>): Realtime<T>;
 
-// @public (undocumented)
+// @public
 export const DEFAULTS: Readonly<{
     transport: "ws";
     autoConnect: boolean;
@@ -45,34 +45,24 @@ export const DEFAULTS: Readonly<{
     };
 }>;
 
-// @public (undocumented)
+// @public
 export interface Realtime<T = unknown> extends Disposable_2 {
-    // (undocumented)
     close(code?: number, reason?: string): void;
-    // (undocumented)
     readonly error: Readable<unknown>;
-    // (undocumented)
     readonly lastMessage: Readable<T | null>;
-    // (undocumented)
     readonly messages: Readable<readonly T[]>;
-    // (undocumented)
     on(event: RealtimeEvent, callback: (value: unknown) => void): Cleanup;
-    // (undocumented)
     open(): void;
-    // (undocumented)
     send(data: unknown): void;
-    // (undocumented)
     readonly status: Readable<RealtimeStatus>;
-    // (undocumented)
     subscribe(topic: string, callback: (data: T) => void): Cleanup;
 }
 
-// @public (undocumented)
+// @public
 export const REALTIME_DIRECTIVE_META: readonly DirectiveMeta[];
 
 // @public
 export interface RealtimeAppHost {
-    // (undocumented)
     directive(definition: {
         name: string;
         structural: boolean;
@@ -83,51 +73,38 @@ export interface RealtimeAppHost {
     }): Cleanup;
 }
 
-// @public (undocumented)
+// @public
 export const realtimeAttributeOptionsSchema: _zenith_schema.Schema<Partial<RealtimeOptions<unknown>>>;
 
 // @public
 export interface RealtimeBindContext {
-    // (undocumented)
     attrName: string;
-    // (undocumented)
     context: Record<string, unknown>;
-    // (undocumented)
     expr: string;
     onDispose?(): void;
-    // (undocumented)
     options?: Omit<RealtimeOptions, 'url' | 'transport'>;
-    // (undocumented)
     processChildren(node: HTMLElement, extraContext?: Record<string, unknown>): void;
-    // (undocumented)
     state?: Record<string, unknown>;
 }
 
 // @public
 export interface RealtimeClock {
-    // (undocumented)
     clearTimeout(handle: unknown): void;
-    // (undocumented)
     random(): number;
-    // (undocumented)
     setTimeout(callback: () => void, delay: number): unknown;
 }
 
-// @public (undocumented)
+// @public
 export type RealtimeEvent = 'open' | 'message' | 'close' | 'error';
 
-// @public (undocumented)
+// @public
 export interface RealtimeOptions<T = unknown> {
     allowInsecure?: boolean;
-    // (undocumented)
     auth?: () => string | Promise<string>;
     authMode?: 'first-message' | 'subprotocol' | 'query';
     autoConnect?: boolean;
-    // (undocumented)
     clock?: RealtimeClock;
-    // (undocumented)
     eventSourceFactory?: (url: string, options: EventSourceInit) => SseTransport;
-    // (undocumented)
     heartbeat?: false | {
         interval: number;
         timeout: number;
@@ -137,29 +114,21 @@ export interface RealtimeOptions<T = unknown> {
     maxBufferedAmount?: number;
     maxMessageSize?: number;
     parse?: 'json' | 'text' | ((raw: string) => T);
-    // (undocumented)
     protocols?: string[];
-    // (undocumented)
     queue?: {
         maxSize?: number;
         whileDisconnected?: 'buffer' | 'drop';
     };
-    // (undocumented)
     reconnect?: boolean | ReconnectOptions;
-    // (undocumented)
     serialize?: (data: unknown) => string | ArrayBuffer;
-    // (undocumented)
     signal?: AbortSignal;
     transport?: 'ws' | 'sse';
-    // (undocumented)
     url: string | (() => string);
-    // (undocumented)
     webSocketFactory?: (url: string, protocols: string[]) => SocketTransport;
-    // (undocumented)
     withCredentials?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export const realtimeOptionsSchema: _zenith_schema.Schema<RealtimeOptions<unknown>>;
 
 // @public
@@ -168,25 +137,20 @@ export function realtimePlugin(options?: Omit<RealtimeOptions, 'url' | 'transpor
     install(app: RealtimeAppHost): Cleanup;
 };
 
-// @public (undocumented)
+// @public
 export type RealtimeStatus = 'idle' | 'connecting' | 'open' | 'closing' | 'closed' | 'error';
 
-// @public (undocumented)
+// @public
 export interface RealtimeViewState {
-    // (undocumented)
     error: unknown;
-    // (undocumented)
     message: unknown;
-    // (undocumented)
     messages: readonly unknown[];
-    // (undocumented)
     status: RealtimeStatus;
 }
 
-// @public (undocumented)
+// @public
 export interface ReconnectOptions {
     delay?: number;
-    // (undocumented)
     factor?: number;
     jitter?: number;
     maxDelay?: number;

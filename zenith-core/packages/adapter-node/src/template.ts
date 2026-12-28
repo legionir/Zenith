@@ -12,7 +12,11 @@ export function prepareTemplate(
   shell: { open(result: StreamMetadata): string; metadataOnly: true; close: string };
   dispose: () => void;
 };
-/** @deprecated Use `prepareTemplate(html, { url, nonce })`. */
+/**
+ * Handles the `prepareTemplate` operation.
+ *
+ * @deprecated Use `prepareTemplate(html, { url, nonce })`.
+ */
 export function prepareTemplate(
   html: string,
   url: URL,
@@ -22,6 +26,7 @@ export function prepareTemplate(
   shell: { open(result: StreamMetadata): string; metadataOnly: true; close: string };
   dispose: () => void;
 };
+/** Handles the `prepareTemplate` operation. */
 export function prepareTemplate(
   html: string,
   urlOrOptions: URL | { url: URL; nonce?: string },

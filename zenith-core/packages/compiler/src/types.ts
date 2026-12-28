@@ -1,5 +1,9 @@
 import type { Dependency } from '@zenith/dependency-graph';
-/** @public */
+/**
+ * Represents the `CompiledTemplate` API type.
+ *
+ * @public
+ */
 export interface CompiledTemplate {
   /** کد JavaScript تولیدشده. */
   code: string;
@@ -13,7 +17,7 @@ export interface CompiledTemplate {
   isStatic: boolean;
   /**
    * لیست directiveهایی که compiler نتوانست compile کند و به runtime سپرده‌اند.
-   * هر مورد شامل: { directive, value, elementPath }
+   * هر مورد شامل: \{ directive, value, elementPath \}
    *
    * اگر این لیست خالی نباشد، generated module باید runtime walker را
    * پس از render() فراخوانی کند تا این directiveها پردازش شوند.

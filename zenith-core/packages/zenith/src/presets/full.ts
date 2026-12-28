@@ -23,7 +23,11 @@ import { a11yPlugin } from '@zenith/a11y';
 import { headPlugin } from '@zenith/head';
 import { uiPlugin } from '@zenith/ui';
 
-/** @public */
+/**
+ * The `PRESET_FULL_MODULES` constant.
+ *
+ * @public
+ */
 export const PRESET_FULL_MODULES = /* @__PURE__ */ Object.freeze([
   'runtime-core',
   'events',
@@ -49,7 +53,11 @@ export const PRESET_FULL_MODULES = /* @__PURE__ */ Object.freeze([
   'ui',
 ] as const);
 
-/** @public */
+/**
+ * The `fullPreset` constant.
+ *
+ * @public
+ */
 export const fullPreset: Plugin = /* @__PURE__ */ definePlugin({
   name: 'zenith:preset:full',
   install(app: App) {
@@ -69,7 +77,11 @@ export const fullPreset: Plugin = /* @__PURE__ */ definePlugin({
   },
 });
 
-/** @public */
+/**
+ * Handles the `createFullApp` operation.
+ *
+ * @public
+ */
 export function createFullApp(options?: AppOptions): App {
   const app = createApp(options);
   app.use(fullPreset);

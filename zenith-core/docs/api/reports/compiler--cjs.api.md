@@ -10,10 +10,10 @@ import { ExpressionType } from '@zenith/expressions';
 // @public
 export function analyzeTemplateTypes(html: string, stateTypes?: TemplateStateTypes): TemplateTypeDiagnostic[];
 
-// @public (undocumented)
+// @public
 export const COMPILABLE_DIRECTIVES: Set<string>;
 
-// @public (undocumented)
+// @public
 export interface CompiledTemplate {
     code: string;
     dependencies: Dependency[];
@@ -28,7 +28,7 @@ export interface CompiledTemplate {
     warnings: string[];
 }
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export type CompileOptions = CompilerOptions;
 
 // @public
@@ -40,7 +40,7 @@ export interface CompilerOptions {
 // @public
 export function compileTemplate(html: string, options?: CompilerOptions): Promise<CompiledTemplate>;
 
-// @public (undocumented)
+// @public
 export const CORE_DIRECTIVES: readonly ["zen-bind", "zen-text", "zen-html", "zen-if", "zen-else", "zen-else-if", "zen-for", "zen-key", "zen-on", "zen-model", "zen-show", "zen-hide", "zen-class", "zen-style", "zen-attr", "zen-prop", "zen-ref", "zen-effect", "zen-error", "zen-loading", "zen-fetch", "zen-resource", "zen-component", "zen-slot"];
 
 // @public
@@ -50,80 +50,64 @@ export const DEFAULTS: Readonly<{
     mode: "spa";
 }>;
 
-// @public (undocumented)
+// @public
 export function generateParityReport(report: ParityReport): string;
 
-// @public (undocumented)
+// @public
 export interface ParityReport {
-    // (undocumented)
     failed: number;
-    // (undocumented)
     passed: number;
-    // (undocumented)
     results: ParityResult[];
-    // (undocumented)
     total: number;
 }
 
-// @public (undocumented)
+// @public
 export interface ParityResult {
-    // (undocumented)
     compilerOutput: string;
-    // (undocumented)
     details?: string;
-    // (undocumented)
     directive: string;
-    // (undocumented)
     match: boolean;
-    // (undocumented)
     runtimeOutput: string;
 }
 
 // @public
 export type ParityRunner = (ctx: ParityTestContext) => string;
 
-// @public (undocumented)
+// @public
 export interface ParityRunnerOptions {
-    // (undocumented)
     compilerRunner: ParityRunner;
-    // (undocumented)
     runtimeRunner: ParityRunner;
 }
 
-// @public (undocumented)
+// @public
 export interface ParityTestContext {
-    // (undocumented)
     html: string;
-    // (undocumented)
     state: Record<string, unknown>;
 }
 
-// @public (undocumented)
+// @public
 export interface ParityTestSuite {
-    // (undocumented)
     cases: ParityTestContext[];
-    // (undocumented)
     directive: string;
-    // (undocumented)
     name: string;
 }
 
-// @public (undocumented)
+// @public
 export function runAllParityTests(options: ParityRunnerOptions): ParityReport;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function runAllParityTests(runtimeRunner: ParityRunner, compilerRunner: ParityRunner): ParityReport;
 
-// @public (undocumented)
+// @public
 export function runParityTest(suite: ParityTestSuite, options: ParityRunnerOptions): ParityResult[];
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function runParityTest(suite: ParityTestSuite, runtimeRunner: ParityRunner, compilerRunner: ParityRunner): ParityResult[];
 
-// @public (undocumented)
+// @public
 export const RUNTIME_DIRECTIVES: Set<string>;
 
-// @public (undocumented)
+// @public
 export const STANDARD_TEST_SUITES: ParityTestSuite[];
 
 // @public

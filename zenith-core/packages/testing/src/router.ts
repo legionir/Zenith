@@ -1,12 +1,21 @@
 import { signal, type Signal } from '@zenith/state';
 import { flushSync } from '@zenith/scheduler';
 
-/** @public */
+/**
+ * Represents the `MockRouterController` API type.
+ *
+ * @public
+ */
 export interface MockRouterController {
+  /** The `currentPath` property. */
   currentPath: Signal<string>;
+  /** The `history` property. */
   history: string[];
+  /** The `navigate` property. */
   navigate: (to: string, options?: { replace?: boolean }) => void;
+  /** The `reset` property. */
   reset: () => void;
+  /** The `dispose` property. */
   dispose: () => void;
 }
 

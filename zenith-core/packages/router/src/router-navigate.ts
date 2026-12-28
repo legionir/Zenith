@@ -16,8 +16,8 @@ import { browserRouteSignal, routeSignal } from './route-state';
  * در SSR (داخل runWithRoute)، این تابع فقط context signal را آپدیت می‌کند
  * (history.pushState فراخوانی نمی‌شود چون window وجود ندارد).
  *
- * @param path مسیر جدید (مثل `/products/101`).
- 
+ * @param path - مسیر جدید (مثل `/products/101`).
+ *
  * @public
  */
 // IMP-RTR-01 (v1.3.0): Navigation guards. Each guard receives the target
@@ -29,25 +29,41 @@ export type NavigationGuard = (
   from: string,
 ) => boolean | string | Promise<boolean | string>;
 
-/** #126: هوک پس از ناوبری موفق (`afterEach`). */
-/** @public */
+/**
+ * #126: هوک پس از ناوبری موفق (`afterEach`).
+ *
+ * @public
+ */
 export type NavigationAfterHook = (to: string, from: string) => void | Promise<void>;
 
-/** #126: موقعیت اسکرول صفحه. */
-/** @public */
+/**
+ * #126: موقعیت اسکرول صفحه.
+ *
+ * @public
+ */
 export interface ScrollPosition {
+  /** The `left` property. */
   left: number;
+  /** The `top` property. */
   top: number;
 }
 
-/** #126: تابع رفتار اسکرول هنگام تغییر مسیر. */
-/** @public */
+/**
+ * #126: تابع رفتار اسکرول هنگام تغییر مسیر.
+ *
+ * @public
+ */
 export interface ScrollBehaviorFn {
+  /** Callable signature. */
   (
     to: string,
     options: { from: string; savedPosition: ScrollPosition | null },
   ): ScrollPosition | { el: string; behavior?: ScrollBehavior } | false | null | undefined;
-  /** @deprecated #55 — positional form; use `scrollBehavior(to, { from, savedPosition })`. */
+  /**
+   * Callable signature.
+   *
+   * @deprecated #55 — positional form; use `scrollBehavior(to, { from, savedPosition })`.
+   */
   (
     to: string,
     from: string,
@@ -131,11 +147,11 @@ function runAfterHooks(to: string, from: string): void {
  *   - `string`     → redirect to that URL (guard chain stops).
  *   - `false`/falsy → block navigation entirely.
  *
- * @param guard A NavigationGuard function.
+ * @param guard - A NavigationGuard function.
  * @returns #116 cleanup protocol: یک `Cleanup` idempotent که این guard را
  *           از زنجیره حذف می‌کند (خروجی قبلاً void بود — سازگار، چون
  *           فراخوان‌های موجود مقدار بازگشتی را نادیده می‌گیرند).
- 
+ *
  * @public
  */
 export function beforeEach(guard: NavigationGuard): () => void {
@@ -149,7 +165,11 @@ export function beforeEach(guard: NavigationGuard): () => void {
   };
 }
 
-/** @public */
+/**
+ * Represents the `NavigateOptions` API type.
+ *
+ * @public
+ */
 export interface NavigateOptions {
   /** IMP-RTR-02 (v1.3.0): Use history.replaceState instead of pushState.
    *  This replaces the current history entry rather than pushing a new one.
@@ -160,7 +180,11 @@ export interface NavigateOptions {
   transition?: boolean;
 }
 
-/** @public */
+/**
+ * Handles the `navigate` operation.
+ *
+ * @public
+ */
 export async function navigate(path: string, options?: NavigateOptions): Promise<void> {
   if (typeof window === 'undefined' || typeof window.history === 'undefined') {
     // در محیط غیر مرورگر (SSR یا تست‌های Node): فقط Signal را آپدیت کن.
@@ -266,8 +290,8 @@ export async function navigate(path: string, options?: NavigateOptions): Promise
  * params در Signal ذخیره می‌شود تا در Expressionها با `$route.params.id` قابل
  * دسترسی باشد.
  *
- * @param params پارامترهای استخراج‌شده از مسیر.
- 
+ * @param params - پارامترهای استخراج‌شده از مسیر.
+ *
  * @public
  */
 export function setRouteParams(params: Record<string, string>): void {
@@ -296,10 +320,10 @@ const _routerCleanups: Array<() => void> = [];
  * is invoked. Used by outlet.ts to clean up link-click handlers, prefetch
  * handlers, the route cache, and the route definition store.
  *
- * @param fn Cleanup function to register.
+ * @param fn - Cleanup function to register.
  * @returns #116 cleanup protocol: یک `Cleanup` idempotent که fn را از صف
  *           cleanups حذف می‌کند (تا cleanupRouter دیگر آن را اجرا نکند).
- 
+ *
  * @public
  */
 export function registerRouterCleanup(fn: () => void): () => void {
@@ -322,7 +346,11 @@ export function registerRouterCleanup(fn: () => void): () => void {
  */
 let popstateHandler: (() => void) | null = null;
 
-/** @public */
+/**
+ * Handles the `installPopstateListener` operation.
+ *
+ * @public
+ */
 export function installPopstateListener(): void {
   if (popstateListenerInstalled) return;
   if (typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
@@ -357,7 +385,11 @@ installPopstateListener();
  * ⚠️ در Production استفاده نکنید.
  */
 let cleaningRouter = false;
-/** @public */
+/**
+ * Handles the `cleanupRouter` operation.
+ *
+ * @public
+ */
 export function cleanupRouter(): void {
   if (cleaningRouter) return;
   cleaningRouter = true;

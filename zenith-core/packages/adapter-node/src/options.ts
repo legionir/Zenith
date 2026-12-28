@@ -71,7 +71,7 @@ export const nodeHandlerOptions = {
  * #53: پیش‌فرض‌های منجمد برای `@zenith/adapter-node` (`NodeHandlerOptions`).
  * همان مقادیر `s.default(...)` در schema بالا به‌علاوهٔ `cacheControl`
  * (`'no-store'` در handler)؛ `template`/`app` اجباری‌اند و پیش‌فرض ندارند.
- * @default { stream: true, timeout: 10000, trustProxy: false, health: '/healthz', cacheControl: 'no-store', compression: true, etag: true }
+ * @default \{ stream: true, timeout: 10000, trustProxy: false, health: '/healthz', cacheControl: 'no-store', compression: true, etag: true \}
  * @unit ms (timeout)
  * @since 1.5.0
  * @public

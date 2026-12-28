@@ -13,14 +13,22 @@ import {
 import * as events from '@zenith/events';
 import * as security from '@zenith/security';
 
-/** @public */
+/**
+ * The `PRESET_MINIMAL_MODULES` constant.
+ *
+ * @public
+ */
 export const PRESET_MINIMAL_MODULES = /* @__PURE__ */ Object.freeze([
   'runtime-core',
   'events',
   'security',
 ] as const);
 
-/** @public */
+/**
+ * The `minimalPreset` constant.
+ *
+ * @public
+ */
 export const minimalPreset: Plugin = /* @__PURE__ */ definePlugin({
   name: 'zenith:preset:minimal',
   install(app: App) {
@@ -30,7 +38,11 @@ export const minimalPreset: Plugin = /* @__PURE__ */ definePlugin({
   },
 });
 
-/** @public */
+/**
+ * Handles the `createMinimalApp` operation.
+ *
+ * @public
+ */
 export function createMinimalApp(options?: AppOptions): App {
   const app = createApp(options);
   app.use(minimalPreset);

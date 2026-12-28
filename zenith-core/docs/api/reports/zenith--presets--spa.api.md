@@ -24,7 +24,7 @@ export { AppOptions }
 
 export { createApp }
 
-// @public (undocumented)
+// @public
 export function createSpaApp(options?: AppOptions): App;
 
 export { definePlugin }
@@ -37,19 +37,19 @@ export { http }
 
 export { i18n }
 
-// @public (undocumented)
+// @public
 export const minimalPreset: Plugin_2;
 
 export { notifications }
 
-// @public (undocumented)
+// @public
 export const PRESET_SPA_MODULES: readonly ["runtime-core", "events", "security", "router", "http", "resource", "store", "form", "error-boundary", "notifications", "i18n"];
 
 export { resource }
 
 export { router }
 
-// @public (undocumented)
+// @public
 export const spaPreset: Plugin_2;
 
 export { store }

@@ -7,7 +7,11 @@ const stateRecord = s.custom<Record<string, unknown>>(
   (value) => value !== null && typeof value === 'object' && !Array.isArray(value),
   'state record',
 );
-/** @internal */
+/**
+ * The `renderOptions` constant.
+ *
+ * @internal
+ */
 export const renderOptions = /* @__PURE__ */ defineOptions<TestRenderOptions>(
   'RenderOptions',
   s.object({
@@ -16,7 +20,11 @@ export const renderOptions = /* @__PURE__ */ defineOptions<TestRenderOptions>(
     attachToBody: s.optional(s.boolean()),
   }),
 );
-/** @internal */
+/**
+ * The `directiveTestOptions` constant.
+ *
+ * @internal
+ */
 export const directiveTestOptions = /* @__PURE__ */ defineOptions<DirectiveTestOptions>(
   'DirectiveTestOptions',
   s.object({ html: s.string(), state: s.optional(stateRecord) }),

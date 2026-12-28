@@ -1,13 +1,20 @@
 import { developerError, ErrorCode } from '@zenith/errors';
 import type { Signal } from '@zenith/state';
 import type { RouteState } from './route-state';
-/** @internal */
+/**
+ * Represents the `RouteStore` API type.
+ *
+ * @internal
+ */
 export interface RouteStore {
+  /** The `signal` property. */
   signal: Signal<RouteState>;
 }
 /** Browser-safe capability boundary; this module has no Node imports. @internal */
 export interface RouteContextStorage {
+  /** Handles the `getStore` operation. */
   getStore(): RouteStore | undefined;
+  /** Handles the `run` operation. */
   run<R>(store: RouteStore, callback: () => R): R;
 }
 // A dual-format import must not allocate two independent native contexts.
@@ -21,11 +28,19 @@ interface ContextHolder {
 const host = globalThis as typeof globalThis & { [CONTEXT_KEY]?: ContextHolder };
 const context = host[CONTEXT_KEY] ?? {};
 if (!host[CONTEXT_KEY]) Object.defineProperty(host, CONTEXT_KEY, { value: context });
-/** @internal */
+/**
+ * Handles the `browserRouteSingleton` operation.
+ *
+ * @internal
+ */
 export function browserRouteSingleton(create: () => Signal<RouteState>): Signal<RouteState> {
   return (context.browserSignal ??= create());
 }
-/** @internal */
+/**
+ * Represents the `AlsInitResult` API type.
+ *
+ * @internal
+ */
 export type AlsInitResult = 'ok' | 'unavailable' | 'browser';
 function nodeProcess(): { getBuiltinModule?: (id: string) => unknown } | undefined {
   const process: unknown = Reflect.get(globalThis, 'process');
@@ -89,7 +104,11 @@ export async function ensureRouteAsyncContextAsync(): Promise<AlsInitResult> {
   }
   return 'ok';
 }
-/** @internal */
+/**
+ * Handles the `getRouteAsyncLocalStorage` operation.
+ *
+ * @internal
+ */
 export function getRouteAsyncLocalStorage(): RouteContextStorage | undefined {
   return context.storage;
 }

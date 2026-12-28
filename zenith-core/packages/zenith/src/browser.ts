@@ -25,7 +25,11 @@ import { watch } from './watch';
 /** @public */
 export type { WatchOptions, WatchSource } from './watch';
 
-/** @public */
+/**
+ * The `ZenithBrowser` constant.
+ *
+ * @public
+ */
 export const ZenithBrowser = Object.freeze({
   version: ZENITH_RUNTIME_CORE_VERSION,
   createApp,

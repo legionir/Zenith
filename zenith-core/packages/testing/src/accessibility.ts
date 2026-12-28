@@ -1,17 +1,33 @@
 import { ZenithError } from '@zenith/errors';
 
-/** @public */
+/**
+ * Represents the `A11yImpact` API type.
+ *
+ * @public
+ */
 export type A11yImpact = 'minor' | 'moderate' | 'serious' | 'critical';
 
-/** @public */
+/**
+ * Represents the `A11yViolation` API type.
+ *
+ * @public
+ */
 export interface A11yViolation {
+  /** The `id` property. */
   id: string;
+  /** The `impact` property. */
   impact: A11yImpact;
+  /** The `description` property. */
   description: string;
+  /** The `selector` property. */
   selector: string;
 }
 
-/** @public */
+/**
+ * Represents the `A11yAuditOptions` API type.
+ *
+ * @public
+ */
 export interface A11yAuditOptions {
   /** Minimum impact level to fail on (default: 'serious') */
   minImpact?: A11yImpact;
@@ -19,9 +35,15 @@ export interface A11yAuditOptions {
   allowlist?: readonly string[];
 }
 
-/** @public */
+/**
+ * Represents the `A11yAuditResult` API type.
+ *
+ * @public
+ */
 export interface A11yAuditResult {
+  /** The `passes` property. */
   passes: number;
+  /** The `violations` property. */
   violations: A11yViolation[];
 }
 

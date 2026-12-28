@@ -7,25 +7,43 @@ import { createRealtime } from './realtime';
 import { validateRealtimeOptions, DEFAULTS } from './options';
 import type { RealtimeOptions, RealtimeStatus } from './types';
 
-/** @public */
+/**
+ * Represents the `RealtimeViewState` API type.
+ *
+ * @public
+ */
 export interface RealtimeViewState {
+  /** The `status` property. */
   status: RealtimeStatus;
+  /** The `message` property. */
   message: unknown;
+  /** The `messages` property. */
   messages: readonly unknown[];
+  /** The `error` property. */
   error: unknown;
 }
 /** Structural BindContext keeps this L2 package independent of runtime-core. @public */
 export interface RealtimeBindContext {
+  /** The `expr` property. */
   expr: string;
+  /** The `attrName` property. */
   attrName: string;
+  /** The `context` property. */
   context: Record<string, unknown>;
+  /** The `state` property. */
   state?: Record<string, unknown>;
+  /** Handles the `processChildren` operation. */
   processChildren(node: HTMLElement, extraContext?: Record<string, unknown>): void;
+  /** The `options` property. */
   options?: Omit<RealtimeOptions, 'url' | 'transport'>;
   /** Optional owner hook, including automatic DOM-removal cleanup. */
   onDispose?(): void;
 }
-/** @public */
+/**
+ * The `realtimeAttributeOptionsSchema` constant.
+ *
+ * @public
+ */
 export const realtimeAttributeOptionsSchema = s.custom<Partial<RealtimeOptions>>(
   (value) =>
     Boolean(

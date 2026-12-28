@@ -2,7 +2,9 @@ import { signal, type Signal } from '@zenith/state';
 import { browserRouteSingleton, getRouteAsyncLocalStorage } from './als-holder';
 /** Current path and decoded route parameters. @public */
 export interface RouteState {
+  /** The `path` property. */
   path: string;
+  /** The `params` property. */
   params: Record<string, string>;
 }
 /** Browser-owned route state. Request scopes never dispose this singleton. @internal */

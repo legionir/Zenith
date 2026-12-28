@@ -2,12 +2,21 @@ import { directiveTestOptions } from './options';
 import { flushSync } from '@zenith/scheduler';
 import { developerError, ErrorCode, deprecate } from '@zenith/errors';
 
-/** @public */
+/**
+ * Represents the `DirectiveTestResult` API type.
+ *
+ * @public
+ */
 export interface DirectiveTestResult<S extends Record<string, unknown> = Record<string, unknown>> {
+  /** The `container` property. */
   container: HTMLElement;
+  /** The `el` property. */
   el: HTMLElement;
+  /** The `state` property. */
   state: S;
+  /** The `flush` property. */
   flush: () => void;
+  /** The `dispose` property. */
   dispose: () => void;
 }
 
@@ -18,7 +27,9 @@ export interface DirectiveTestResult<S extends Record<string, unknown> = Record<
 export interface TestDirectiveDefinition<
   S extends Record<string, unknown> = Record<string, unknown>,
 > {
+  /** The `name` property. */
   name: string;
+  /** The `bind` property. */
   bind: (
     el: HTMLElement,
     ctx: {
@@ -30,22 +41,37 @@ export interface TestDirectiveDefinition<
     },
   ) => (() => void) | void;
 }
-/** @public */
+/**
+ * Represents the `DirectiveTestOptions` API type.
+ *
+ * @public
+ */
 export interface DirectiveTestOptions<S extends Record<string, unknown> = Record<string, unknown>> {
+  /** The `html` property. */
   html: string;
+  /** The `state` property. */
   state?: S;
 }
-/** @public */
+/**
+ * Handles the `testDirective` operation.
+ *
+ * @public
+ */
 export function testDirective<S extends Record<string, unknown> = Record<string, unknown>>(
   directive: TestDirectiveDefinition<S>,
   options: DirectiveTestOptions<S>,
 ): DirectiveTestResult<S>;
-/** @public @deprecated Use testDirective(directive, { html, state }) (ZEN-DEPR-094; removal in 2.0). */
+/**
+ * Handles the `testDirective` operation.
+ *
+ * @public @deprecated Use testDirective(directive, \{ html, state \}) (ZEN-DEPR-094; removal in 2.0).
+ */
 export function testDirective<S extends Record<string, unknown> = Record<string, unknown>>(
   directive: TestDirectiveDefinition<S>,
   html: string,
   state?: S,
 ): DirectiveTestResult<S>;
+/** Handles the `testDirective` operation. */
 export function testDirective<S extends Record<string, unknown> = Record<string, unknown>>(
   directive: TestDirectiveDefinition<S>,
   optionsOrHTML: DirectiveTestOptions<S> | string,

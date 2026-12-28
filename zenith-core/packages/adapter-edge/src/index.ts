@@ -7,55 +7,88 @@ import { createDisposer } from '@zenith/shared';
 import { cloneRequestState } from './state';
 import type { HeadInput } from '@zenith/head';
 
-/** @public */
+/**
+ * Represents the `EdgeExecutionContext` API type.
+ *
+ * @public
+ */
 export interface EdgeExecutionContext {
+  /** Handles the `waitUntil` operation. */
   waitUntil(promise: Promise<unknown>): void;
 }
 /** A fresh DOM per invocation, never a shared/global window. @public */
 export interface EdgeDOM {
+  /** The `document` property. */
   document: Document;
+  /** Handles the `dispose` operation. */
   dispose?(): void | Promise<void>;
 }
-/** @public */
+/**
+ * Represents the `EdgeRequestContext` API type.
+ *
+ * @public
+ */
 export interface EdgeRequestContext<Env = unknown> {
+  /** The `request` property. */
   request: Request;
+  /** The `url` property. */
   url: URL;
+  /** The `env` property. */
   env: Env | undefined;
+  /** The `executionContext` property. */
   executionContext: EdgeExecutionContext | undefined;
+  /** The `signal` property. */
   signal: AbortSignal;
 }
-/** @public */
+/**
+ * Represents the `EdgeHandlerOptions` API type.
+ *
+ * @public
+ */
 export interface EdgeHandlerOptions<Env = unknown> {
+  /** The `template` property. */
   template: string;
+  /** The `app` property. */
   app?: (context: EdgeRenderContext & EdgeRequestContext<Env>) => App;
+  /** The `state` property. */
   state?:
     | Record<string, unknown>
     | ((
         url: string,
         context: EdgeRequestContext<Env>,
       ) => Record<string, unknown> | Promise<Record<string, unknown>>);
+  /** The `head` property. */
   head?:
     HeadInput | ((url: string, context: EdgeRequestContext<Env>) => HeadInput | Promise<HeadInput>);
+  /** The `i18n` property. */
   i18n?:
     | EdgeI18nInput
     | ((url: string, context: EdgeRequestContext<Env>) => EdgeI18nInput | Promise<EdgeI18nInput>);
   /** Return undefined only for a clean asset miss. */
   assets?: (path: string, context: EdgeRequestContext<Env>) => Promise<Response | undefined>;
+  /** The `root` property. */
   root?: string;
+  /** The `timeout` property. */
   timeout?: number;
+  /** The `health` property. */
   health?: string | false;
+  /** The `cacheControl` property. */
   cacheControl?: string;
+  /** The `csp` property. */
   csp?: { nonce?: boolean; policy?: string };
+  /** The `domImpl` property. */
   domImpl?: 'linkedom' | 'happy-dom';
   /** Happy DOM requires an explicit compatible host factory; Workers use linkedom. */
   createDOM?: (template: string, context: EdgeRequestContext<Env>) => EdgeDOM | Promise<EdgeDOM>;
+  /** The `waitUntil` property. */
   waitUntil?: boolean;
+  /** The `onResponse` property. */
   onResponse?: (response: Response, context: EdgeRequestContext<Env>) => void | Promise<void>;
 }
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/adapter-edge` (`EdgeHandlerOptions`).
- * @default { timeout: 30000, health: '/health', cacheControl: 'no-store', domImpl: 'linkedom', waitUntil: true }
+ * @default \{ timeout: 30000, health: '/health', cacheControl: 'no-store', domImpl: 'linkedom', waitUntil: true \}
  * @unit ms (timeout)
  * @since 1.5.0
  * @public

@@ -1,5 +1,8 @@
-/** Directive classification identities shared by all compilation owners. */
-/** @internal */
+/**
+ * Directive classification identities shared by all compilation owners.
+ *
+ * @internal
+ */
 export const STRUCTURAL_DIRECTIVES = new Set([
   'zen-for',
   'zen-if',
@@ -10,7 +13,11 @@ export const STRUCTURAL_DIRECTIVES = new Set([
 
 // Pairs of structural directives that are mutually exclusive (cannot coexist on one element).
 // zen-if + zen-else/zen-else-if is ALLOWED (chain them).
-/** @internal */
+/**
+ * The `STRUCTURAL_CONFLICT_MATRIX` constant.
+ *
+ * @internal
+ */
 export const STRUCTURAL_CONFLICT_MATRIX: Array<[string, string]> = [
   ['zen-for', 'zen-if'],
   ['zen-for', 'zen-else-if'],
@@ -21,7 +28,11 @@ export const STRUCTURAL_CONFLICT_MATRIX: Array<[string, string]> = [
   ['zen-show', 'zen-else'],
 ];
 
-/** @public */
+/**
+ * The `COMPILABLE_DIRECTIVES` constant.
+ *
+ * @public
+ */
 export const COMPILABLE_DIRECTIVES = new Set([
   'zen-text',
   'zen-if',
@@ -42,8 +53,9 @@ export const COMPILABLE_DIRECTIVES = new Set([
  *
  * این directiveها روی عنصر حفظ می‌شوند (setAttribute) و runtime walker
  * پس از render() آن‌ها را پردازش می‌کند.
+ *
+ * @public
  */
-/** @public */
 export const RUNTIME_DIRECTIVES = new Set([
   'zen-action',
   'zen-fetch',

@@ -11,11 +11,17 @@ export {
   type TestPluginModule,
 } from './contract';
 
-/** @public */
+/**
+ * Represents the `TestBridgeOptions` API type.
+ *
+ * @public
+ */
 export interface TestBridgeOptions {
+  /** The `signals` property. */
   signals: Record<string, { get(): unknown; set?(value: never): void }>;
   /** Must reflect completion of real boot/hydration. */
   ready(): boolean;
+  /** Handles the `snapshot` operation. */
   snapshot?(): unknown;
 }
 interface Lease {

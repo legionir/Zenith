@@ -24,62 +24,109 @@ import { untilAbort, requestURL, requestOwner, InvalidRequestURL } from './reque
 
 /** Request-local loader inputs; forwarded values require trustProxy:true. @public */
 export interface NodeRequestContext {
+  /** The `req` property. */
   req: IncomingMessage;
+  /** The `res` property. */
   res: ServerResponse;
+  /** The `url` property. */
   url: URL;
+  /** The `ip` property. */
   ip?: string;
+  /** The `requestId` property. */
   requestId: string;
+  /** The `nonce` property. */
   nonce?: string;
+  /** The `signal` property. */
   signal: AbortSignal;
   /** Release a loader's acquired resources on success, failure, timeout or abort. */
   onDispose(cleanup: () => void): void;
 }
-/** @public */
+/**
+ * Represents the `NodeAppContext` API type.
+ *
+ * @public
+ */
 export interface NodeAppContext extends SSRAppContext, NodeRequestContext {}
-/** @public */
+/**
+ * Represents the `NodeHeadInput` API type.
+ *
+ * @public
+ */
 export interface NodeHeadInput extends Omit<SSRHeadInput, 'jsonLd'> {
+  /** The `jsonLd` property. */
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
-/** @public */
+/**
+ * Represents the `NodeI18nInput` API type.
+ *
+ * @public
+ */
 export interface NodeI18nInput extends Omit<SSRI18nInput, 'messages'> {
+  /** The `messages` property. */
   messages?: Record<string, unknown>;
 }
-/** @public */
+/**
+ * Represents the `NodeHandlerOptions` API type.
+ *
+ * @public
+ */
 export interface NodeHandlerOptions {
+  /** The `template` property. */
   template: string | ((context: NodeRequestContext) => string | Promise<string>);
   /** Must return a fresh App; ownership always transfers to this request. */
   app: (context: NodeAppContext) => App | Promise<App>;
+  /** The `state` property. */
   state?:
     | Record<string, unknown>
     | ((
         url: string,
         context: NodeRequestContext,
       ) => Record<string, unknown> | Promise<Record<string, unknown>>);
+  /** The `head` property. */
   head?:
     | NodeHeadInput
     | ((url: string, context: NodeRequestContext) => NodeHeadInput | Promise<NodeHeadInput>);
+  /** The `i18n` property. */
   i18n?:
     | NodeI18nInput
     | ((url: string, context: NodeRequestContext) => NodeI18nInput | Promise<NodeI18nInput>);
+  /** The `stream` property. */
   stream?: boolean;
+  /** The `timeout` property. */
   timeout?: number;
+  /** The `trustProxy` property. */
   trustProxy?: boolean;
+  /** The `health` property. */
   health?: string | false;
+  /** The `cacheControl` property. */
   cacheControl?: string | ((req: IncomingMessage, result: Readonly<SSRResult>) => string);
+  /** The `csp` property. */
   csp?: { nonce?: boolean; policy?: string };
+  /** The `staticDir` property. */
   staticDir?: string;
+  /** The `staticOptions` property. */
   staticOptions?: StaticOptions;
-  /** @deprecated Use staticDir and staticOptions. */
+  /**
+   * The `static` property.
+   *
+   * @deprecated Use staticDir and staticOptions.
+   */
   static?: StaticOptions & { root: string };
+  /** The `compression` property. */
   compression?: Compression;
+  /** The `etag` property. */
   etag?: boolean;
+  /** The `routes` property. */
   routes?: string[] | ((path: string) => boolean);
+  /** The `onError` property. */
   onError?: {
     (error: unknown, options: { req: IncomingMessage; res: ServerResponse }): void;
     /** @deprecated #55 — positional form; use `(error, { req, res })`. */
     (error: unknown, req: IncomingMessage, res: ServerResponse): void;
   };
+  /** The `onAbort` property. */
   onAbort?: (req: IncomingMessage) => void;
+  /** The `logger` property. */
   logger?: {
     info(message: string, fields: Record<string, unknown>): void;
     error(message: string, fields: Record<string, unknown>): void;
@@ -361,7 +408,15 @@ export function createNodeHandler(rawOptions: NodeHandlerOptions) {
     }
   };
 }
-/** @public */
+/**
+ * Represents the `NodeAdapterOptions` API type.
+ *
+ * @public
+ */
 export type NodeAdapterOptions = NodeHandlerOptions;
-/** @public */
+/**
+ * Represents the `NodeHandler` API type.
+ *
+ * @public
+ */
 export type NodeHandler = ReturnType<typeof createNodeHandler>;

@@ -18,17 +18,17 @@ export { AppOptions }
 
 export { createApp }
 
-// @public (undocumented)
+// @public
 export function createMinimalApp(options?: AppOptions): App;
 
 export { definePlugin }
 
 export { events }
 
-// @public (undocumented)
+// @public
 export const minimalPreset: Plugin_2;
 
-// @public (undocumented)
+// @public
 export const PRESET_MINIMAL_MODULES: readonly ["runtime-core", "events", "security"];
 
 export { security }

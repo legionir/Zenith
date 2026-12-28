@@ -14,35 +14,26 @@ export function injectRealtimeMessage<T>(client: Realtime<T>, options: {
     topic?: string;
 }): void;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function injectRealtimeMessage<T>(client: Realtime<T>, data: T, topic?: string): void;
 
-// @public (undocumented)
+// @public
 export interface Realtime<T = unknown> extends Disposable_2 {
-    // (undocumented)
     close(code?: number, reason?: string): void;
-    // (undocumented)
     readonly error: Readable<unknown>;
-    // (undocumented)
     readonly lastMessage: Readable<T | null>;
-    // (undocumented)
     readonly messages: Readable<readonly T[]>;
-    // (undocumented)
     on(event: RealtimeEvent, callback: (value: unknown) => void): Cleanup;
-    // (undocumented)
     open(): void;
-    // (undocumented)
     send(data: unknown): void;
-    // (undocumented)
     readonly status: Readable<RealtimeStatus>;
-    // (undocumented)
     subscribe(topic: string, callback: (data: T) => void): Cleanup;
 }
 
-// @public (undocumented)
+// @public
 export type RealtimeEvent = 'open' | 'message' | 'close' | 'error';
 
-// @public (undocumented)
+// @public
 export type RealtimeStatus = 'idle' | 'connecting' | 'open' | 'closing' | 'closed' | 'error';
 
 // (No @packageDocumentation comment for this package)

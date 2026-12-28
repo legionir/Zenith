@@ -29,7 +29,7 @@ export async function runWithRoute<T>(initialPath: string, fn: () => Promise<T> 
   });
 }
 /**
- * Synchronous scope. On older Node floors import @zenith/router/node first (or
+ * Synchronous scope. On older Node floors import \@zenith/router/node first (or
  * finish one async runWithRoute); never borrow the browser singleton for SSR.
  * @public
  */

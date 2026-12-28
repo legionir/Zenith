@@ -15,7 +15,7 @@ import { SSRI18nInput } from '@zenith/ssr';
 import { SSRResult } from '@zenith/ssr';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export type Compression = boolean | 'gzip' | 'br';
 
 // @public
@@ -49,68 +49,51 @@ export type FastifyHandler = (request: FastifyRawRequest, reply: FastifyRawReply
 
 // @public
 export interface FastifyRawReply {
-    // (undocumented)
     callNotFound?(): void;
-    // (undocumented)
     hijack?(): void;
-    // (undocumented)
     readonly raw: ServerResponse;
-    // (undocumented)
     send?(payload: unknown): unknown;
 }
 
 // @public
 export interface FastifyRawRequest {
-    // (undocumented)
     readonly raw: IncomingMessage;
 }
 
-// @public (undocumented)
+// @public
 export type NodeAdapterOptions = NodeHandlerOptions;
 
-// @public (undocumented)
+// @public
 export interface NodeAddress {
-    // (undocumented)
     host: string;
-    // (undocumented)
     port: number;
 }
 
-// @public (undocumented)
+// @public
 export interface NodeAppContext extends SSRAppContext, NodeRequestContext {
 }
 
-// @public (undocumented)
+// @public
 export type NodeHandler = ReturnType<typeof createNodeHandler>;
 
-// @public (undocumented)
+// @public
 export interface NodeHandlerOptions {
     app: (context: NodeAppContext) => App | Promise<App>;
-    // (undocumented)
     cacheControl?: string | ((req: IncomingMessage, result: Readonly<SSRResult>) => string);
-    // (undocumented)
     compression?: Compression;
-    // (undocumented)
     csp?: {
         nonce?: boolean;
         policy?: string;
     };
-    // (undocumented)
     etag?: boolean;
-    // (undocumented)
     head?: NodeHeadInput | ((url: string, context: NodeRequestContext) => NodeHeadInput | Promise<NodeHeadInput>);
-    // (undocumented)
     health?: string | false;
-    // (undocumented)
     i18n?: NodeI18nInput | ((url: string, context: NodeRequestContext) => NodeI18nInput | Promise<NodeI18nInput>);
-    // (undocumented)
     logger?: {
         info(message: string, fields: Record<string, unknown>): void;
         error(message: string, fields: Record<string, unknown>): void;
     };
-    // (undocumented)
     onAbort?: (req: IncomingMessage) => void;
-    // (undocumented)
     onError?: {
         (error: unknown, options: {
             req: IncomingMessage;
@@ -118,25 +101,17 @@ export interface NodeHandlerOptions {
         }): void;
         (error: unknown, req: IncomingMessage, res: ServerResponse): void;
     };
-    // (undocumented)
     routes?: string[] | ((path: string) => boolean);
-    // (undocumented)
     state?: Record<string, unknown> | ((url: string, context: NodeRequestContext) => Record<string, unknown> | Promise<Record<string, unknown>>);
-    // @deprecated (undocumented)
+    // @deprecated
     static?: StaticOptions & {
         root: string;
     };
-    // (undocumented)
     staticDir?: string;
-    // (undocumented)
     staticOptions?: StaticOptions;
-    // (undocumented)
     stream?: boolean;
-    // (undocumented)
     template: string | ((context: NodeRequestContext) => string | Promise<string>);
-    // (undocumented)
     timeout?: number;
-    // (undocumented)
     trustProxy?: boolean;
 }
 
@@ -147,85 +122,65 @@ export const nodeHandlerOptions: {
     schema: _zenith_schema.Schema<NodeHandlerOptions>;
 };
 
-// @public (undocumented)
+// @public
 export interface NodeHeadInput extends Omit<SSRHeadInput, 'jsonLd'> {
-    // (undocumented)
     jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-// @public (undocumented)
+// @public
 export interface NodeI18nInput extends Omit<SSRI18nInput, 'messages'> {
-    // (undocumented)
     messages?: Record<string, unknown>;
 }
 
 // @public
 export interface NodeRequestContext {
-    // (undocumented)
     ip?: string;
-    // (undocumented)
     nonce?: string;
     onDispose(cleanup: () => void): void;
-    // (undocumented)
     req: IncomingMessage;
-    // (undocumented)
     requestId: string;
-    // (undocumented)
     res: ServerResponse;
-    // (undocumented)
     signal: AbortSignal;
-    // (undocumented)
     url: URL;
 }
 
 // @public
 export interface NodeServer extends Disposable_2 {
-    // (undocumented)
     close(): Promise<void>;
-    // (undocumented)
     readonly handler: NodeHandler;
     listen(): Promise<NodeAddress>;
-    // (undocumented)
     listen(port: number, host?: string): Promise<void>;
-    // (undocumented)
     readonly server: Server;
 }
 
-// @public (undocumented)
+// @public
 export interface NodeServerOptions extends NodeHandlerOptions {
     gracefulShutdownTimeout?: number;
     headersTimeout?: number;
-    // (undocumented)
     host?: string;
-    // (undocumented)
     port?: number;
     requestTimeout?: number;
-    // @deprecated (undocumented)
+    // @deprecated
     shutdownTimeout?: number;
 }
 
 // @public
 export function serveStatic(directory: string, options?: StaticOptions): StaticHandler;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function serveStatic(options: StaticOptions & {
     root: string;
 }): StaticHandler;
 
-// @public (undocumented)
+// @public
 export type StaticHandler = (req: IncomingMessage, res: ServerResponse, next?: () => void) => Promise<boolean>;
 
 // @public
 export interface StaticOptions {
-    // (undocumented)
     compression?: Compression;
-    // (undocumented)
     etag?: boolean;
-    // (undocumented)
     immutable?: boolean;
-    // (undocumented)
     maxAge?: number;
-    // (undocumented)
     prefix?: string;
 }
 

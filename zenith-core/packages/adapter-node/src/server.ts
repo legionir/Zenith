@@ -4,13 +4,23 @@ import { createReservedError } from '@zenith/errors';
 import { logger } from '@zenith/logger';
 import type { Disposable } from '@zenith/shared';
 import { createNodeHandler, type NodeHandler, type NodeHandlerOptions } from './handler';
-/** @public */
+/**
+ * Represents the `NodeServerOptions` API type.
+ *
+ * @public
+ */
 export interface NodeServerOptions extends NodeHandlerOptions {
+  /** The `port` property. */
   port?: number;
+  /** The `host` property. */
   host?: string;
   /** Drain deadline in milliseconds. @default 10000 */
   gracefulShutdownTimeout?: number;
-  /** @deprecated Use gracefulShutdownTimeout. */
+  /**
+   * The `shutdownTimeout` property.
+   *
+   * @deprecated Use gracefulShutdownTimeout.
+   */
   shutdownTimeout?: number;
   /**
    * Slow-client budget: deadline for receiving complete request headers.
@@ -25,18 +35,28 @@ export interface NodeServerOptions extends NodeHandlerOptions {
    */
   requestTimeout?: number;
 }
-/** @public */
+/**
+ * Represents the `NodeAddress` API type.
+ *
+ * @public
+ */
 export interface NodeAddress {
+  /** The `port` property. */
   port: number;
+  /** The `host` property. */
   host: string;
 }
 /** No process signal handlers are installed implicitly. @public */
 export interface NodeServer extends Disposable {
+  /** The `server` property. */
   readonly server: Server;
+  /** The `handler` property. */
   readonly handler: NodeHandler;
   /** Configured-address overload retained for compatibility. */
   listen(): Promise<NodeAddress>;
+  /** Handles the `listen` operation. */
   listen(port: number, host?: string): Promise<void>;
+  /** Handles the `close` operation. */
   close(): Promise<void>;
 }
 function invalid(expected: string) {

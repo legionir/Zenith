@@ -1,6 +1,10 @@
+/** Represents the `ConsoleLocation` API type. */
 export interface ConsoleLocation {
+  /** The `url` property. */
   url?: string;
+  /** The `line` property. */
   line?: number;
+  /** The `column` property. */
   column?: number;
 }
 

@@ -50,7 +50,7 @@ export { processRouter, prefetchRoute, clearRouteCache } from './outlet';
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/router` (`NavigateOptions`).
  * @public
- * @default { mode: 'hash', replace: false }
+ * @default \{ mode: 'hash', replace: false \}
  * @since 1.4.0
  */
 export const DEFAULTS = /* @__PURE__ */ Object.freeze({

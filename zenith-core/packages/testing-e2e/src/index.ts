@@ -14,9 +14,15 @@ import { DEFAULTS, assertE2eOptions, type E2eOptions } from './options';
 export { DEFAULTS, e2eOptionsSchema, validateE2eOptions, type E2eOptions } from './options';
 import { formatConsoleError, formatPageError } from './console-format';
 
-/** @public */
+/**
+ * Represents the `ConsoleCapture` API type.
+ *
+ * @public
+ */
 export interface ConsoleCapture {
+  /** The `errors` property. */
   readonly errors: readonly string[];
+  /** Handles the `dispose` operation. */
   dispose(): void;
 }
 const captures = new WeakMap<Page, ConsoleCapture>();
@@ -119,7 +125,11 @@ export async function unmountApp(page: Page): Promise<void> {
     TEST_MOUNT_KEY,
   );
 }
-/** @public */
+/**
+ * Handles the `getSignal` operation.
+ *
+ * @public
+ */
 export async function getSignal<T = unknown>(page: Page, name: string): Promise<T> {
   const result = await page.evaluate(
     ({ key, name }) => {
@@ -131,13 +141,22 @@ export async function getSignal<T = unknown>(page: Page, name: string): Promise<
   if (!('value' in result)) throw failure('test bridge installed');
   return result.value as T;
 }
-/** @public */
+/**
+ * Handles the `setSignal` operation.
+ *
+ * @public
+ */
 export async function setSignal(
   page: Page,
   options: { name: string; value: unknown },
 ): Promise<void>;
-/** @deprecated #55 — positional form; use `setSignal(page, { name, value })`.  @public */
+/**
+ * Handles the `setSignal` operation.
+ *
+ * @deprecated #55 — positional form; use `setSignal(page, { name, value })`.  @public
+ */
 export async function setSignal(page: Page, name: string, value: unknown): Promise<void>;
+/** Handles the `setSignal` operation. */
 export async function setSignal(
   page: Page,
   nameOrOptions: string | { name: string; value: unknown },
@@ -156,7 +175,11 @@ export async function setSignal(
   );
   if (!found) throw failure('test bridge installed');
 }
-/** @public */
+/**
+ * Handles the `snapshotDevtools` operation.
+ *
+ * @public
+ */
 export async function snapshotDevtools(page: Page): Promise<unknown> {
   const result = await page.evaluate((key) => {
     const bridge = (globalThis as unknown as Record<string, TestBridge>)[key];
@@ -171,7 +194,11 @@ export function expectNoConsoleErrors(page: Page): void {
   if (!capture) throw failure('console capture before boot');
   expect(capture.errors).toEqual([]);
 }
-/** @public */
+/**
+ * Handles the `expectNoA11yViolations` operation.
+ *
+ * @public
+ */
 export async function expectNoA11yViolations(
   page: Page,
   options: E2eOptions['a11y'] = {},
@@ -190,7 +217,7 @@ export async function expectNoA11yViolations(
   expect(report.violations.filter((v) => rank.indexOf(v.impact ?? 'minor') >= minimum)).toEqual([]);
 }
 
-/** Options can be overridden with test.use({ zenithOptions: ... }). @public */
+/** Options can be overridden with test.use(\{ zenithOptions: ... \}). @public */
 export const test = base.extend<{ zenithOptions: E2eOptions; _zenithDiagnostics: void }>({
   zenithOptions: [{}, { option: true }],
   _zenithDiagnostics: [

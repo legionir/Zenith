@@ -10,32 +10,26 @@ import { ReadonlySignal } from '@zenith/state';
 import { Signal } from '@zenith/state';
 import { signal } from '@zenith/state';
 
-// @public (undocumented)
+// @public
 export interface A11yAuditOptions {
     allowlist?: readonly string[];
     minImpact?: A11yImpact;
 }
 
-// @public (undocumented)
+// @public
 export interface A11yAuditResult {
-    // (undocumented)
     passes: number;
-    // (undocumented)
     violations: A11yViolation[];
 }
 
-// @public (undocumented)
+// @public
 export type A11yImpact = 'minor' | 'moderate' | 'serious' | 'critical';
 
-// @public (undocumented)
+// @public
 export interface A11yViolation {
-    // (undocumented)
     description: string;
-    // (undocumented)
     id: string;
-    // (undocumented)
     impact: A11yImpact;
-    // (undocumented)
     selector: string;
 }
 
@@ -63,25 +57,18 @@ export const DEFAULTS: Readonly<{
     level: "AA";
 }>;
 
-// @public (undocumented)
+// @public
 export interface DirectiveTestOptions<S extends Record<string, unknown> = Record<string, unknown>> {
-    // (undocumented)
     html: string;
-    // (undocumented)
     state?: S;
 }
 
-// @public (undocumented)
+// @public
 export interface DirectiveTestResult<S extends Record<string, unknown> = Record<string, unknown>> {
-    // (undocumented)
     container: HTMLElement;
-    // (undocumented)
     dispose: () => void;
-    // (undocumented)
     el: HTMLElement;
-    // (undocumented)
     flush: () => void;
-    // (undocumented)
     state: S;
 }
 
@@ -93,17 +80,12 @@ export function expectSignal<T>(sig: Signal<T> | ReadonlySignal<T>, matcher: (va
     timeout?: number;
 }): Promise<void>;
 
-// @public (undocumented)
+// @public
 export interface FakeTimersController {
-    // (undocumented)
     advanceTimersByTime: (ms: number) => void;
-    // (undocumented)
     dispose: () => void;
-    // (undocumented)
     now: () => number;
-    // (undocumented)
     restore: () => void;
-    // (undocumented)
     runAllTimers: () => void;
 }
 
@@ -114,34 +96,26 @@ export function mockFetch(handler: (url: string, init: RequestInit) => Response 
     data?: unknown;
 }): MockHttpController;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function mockHttp(handler: Parameters<typeof mockFetch>[0]): MockHttpController;
 
-// @public (undocumented)
+// @public
 export interface MockHttpCall {
-    // (undocumented)
     init: RequestInit;
-    // (undocumented)
     url: string;
 }
 
-// @public (undocumented)
+// @public
 export interface MockHttpController {
-    // (undocumented)
     calls: MockHttpCall[];
-    // (undocumented)
     dispose: () => void;
-    // (undocumented)
     restore: () => void;
 }
 
-// @public (undocumented)
+// @public
 export interface MockResource<T> {
-    // (undocumented)
     data: Signal<T | null>;
-    // (undocumented)
     error: Signal<Error | null>;
-    // (undocumented)
     loading: Signal<boolean>;
     reject: (err: Error) => void;
     requestCount: number;
@@ -152,37 +126,32 @@ export interface MockResource<T> {
 // @public
 export function mockRouter(initialPath?: string): MockRouterController;
 
-// @public (undocumented)
+// @public
 export interface MockRouterController {
-    // (undocumented)
     currentPath: Signal<string>;
-    // (undocumented)
     dispose: () => void;
-    // (undocumented)
     history: string[];
-    // (undocumented)
     navigate: (to: string, options?: {
         replace?: boolean;
     }) => void;
-    // (undocumented)
     reset: () => void;
 }
 
 // @public
 export function registerTestingReset(fn: () => void): () => void;
 
-// @public (undocumented)
+// @public
 export function render(options: TestRenderOptions): RenderResult;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function render(template: string, state?: Record<string, unknown>, options?: {
     attachToBody?: boolean;
 }): RenderResult;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export type RenderOptions = TestRenderOptions;
 
-// @public (undocumented)
+// @public
 export interface RenderResult {
     container: HTMLElement;
     flush: () => void;
@@ -195,15 +164,14 @@ export interface RenderResult {
 // @public
 export function resetForTesting(): void;
 
-// @public (undocumented)
+// @public
 export function testDirective<S extends Record<string, unknown> = Record<string, unknown>>(directive: TestDirectiveDefinition<S>, options: DirectiveTestOptions<S>): DirectiveTestResult<S>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function testDirective<S extends Record<string, unknown> = Record<string, unknown>>(directive: TestDirectiveDefinition<S>, html: string, state?: S): DirectiveTestResult<S>;
 
 // @public
 export interface TestDirectiveDefinition<S extends Record<string, unknown> = Record<string, unknown>> {
-    // (undocumented)
     bind: (el: HTMLElement, ctx: {
         expression: string;
         arg?: string;
@@ -211,11 +179,10 @@ export interface TestDirectiveDefinition<S extends Record<string, unknown> = Rec
         state: S;
         eval: (expr?: string) => unknown;
     }) => (() => void) | void;
-    // (undocumented)
     name: string;
 }
 
-// @public (undocumented)
+// @public
 export interface TestHarness {
     computed: typeof computed;
     dispose: () => void;
@@ -227,21 +194,15 @@ export interface TestHarness {
 
 // @public
 export interface TestRenderOptions {
-    // (undocumented)
     attachToBody?: boolean;
-    // (undocumented)
     state?: Record<string, unknown>;
-    // (undocumented)
     template: string;
 }
 
-// @public (undocumented)
+// @public
 export interface TrackedEffect<T = unknown> {
-    // (undocumented)
     lastValue: T | undefined;
-    // (undocumented)
     runCount: number;
-    // (undocumented)
     values: T[];
 }
 

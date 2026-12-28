@@ -7,13 +7,19 @@ import type { BrowserMountOptions, TestMountController } from './contract';
 function failure(expected: string) {
   return createReservedError('ZEN-1090', { details: { expected } });
 }
-/** @internal */
+/**
+ * Represents the `MountDependencies` API type.
+ *
+ * @internal
+ */
 export interface MountDependencies {
+  /** Handles the `installBridge` operation. */
   installBridge(options: {
     signals: Record<string, { get(): unknown; set?(value: never): void }>;
     ready(): boolean;
     snapshot(): unknown;
   }): { dispose(): void };
+  /** Handles the `importModule` operation. */
   importModule?(url: string): Promise<Record<string, unknown>>;
 }
 

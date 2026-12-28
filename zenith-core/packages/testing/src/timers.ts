@@ -1,11 +1,20 @@
 import { flushSync } from '@zenith/scheduler';
 
-/** @public */
+/**
+ * Represents the `FakeTimersController` API type.
+ *
+ * @public
+ */
 export interface FakeTimersController {
+  /** The `now` property. */
   now: () => number;
+  /** The `advanceTimersByTime` property. */
   advanceTimersByTime: (ms: number) => void;
+  /** The `runAllTimers` property. */
   runAllTimers: () => void;
+  /** The `restore` property. */
   restore: () => void;
+  /** The `dispose` property. */
   dispose: () => void;
 }
 

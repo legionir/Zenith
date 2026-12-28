@@ -10,7 +10,7 @@ export * from './directive';
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/testing` (`A11yAuditOptions`).
- * @default { maxViolations: 0, includeWarnings: false, level: 'AA' }
+ * @default \{ maxViolations: 0, includeWarnings: false, level: 'AA' \}
  * @since 1.4.0
  * @public
  */

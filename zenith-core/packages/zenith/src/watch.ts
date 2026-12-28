@@ -5,21 +5,30 @@
 import { effect, untrack, type ReadonlySignal } from '@zenith/state';
 import { isReadable, type Cleanup, type Readable } from '@zenith/shared';
 
-/** @public */
+/**
+ * Represents the `WatchOptions` API type.
+ *
+ * @public
+ */
 export interface WatchOptions {
   /** Execute callback immediately with current value on registration (default: false) */
   immediate?: boolean;
 }
 
-/** @public */
+/**
+ * Represents the `WatchSource` API type.
+ *
+ * @public
+ */
 export type WatchSource<T> = Readable<T> | ReadonlySignal<T> | (() => T);
 
 /**
  * Watch a reactive source (`Signal`, `Computed`, `Readable`, or getter function)
  * and invoke `callback(nextValue, prevValue)` inside `untrack` whenever it changes.
  * Returns a `Cleanup` function that stops the watcher.
+ *
+ * @public
  */
-/** @public */
 export function watch<T>(
   source: WatchSource<T>,
   callback: (value: T, oldValue: T | undefined) => void | Cleanup,

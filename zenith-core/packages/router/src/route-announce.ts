@@ -16,21 +16,37 @@ import type { Route } from './router-types';
 
 /** Shared a11y/head adapter; legacy option names remain supported. @public */
 export interface RouterRouteAnnouncerOptions extends LiveRegionOptions {
+  /** The `mainSelector` property. */
   mainSelector?: string;
+  /** The `title` property. */
   title?: (to: string) => string;
+  /** The `message` property. */
   message?: (title: string) => string;
+  /** The `focusMain` property. */
   focusMain?: boolean;
   /** Optional explicit owner for reactive route titles. */
   head?: HeadManager;
+  /** The `routes` property. */
   routes?: readonly Route[];
+  /** The `titleTemplate` property. */
   titleTemplate?: string;
-  /** @deprecated Use mainSelector. */
+  /**
+   * The `focusSelector` property.
+   *
+   * @deprecated Use mainSelector.
+   */
   focusSelector?: string;
-  /** @deprecated Use title or message. */
+  /**
+   * The `formatAnnouncement` property.
+   *
+   * @deprecated Use title or message.
+   */
   formatAnnouncement?: (to: string) => string;
 }
 
 /**
+ * Represents the `RouteAnnouncerOptions` API type.
+ *
  * @deprecated Use `RouterRouteAnnouncerOptions` (#50: one unique public type
  * name per package; the `RouteAnnouncerOptions` name stays canonical in
  * `@zenith/a11y`).
@@ -119,8 +135,9 @@ export function announceRouteChange(
 
 /**
  * #98 (WCAG 2.2 AA): همگام‌سازی خودکار `aria-current="page"` روی لینک‌های فعال.
+ *
+ * @public
  */
-/** @public */
 export function syncActiveRouteLinks(
   currentPath: string,
   root: ParentNode | undefined = typeof document !== 'undefined' ? document : undefined,

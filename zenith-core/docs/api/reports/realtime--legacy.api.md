@@ -8,68 +8,52 @@ import { Cleanup } from '@zenith/shared';
 import { Disposable as Disposable_2 } from '@zenith/shared';
 import { Readable } from '@zenith/shared';
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function createRealtime<T = unknown>(options: RealtimeOptions<T>): RealtimeClient<T>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function createSSE<T = unknown>(url: string, options?: Omit<RealtimeOptions<T>, 'url' | 'transport'>): RealtimeClient<T>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function createWebSocket<T = unknown>(url: string, options?: Omit<RealtimeOptions<T>, 'url' | 'transport'>): RealtimeClient<T>;
 
-// @public (undocumented)
+// @public
 export interface Realtime<T = unknown> extends Disposable_2 {
-    // (undocumented)
     close(code?: number, reason?: string): void;
-    // (undocumented)
     readonly error: Readable<unknown>;
-    // (undocumented)
     readonly lastMessage: Readable<T | null>;
-    // (undocumented)
     readonly messages: Readable<readonly T[]>;
-    // (undocumented)
     on(event: RealtimeEvent, callback: (value: unknown) => void): Cleanup;
-    // (undocumented)
     open(): void;
-    // (undocumented)
     send(data: unknown): void;
-    // (undocumented)
     readonly status: Readable<RealtimeStatus>;
-    // (undocumented)
     subscribe(topic: string, callback: (data: T) => void): Cleanup;
 }
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export interface RealtimeClient<T = unknown> extends Realtime<T> {
-    // @deprecated (undocumented)
+    // @deprecated
     receiveMockMessage(data: T, topic?: string): void;
 }
 
 // @public
 export interface RealtimeClock {
-    // (undocumented)
     clearTimeout(handle: unknown): void;
-    // (undocumented)
     random(): number;
-    // (undocumented)
     setTimeout(callback: () => void, delay: number): unknown;
 }
 
-// @public (undocumented)
+// @public
 export type RealtimeEvent = 'open' | 'message' | 'close' | 'error';
 
-// @public (undocumented)
+// @public
 export interface RealtimeOptions<T = unknown> {
     allowInsecure?: boolean;
-    // (undocumented)
     auth?: () => string | Promise<string>;
     authMode?: 'first-message' | 'subprotocol' | 'query';
     autoConnect?: boolean;
-    // (undocumented)
     clock?: RealtimeClock;
-    // (undocumented)
     eventSourceFactory?: (url: string, options: EventSourceInit) => SseTransport;
-    // (undocumented)
     heartbeat?: false | {
         interval: number;
         timeout: number;
@@ -79,35 +63,26 @@ export interface RealtimeOptions<T = unknown> {
     maxBufferedAmount?: number;
     maxMessageSize?: number;
     parse?: 'json' | 'text' | ((raw: string) => T);
-    // (undocumented)
     protocols?: string[];
-    // (undocumented)
     queue?: {
         maxSize?: number;
         whileDisconnected?: 'buffer' | 'drop';
     };
-    // (undocumented)
     reconnect?: boolean | ReconnectOptions;
-    // (undocumented)
     serialize?: (data: unknown) => string | ArrayBuffer;
-    // (undocumented)
     signal?: AbortSignal;
     transport?: 'ws' | 'sse';
-    // (undocumented)
     url: string | (() => string);
-    // (undocumented)
     webSocketFactory?: (url: string, protocols: string[]) => SocketTransport;
-    // (undocumented)
     withCredentials?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export type RealtimeStatus = 'idle' | 'connecting' | 'open' | 'closing' | 'closed' | 'error';
 
-// @public (undocumented)
+// @public
 export interface ReconnectOptions {
     delay?: number;
-    // (undocumented)
     factor?: number;
     jitter?: number;
     maxDelay?: number;

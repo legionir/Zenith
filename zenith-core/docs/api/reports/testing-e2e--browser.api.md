@@ -4,15 +4,12 @@
 
 ```ts
 
-// @public (undocumented)
+// @public
 export interface BrowserMountOptions {
-    // (undocumented)
     html: string;
     idPrefix?: string;
     mountTimeout?: number;
-    // (undocumented)
     plugins?: TestPluginModule[];
-    // (undocumented)
     state?: Record<string, unknown>;
 }
 
@@ -32,47 +29,37 @@ export function installTestMount(options?: {
 // @public
 export const TEST_BRIDGE_KEY = "__ZENITH_TEST_BRIDGE__";
 
-// @public (undocumented)
+// @public
 export const TEST_MOUNT_KEY = "__ZENITH_TEST_MOUNT__";
 
-// @public (undocumented)
+// @public
 export interface TestBridge {
-    // (undocumented)
     getSignal(name: string): unknown;
-    // (undocumented)
     ready(): boolean;
-    // (undocumented)
     setSignal(name: string, value: unknown): void;
-    // (undocumented)
     snapshot(): unknown;
 }
 
-// @public (undocumented)
+// @public
 export interface TestBridgeOptions {
     ready(): boolean;
-    // (undocumented)
     signals: Record<string, {
         get(): unknown;
         set?(value: never): void;
     }>;
-    // (undocumented)
     snapshot?(): unknown;
 }
 
-// @public (undocumented)
+// @public
 export interface TestMountController {
-    // (undocumented)
     mount(options: BrowserMountOptions): Promise<void>;
-    // (undocumented)
     unmount(): void;
 }
 
 // @public
 export interface TestPluginModule {
     exportName?: string;
-    // (undocumented)
     module: string;
-    // (undocumented)
     options?: unknown;
 }
 

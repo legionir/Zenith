@@ -31,50 +31,34 @@ export const DEFAULTS: Readonly<{
 
 // @public
 export interface EdgeDOM {
-    // (undocumented)
     dispose?(): void | Promise<void>;
-    // (undocumented)
     document: Document;
 }
 
-// @public (undocumented)
+// @public
 export interface EdgeExecutionContext {
-    // (undocumented)
     waitUntil(promise: Promise<unknown>): void;
 }
 
-// @public (undocumented)
+// @public
 export interface EdgeHandlerOptions<Env = unknown> {
-    // (undocumented)
     app?: (context: EdgeRenderContext & EdgeRequestContext<Env>) => App;
     assets?: (path: string, context: EdgeRequestContext<Env>) => Promise<Response | undefined>;
-    // (undocumented)
     cacheControl?: string;
     createDOM?: (template: string, context: EdgeRequestContext<Env>) => EdgeDOM | Promise<EdgeDOM>;
-    // (undocumented)
     csp?: {
         nonce?: boolean;
         policy?: string;
     };
-    // (undocumented)
     domImpl?: 'linkedom' | 'happy-dom';
-    // (undocumented)
     head?: HeadInput | ((url: string, context: EdgeRequestContext<Env>) => HeadInput | Promise<HeadInput>);
-    // (undocumented)
     health?: string | false;
-    // (undocumented)
     i18n?: EdgeI18nInput | ((url: string, context: EdgeRequestContext<Env>) => EdgeI18nInput | Promise<EdgeI18nInput>);
-    // (undocumented)
     onResponse?: (response: Response, context: EdgeRequestContext<Env>) => void | Promise<void>;
-    // (undocumented)
     root?: string;
-    // (undocumented)
     state?: Record<string, unknown> | ((url: string, context: EdgeRequestContext<Env>) => Record<string, unknown> | Promise<Record<string, unknown>>);
-    // (undocumented)
     template: string;
-    // (undocumented)
     timeout?: number;
-    // (undocumented)
     waitUntil?: boolean;
 }
 
@@ -82,17 +66,12 @@ export { EdgeI18nInput }
 
 export { EdgeRenderContext }
 
-// @public (undocumented)
+// @public
 export interface EdgeRequestContext<Env = unknown> {
-    // (undocumented)
     env: Env | undefined;
-    // (undocumented)
     executionContext: EdgeExecutionContext | undefined;
-    // (undocumented)
     request: Request;
-    // (undocumented)
     signal: AbortSignal;
-    // (undocumented)
     url: URL;
 }
 

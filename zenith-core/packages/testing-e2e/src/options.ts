@@ -1,18 +1,35 @@
 import { s } from '@zenith/schema';
 import { createReservedError } from '@zenith/errors';
 
-/** @public */
+/**
+ * Represents the `E2eOptions` API type.
+ *
+ * @public
+ */
 export interface E2eOptions {
   /** URL of a test-only App host; mountApp's explicit url takes precedence. */ baseURL?: string;
-  /** @default 5000 @unit ms */ hydrationTimeout?: number;
-  /** @default true */ failOnConsoleError?: boolean;
+  /**
+   * The `hydrationTimeout` property.
+   *
+   * @default 5000 @unit ms
+   */ hydrationTimeout?: number;
+  /**
+   * The `failOnConsoleError` property.
+   *
+   * @default true
+   */ failOnConsoleError?: boolean;
+  /** The `a11y` property. */
   a11y?: {
     rules?: string[];
     exclude?: string[];
     impact?: 'minor' | 'moderate' | 'serious' | 'critical';
   };
 }
-/** @public */
+/**
+ * The `DEFAULTS` constant.
+ *
+ * @public
+ */
 export const DEFAULTS = Object.freeze({
   hydrationTimeout: 5000,
   failOnConsoleError: true,
@@ -52,9 +69,17 @@ export function validateE2eOptions(value: unknown): value is E2eOptions {
   }
   return true;
 }
-/** @public */
+/**
+ * The `e2eOptionsSchema` constant.
+ *
+ * @public
+ */
 export const e2eOptionsSchema = s.custom<E2eOptions>(validateE2eOptions, 'E2eOptions');
-/** @internal */
+/**
+ * Handles the `assertE2eOptions` operation.
+ *
+ * @internal
+ */
 export function assertE2eOptions(value: unknown): asserts value is E2eOptions {
   if (!validateE2eOptions(value))
     throw createReservedError('ZEN-1090', { details: { expected: 'valid E2eOptions' } });

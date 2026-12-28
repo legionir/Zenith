@@ -1,16 +1,29 @@
 import { createMockServer, rest, respond, installFetchMock } from '@zenith/mock';
 import { onGlobalReset, deprecate } from '@zenith/errors';
 
-/** @public */
+/**
+ * Represents the `MockHttpCall` API type.
+ *
+ * @public
+ */
 export interface MockHttpCall {
+  /** The `url` property. */
   url: string;
+  /** The `init` property. */
   init: RequestInit;
 }
 
-/** @public */
+/**
+ * Represents the `MockHttpController` API type.
+ *
+ * @public
+ */
 export interface MockHttpController {
+  /** The `calls` property. */
   calls: MockHttpCall[];
+  /** The `restore` property. */
   restore: () => void;
+  /** The `dispose` property. */
   dispose: () => void;
 }
 
@@ -79,6 +92,8 @@ export function mockFetch(
 }
 
 /**
+ * Handles the `mockHttp` operation.
+ *
  * @deprecated #119 — نام `mockHttp` با `@zenith/http.mockHttp` (mock خط لولهٔ
  * http) هم‌نام و مبهم بود؛ این تابع `globalThis.fetch` را در تست‌ها patch
  * می‌کند. از `mockFetch` استفاده کنید (ZEN-DEPR-051؛ حذف در ۲.۰).

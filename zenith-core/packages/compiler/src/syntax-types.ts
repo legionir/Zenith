@@ -1,10 +1,17 @@
 /** Private analyzed HTML directive operands. @internal */
 export interface DirectiveInfo {
+  /** The `name` property. */
   name: string;
+  /** The `value` property. */
   value: string;
+  /** The `raw` property. */
   raw: string;
 }
-/** @internal */
+/**
+ * Represents the `ElementInfo` API type.
+ *
+ * @internal
+ */
 export interface ElementInfo {
   /** tagName. */
   tag: string;

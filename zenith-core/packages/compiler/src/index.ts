@@ -37,7 +37,7 @@ export {
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/compiler` (`CompilerOptions`).
- * @default { minify: false, sourceMap: false, mode: 'spa' }
+ * @default \{ minify: false, sourceMap: false, mode: 'spa' \}
  * @since 1.4.0
  * @public
  */

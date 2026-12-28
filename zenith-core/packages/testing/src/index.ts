@@ -1,6 +1,4 @@
-/**
- * @zenith/testing - Testing utilities for Zenith Framework
- */
+/** \@zenith/testing - Testing utilities for Zenith Framework */
 
 export * from './testing';
 export {

@@ -578,14 +578,22 @@ export function createRealtime<T = unknown>(options: RealtimeOptions<T>): Realti
   return client;
 }
 
-/** @public */
+/**
+ * Handles the `createWebSocket` operation.
+ *
+ * @public
+ */
 export function createWebSocket<T = unknown>(
   url: string | (() => string),
   options: Omit<RealtimeOptions<T>, 'url' | 'transport'> = {},
 ): Realtime<T> {
   return createRealtime({ ...options, url, transport: 'ws' });
 }
-/** @public */
+/**
+ * Handles the `createSSE` operation.
+ *
+ * @public
+ */
 export function createSSE<T = unknown>(
   url: string | (() => string),
   options: Omit<RealtimeOptions<T>, 'url' | 'transport'> = {},

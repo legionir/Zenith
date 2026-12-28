@@ -9,39 +9,33 @@ import { Page } from '@playwright/test';
 import * as playwright_test from 'playwright/test';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export interface BrowserMountOptions {
-    // (undocumented)
     html: string;
     idPrefix?: string;
     mountTimeout?: number;
-    // (undocumented)
     plugins?: TestPluginModule[];
-    // (undocumented)
     state?: Record<string, unknown>;
 }
 
 // @public
 export function captureConsole(page: Page): ConsoleCapture;
 
-// @public (undocumented)
+// @public
 export interface ConsoleCapture {
-    // (undocumented)
     dispose(): void;
-    // (undocumented)
     readonly errors: readonly string[];
 }
 
-// @public (undocumented)
+// @public
 export const DEFAULTS: Readonly<{
     hydrationTimeout: 5000;
     failOnConsoleError: true;
     a11yImpact: "serious";
 }>;
 
-// @public (undocumented)
+// @public
 export interface E2eOptions {
-    // (undocumented)
     a11y?: {
         rules?: string[];
         exclude?: string[];
@@ -52,18 +46,18 @@ export interface E2eOptions {
     hydrationTimeout?: number;
 }
 
-// @public (undocumented)
+// @public
 export const e2eOptionsSchema: _zenith_schema.Schema<E2eOptions>;
 
 export { expect }
 
-// @public (undocumented)
+// @public
 export function expectNoA11yViolations(page: Page, options?: E2eOptions['a11y']): Promise<void>;
 
 // @public
 export function expectNoConsoleErrors(page: Page): void;
 
-// @public (undocumented)
+// @public
 export function getSignal<T = unknown>(page: Page, name: string): Promise<T>;
 
 // @public
@@ -71,16 +65,16 @@ export function mountApp(page: Page, options: {
     url?: string;
 } & E2eOptions & Partial<BrowserMountOptions>): Promise<void>;
 
-// @public (undocumented)
+// @public
 export function setSignal(page: Page, options: {
     name: string;
     value: unknown;
 }): Promise<void>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function setSignal(page: Page, name: string, value: unknown): Promise<void>;
 
-// @public (undocumented)
+// @public
 export function snapshotDevtools(page: Page): Promise<unknown>;
 
 // @public
@@ -89,20 +83,16 @@ export const test: playwright_test.TestType<playwright_test.PlaywrightTestArgs &
     _zenithDiagnostics: void;
 }, playwright_test.PlaywrightWorkerArgs & playwright_test.PlaywrightWorkerOptions>;
 
-// @public (undocumented)
+// @public
 export interface TestMountController {
-    // (undocumented)
     mount(options: BrowserMountOptions): Promise<void>;
-    // (undocumented)
     unmount(): void;
 }
 
 // @public
 export interface TestPluginModule {
     exportName?: string;
-    // (undocumented)
     module: string;
-    // (undocumented)
     options?: unknown;
 }
 

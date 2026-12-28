@@ -594,8 +594,8 @@ function analyzeAttributeValue(ctx: AnalysisContext, attr: ScannedAttribute): vo
  * (`computeDiagnostics` با همان گزینه). بدون `stateTypes` خروجی همیشه `[]`
  * است — حالت legacy دست‌نخورده می‌ماند. هرگز throw نمی‌کند.
  *
- * @param html متن کامل template.
- * @param stateTypes قرارداد اختیاری نوع state (غایب = legacy، بدون تحلیل).
+ * @param html - متن کامل template.
+ * @param stateTypes - قرارداد اختیاری نوع state (غایب = legacy، بدون تحلیل).
  * @public
  */
 export function analyzeTemplateTypes(

@@ -3,7 +3,11 @@ import { defineDefaults } from '@zenith/shared';
 import { s } from '@zenith/schema';
 import type { RealtimeOptions } from './types';
 
-/** @public */
+/**
+ * The `DEFAULTS` constant.
+ *
+ * @public
+ */
 export const DEFAULTS = defineDefaults({
   transport: 'ws' as const,
   autoConnect: true,
@@ -99,12 +103,17 @@ export function validateRealtimeOptions(value: unknown): value is RealtimeOption
   return true;
 }
 
-/** @public */
+/**
+ * The `realtimeOptionsSchema` constant.
+ *
+ * @public
+ */
 export const realtimeOptionsSchema = s.custom<RealtimeOptions>(
   validateRealtimeOptions,
   'RealtimeOptions',
 );
 
+/** Handles the `assertOptions` operation. */
 export function assertOptions(value: unknown): asserts value is RealtimeOptions {
   if (!validateRealtimeOptions(value))
     throw createReservedError('ZEN-1001', {

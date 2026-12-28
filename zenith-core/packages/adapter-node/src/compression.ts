@@ -1,4 +1,8 @@
-/** @public */
+/**
+ * Represents the `Compression` API type.
+ *
+ * @public
+ */
 export type Compression = boolean | 'gzip' | 'br';
 /** false means no supported representation satisfies Accept-Encoding. */
 export function encodingFor(

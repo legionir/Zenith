@@ -110,15 +110,15 @@ export { untrack }
 
 export { useApp }
 
-// @public (undocumented)
+// @public
 export function watch<T>(source: WatchSource<T>, callback: (value: T, oldValue: T | undefined) => void | Cleanup, options?: WatchOptions): Cleanup;
 
-// @public (undocumented)
+// @public
 export interface WatchOptions {
     immediate?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export type WatchSource<T> = Readable<T> | ReadonlySignal<T> | (() => T);
 
 export { ZENITH_RUNTIME_CORE_VERSION }

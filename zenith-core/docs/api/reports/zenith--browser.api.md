@@ -68,18 +68,18 @@ export { untrack }
 
 export { useApp }
 
-// @public (undocumented)
+// @public
 export function watch<T>(source: WatchSource<T>, callback: (value: T, oldValue: T | undefined) => void | Cleanup, options?: WatchOptions): Cleanup;
 
-// @public (undocumented)
+// @public
 export interface WatchOptions {
     immediate?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export type WatchSource<T> = Readable<T> | ReadonlySignal<T> | (() => T);
 
-// @public (undocumented)
+// @public
 export const ZenithBrowser: Readonly<{
     version: "2.0.0-rc.1";
     createApp: typeof createApp;

@@ -3,7 +3,11 @@ import { renderOptions } from './options';
 import { createRoot } from '@zenith/state';
 import { flushSync } from '@zenith/scheduler';
 
-/** @public */
+/**
+ * Represents the `RenderResult` API type.
+ *
+ * @public
+ */
 export interface RenderResult {
   /** Root container element */
   container: HTMLElement;
@@ -24,34 +28,48 @@ export interface RenderResult {
  * Requires a DOM environment (jsdom, happy-dom, or browser).
  *
  * @example
- * it('renders name', () => {
- *   const { query, unmount } = render({ template: '<div zen-text="name"></div>', state: { name: 'Ali' } });
+ * it('renders name', () =\> \{
+ *   const \{ query, unmount \} = render(\{ template: '\<div zen-text="name"\>\</div\>', state: \{ name: 'Ali' \} \});
  *   expect(query('div')?.textContent).toBe('Ali');
  *   unmount();
- * });
+ * \});
  * @public
  */
 export interface TestRenderOptions {
+  /** The `template` property. */
   template: string;
+  /** The `state` property. */
   state?: Record<string, unknown>;
+  /** The `attachToBody` property. */
   attachToBody?: boolean;
 }
 
 /**
+ * Represents the `RenderOptions` API type.
+ *
  * @deprecated Use `TestRenderOptions` (#50: one unique public type name per
  * package; the `RenderOptions` name stays canonical in `@zenith/ssr`).
  * @public
  */
 export type RenderOptions = TestRenderOptions;
 
-/** @public */
+/**
+ * Handles the `render` operation.
+ *
+ * @public
+ */
 export function render(options: TestRenderOptions): RenderResult;
-/** @public @deprecated Use render({ template, state, attachToBody }) (ZEN-DEPR-093; removal in 2.0). */
+/**
+ * Handles the `render` operation.
+ *
+ * @public @deprecated Use render(\{ template, state, attachToBody \}) (ZEN-DEPR-093; removal in 2.0).
+ */
 export function render(
   template: string,
   state?: Record<string, unknown>,
   options?: { attachToBody?: boolean },
 ): RenderResult;
+/** Handles the `render` operation. */
 export function render(
   optionsOrTemplate: TestRenderOptions | string,
   legacyState: Record<string, unknown> = {},
