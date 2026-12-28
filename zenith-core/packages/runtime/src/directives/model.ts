@@ -42,13 +42,11 @@ import { callModelMethod } from './native-method';
  *      - مقدار جدید را در آخرین بخش می‌نویسیم
  *      - Signal.set(newCopy) می‌کنیم (تا reference جدید باشد و Effectها trigger شوند)
  *
- * @param state   آبجکت State اصلی (شامل Signalها).
- * @param path    مسیر Expression (مثل "$user.name").
- * @param value   مقدار جدید.
- * @param context Context فعلی (برای جستجوی متغیرهای محلی مثل zen-for).
+ * @param state - آبجکت State اصلی (شامل Signalها).
+ * @param path - مسیر Expression (مثل "$user.name").
+ * @param value - مقدار جدید.
+ * @param context - Context فعلی (برای جستجوی متغیرهای محلی مثل zen-for).
  * @returns true در صورت موفقیت، false در صورت خطا.
- */
-/**
  * Parse یک مسیر Expression به بخش‌ها، با پشتیبانی از dot و bracket notation.
  *
  * مثال‌ها:
@@ -170,9 +168,9 @@ function setSignalFromPath(
 /**
  * تنظیم مقدار یک Signal با مسیر داده‌شده.
  *
- * @param signal Signal هدف.
- * @param parts  بخش‌های مسیر (مثل ["user", "name"]).
- * @param value  مقدار جدید.
+ * @param signal - Signal هدف.
+ * @param parts - بخش‌های مسیر (مثل ["user", "name"]).
+ * @param value - مقدار جدید.
  * @returns true در صورت موفقیت.
  */
 function setSignalValue(signal: unknown, parts: string[], value: unknown): boolean {
@@ -254,10 +252,10 @@ function getInputConfig(el: HTMLElement): {
 /**
  * پردازش دایرکتیو zen-model روی یک Input.
  *
- * @param el عنصر Input.
- * @param expr رشته‌ی Expression (مسیری به یک Signal).
- * @param context آبجکت Context (برای Expression Engine).
- * @param state آبجکت State اصلی (برای setSignalFromPath).
+ * @param el - عنصر Input.
+ * @param expr - رشته‌ی Expression (مسیری به یک Signal).
+ * @param context - آبجکت Context (برای Expression Engine).
+ * @param state - آبجکت State اصلی (برای setSignalFromPath).
  * @returns تابع Dispose برای پاکسازی.
  */
 export function processModel(

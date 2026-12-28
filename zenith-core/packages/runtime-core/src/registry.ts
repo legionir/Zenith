@@ -3,9 +3,17 @@ import type { RegistryOwner } from '@zenith/shared/internal';
 import { logger } from '@zenith/logger';
 import type { App, DirectiveDefinition, Plugin } from './types';
 
-/** @public */
+/**
+ * Represents the `Registry` API type.
+ *
+ * @public
+ */
 export type Registry<T> = ReferenceRegistry<T>;
-/** @public */
+/**
+ * Handles the `createRegistry` operation.
+ *
+ * @public
+ */
 export function createRegistry<T>(): Registry<T> {
   return createReferenceRegistry<T>({
     onObserverError: () => logger.warn('[Zenith] Registry observer failed.'),
@@ -19,19 +27,33 @@ export function createRegistry<T>(): Registry<T> {
  * @public
  */
 export interface AppRegistries {
+  /** The `actions` property. */
   actions: Registry<Parameters<App['action']>[1]>;
+  /** The `components` property. */
   components: Registry<HTMLTemplateElement>;
+  /** The `auth` property. */
   auth: Registry<unknown>;
+  /** The `permissions` property. */
   permissions: Registry<unknown>;
+  /** The `resources` property. */
   resources: Registry<unknown>;
+  /** The `stores` property. */
   stores: Registry<unknown>;
+  /** The `serverComponents` property. */
   serverComponents: Registry<unknown>;
+  /** The `directives` property. */
   directives: Registry<DirectiveDefinition>;
+  /** The `plugins` property. */
   plugins: Registry<Plugin<unknown>>;
+  /** The `devtools` property. */
   devtools: Registry<unknown>;
 }
 
-/** @internal */
+/**
+ * Handles the `createAppRegistries` operation.
+ *
+ * @internal
+ */
 export function createAppRegistries(): AppRegistries & RegistryOwner['registries'] {
   return {
     actions: createRegistry<Parameters<App['action']>[1]>(),

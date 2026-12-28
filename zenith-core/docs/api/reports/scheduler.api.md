@@ -4,48 +4,43 @@
 
 ```ts
 
-// @public (undocumented)
+// @public
 export function afterFlush(cb: () => void): () => void;
 
-// @public (undocumented)
+// @public
 export function clearScheduler(): void;
 
-// @public (undocumented)
+// @public
 export function configureScheduler(adapter: SchedulerAdapter | null): void;
 
-// @public (undocumented)
+// @public
 export function flushSync(): void;
 
-// @public (undocumented)
+// @public
 export function getSchedulerHooks(): SchedulerHooks | null;
 
-// @public (undocumented)
+// @public
 export function hasPendingEffects(): boolean;
 
-// @public (undocumented)
+// @public
 export function nextTick(fn: () => void): void;
 
-// @public (undocumented)
+// @public
 export function pendingEffectCount(): boolean extends never ? never : number;
 
-// @public (undocumented)
+// @public
 export function pendingEffectsByPriority(priority: PriorityInput): number;
 
-// @public (undocumented)
+// @public
 export enum Priority {
-    // (undocumented)
     high = 1,
-    // (undocumented)
     idle = 4,
-    // (undocumented)
     low = 3,
-    // (undocumented)
     normal = 2,
-    // (undocumented)
     urgent = 0
 }
 
-// @public (undocumented)
+// @public
 export type PriorityInput = Priority | 'urgent' | 'high' | 'normal' | 'low' | 'idle';
 
 // @public
@@ -54,20 +49,17 @@ export function registerSchedulerInstance(token?: object): number;
 // @public
 export function scheduleEffect(effectFn: () => void, priority?: PriorityInput, disposed?: () => boolean): void;
 
-// @public (undocumented)
+// @public
 export function scheduleMicrotask(fn: () => void): Promise<void>;
 
-// @public (undocumented)
+// @public
 export interface SchedulerAdapter {
-    // (undocumented)
     flush(): void;
-    // (undocumented)
     schedule(fn: () => void): void;
 }
 
-// @public (undocumented)
+// @public
 export interface SchedulerHooks {
-    // (undocumented)
     onEffectExecuted?: {
         (effect: () => void, options: {
             priority: Priority;
@@ -75,20 +67,16 @@ export interface SchedulerHooks {
         }): void;
         (effect: () => void, priority: Priority, durationMs: number): void;
     };
-    // (undocumented)
     onEffectScheduled?: (effect: () => void, priority: Priority) => void;
-    // (undocumented)
     onError?: (effect: () => void, error: unknown) => void;
-    // (undocumented)
     onFlushEnd?: (effectsCount: number, durationMs: number) => void;
-    // (undocumented)
     onFlushStart?: () => void;
 }
 
 // @public
 export function setEffectDisposal(effectFn: () => void, disposed: () => boolean): void;
 
-// @public (undocumented)
+// @public
 export function setSchedulerHooks(hooks: SchedulerHooks | null): void;
 
 // (No @packageDocumentation comment for this package)

@@ -8,6 +8,7 @@ import type { Registry } from './registry';
 import { handleAppError } from './errors';
 import { runInScope, flushMountCallbacks, triggerUpdateCallbacks, type ScopeFrame } from './scope';
 
+/** Handles the `createWalker` operation. */
 export function createWalker(app: App, directives: Registry<DirectiveDefinition>) {
   let dirtyTags = true;
   const tags = new Map<string, DirectiveDefinition[]>();

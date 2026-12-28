@@ -4,10 +4,10 @@
  * Re-export State از Phase 1 برای راحتی کاربران.
  *
  * به جای:
- *   import { signal } from '@zenith/state';
- *   import { Zen } from '@zenith/runtime';
+ *   import \{ signal \} from '\@zenith/state';
+ *   import \{ Zen \} from '\@zenith/runtime';
  * می‌توانند فقط:
- *   import { Zen, signal } from '@zenith/runtime';
+ *   import \{ Zen, signal \} from '\@zenith/runtime';
  */
 export { signal, effect, computed, batch } from '@zenith/state';
 
@@ -91,10 +91,11 @@ export {
  * دایرکتیو استفاده کنند (مثلاً در pluginها یا manual DOM processing).
  *
  * کاربرد:
- *   import { processHtmlTrusted } from '@zenith/runtime';
+ *   import \{ processHtmlTrusted \} from '\@zenith/runtime';
  *   const dispose = processHtmlTrusted(el, expr, context);
+ *
+ * @public
  */
-/** @public */
 export { processHtmlTrusted } from './directives/html-trusted';
 
 /**
@@ -104,15 +105,16 @@ export { processHtmlTrusted } from './directives/html-trusted';
  * این دایرکتیوها استفاده کنند (مثلاً در pluginها یا manual DOM processing).
  *
  * کاربرد:
- *   import { processPortal, processIntersection, processCloak, processRef } from '@zenith/runtime';
+ *   import \{ processPortal, processIntersection, processCloak, processRef \} from '\@zenith/runtime';
  *   const dispose = processPortal(el, 'body', context);
  *
  *  - processPortal:       عنصر را به یک container دیگر منتقل می‌کند.
  *  - processIntersection: callback را وقتی عنصر وارد viewport شد اجرا می‌کند.
  *  - processCloak:        attribute zen-cloak را حذف می‌کند (ضد FOUC).
  *  - processRef:          عنصر DOM را در یک Signal در state ذخیره می‌کند.
+ *
+ * @public
  */
-/** @public */
 export { processPortal } from './directives/portal';
 /** @public */
 export { processIntersection } from './directives/intersection';
@@ -138,8 +140,9 @@ export { processPersist } from './directives/persist';
  *  - processOptimistic:     optimistic update with rollback on failure.
  *  - processTrack:          analytics tracking (click / visible).
  *  - processDatePicker:     Persian (Jalali) date picker web component.
+ *
+ * @public
  */
-/** @public */
 export { processMemo, type MemoProcessChildren } from './directives/memo';
 /** @public */
 export { processIsland, type IslandProcessChildren } from './directives/island';
@@ -234,13 +237,13 @@ export { setRouteSignalProvider, type RouteStateProvider } from './context';
 /**
  * FEATURE (v0.6.0): Re-export Custom Directive Registry API از walker.
  *
- * این API به پلاگین‌ها (مثل @zenith/stateful) اجازه می‌دهد تا handlerهای
- * خود را برای تگ‌های سفارشی مثل <zen-resource-view> ثبت کنند. walker هنگام
+ * این API به پلاگین‌ها (مثل \@zenith/stateful) اجازه می‌دهد تا handlerهای
+ * خود را برای تگ‌های سفارشی مثل \<zen-resource-view\> ثبت کنند. walker هنگام
  * پیمایش، اگر به تگ ثبت‌شده‌ای برسد، handler آن را فراخوانی می‌کند.
  *
  * کاربرد:
- *   import { registerCustomDirective } from '@zenith/runtime';
- *   registerCustomDirective('zen-resource-view', { handler: processResourceView, attributeName: 'config' });
+ *   import \{ registerCustomDirective \} from '\@zenith/runtime';
+ *   registerCustomDirective('zen-resource-view', \{ handler: processResourceView, attributeName: 'config' \});
  *
  * نکته: برای راه‌اندازی خودکار، می‌توان از `Zen.use(plugin)` استفاده کرد.
  */
@@ -275,12 +278,12 @@ export { walkAndBind } from './walker';
  * attribute ها را در پروژه‌های خود به‌صورت type-safe استفاده کنند.
  *
  * @example
- *   import type { ZenithAttributes, AllZenithAttributes } from '@zenith/runtime';
+ *   import type \{ ZenithAttributes, AllZenithAttributes \} from '\@zenith/runtime';
  *
  *   // برای extend کردن یک element:
- *   function MyComponent(props: ZenithAttributes & { children?: React.ReactNode }) {
- *     return <div {...props} />;
- *   }
+ *   function MyComponent(props: ZenithAttributes & \{ children?: React.ReactNode \}) \{
+ *     return \<div \{...props\} /\>;
+ *   \}
  * @public
  */
 export {
@@ -369,7 +372,7 @@ export {
 
 /**
  * #148: focus/position helpers no longer live in the L3 core — they are
- * re-exported here from their canonical homes (@zenith/a11y, @zenith/ui).
+ * re-exported here from their canonical homes (\@zenith/a11y, \@zenith/ui).
  */
 export {
   createFocusTrap,

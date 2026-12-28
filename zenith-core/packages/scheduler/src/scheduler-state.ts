@@ -20,7 +20,7 @@ interface Task {
 
 /**
  * #75: Global singleton scheduler state keyed via Symbol.for so dual ESM/CJS loads
- * of @zenith/scheduler share the same queue, flush lock, and disposal map.
+ * of \@zenith/scheduler share the same queue, flush lock, and disposal map.
  */
 const SCHEDULER_STATE_SYMBOL = Symbol.for('zenith.scheduler.state.v1');
 const SCHEDULER_MODULE_TOKEN = {};
@@ -39,9 +39,9 @@ interface GlobalSchedulerSingleton {
 }
 
 /**
- * #34: Register a module instance of @zenith/scheduler and emit a one-time ZEN-0201
+ * #34: Register a module instance of \@zenith/scheduler and emit a one-time ZEN-0201
  * warning if more than one copy is loaded in the same runtime.
- 
+ *
  * @public
  */
 export function registerSchedulerInstance(token: object = SCHEDULER_MODULE_TOKEN): number {
@@ -64,7 +64,11 @@ export function registerSchedulerInstance(token: object = SCHEDULER_MODULE_TOKEN
   return count;
 }
 
-/** @internal */
+/**
+ * Handles the `resetSchedulerInstanceTrackingForTesting` operation.
+ *
+ * @internal
+ */
 export function resetSchedulerInstanceTrackingForTesting(): void {
   const instance = getSchedulerSingleton();
   instance.moduleTokens = new Set([SCHEDULER_MODULE_TOKEN]);
@@ -90,9 +94,13 @@ function getSchedulerSingleton(): GlobalSchedulerSingleton {
   return instance;
 }
 
+/** The `_sched` constant. */
 export const _sched = /* @__PURE__ */ getSchedulerSingleton();
+/** The `queue` constant. */
 export const queue = _sched.queue;
+/** The `effectDisposalMap` constant. */
 export const effectDisposalMap = _sched.effectDisposalMap;
+/** The `afterFlushCallbacks` constant. */
 export const afterFlushCallbacks = _sched.afterFlushCallbacks;
 
 /**

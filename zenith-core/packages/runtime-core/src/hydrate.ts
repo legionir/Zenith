@@ -7,7 +7,11 @@ import { ownAppCleanup } from './scope';
 import { handleAppError } from './errors';
 import { createEvalContext, evalExpr } from './directives/shared';
 
-/** @public */
+/**
+ * Handles the `hydrate` operation.
+ *
+ * @public
+ */
 export async function hydrate(
   root: HTMLElement,
   init: Record<string, unknown> | AppOptions = {},
@@ -130,5 +134,9 @@ export async function hydrate(
   }
 }
 
-/** @public */
+/**
+ * The `startFromSSR` constant.
+ *
+ * @public
+ */
 export const startFromSSR = hydrate;

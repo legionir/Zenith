@@ -115,8 +115,9 @@ export function flushQueue(): void {
 
 /**
  * اجرای اجباری و Synchronous صف.
+ *
+ * @public
  */
-/** @public */
 export function flushSync(): void {
   if (_sched.isFlushing) return;
   const adapter = _customAdapter.current;
@@ -129,24 +130,27 @@ export function flushSync(): void {
 
 /**
  * بررسی اینکه آیا Taskهای در انتظار وجود دارد.
+ *
+ * @public
  */
-/** @public */
 export function hasPendingEffects(): boolean {
   return queue.size > 0;
 }
 
 /**
  * تعداد Taskهای در انتظار.
+ *
+ * @public
  */
-/** @public */
 export function pendingEffectCount(): boolean extends never ? never : number {
   return queue.size;
 }
 
 /**
  * تعداد Taskهای در انتظار در یک اولویت مشخص.
+ *
+ * @public
  */
-/** @public */
 export function pendingEffectsByPriority(priority: PriorityInput): number {
   const normalized = normalizePriority(priority);
   let count = 0;
@@ -158,8 +162,9 @@ export function pendingEffectsByPriority(priority: PriorityInput): number {
 
 /**
  * پاکسازی کامل Scheduler.
+ *
+ * @public
  */
-/** @public */
 export function clearScheduler(): void {
   deprecate('ZEN-DEPR-063', 'clearScheduler', 'resetForTesting() (@zenith/testing)');
   clearSchedulerInternal();
@@ -180,8 +185,9 @@ export function clearSchedulerInternal(): void {
 
 /**
  * ثبت callback بعد از flush.
+ *
+ * @public
  */
-/** @public */
 export function afterFlush(cb: () => void): () => void {
   afterFlushCallbacks.push(cb);
   return () => {

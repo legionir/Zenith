@@ -89,12 +89,12 @@ function injectDefaultStyles(): void {
 /**
  * Process the `zen-button` directive.
  *
- * @param el          The element carrying `zen-button` (will be replaced).
- * @param actionName  Name of a registered action to invoke on click.
- * @param loadingText Optional label to show while loading.
- * @param context     The current reactive context.
+ * @param el - The element carrying `zen-button` (will be replaced).
+ * @param actionName - Name of a registered action to invoke on click.
+ * @param loadingText - Optional label to show while loading.
+ * @param context - The current reactive context.
  * @returns Dispose function — removes the button and cleans up timers.
- 
+ *
  * @public
  */
 export function processStatefulButton(

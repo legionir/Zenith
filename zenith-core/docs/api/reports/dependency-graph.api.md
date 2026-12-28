@@ -7,7 +7,7 @@
 // @public
 export function buildDependencyGraph(expressions: Record<string, string>): Record<string, Dependency[]>;
 
-// @public (undocumented)
+// @public
 export interface Dependency {
     computed: boolean;
     path: string[];

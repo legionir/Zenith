@@ -31,13 +31,13 @@ import { reportError } from '@zenith/error-boundary';
 /**
  * Process the `zen-optimistic` directive.
  *
- * @param el             Element carrying `zen-optimistic`.
- * @param optimisticExpr Expression to apply optimistically on click.
- * @param rollbackExpr   Expression to apply on action failure.
- * @param context        The current reactive context.
- * @param state          The original state object (passed to the action).
+ * @param el - Element carrying `zen-optimistic`.
+ * @param optimisticExpr - Expression to apply optimistically on click.
+ * @param rollbackExpr - Expression to apply on action failure.
+ * @param context - The current reactive context.
+ * @param state - The original state object (passed to the action).
  * @returns Dispose function — removes the click listener.
- 
+ *
  * @public
  */
 export function processOptimistic(

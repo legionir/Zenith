@@ -6,19 +6,28 @@ import { defineDirectiveMeta } from '@zenith/schema';
 import type { App, DirectiveDefinition, Plugin } from './types';
 import { handleAppError } from './errors';
 
+/** Represents the `ScopeFrame` API type. */
 export interface ScopeFrame {
+  /** The `app` property. */
   app: App;
+  /** The `disposes` property. */
   disposes: Disposer;
+  /** The `mountCallbacks` property. */
   mountCallbacks: Array<() => void | Cleanup>;
+  /** The `updateCallbacks` property. */
   updateCallbacks: Array<() => void>;
+  /** The `provides` property. */
   provides: Map<string | symbol, unknown>;
+  /** The `parent` property. */
   parent: ScopeFrame | null;
 }
 
 let currentScope: ScopeFrame | null = null;
 let currentActiveApp: App | null = null;
+/** The `registryOwners` constant. */
 export const registryOwners = new WeakMap<App, RegistryOwner>();
 let registryOwnerProviderInstalled = false;
+/** Handles the `installRegistryOwnerProvider` operation. */
 export function installRegistryOwnerProvider(): void {
   if (registryOwnerProviderInstalled) return;
   registryOwnerProviderInstalled = true;
@@ -32,6 +41,7 @@ export function installRegistryOwnerProvider(): void {
   );
 }
 
+/** Handles the `runInScope` operation. */
 export function runInScope<T>(frame: ScopeFrame, fn: () => T): T {
   const prevScope = currentScope;
   const prevApp = currentActiveApp;
@@ -45,6 +55,7 @@ export function runInScope<T>(frame: ScopeFrame, fn: () => T): T {
   }
 }
 
+/** Handles the `flushMountCallbacks` operation. */
 export function flushMountCallbacks(frame: ScopeFrame): void {
   const cbs = frame.mountCallbacks.splice(0, frame.mountCallbacks.length);
   for (const cb of cbs) {
@@ -62,6 +73,7 @@ export function flushMountCallbacks(frame: ScopeFrame): void {
   }
 }
 
+/** Handles the `triggerUpdateCallbacks` operation. */
 export function triggerUpdateCallbacks(frame: ScopeFrame): void {
   if (frame.disposes.isDisposed?.()) return;
   for (const cb of [...frame.updateCallbacks]) {
@@ -122,7 +134,10 @@ export function onUpdate(fn: () => void): void {
  * #125: کلید تایپ‌شده برای Dependency Injection (`provide` / `inject`).
  * @public
  */
-export type InjectionKey<T> = symbol & { readonly __zenithInjectionType?: T };
+export type InjectionKey<T> = symbol & {
+  /** The `__zenithInjectionType` property. */
+  readonly __zenithInjectionType?: T;
+};
 
 /**
  * #125: ساخت یک `InjectionKey<T>` تایپ‌شده بر پایهٔ `Symbol(description)`.
@@ -153,9 +168,17 @@ export function provide<T>(key: InjectionKey<T> | string | symbol, value: T): vo
  * @public
  */
 export function inject<T>(key: InjectionKey<T> | string | symbol): T | undefined;
-/** @public */
+/**
+ * Handles the `inject` operation.
+ *
+ * @public
+ */
 export function inject<T>(key: InjectionKey<T> | string | symbol, defaultValue: T): T;
-/** @public */
+/**
+ * Handles the `inject` operation.
+ *
+ * @public
+ */
 export function inject<T>(key: InjectionKey<T> | string | symbol, defaultValue?: T): T | undefined {
   let frame = currentScope;
   while (frame) {
@@ -202,7 +225,11 @@ export function definePlugin<O = unknown>(plugin: Plugin<O>): Plugin<O> {
   return plugin;
 }
 
-/** @public */
+/**
+ * The `ZENITH_RUNTIME_CORE_VERSION` constant.
+ *
+ * @public
+ */
 export const ZENITH_RUNTIME_CORE_VERSION = '2.0.0-rc.1';
 
 /**
@@ -231,11 +258,19 @@ export function assertCompatible(versions: Record<string, string> = {}): void {
   }
 }
 
-/** @internal */
+/**
+ * Handles the `getCurrentScope` operation.
+ *
+ * @internal
+ */
 export function getCurrentScope(): ScopeFrame | null {
   return currentScope;
 }
-/** @internal Synchronous only; never retain an ambient scope across await. */
+/**
+ * Handles the `runWithApp` operation.
+ *
+ * @internal Synchronous only; never retain an ambient scope across await.
+ */
 export function runWithApp<T>(app: App, callback: () => T): T {
   const previous = currentActiveApp;
   const previousScope = currentScope;
@@ -249,12 +284,20 @@ export function runWithApp<T>(app: App, callback: () => T): T {
   }
 }
 
-/** @internal Own resources created by helpers that create (not borrow) an App. */
+/**
+ * Handles the `ownAppCleanup` operation.
+ *
+ * @internal Own resources created by helpers that create (not borrow) an App.
+ */
 export function ownAppCleanup(app: App, cleanup: Cleanup): void {
   registryOwners.get(app)?.addCleanup(cleanup);
 }
 
-/** @internal Includes App.run without requiring an element frame. */
+/**
+ * Handles the `getCurrentApp` operation.
+ *
+ * @internal Includes App.run without requiring an element frame.
+ */
 export function getCurrentApp(): App | undefined {
   return currentActiveApp ?? currentScope?.app;
 }

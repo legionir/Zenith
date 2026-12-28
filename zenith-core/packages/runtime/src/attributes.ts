@@ -14,12 +14,12 @@
  * استفاده کند.
  *
  * @example
- *   import type { ZenithAttributes } from '@zenith/runtime';
+ *   import type \{ ZenithAttributes \} from '\@zenith/runtime';
  *
- *   function MyComponent(props: ZenithAttributes & { children?: React.ReactNode }) {
- *     return <div {...props} />;
- *   }
- 
+ *   function MyComponent(props: ZenithAttributes & \{ children?: React.ReactNode \}) \{
+ *     return \<div \{...props\} /\>;
+ *   \}
+ *
  * @public
  */
 export interface ZenithAttributes {
@@ -52,13 +52,21 @@ export interface ZenithAttributes {
   'zen-model'?: string;
   /** اتصال Expression به attribute. نام attribute بعد از colon می‌آید (مثلاً "zen-bind:class"). */
   'zen-bind:class'?: string;
+  /** The `zen-bind:src` property. */
   'zen-bind:src'?: string;
+  /** The `zen-bind:href` property. */
   'zen-bind:href'?: string;
+  /** The `zen-bind:value` property. */
   'zen-bind:value'?: string;
+  /** The `zen-bind:disabled` property. */
   'zen-bind:disabled'?: string;
+  /** The `zen-bind:checked` property. */
   'zen-bind:checked'?: string;
+  /** The `zen-bind:readonly` property. */
   'zen-bind:readonly'?: string;
+  /** The `zen-bind:required` property. */
   'zen-bind:required'?: string;
+  /** The `zen-bind:style` property. */
   'zen-bind:style'?: string;
 
   // ── Event Directives ──
@@ -126,15 +134,15 @@ export interface ZenithAttributes {
 
   // ── Stateful Component Attributes ──
 
-  /** config برای <zen-resource-view> و <zen-auth-view>. value: نام متغیر در state. */
+  /** config برای \<zen-resource-view\> و \<zen-auth-view\>. value: نام متغیر در state. */
   config?: string;
-  /** action برای <zen-action-button>. value: نام action. */
+  /** action برای \<zen-action-button\>. value: نام action. */
   action?: string;
-  /** متن loading برای <zen-action-button>. value: متن. */
+  /** متن loading برای \<zen-action-button\>. value: متن. */
   'loading-text'?: string;
-  /** متن empty state برای <zen-resource-view>. value: متن. */
+  /** متن empty state برای \<zen-resource-view\>. value: متن. */
   'empty-text'?: string;
-  /** متن retry برای <zen-resource-view>. value: متن. */
+  /** متن retry برای \<zen-resource-view\>. value: متن. */
   'retry-text'?: string;
 
   // ── Virtual List Attributes ──
@@ -160,16 +168,19 @@ export interface ZenithAttributes {
  * FEATURE (v1.0.0): Utility type برای bind attribute های generic.
  *
  * اجازه می‌دهد `zen-bind:<attr>` برای هر attribute‌ای استفاده شود.
+ *
+ * @public
  */
-/** @public */
 export type ZenBindAttribute = `zen-bind:${string}`;
 
 /**
  * FEATURE (v1.0.0): همه‌ی attribute های Zenith شامل generic bind.
  *
  * این type ترکیبی از `ZenithAttributes` و generic `zen-bind:*` است.
+ *
+ * @public
  */
-/** @public */
 export type AllZenithAttributes = ZenithAttributes & {
+  /** Additional indexed entries. */
   [key: ZenBindAttribute]: string | undefined;
 };

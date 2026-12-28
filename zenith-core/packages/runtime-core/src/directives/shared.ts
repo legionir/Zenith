@@ -2,7 +2,9 @@ import { createBindingContext, evaluateExpression } from '@zenith/expressions';
 import type { App } from '../types';
 import { handleAppError } from '../errors';
 
+/** Represents the `MemoMarkedElement` API type. */
 export interface MemoMarkedElement extends HTMLElement {
+  /** The `__zenMemoUnchanged` property. */
   __zenMemoUnchanged?: boolean;
 }
 
@@ -11,14 +13,21 @@ function setStyleProp(el: HTMLElement, prop: string, value: unknown): void {
   (el.style as unknown as Record<string, unknown>)[prop] = value ?? '';
 }
 
+/** The `createEvalContext` constant. */
 export const createEvalContext = createBindingContext;
 
+/** Handles the `evalExpr` operation. */
 export function evalExpr(
   expr: string,
   options: { ctx: Record<string, unknown>; app: App },
 ): unknown;
-/** @deprecated #55 — positional form; use `evalExpr(expr, { ctx, app })`. */
+/**
+ * Handles the `evalExpr` operation.
+ *
+ * @deprecated #55 — positional form; use `evalExpr(expr, { ctx, app })`.
+ */
 export function evalExpr(expr: string, ctx: Record<string, unknown>, app: App): unknown;
+/** Handles the `evalExpr` operation. */
 export function evalExpr(
   expr: string,
   ctxOrOptions: Record<string, unknown> | { ctx: Record<string, unknown>; app: App },
@@ -37,16 +46,22 @@ export function evalExpr(
   }
 }
 
+/** Handles the `resolveRawTarget` operation. */
 export function resolveRawTarget(
   expr: string,
   options: { state: Record<string, unknown>; locals: Record<string, unknown> },
 ): unknown;
-/** @deprecated #55 — positional form; use `resolveRawTarget(expr, { state, locals })`. */
+/**
+ * Handles the `resolveRawTarget` operation.
+ *
+ * @deprecated #55 — positional form; use `resolveRawTarget(expr, { state, locals })`.
+ */
 export function resolveRawTarget(
   expr: string,
   state: Record<string, unknown>,
   locals: Record<string, unknown>,
 ): unknown;
+/** Handles the `resolveRawTarget` operation. */
 export function resolveRawTarget(
   expr: string,
   stateOrOptions:
@@ -64,12 +79,18 @@ export function resolveRawTarget(
   return undefined;
 }
 
+/** Handles the `applyAttributeBinding` operation. */
 export function applyAttributeBinding(
   el: HTMLElement,
   options: { attr: string; val: unknown },
 ): void;
-/** @deprecated #55 — positional form; use `applyAttributeBinding(el, { attr, val })`. */
+/**
+ * Handles the `applyAttributeBinding` operation.
+ *
+ * @deprecated #55 — positional form; use `applyAttributeBinding(el, { attr, val })`.
+ */
 export function applyAttributeBinding(el: HTMLElement, attr: string, val: unknown): void;
+/** Handles the `applyAttributeBinding` operation. */
 export function applyAttributeBinding(
   el: HTMLElement,
   attrOrOptions: string | { attr: string; val: unknown },

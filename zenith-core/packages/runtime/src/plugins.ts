@@ -44,7 +44,11 @@ export function usePlugin(api: ZenApi, input: { plugin: ZenithPlugin; options?: 
 export function installedPluginNames(): string[] {
   return Array.from(pluginRegistry.keys());
 }
-/** @internal */
+/**
+ * Handles the `clearPluginInstallLocks` operation.
+ *
+ * @internal
+ */
 export function clearPluginInstallLocks(): void {
   pluginInstallLocks.clear();
 }
@@ -59,7 +63,7 @@ export function clearPluginInstallLocks(): void {
 /**
  * #118: پلاگین نصب‌شده با نام داده‌شده را برمی‌گرداند.
  *
- * @param name نام پلاگین (`plugin.name`).
+ * @param name - نام پلاگین (`plugin.name`).
  * @returns تعریف پلاگین یا `undefined` اگر نصب نشده باشد.
  * @public
  */
@@ -70,7 +74,7 @@ export function getPlugin(name: string): ZenithPlugin | undefined {
 /**
  * #118: آیا پلاگینی با این نام نصب شده است؟
  *
- * @param name نام پلاگین (`plugin.name`).
+ * @param name - نام پلاگین (`plugin.name`).
  * @public
  */
 export function hasPlugin(name: string): boolean {

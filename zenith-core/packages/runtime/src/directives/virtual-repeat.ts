@@ -44,6 +44,7 @@ import { findScrollContainer, buildVirtualLayout } from './virtual-layout';
  * @public
  */
 export interface VirtualProcessChildren {
+  /** Callable signature. */
   (
     itemEl: HTMLElement,
     options: { localContext: Record<string, unknown>; itemDisposes: (() => void)[] },
@@ -60,13 +61,13 @@ interface VisibleRow {
 /**
  * Process the `zen-virtual` directive.
  *
- * @param el              The element carrying `zen-virtual`.
- * @param forExpr         Expression in the same form as `zen-for`
+ * @param el - The element carrying `zen-virtual`.
+ * @param forExpr - Expression in the same form as `zen-for`
  *                        (e.g. "item in $items").
- * @param context         The current reactive context.
- * @param processChildren Walker-supplied callback for binding each cloned row.
+ * @param context - The current reactive context.
+ * @param processChildren - Walker-supplied callback for binding each cloned row.
  * @returns Dispose function — disposes the effect, signals, and observers.
- 
+ *
  * @public
  */
 export function processVirtualRepeat(

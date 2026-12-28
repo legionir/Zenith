@@ -133,7 +133,7 @@ export { ActionMetadata }
 
 export { ActionRegistry }
 
-// @public (undocumented)
+// @public
 export type AllZenithAttributes = ZenithAttributes & {
     [key: ZenBindAttribute]: string | undefined;
 };
@@ -161,13 +161,13 @@ export { appOptionsSchema }
 
 export { assertCompatible }
 
-// @public (undocumented)
+// @public
 export function assertParity(directive: string, options: ParityAssertionOptions): boolean;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function assertParity(directive: string, runtimeValue: unknown, expectedCompilerValue: unknown, description: string): boolean;
 
-// @public (undocumented)
+// @public
 export const auth: typeof standalone.auth;
 
 export { AuthTokens }
@@ -178,7 +178,7 @@ export { beaconProvider }
 
 export { BindContext }
 
-// @public (undocumented)
+// @public
 export const canActivateRoute: (guard: standalone.RouteGuard) => Promise<{
     allowed: boolean;
     redirectTo?: string;
@@ -190,14 +190,14 @@ export { clearActions }
 
 export { clearComponents }
 
-// @public (undocumented)
+// @public
 export function clearCustomDirectives(): void;
 
 export { clearError }
 
 export { clearErrorBoundary }
 
-// @public (undocumented)
+// @public
 export function clearParityWarnings(): void;
 
 export { computed }
@@ -209,7 +209,7 @@ export { ComputePositionOptions }
 // @public
 export function configureAnalytics(handler: AnalyticsHandler | null, options?: LegacyAnalyticsOptions): void;
 
-// @public (undocumented)
+// @public
 export const configureAuth: (cfg: Partial<standalone.FunctionalAuthConfig>) => void;
 
 export { consoleProvider }
@@ -235,9 +235,7 @@ export type CustomDirectiveHandler = (el: HTMLElement, configAttr: string | null
 
 // @public
 export interface CustomDirectiveOptions {
-    // (undocumented)
     attributeName?: string;
-    // (undocumented)
     handler: CustomDirectiveHandler;
 }
 
@@ -259,7 +257,7 @@ export function ensureLazyProcessor(name: string): Promise<Record<string, unknow
 
 export { errorSignal }
 
-// @public (undocumented)
+// @public
 export const fetchCurrentUser: () => Promise<standalone.User | null>;
 
 export { FetchState }
@@ -280,7 +278,7 @@ export { getAction }
 
 export { getActionMeta }
 
-// @public (undocumented)
+// @public
 export function getCustomDirective(tagName: string): CustomDirectiveHandler | undefined;
 
 export { getDefaultRegistry }
@@ -297,16 +295,16 @@ export { gtagProvider }
 
 export { hasAction }
 
-// @public (undocumented)
+// @public
 export const hasAllRoles: (roleList: string[]) => boolean;
 
-// @public (undocumented)
+// @public
 export const hasAnyPermission: (permList: string[]) => boolean;
 
-// @public (undocumented)
+// @public
 export const hasAnyRole: (roleList: string[]) => boolean;
 
-// @public (undocumented)
+// @public
 export function hasCustomDirective(tagName: string): boolean;
 
 // @public
@@ -314,13 +312,13 @@ export function hasHydrationMarkers(root: HTMLElement): boolean;
 
 export { hasPendingEffects }
 
-// @public (undocumented)
+// @public
 export const hasPermission: (permission: string) => boolean;
 
 // @public
 export function hasPlugin(name: string): boolean;
 
-// @public (undocumented)
+// @public
 export const hasRole: (role: string) => boolean;
 
 export { hydrate }
@@ -338,7 +336,7 @@ export interface Hydrator {
     state: Record<string, unknown>;
 }
 
-// @public (undocumented)
+// @public
 export const initAuth: () => Promise<void>;
 
 export { initDevTools }
@@ -359,7 +357,7 @@ export type IslandProcessChildren = (el: HTMLElement, context: Record<string, un
 // @public
 export function isLazyBound(el: HTMLElement, name: string): boolean;
 
-// @public (undocumented)
+// @public
 export function isStrictParityEnabled(): boolean;
 
 // @public
@@ -373,13 +371,9 @@ export function lazyDirectiveManifest(): LazyDirectiveManifestEntry[];
 
 // @public
 export interface LazyDirectiveManifestEntry {
-    // (undocumented)
     readonly attribute?: string;
-    // (undocumented)
     readonly chunk?: string;
-    // (undocumented)
     readonly name: string;
-    // (undocumented)
     readonly tag?: string;
 }
 
@@ -392,9 +386,7 @@ export interface LazyDirectiveMatch {
 // @public
 export interface LazyDirectiveSpec {
     readonly chunk?: string;
-    // (undocumented)
     readonly load: LazyDirectiveLoader;
-    // (undocumented)
     readonly match: LazyDirectiveMatch;
     readonly name: string;
     readonly processExport?: string;
@@ -402,7 +394,6 @@ export interface LazyDirectiveSpec {
 
 // @public
 export interface LegacyAnalyticsOptions {
-    // (undocumented)
     consent?: boolean;
 }
 
@@ -421,12 +412,12 @@ export { loadComponents }
 
 export { lockScroll }
 
-// @public (undocumented)
+// @public
 export const login: (credentials: standalone.LoginCredentials) => Promise<standalone.User | null>;
 
 export { LoginCredentials }
 
-// @public (undocumented)
+// @public
 export const logout: (notifyServer?: boolean | undefined) => Promise<void>;
 
 export { matchRoute }
@@ -446,19 +437,14 @@ export { onUpdate }
 
 // @public
 export interface ParityAssertionOptions {
-    // (undocumented)
     description: string;
-    // (undocumented)
     expectedCompilerValue: unknown;
-    // (undocumented)
     runtimeValue: unknown;
 }
 
 // @public
 export interface ParityDivergenceOptions {
-    // (undocumented)
     description: string;
-    // (undocumented)
     hint?: string;
 }
 
@@ -507,7 +493,7 @@ export function processLazyDirective(name: string, options: {
     invoke: LazyDirectiveInvoke;
 }): void;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function processLazyDirective(name: string, el: HTMLElement, disposes: Array<() => void>, invoke: LazyDirectiveInvoke): void;
 
 // @public
@@ -516,7 +502,7 @@ export function processMemo(el: HTMLElement, memoExpr: string, context: Record<s
 // @public
 export function processOptimistic(el: HTMLElement, optimisticExpr: string, rollbackExpr: string | null, context: Record<string, unknown>, state: Record<string, unknown>): () => void;
 
-// @public (undocumented)
+// @public
 export function processPersist(el: HTMLElement, keyExpr: string, context: Record<string, unknown>, state: Record<string, unknown>): () => void;
 
 export { processPortal }
@@ -527,7 +513,7 @@ export function processRef(el: HTMLElement, refName: string, context?: Record<st
 // @public
 export function processStatefulButton(el: HTMLElement, actionName: string, loadingText: string | null, context: Record<string, unknown>): () => void;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function processTrack(el: HTMLElement, trackAttr: string, context: Record<string, unknown>): () => void;
 
 // @public
@@ -537,10 +523,10 @@ export { provide }
 
 export { recoverFromError }
 
-// @public (undocumented)
+// @public
 export const refreshToken: () => Promise<standalone.AuthTokens | null>;
 
-// @public (undocumented)
+// @public
 export const register: (data: standalone.RegisterData) => Promise<standalone.User | null>;
 
 export { registerAction }
@@ -550,7 +536,7 @@ export { registerComponent }
 // @public
 export function registerCustomDirective(tagName: string, options: CustomDirectiveOptions): Cleanup;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function registerCustomDirective(tagName: string, handler: CustomDirectiveHandler, attributeName?: string): Cleanup;
 
 export { RegisterData }
@@ -560,10 +546,10 @@ export function registerLazyDirective(spec: LazyDirectiveSpec): Cleanup;
 
 export { reportError_2 as reportError }
 
-// @public (undocumented)
+// @public
 export function reportParityDivergence(directive: string, options: ParityDivergenceOptions): void;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function reportParityDivergence(directive: string, description: string, hint?: string): void;
 
 export { resetDefaultAppForTesting }
@@ -583,7 +569,7 @@ export { RouteState }
 
 // @public
 export type RouteStateProvider = () => {
-    path: string;
+    path: string; /** The `params` property. */
     params: Record<string, string>;
 } | undefined;
 
@@ -611,7 +597,7 @@ export { setRouteParams }
 // @public
 export function setRouteSignalProvider(provider: RouteStateProvider | null): void;
 
-// @public (undocumented)
+// @public
 export function setStrictParity(enabled: boolean): void;
 
 export { showFallback }
@@ -626,7 +612,7 @@ export { unregisterAction }
 
 export { unregisterComponent }
 
-// @public (undocumented)
+// @public
 export function unregisterCustomDirective(tagName: string): boolean;
 
 // @public
@@ -640,7 +626,6 @@ export { User }
 
 // @public
 export interface VirtualProcessChildren {
-    // (undocumented)
     (itemEl: HTMLElement, options: {
         localContext: Record<string, unknown>;
         itemDisposes: (() => void)[];
@@ -658,11 +643,10 @@ export const ZEN_START_OPTIONS_DEFAULTS: ZenStartOptions;
 
 // @public
 export interface ZenApi {
-    // @internal (undocumented)
+    // @internal
     __injectCloakStyle(): boolean;
-    // @internal (undocumented)
+    // @internal
     __removeCloakStyle(): void;
-    // (undocumented)
     action: ReturnType<typeof Object.assign<typeof registerAction, {
         register: typeof registerAction;
         unregister: typeof unregisterAction;
@@ -671,43 +655,26 @@ export interface ZenApi {
         list: typeof listActions;
         getMeta: typeof getActionMeta;
     }>>;
-    // (undocumented)
     alert: typeof notificationsAPI.alert;
-    // (undocumented)
     auth: typeof auth;
-    // (undocumented)
     cloakCSS(): string;
-    // (undocumented)
     confirm: typeof notificationsAPI.confirm;
-    // (undocumented)
     flushSync: () => void;
-    // (undocumented)
     getErrors: typeof getErrorHistory;
-    // (undocumented)
     navigate: typeof navigate;
-    // (undocumented)
     notify: typeof notificationsAPI.notify;
-    // (undocumented)
     onError: typeof onError_2;
-    // (undocumented)
     perf: ZenPerf;
-    // (undocumented)
     plugins(): string[];
-    // (undocumented)
     reportError: (message: string, options?: Partial<ZenithError_2>) => void;
-    // (undocumented)
     route: typeof routeSignal;
-    // (undocumented)
     start(root: HTMLElement, state?: Record<string, unknown>, options?: ZenStartOptions): void;
-    // (undocumented)
     stop(root: HTMLElement): void;
-    // (undocumented)
     toasts: typeof notificationsAPI.toasts;
-    // (undocumented)
     use(plugin: ZenithPlugin, options?: unknown): ZenApi;
 }
 
-// @public (undocumented)
+// @public
 export type ZenBindAttribute = `zen-bind:${string}`;
 
 // @public
@@ -718,22 +685,14 @@ export interface ZenithAttributes {
     'zen-action'?: string;
     'zen-animate'?: string;
     'zen-auth'?: string;
-    // (undocumented)
     'zen-bind:checked'?: string;
     'zen-bind:class'?: string;
-    // (undocumented)
     'zen-bind:disabled'?: string;
-    // (undocumented)
     'zen-bind:href'?: string;
-    // (undocumented)
     'zen-bind:readonly'?: string;
-    // (undocumented)
     'zen-bind:required'?: string;
-    // (undocumented)
     'zen-bind:src'?: string;
-    // (undocumented)
     'zen-bind:style'?: string;
-    // (undocumented)
     'zen-bind:value'?: string;
     'zen-buffer'?: string;
     'zen-cloak'?: '' | 'true' | string;

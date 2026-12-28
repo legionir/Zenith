@@ -13,8 +13,11 @@ import { processTrack } from './directives/track';
 import { trackDirective } from './walker-telemetry';
 /** Value-directive dispatch operands. @internal */
 export interface NodeDirectiveInput {
+  /** The `context` property. */
   context: Record<string, unknown>;
+  /** The `state` property. */
   state: Record<string, unknown>;
+  /** The `disposes` property. */
   disposes: (() => void)[];
 }
 /** Preserve directive priority, tracking and mutable attribute iteration order. @internal */

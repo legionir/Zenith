@@ -25,9 +25,9 @@ import type { Cleanup } from '@zenith/shared';
  *   continues, nothing throws out of the walker.
  * - SSR stays synchronous: call `await preloadLazyDirectives()` first, then
  *   the walker takes the cached (sync) path for preloaded names.
+ *
+ * @public How the walker discovers a lazy directive.
  */
-
-/** @public How the walker discovers a lazy directive. */
 export interface LazyDirectiveMatch {
   /** Attribute that triggers the load (e.g. `'zen-virtual'`). */
   readonly attribute?: string;
@@ -35,7 +35,11 @@ export interface LazyDirectiveMatch {
   readonly tag?: string;
 }
 
-/** @public Dynamic importer of the module that owns the processor. */
+/**
+ * Represents the `LazyDirectiveLoader` API type.
+ *
+ * @public Dynamic importer of the module that owns the processor.
+ */
 export type LazyDirectiveLoader = () => Promise<Record<string, unknown>>;
 
 /**
@@ -47,11 +51,17 @@ export type LazyDirectiveLoader = () => Promise<Record<string, unknown>>;
  */
 export type LazyDirectiveInvoke = (module: Record<string, unknown>) => Cleanup | void;
 
-/** @public Registration for one lazily-loaded directive. */
+/**
+ * Represents the `LazyDirectiveSpec` API type.
+ *
+ * @public Registration for one lazily-loaded directive.
+ */
 export interface LazyDirectiveSpec {
   /** Registry key (e.g. `'zen-virtual'`). */
   readonly name: string;
+  /** The `match` property. */
   readonly match: LazyDirectiveMatch;
+  /** The `load` property. */
   readonly load: LazyDirectiveLoader;
   /** Bundler chunk hint for SSR preload planning (advisory, not a path). */
   readonly chunk?: string;
@@ -65,11 +75,19 @@ export interface LazyDirectiveSpec {
   readonly processExport?: string;
 }
 
-/** @public SSR manifest row for {@link lazyDirectiveManifest}. */
+/**
+ * Represents the `LazyDirectiveManifestEntry` API type.
+ *
+ * @public SSR manifest row for {@link lazyDirectiveManifest}.
+ */
 export interface LazyDirectiveManifestEntry {
+  /** The `name` property. */
   readonly name: string;
+  /** The `attribute` property. */
   readonly attribute?: string;
+  /** The `tag` property. */
   readonly tag?: string;
+  /** The `chunk` property. */
   readonly chunk?: string;
 }
 
@@ -117,17 +135,29 @@ export function registerLazyDirective(spec: LazyDirectiveSpec): Cleanup {
   };
 }
 
-/** @public Remove a lazy directive by name; returns whether one existed. */
+/**
+ * Handles the `unregisterLazyDirective` operation.
+ *
+ * @public Remove a lazy directive by name; returns whether one existed.
+ */
 export function unregisterLazyDirective(name: string): boolean {
   return registry.delete(name);
 }
 
-/** @public List the registered lazy directive names. */
+/**
+ * Handles the `listLazyDirectives` operation.
+ *
+ * @public List the registered lazy directive names.
+ */
 export function listLazyDirectives(): string[] {
   return [...registry.keys()].sort();
 }
 
-/** @internal Traversal lookup by registry key. */
+/**
+ * Handles the `getLazyDirectiveSpec` operation.
+ *
+ * @internal Traversal lookup by registry key.
+ */
 export function getLazyDirectiveSpec(name: string): LazyDirectiveSpec | undefined {
   return registry.get(name);
 }
@@ -152,8 +182,8 @@ registerBuiltIns();
 /**
  * #118: internal reset without warnings (global reset hook). Drops loaded
  * and pending modules and restores the built-in registrations.
+ * Internal reset hook; not part of the root facade. @internal
  */
-/** Internal reset hook; not part of the root facade. @internal */
 export function clearLazyDirectivesInternal(): void {
   registry.clear();
   loadedModules.clear();
@@ -192,7 +222,11 @@ export function ensureLazyProcessor(name: string): Promise<Record<string, unknow
   return task;
 }
 
-/** @public Synchronously read a preloaded module (SSR fast path). */
+/**
+ * Handles the `getLoadedProcessor` operation.
+ *
+ * @public Synchronously read a preloaded module (SSR fast path).
+ */
 export function getLoadedProcessor(name: string): Record<string, unknown> | undefined {
   return loadedModules.get(name);
 }
@@ -215,7 +249,11 @@ export async function preloadLazyDirectives(names?: readonly string[]): Promise<
   await Promise.all(targets.map((name) => ensureLazyProcessor(name)));
 }
 
-/** @public SSR preload planning: name → discovery rule → chunk hint. */
+/**
+ * Handles the `lazyDirectiveManifest` operation.
+ *
+ * @public SSR preload planning: name → discovery rule → chunk hint.
+ */
 export function lazyDirectiveManifest(): LazyDirectiveManifestEntry[] {
   return [...registry.values()]
     .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
@@ -227,7 +265,11 @@ export function lazyDirectiveManifest(): LazyDirectiveManifestEntry[] {
     }));
 }
 
-/** @public Whether the element already carries this directive's bind marker. */
+/**
+ * Handles the `isLazyBound` operation.
+ *
+ * @public Whether the element already carries this directive's bind marker.
+ */
 export function isLazyBound(el: HTMLElement, name: string): boolean {
   return el.getAttribute('data-zen-lazy-bound') === name;
 }
@@ -270,13 +312,18 @@ export function processLazyDirective(
   name: string,
   options: { el: HTMLElement; disposes: Array<() => void>; invoke: LazyDirectiveInvoke },
 ): void;
-/** @deprecated #55 — positional form; use `processLazyDirective(name, { el, disposes, invoke })`.  @public */
+/**
+ * Handles the `processLazyDirective` operation.
+ *
+ * @deprecated #55 — positional form; use `processLazyDirective(name, { el, disposes, invoke })`.  @public
+ */
 export function processLazyDirective(
   name: string,
   el: HTMLElement,
   disposes: Array<() => void>,
   invoke: LazyDirectiveInvoke,
 ): void;
+/** Handles the `processLazyDirective` operation. */
 export function processLazyDirective(
   name: string,
   elOrOptions:

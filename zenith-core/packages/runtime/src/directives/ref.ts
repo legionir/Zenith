@@ -56,13 +56,13 @@ import { logger } from '@zenith/logger';
 /**
  * پردازش دایرکتیو zen-ref روی یک عنصر.
  *
- * @param el      عنصر HTML (که باید zen-ref داشته باشد).
- * @param refName نام ref. می‌تواند با $ شروع شود یا نکند.
+ * @param el - عنصر HTML (که باید zen-ref داشته باشد).
+ * @param refName - نام ref. می‌تواند با $ شروع شود یا نکند.
  *                مثلاً "myButton" یا "$myButton" — هر دو به key "myButton" تبدیل می‌شوند.
- * @param context آبجکت Context یا State که Signal در آن lookup می‌شود.
+ * @param context - آبجکت Context یا State که Signal در آن lookup می‌شود.
  *                این تابع هم context[key] و هم context['$' + key] را چک می‌کند.
  * @returns تابع Dispose برای پاکسازی (signal.set(null)).
- 
+ *
  * @public
  */
 export function processRef(

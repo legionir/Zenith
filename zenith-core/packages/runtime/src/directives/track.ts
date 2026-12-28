@@ -9,6 +9,7 @@ import { defaultApp, type App } from '@zenith/runtime-core';
 export type AnalyticsHandler = (eventName: string, el: HTMLElement) => void | Promise<void>;
 /** Explicit privacy grant; merely installing a handler is not consent. @public */
 export interface LegacyAnalyticsOptions {
+  /** The `consent` property. */
   consent?: boolean;
 }
 const HANDLER = Symbol.for('zenith.legacyAnalytics.handler');
@@ -54,7 +55,11 @@ export function setAnalyticsConsent(granted: boolean): void {
   if (!granted) for (const cancel of owner.inject<Set<() => void>>(CANCEL_PENDING)!) cancel();
   for (const engine of owner.inject<Set<Analytics>>(ENGINES)!) engine.setConsent(Boolean(granted));
 }
-/** @deprecated Use bindTrack or analyticsPlugin; retained as the same engine adapter. @public */
+/**
+ * Handles the `processTrack` operation.
+ *
+ * @deprecated Use bindTrack or analyticsPlugin; retained as the same engine adapter. @public
+ */
 export function processTrack(
   el: HTMLElement,
   trackAttr: string,

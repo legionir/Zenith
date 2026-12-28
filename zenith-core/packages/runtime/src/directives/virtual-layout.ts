@@ -43,7 +43,9 @@ export function findScrollContainer(startEl: HTMLElement | null): HTMLElement | 
 
 /** Virtual list scaffold dimensions are controlled by the caller. @internal */
 export interface VirtualLayoutInput {
+  /** The `parent` property. */
   parent: HTMLElement;
+  /** The `isTableMode` property. */
   isTableMode: boolean;
 }
 /** Build table spacers or a generic wrapper in the original mutation order. @internal */

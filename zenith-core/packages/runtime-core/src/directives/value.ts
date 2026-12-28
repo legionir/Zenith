@@ -12,6 +12,7 @@ import {
   type MemoMarkedElement,
 } from './shared';
 
+/** Handles the `buildValueDirectives` operation. */
 export function buildValueDirectives(): DirectiveDefinition[] {
   const zenMemo = defineDirective({
     name: 'zen-memo',

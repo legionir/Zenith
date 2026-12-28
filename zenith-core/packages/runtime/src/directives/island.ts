@@ -42,13 +42,13 @@ export type IslandProcessChildren = (
 /**
  * Process the `zen-island` directive.
  *
- * @param el             Element carrying `zen-island`.
- * @param hydrateMode    One of "visible" | "idle" | "load". Defaults to "load".
- * @param context        The current reactive context.
- * @param processChildren Walker-supplied callback for binding the subtree.
+ * @param el - Element carrying `zen-island`.
+ * @param hydrateMode - One of "visible" | "idle" | "load". Defaults to "load".
+ * @param context - The current reactive context.
+ * @param processChildren - Walker-supplied callback for binding the subtree.
  * @returns Dispose function — cancels pending timers / observers and disposes
  *          any children that were already processed.
- 
+ *
  * @public
  */
 export function processIsland(

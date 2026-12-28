@@ -3,7 +3,11 @@ import type { ZenithError } from '@zenith/errors';
 import type { Logger } from '@zenith/logger';
 import type { AppOptions, Plugin, PluginEntry } from './types';
 
-/** @public */
+/**
+ * The `appOptions` constant.
+ *
+ * @public
+ */
 export const appOptions = defineOptions<AppOptions>(
   'AppOptions',
   s.object({
@@ -70,9 +74,21 @@ export const appOptions = defineOptions<AppOptions>(
   }),
 );
 
-/** @public */
+/**
+ * The `APP_OPTIONS_DEFAULTS` constant.
+ *
+ * @public
+ */
 export const APP_OPTIONS_DEFAULTS = appOptions.DEFAULTS;
-/** @public */
+/**
+ * The `appOptionsSchema` constant.
+ *
+ * @public
+ */
 export const appOptionsSchema = appOptions.schema;
-/** @public */
+/**
+ * The `resolveAppOptions` constant.
+ *
+ * @public
+ */
 export const resolveAppOptions = (opts?: unknown): AppOptions => appOptions.resolve(opts);

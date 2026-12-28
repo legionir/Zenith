@@ -43,12 +43,12 @@ import { logger } from '@zenith/logger';
 /**
  * پردازش دایرکتیو zen-intersection روی یک عنصر.
  *
- * @param el           عنصر HTML (که باید zen-intersection داشته باشد).
- * @param callbackExpr Expression که به یک تابع در context ارجاع می‌دهد.
+ * @param el - عنصر HTML (که باید zen-intersection داشته باشد).
+ * @param callbackExpr - Expression که به یک تابع در context ارجاع می‌دهد.
  *                     مثلاً "$loadImage" که context.$loadImage یک تابع است.
- * @param context      آبجکت Context.
+ * @param context - آبجکت Context.
  * @returns تابع Dispose برای پاکسازی.
- 
+ *
  * @public
  */
 export function processIntersection(

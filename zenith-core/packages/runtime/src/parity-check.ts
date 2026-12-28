@@ -9,23 +9,29 @@ import { defineOptions, s } from '@zenith/schema';
 import { deprecate } from '@zenith/errors';
 import { emitError } from '@zenith/state';
 
-/** @public */
+/**
+ * The `strictParityEnabled` constant.
+ *
+ * @public
+ */
 export let strictParityEnabled = false;
 const knownDivergences = new Map<string, number>();
 const DIVERGENCE_THROTTLE = 5000; // Warn at most once per directive every 5s
 
 /**
  * Enable or disable strict parity checking in development
+ *
+ * @public
  */
-/** @public */
 export function setStrictParity(enabled: boolean): void {
   strictParityEnabled = enabled;
 }
 
 /**
  * Check if strict parity mode is active
+ *
+ * @public
  */
-/** @public */
 export function isStrictParityEnabled(): boolean {
   return strictParityEnabled;
 }
@@ -34,23 +40,34 @@ export function isStrictParityEnabled(): boolean {
  * Report a potential parity divergence between runtime and compiler behavior.
  * Only emits warnings when strictParity is enabled.
  *
- * @param directive The directive name where divergence was detected
- * @param description What the difference is
- * @param hint Suggestion on how to avoid the divergence
+ * @param directive - The directive name where divergence was detected
+ * @param description - What the difference is
+ * @param hint - Suggestion on how to avoid the divergence
+ * Parity diagnostic configuration. @public
  */
-/** Parity diagnostic configuration. @public */
 export interface ParityDivergenceOptions {
+  /** The `description` property. */
   description: string;
+  /** The `hint` property. */
   hint?: string;
 }
 const divergenceOptions = /* @__PURE__ */ defineOptions<ParityDivergenceOptions>(
   'ParityDivergenceOptions',
   s.object({ description: s.string(), hint: s.optional(s.string()) }),
 );
-/** @public */
+/**
+ * Handles the `reportParityDivergence` operation.
+ *
+ * @public
+ */
 export function reportParityDivergence(directive: string, options: ParityDivergenceOptions): void;
-/** @public @deprecated Use reportParityDivergence(directive, { description, hint }) (ZEN-DEPR-087). */
+/**
+ * Handles the `reportParityDivergence` operation.
+ *
+ * @public @deprecated Use reportParityDivergence(directive, \{ description, hint \}) (ZEN-DEPR-087).
+ */
 export function reportParityDivergence(directive: string, description: string, hint?: string): void;
+/** Handles the `reportParityDivergence` operation. */
 export function reportParityDivergence(
   directive: string,
   optionsOrDescription: ParityDivergenceOptions | string,
@@ -94,11 +111,14 @@ export function reportParityDivergence(
 /**
  * Assert that a runtime value matches the expected compiler output.
  * Emits a parity warning if they differ (only in strict mode).
+ * Runtime/compiler operands are unvalidated values, not inferred domain data. @public
  */
-/** Runtime/compiler operands are unvalidated values, not inferred domain data. @public */
 export interface ParityAssertionOptions {
+  /** The `runtimeValue` property. */
   runtimeValue: unknown;
+  /** The `expectedCompilerValue` property. */
   expectedCompilerValue: unknown;
+  /** The `description` property. */
   description: string;
 }
 const assertionOptions = /* @__PURE__ */ defineOptions<ParityAssertionOptions>(
@@ -113,15 +133,24 @@ const assertionOptions = /* @__PURE__ */ defineOptions<ParityAssertionOptions>(
     description: s.string(),
   }),
 );
-/** @public */
+/**
+ * Handles the `assertParity` operation.
+ *
+ * @public
+ */
 export function assertParity(directive: string, options: ParityAssertionOptions): boolean;
-/** @public @deprecated Use assertParity(directive, { runtimeValue, expectedCompilerValue, description }) (ZEN-DEPR-088). */
+/**
+ * Handles the `assertParity` operation.
+ *
+ * @public @deprecated Use assertParity(directive, \{ runtimeValue, expectedCompilerValue, description \}) (ZEN-DEPR-088).
+ */
 export function assertParity(
   directive: string,
   runtimeValue: unknown,
   expectedCompilerValue: unknown,
   description: string,
 ): boolean;
+/** Handles the `assertParity` operation. */
 export function assertParity(
   directive: string,
   optionsOrValue: unknown,
@@ -155,8 +184,9 @@ export function assertParity(
 
 /**
  * Clear all throttled divergence warnings
+ *
+ * @public
  */
-/** @public */
 export function clearParityWarnings(): void {
   knownDivergences.clear();
 }

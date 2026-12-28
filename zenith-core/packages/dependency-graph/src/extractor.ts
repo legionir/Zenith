@@ -17,8 +17,9 @@ import { compile, type ASTNode } from '@zenith/expressions';
 
 /**
  * یک وابستگی به یک Signal.
+ *
+ * @public
  */
-/** @public */
 export interface Dependency {
   /** نام Signal در state (بدون $). */
   signal: string;
@@ -31,9 +32,9 @@ export interface Dependency {
 /**
  * استخراج وابستگی‌های یک Expression.
  *
- * @param expr رشته‌ی Expression (مثل "$user.name + $count").
+ * @param expr - رشته‌ی Expression (مثل "$user.name + $count").
  * @returns لیست وابستگی‌ها.
- 
+ *
  * @public
  */
 export function extractDependencies(expr: string): Dependency[] {
@@ -180,9 +181,9 @@ function extractPath(node: ASTNode): string[] {
 /**
  * استخراج وابستگی‌های چند Expression همزمان.
  *
- * @param expressions لیست Expression ها.
+ * @param expressions - لیست Expression ها.
  * @returns لیست وابستگی‌های یکپارچه (بدون تکرار).
- 
+ *
  * @public
  */
 export function extractAllDependencies(expressions: string[]): Dependency[] {
@@ -206,9 +207,9 @@ export function extractAllDependencies(expressions: string[]): Dependency[] {
 /**
  * ساخت یک Dependency Graph از لیست Expression ها.
  *
- * @param expressions Map از نام به Expression.
+ * @param expressions - Map از نام به Expression.
  * @returns Map از نام به وابستگی‌ها.
- 
+ *
  * @public
  */
 export function buildDependencyGraph(
@@ -226,10 +227,10 @@ export function buildDependencyGraph(
 /**
  * بررسی اینکه آیا دو مجموعه وابستگی اشتراک دارند.
  *
- * @param deps1 مجموعه اول.
- * @param deps2 مجموعه دوم.
+ * @param deps1 - مجموعه اول.
+ * @param deps2 - مجموعه دوم.
  * @returns true اگر اشتراک دارند.
- 
+ *
  * @public
  */
 export function hasOverlap(deps1: Dependency[], deps2: Dependency[]): boolean {

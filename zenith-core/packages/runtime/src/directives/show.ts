@@ -3,6 +3,7 @@ import { effect } from '@zenith/state';
 import { compileExpression } from '@zenith/expressions';
 import { reportError } from '@zenith/error-boundary';
 
+/** Handles the `processShow` operation. */
 export function processShow(
   el: HTMLElement,
   expr: string,

@@ -30,7 +30,13 @@ import { type Readable, type WritableCapability, isReadable, isWritable } from '
  * برمی‌گرداند `{ path: string; params: Record<string, string> } | undefined`.
  * @public
  */
-export type RouteStateProvider = () => { path: string; params: Record<string, string> } | undefined;
+export type RouteStateProvider = () =>
+  | {
+      /** The `path` property. */
+      path: string; /** The `params` property. */
+      params: Record<string, string>;
+    }
+  | undefined;
 
 /**
  * Provider تزریق‌شده برای Route Signal.
@@ -48,12 +54,12 @@ let routeSignalProvider: RouteStateProvider | null = null;
  * اجازه می‌دهد بدون وابستگی static به router کار کند.
  *
  * استفاده:
- *   import { setRouteSignalProvider } from '@zenith/runtime';
- *   import { routeSignal } from '@zenith/router';
- *   setRouteSignalProvider(() => routeSignal.get());
+ *   import \{ setRouteSignalProvider \} from '\@zenith/runtime';
+ *   import \{ routeSignal \} from '\@zenith/router';
+ *   setRouteSignalProvider(() =\> routeSignal.get());
  *
- * @param provider تابعی که RouteState فعلی را برمی‌گرداند، یا null برای غیرفعال‌سازی.
- 
+ * @param provider - تابعی که RouteState فعلی را برمی‌گرداند، یا null برای غیرفعال‌سازی.
+ *
  * @public
  */
 export function setRouteSignalProvider(provider: RouteStateProvider | null): void {
@@ -82,21 +88,21 @@ function isSignal(value: unknown): value is Readable<unknown> & WritableCapabili
  * ساخت Context از State.
  *
  * State می‌تواند شامل موارد زیر باشد:
- *   - Signal<T>: به یک getter با پیشوند `$` تبدیل می‌شود (مثل `$user`).
+ *   - Signal\<T\>: به یک getter با پیشوند `$` تبدیل می‌شود (مثل `$user`).
  *   - مقدار ساده (مثل عدد، رشته، آبجکت): مستقیماً در Context قرار می‌گیرد (مثل `$config`).
  *   - تابع (Service): به عنوان Service در Context قرار می‌گیرد (مثل `$api`).
  *
  * مثال:
- *   const state = {
- *     user: signal({ name: 'Ali' }),     // → context.$user (getter)
- *     config: { theme: 'dark' },          // → context.$config (object literal)
- *     api: { fetch: (url) => {...} },     // → context.$api (object literal)
- *   };
+ *   const state = \{
+ *     user: signal(\{ name: 'Ali' \}),     // → context.$user (getter)
+ *     config: \{ theme: 'dark' \},          // → context.$config (object literal)
+ *     api: \{ fetch: (url) =\> \{...\} \},     // → context.$api (object literal)
+ *   \};
  *
  * در فاز ۸، علاوه بر State کاربر، `$route` هم به‌صورت خودکار اضافه می‌شود
- * (اگر @zenith/router نصب باشد).
+ * (اگر \@zenith/router نصب باشد).
  *
- * @param state آبجکت State که کاربر تعریف می‌کند.
+ * @param state - آبجکت State که کاربر تعریف می‌کند.
  * @returns Context قابل استفاده در Expression Engine.
  */
 export function createContext(state: Record<string, unknown>): Record<string, unknown> {

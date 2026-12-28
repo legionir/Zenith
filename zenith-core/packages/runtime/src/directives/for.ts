@@ -41,6 +41,7 @@ function bindRowChildren(
     setOwner(previousOwner);
   }
 }
+/** Handles the `processFor` operation. */
 export function processFor(
   el: HTMLElement,
   expr: string,

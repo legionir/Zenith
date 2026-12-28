@@ -11,10 +11,10 @@ import { flushQueue } from './scheduler-flush';
 /**
  * ثبت یک Effect در صف برای اجرا در microtask بعدی.
  *
- * @param effectFn تابع Effect.
- * @param priority اولویت Effect.
- * @param disposed callback اختیاری — اگر true برگرداند، task اجرا نمی‌شود.
- 
+ * @param effectFn - تابع Effect.
+ * @param priority - اولویت Effect.
+ * @param disposed - callback اختیاری — اگر true برگرداند، task اجرا نمی‌شود.
+ *
  * @public
  */
 export function scheduleEffect(
@@ -59,9 +59,9 @@ export function scheduleEffect(
 /**
  * ثبت callback disposed برای یک Effect function.
  *
- * این تابع توسط @zenith/state/effect.ts فراخوانی می‌شود تا scheduler
+ * این تابع توسط \@zenith/state/effect.ts فراخوانی می‌شود تا scheduler
  * بداند یک Effect dispose شده و نباید اجرا شود.
- 
+ *
  * @public
  */
 export function setEffectDisposal(effectFn: () => void, disposed: () => boolean): void {
@@ -74,8 +74,9 @@ export function setEffectDisposal(effectFn: () => void, disposed: () => boolean)
 
 /**
  * Schedule callback after current flush cycle with idle priority.
+ *
+ * @public
  */
-/** @public */
 export function nextTick(fn: () => void): void {
   scheduleEffect(fn, Priority.idle);
 }

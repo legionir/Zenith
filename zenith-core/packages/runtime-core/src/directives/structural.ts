@@ -17,6 +17,7 @@ function releaseRows(rows: Iterable<Row>): void {
     });
   cleanup.dispose();
 }
+/** Handles the `buildStructuralDirectives` operation. */
 export function buildStructuralDirectives(): DirectiveDefinition[] {
   const zenFor = defineDirective({
     name: 'zen-for',

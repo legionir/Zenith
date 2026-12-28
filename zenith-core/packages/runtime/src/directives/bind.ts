@@ -28,9 +28,9 @@ import { reportError } from '@zenith/error-boundary';
  * لیست Attributeهایی که Boolean هستند (وجود یا عدم وجودشان مهم است، نه مقدارشان).
  *
  * در HTML استاندارد:
- *   <input disabled>      → disabled
- *   <input disabled="">  → disabled
- *   <input disabled="false"> → باز هم disabled! (HTML booleans عجیب هستند)
+ *   \<input disabled\>      → disabled
+ *   \<input disabled=""\>  → disabled
+ *   \<input disabled="false"\> → باز هم disabled! (HTML booleans عجیب هستند)
  *
  * ما از removeAttribute/setAttribute استفاده می‌کنیم تا رفتار صحیح داشته باشیم.
  */
@@ -125,10 +125,10 @@ function setManagedClasses(el: HTMLElement, classes: string[]): void {
 /**
  * پردازش دایرکتیو zen-bind روی یک عنصر.
  *
- * @param el عنصر HTML.
- * @param attrName نام Attribute (بدون پیشوند `zen-bind:`).
- * @param expr رشته‌ی Expression.
- * @param context آبجکت Context.
+ * @param el - عنصر HTML.
+ * @param attrName - نام Attribute (بدون پیشوند `zen-bind:`).
+ * @param expr - رشته‌ی Expression.
+ * @param context - آبجکت Context.
  * @returns تابع Dispose برای پاکسازی.
  */
 export function processBind(

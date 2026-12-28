@@ -3,8 +3,13 @@ export function callModelMethod(
   target: unknown,
   options: { methodName: string; args: unknown[] },
 ): unknown;
-/** @deprecated Use callModelMethod(target, { methodName, args }) (removal in 2.0). @internal */
+/**
+ * Handles the `callModelMethod` operation.
+ *
+ * @deprecated Use callModelMethod(target, \{ methodName, args \}) (removal in 2.0). @internal
+ */
 export function callModelMethod(target: unknown, methodName: string, args: unknown[]): unknown;
+/** Handles the `callModelMethod` operation. */
 export function callModelMethod(
   target: unknown,
   methodOrOptions: string | { methodName: string; args: unknown[] },

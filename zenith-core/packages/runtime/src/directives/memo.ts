@@ -52,12 +52,12 @@ export type MemoProcessChildren = (
 /**
  * Process the `zen-memo` directive.
  *
- * @param el            The element carrying `zen-memo`.
- * @param memoExpr      Expression whose value is tracked for changes.
- * @param context       The current reactive context.
- * @param processChildren Walker-supplied callback for binding the subtree.
+ * @param el - The element carrying `zen-memo`.
+ * @param memoExpr - Expression whose value is tracked for changes.
+ * @param context - The current reactive context.
+ * @param processChildren - Walker-supplied callback for binding the subtree.
  * @returns Dispose function — disposes both the effect and any children.
- 
+ *
  * @public
  */
 export function processMemo(

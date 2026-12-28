@@ -16,35 +16,90 @@ function owned<A extends unknown[], R>(operation: (...args: A) => R): (...args: 
   };
 }
 
-/** @public */
+/**
+ * The `configureAuth` constant.
+ *
+ * @public
+ */
 export const configureAuth = /* @__PURE__ */ owned(standalone.configureAuth);
-/** @public */
+/**
+ * The `initAuth` constant.
+ *
+ * @public
+ */
 export const initAuth = /* @__PURE__ */ owned(standalone.initAuth);
-/** @public */
+/**
+ * The `login` constant.
+ *
+ * @public
+ */
 export const login = /* @__PURE__ */ owned(standalone.login);
-/** @public */
+/**
+ * The `logout` constant.
+ *
+ * @public
+ */
 export const logout = /* @__PURE__ */ owned(standalone.logout);
-/** @public */
+/**
+ * The `register` constant.
+ *
+ * @public
+ */
 export const register = /* @__PURE__ */ owned(standalone.register);
-/** @public */
+/**
+ * The `refreshToken` constant.
+ *
+ * @public
+ */
 export const refreshToken = /* @__PURE__ */ owned(standalone.refreshToken);
-/** @public */
+/**
+ * The `fetchCurrentUser` constant.
+ *
+ * @public
+ */
 export const fetchCurrentUser = /* @__PURE__ */ owned(standalone.fetchCurrentUser);
-/** @public */
+/**
+ * The `hasRole` constant.
+ *
+ * @public
+ */
 export const hasRole = /* @__PURE__ */ owned(standalone.hasRole);
-/** @public */
+/**
+ * The `hasAnyRole` constant.
+ *
+ * @public
+ */
 export const hasAnyRole = /* @__PURE__ */ owned(standalone.hasAnyRole);
-/** @public */
+/**
+ * The `hasAllRoles` constant.
+ *
+ * @public
+ */
 export const hasAllRoles = /* @__PURE__ */ owned(standalone.hasAllRoles);
-/** @public */
+/**
+ * The `hasPermission` constant.
+ *
+ * @public
+ */
 export const hasPermission = /* @__PURE__ */ owned(standalone.hasPermission);
-/** @public */
+/**
+ * The `hasAnyPermission` constant.
+ *
+ * @public
+ */
 export const hasAnyPermission = /* @__PURE__ */ owned(standalone.hasAnyPermission);
-/** @public */
+/**
+ * The `canActivateRoute` constant.
+ *
+ * @public
+ */
 export const canActivateRoute = /* @__PURE__ */ owned(standalone.canActivateRoute);
 
-/** Legacy runtime facade; state getters also opt into the default-App owner. */
-/** @public */
+/**
+ * Legacy runtime facade; state getters also opt into the default-App owner.
+ *
+ * @public
+ */
 export const auth: typeof standalone.auth = {
   get user() {
     ensureOwner();

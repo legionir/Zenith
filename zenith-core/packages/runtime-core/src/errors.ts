@@ -1,6 +1,7 @@
 import { ZenithError, emitError } from '@zenith/errors';
 import type { App } from './types';
 
+/** Handles the `handleAppError` operation. */
 export function handleAppError(app: App, err: unknown): void {
   const zenErr =
     err instanceof ZenithError

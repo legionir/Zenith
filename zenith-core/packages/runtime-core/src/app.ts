@@ -21,7 +21,11 @@ import { defaultAppState } from './default-state';
 
 let nextAppInstanceSeq = 1;
 
-/** @public */
+/**
+ * Handles the `createApp` operation.
+ *
+ * @public
+ */
 export function createApp(options?: AppOptions): App {
   const validated = appOptions.resolve(options);
   const idPrefix = validated.idPrefix ?? 'zen';

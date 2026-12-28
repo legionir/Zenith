@@ -51,9 +51,9 @@
  * فقط attribute `zen-cloak` را حذف می‌کند تا CSS `[zen-cloak] { display: none; }`
  * دیگر اعمال نشود و عنصر visible شود.
  *
- * @param el عنصر HTML (که باید zen-cloak داشته باشد).
+ * @param el - عنصر HTML (که باید zen-cloak داشته باشد).
  * @returns تابع Dispose (no-op — این دایرکتیو Effect ندارد).
- 
+ *
  * @public
  */
 export function processCloak(el: HTMLElement): () => void {

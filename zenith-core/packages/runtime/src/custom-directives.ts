@@ -13,7 +13,7 @@ export type CustomDirectiveHandler = (
 /**
  * ثبت‌نام یک custom directive در registry.
  *
- * @param attributeName نام attributeای که به‌عنوان `configAttr` به handler پاس داده می‌شود.
+ * @param attributeName - نام attributeای که به‌عنوان `configAttr` به handler پاس داده می‌شود.
  *                     پیش‌فرض: `'config'`. مثال: برای zen-action-button، `'action'`.
  */
 interface CustomDirectiveRegistration {
@@ -26,14 +26,16 @@ const customDirectiveRegistry = new Map<string, CustomDirectiveRegistration>();
 /**
  * ثبت یک custom directive برای یک تگ سفارشی.
  *
- * @param tagName       نام تگ (case-insensitive). مثلاً `'zen-resource-view'`.
- * @param handler       تابع پردازشگر.
- * @param attributeName نام attributeای که به‌عنوان `configAttr` استخراج می‌شود.
+ * @param tagName - نام تگ (case-insensitive). مثلاً `'zen-resource-view'`.
+ * @param handler - تابع پردازشگر.
+ * @param attributeName - نام attributeای که به‌عنوان `configAttr` استخراج می‌شود.
  *                     پیش‌فرض `'config'`.
+ * Custom tag registration configuration. @public
  */
-/** Custom tag registration configuration. @public */
 export interface CustomDirectiveOptions {
+  /** The `handler` property. */
   handler: CustomDirectiveHandler;
+  /** The `attributeName` property. */
   attributeName?: string;
 }
 const registrationOptions = /* @__PURE__ */ defineOptions<CustomDirectiveOptions>(
@@ -45,12 +47,17 @@ const registrationOptions = /* @__PURE__ */ defineOptions<CustomDirectiveOptions
 );
 /** Register a custom tag with explicit configuration. @public */
 export function registerCustomDirective(tagName: string, options: CustomDirectiveOptions): Cleanup;
-/** @public @deprecated Use registerCustomDirective(tagName, { handler, attributeName }) (ZEN-DEPR-086). */
+/**
+ * Handles the `registerCustomDirective` operation.
+ *
+ * @public @deprecated Use registerCustomDirective(tagName, \{ handler, attributeName \}) (ZEN-DEPR-086).
+ */
 export function registerCustomDirective(
   tagName: string,
   handler: CustomDirectiveHandler,
   attributeName?: string,
 ): Cleanup;
+/** Handles the `registerCustomDirective` operation. */
 export function registerCustomDirective(
   tagName: string,
   optionsOrHandler: CustomDirectiveOptions | CustomDirectiveHandler,
@@ -98,16 +105,18 @@ export function registerCustomDirective(
 
 /**
  * حذف یک custom directive از registry.
+ *
+ * @public
  */
-/** @public */
 export function unregisterCustomDirective(tagName: string): boolean {
   return customDirectiveRegistry.delete(tagName.toLowerCase());
 }
 
 /**
  * پاکسازی کل registry (فقط برای تست‌ها و teardown کامل).
+ *
+ * @public
  */
-/** @public */
 export function clearCustomDirectives(): void {
   deprecate('ZEN-DEPR-062', 'clearCustomDirectives', 'resetForTesting() (@zenith/testing)');
   clearCustomDirectivesInternal();
@@ -115,8 +124,8 @@ export function clearCustomDirectives(): void {
 
 /**
  * #118: پاک‌سازی داخلی بدون هشدار (هوک ریست سراسری).
+ * Internal reset hook; not part of the root facade. @internal
  */
-/** Internal reset hook; not part of the root facade. @internal */
 export function clearCustomDirectivesInternal(): void {
   customDirectiveRegistry.clear();
 }
@@ -125,8 +134,9 @@ export function clearCustomDirectivesInternal(): void {
 
 /**
  * دریافت handler یک custom directive (برای دیباگ و DevTools).
+ *
+ * @public
  */
-/** @public */
 export function getCustomDirective(tagName: string): CustomDirectiveHandler | undefined {
   return customDirectiveRegistry.get(tagName.toLowerCase())?.handler;
 }
@@ -134,10 +144,11 @@ export function getCustomDirective(tagName: string): CustomDirectiveHandler | un
 /**
  * بررسی وجود یک custom directive در registry.
  *
- * @param tagName نام تگ (case-insensitive). مثلاً `'zen-resource-view'`.
+ * @param tagName - نام تگ (case-insensitive). مثلاً `'zen-resource-view'`.
  * @returns true اگر directive قبلاً ثبت شده باشد.
+ *
+ * @public
  */
-/** @public */
 export function hasCustomDirective(tagName: string): boolean {
   return customDirectiveRegistry.has(tagName.toLowerCase());
 }

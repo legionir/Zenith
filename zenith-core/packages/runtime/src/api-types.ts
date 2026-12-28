@@ -35,8 +35,8 @@ export interface PerfMeasure {
  *
  * measureStartup(Zen.perf);
  * ```
+ * Public legacy runtime shape. @public
  */
-/** Public legacy runtime shape. @public */
 export interface ZenPerf {
   /** وضعیت فعال/غیرفعال */
   readonly enabled: boolean;
@@ -90,7 +90,7 @@ export interface ZenStartOptions {
    * - `HTMLElement`: برای یک subtree خاص (مثلاً یک micro-frontend).
    *
    * مثال:
-   *   Zen.start(hostEl, state, { delegationRoot: hostEl.shadowRoot! });
+   *   Zen.start(hostEl, state, \{ delegationRoot: hostEl.shadowRoot! \});
    *
    * @default document
    */
@@ -116,18 +116,29 @@ export interface ZenStartOptions {
 
 /** Public legacy runtime shape. @public */
 export interface ZenApi {
+  /** The `onError` property. */
   onError: typeof onError;
+  /** The `getErrors` property. */
   getErrors: typeof getErrorHistory;
+  /** The `reportError` property. */
   reportError: (message: string, options?: Partial<ZenithError>) => void;
+  /** The `notify` property. */
   notify: typeof notificationsAPI.notify;
+  /** The `toasts` property. */
   toasts: typeof notificationsAPI.toasts;
+  /** The `alert` property. */
   alert: typeof notificationsAPI.alert;
+  /** The `confirm` property. */
   confirm: typeof notificationsAPI.confirm;
+  /** The `auth` property. */
   auth: typeof auth;
+  /** Handles the `start` operation. */
   start(root: HTMLElement, state?: Record<string, unknown>, options?: ZenStartOptions): void;
   // #116/DEC-032: `stop` فعل خاموش‌کردن کامل اپ است (teardown سند + فراخوانی
   // disposeها) — نه چرخهٔ عمر یک نمونه؛ در گیت cleanup-hygiene allowlist شده.
+  /** Handles the `stop` operation. */
   stop(root: HTMLElement): void;
+  /** The `action` property. */
   action: ReturnType<
     typeof Object.assign<
       typeof registerAction,
@@ -141,15 +152,30 @@ export interface ZenApi {
       }
     >
   >;
+  /** The `flushSync` property. */
   flushSync: () => void;
+  /** The `navigate` property. */
   navigate: typeof navigate;
+  /** The `route` property. */
   route: typeof routeSignal;
+  /** Handles the `use` operation. */
   use(plugin: ZenithPlugin, options?: unknown): ZenApi;
+  /** Handles the `plugins` operation. */
   plugins(): string[];
+  /** Handles the `cloakCSS` operation. */
   cloakCSS(): string;
-  /** @internal */
+  /**
+   * Handles the `__injectCloakStyle` operation.
+   *
+   * @internal
+   */
   __injectCloakStyle(): boolean;
-  /** @internal */
+  /**
+   * Handles the `__removeCloakStyle` operation.
+   *
+   * @internal
+   */
   __removeCloakStyle(): void;
+  /** The `perf` property. */
   perf: ZenPerf;
 }

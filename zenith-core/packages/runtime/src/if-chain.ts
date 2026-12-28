@@ -3,9 +3,13 @@ import { compileExpression } from '@zenith/expressions';
 import type { Walk } from './walk-types';
 /** Branch-chain operands share the caller's live context and traversal. @internal */
 export interface IfChainInput {
+  /** The `expression` property. */
   expression: string;
+  /** The `context` property. */
   context: Record<string, unknown>;
+  /** The `state` property. */
   state: Record<string, unknown>;
+  /** The `walk` property. */
   walk: Walk;
 }
 /** Mount only the first matching branch, preserving placeholder and cleanup order. @internal */

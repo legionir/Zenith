@@ -15,8 +15,11 @@ import type { ZenApi, ZenStartOptions } from './api-types';
 import type { ZenithRootElement, ZenithReloadGlobal } from './host-types';
 /** Private start operands; this helper is not a public positional API. @internal */
 export interface StartInput {
+  /** The `root` property. */
   root: HTMLElement;
+  /** The `state` property. */
   state?: Record<string, unknown>;
+  /** The `options` property. */
   options?: ZenStartOptions;
 }
 /** Execute the existing synchronous start sequence against the canonical API. @internal */
