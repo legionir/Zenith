@@ -128,7 +128,7 @@ const disposes: Array<() => void> = [];
 const cleanup = processComponent(
   host,
   { $product: { id: 1, name: 'کتاب' } },
-  (node, context, list, isSlotContent) => {
+  (node, { context, disposes: list, isSlotContent }) => {
     void node;
     void context;
     void list;
@@ -226,7 +226,7 @@ void clearComponents;
 processComponent(
   el: HTMLElement,
   parentContext: Record<string, unknown>,
-  processChildren: (node: HTMLElement, context: Record<string, unknown>, disposes: (() => void)[], isSlotContent: boolean) => void,
+  processChildren: (node: HTMLElement, options: { context: Record<string, unknown>; disposes: (() => void)[]; isSlotContent: boolean }) => void,
   disposes: (() => void)[],
 ): () => void
 ```

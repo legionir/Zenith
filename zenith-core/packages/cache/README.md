@@ -80,11 +80,11 @@ const options: CacheOptions<unknown, string> = {
   policy: 'lru',
   clock: () => now,
   name: 'users',
-  onEvict: (key, value, reason) => {
+  onEvict: ((key: string, options: { value: unknown; reason: EvictReason }) => {
     void key;
-    void value;
-    void reason;
-  },
+    void options.value;
+    void options.reason;
+  }) as NonNullable<CacheOptions<unknown, string>['onEvict']>,
 };
 const cache: Cache<unknown, string> = createCache<unknown, string>(options);
 
@@ -110,11 +110,11 @@ const loaded: Promise<unknown> = cache.getOrLoad('b', loadOptions);
 
 const stats: CacheStats = cache.stats();
 const size: number = cache.size;
-const stopEvict = cache.onEvict((key, oldValue, reason) => {
+const stopEvict = cache.onEvict(((key: string, options: { value: unknown; reason: EvictReason }) => {
   void key;
-  void oldValue;
-  void reason;
-});
+  void options.value;
+  void options.reason;
+}) as NonNullable<CacheOptions<unknown, string>['onEvict']>);
 stopEvict();
 
 // تزریق آداپتور signal (بدون وابستگی cache به state):
@@ -213,7 +213,7 @@ export const summary = {
 | `policy` | `'lru' \| 'fifo'` | `'lru'` | سیاست خروج |
 | `clock` | `() => number` | `Date.now` | منبع زمان تزریقی |
 | `name` | `string` | — | ثبت خودکار در رجیستری (نام تکراری ⇒ `ZEN-1090` از `registerCache`) |
-| `onEvict` | `(key: K, value: V \| undefined, reason: EvictReason) => void` | — | callback خروج (علاوه بر `onEvict()`های بعدی) |
+| `onEvict` | `(key: K, { value, reason }: { value: V \| undefined; reason: EvictReason }) => void` | — | callback خروج (علاوه بر `onEvict()`های بعدی) |
 
 ### `EntryOptions` و `CacheLoadOptions`
 
