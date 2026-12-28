@@ -228,6 +228,7 @@ export class CrudEngine implements Disposable {
     }
   }
 
+  /** Handles the `getRetryCount` operation. */
   getRetryCount(): number {
     return this._retryCount;
   }

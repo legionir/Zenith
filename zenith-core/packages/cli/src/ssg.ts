@@ -7,22 +7,37 @@
 import fs from 'fs';
 import path from 'path';
 
+/** Represents the `SsgCliOptions` API type. */
 export interface SsgCliOptions {
+  /** The `routes` property. */
   routes: string[];
+  /** The `templatePath` property. */
   templatePath: string;
+  /** The `outDir` property. */
   outDir: string;
+  /** The `concurrency` property. */
   concurrency?: number;
+  /** The `trailingSlash` property. */
   trailingSlash?: boolean;
+  /** The `sitemapHost` property. */
   sitemapHost?: string;
+  /** The `robots` property. */
   robots?: boolean;
+  /** The `failOnError` property. */
   failOnError?: boolean;
+  /** The `timeout` property. */
   timeout?: number;
 }
 
+/** Represents the `SsgCliResult` API type. */
 export interface SsgCliResult {
+  /** The `written` property. */
   written: string[];
+  /** The `rendered` property. */
   rendered: number;
+  /** The `failed` property. */
   failed: Array<{ route: string; error: string }>;
+  /** The `durationMs` property. */
   durationMs: number;
 }
 

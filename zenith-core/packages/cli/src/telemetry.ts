@@ -19,11 +19,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 
+/** Represents the `TelemetryStatus` API type. */
 export interface TelemetryStatus {
+  /** The `enabled` property. */
   enabled: boolean;
   /** منشأ تصمیم: env غلبه دارد، بعد config file، وگرنه پیش‌فرض خاموش. */
   source: 'default-off' | 'config' | 'env';
+  /** The `configPath` property. */
   configPath: string;
+  /** The `endpoint` property. */
   endpoint?: string;
 }
 

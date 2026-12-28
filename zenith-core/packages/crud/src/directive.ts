@@ -9,12 +9,12 @@ import { parseJsonValue } from '@zenith/schema/attr';
  * این تابع توسط runtime walker (یا کاربر به‌صورت دستی) فراخوانی می‌شود
  * وقتی عنصری با attribute `zen-crud` پیدا می‌شود.
  *
- * @param el         عنصری که zen-crud روی آن تعریف شده.
- * @param configAttr مقدار attribute: یا یک JSON string یا یک `$variableName`
+ * @param el - عنصری که zen-crud روی آن تعریف شده.
+ * @param configAttr - مقدار attribute: یا یک JSON string یا یک `$variableName`
  *                   که به یک CrudEngineConfig در context اشاره می‌کند.
- * @param context    Context فعلی (شامل $<name> keys).
+ * @param context - Context فعلی (شامل $\<name\> keys).
  * @returns تابع dispose برای پاکسازی.
- 
+ *
  * @public
  */
 export function processCrud(

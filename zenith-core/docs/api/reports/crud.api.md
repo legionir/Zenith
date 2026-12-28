@@ -13,7 +13,6 @@ export class CrudEngine implements Disposable_2 {
     constructor(config: CrudEngineConfig, host: HTMLElement);
     dispose(): void;
     fetchWithRetry(force?: boolean): Promise<boolean>;
-    // (undocumented)
     getRetryCount(): number;
     render(): void;
 }
@@ -75,7 +74,7 @@ export { getResource }
 // @public
 export function processCrud(el: HTMLElement, configAttr: string, context: Record<string, unknown>): () => void;
 
-// @public (undocumented)
+// @public
 export function registerCrudActions(): void;
 
 export { Resource }

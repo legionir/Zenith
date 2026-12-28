@@ -12,11 +12,17 @@ export type Severity = 'error' | 'warning' | 'info';
  * یک یافته‌ی تحلیل.
  */
 export interface Finding {
+  /** The `file` property. */
   file: string;
+  /** The `line` property. */
   line: number;
+  /** The `column` property. */
   column: number;
+  /** The `severity` property. */
   severity: Severity;
+  /** The `rule` property. */
   rule: string;
+  /** The `message` property. */
   message: string;
 }
 

@@ -19,6 +19,7 @@ const COLORS = {
   green: '\x1b[32m',
 };
 
+/** Handles the `colorize` operation. */
 export function colorize(text: string, color: keyof typeof COLORS): string {
   return `${COLORS[color]}${text}${COLORS.reset}`;
 }

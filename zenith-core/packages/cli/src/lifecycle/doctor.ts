@@ -5,17 +5,28 @@ import ts from 'typescript';
 import { CliFailure } from '../failure';
 import { projectAt, readManifest, resolvePackage, type ProjectManifest } from './project';
 
+/** Represents the `DoctorFinding` API type. */
 export interface DoctorFinding {
+  /** The `code` property. */
   code: string;
+  /** The `level` property. */
   level: 'error' | 'warning' | 'info';
+  /** The `message` property. */
   message: string;
+  /** The `path` property. */
   path?: string;
 }
+/** Represents the `DoctorReport` API type. */
 export interface DoctorReport {
+  /** The `root` property. */
   root: string;
+  /** The `node` property. */
   node: string;
+  /** The `findings` property. */
   findings: DoctorFinding[];
+  /** The `packages` property. */
   packages: Array<{ name: string; version: string; path: string }>;
+  /** The `stateCopies` property. */
   stateCopies: string[];
 }
 function declarations(pkg: ProjectManifest): Array<[string, string, boolean]> {

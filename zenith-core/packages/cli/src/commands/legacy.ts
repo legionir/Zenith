@@ -6,6 +6,7 @@ import { validateProjectName } from '../validate-project-name';
 import { getTemplateManifest } from '../templates';
 import { runCheck } from '../check';
 import { runLighthouseAudit, printLighthouseResult } from '../lighthouse';
+/** Handles the `registerLegacyCommands` operation. */
 export function registerLegacyCommands(program: Command): void {
   program
     .command('check [path]')

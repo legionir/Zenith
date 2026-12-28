@@ -29,8 +29,8 @@ import { findHtmlFiles } from './check-scan';
 /**
  * دستور اصلی check.
  *
- * @param target مسیر پوشه یا فایل برای بررسی (پیش‌فرض: current directory)
- * @param options گزینه‌ها: --strict, --ci, --quiet
+ * @param target - مسیر پوشه یا فایل برای بررسی (پیش‌فرض: current directory)
+ * @param options - گزینه‌ها: --strict, --ci, --quiet
  */
 export function runCheck(
   target: string = '.',

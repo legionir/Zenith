@@ -4,6 +4,7 @@ import { runLifecycle, type RunnerOptions } from '../lifecycle/runner';
 import { inspectProject } from '../lifecycle/doctor';
 import { upgradeProject } from '../lifecycle/upgrade';
 
+/** Handles the `registerLifecycleCommands` operation. */
 export function registerLifecycleCommands(program: Command): void {
   for (const name of ['dev', 'build', 'test'] as const) {
     const command = program

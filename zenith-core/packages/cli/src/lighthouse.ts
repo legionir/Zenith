@@ -51,7 +51,7 @@ export interface LighthouseOptions {
    */
   port?: number;
   /**
-   * آیا در حالت CI اجرا شود (exit 1 اگر PWA score < threshold).
+   * آیا در حالت CI اجرا شود (exit 1 اگر PWA score \< threshold).
    * @default false
    * @since 1.4.0
    */
@@ -74,7 +74,7 @@ export interface LighthouseOptions {
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `LighthouseOptions`.
- * @default { port: 0, ci: false, minScore: 90, verbose: false }
+ * @default \{ port: 0, ci: false, minScore: 90, verbose: false \}
  * @since 1.4.0
  */
 export const DEFAULTS = /* @__PURE__ */ Object.freeze({
@@ -238,8 +238,8 @@ async function runLighthouse(
 /**
  * اجرای lighthouse audit روی یک پوشه.
  *
- * @param rootDir پوشه‌ای که باید audit شود (مثل dist).
- * @param options گزینه‌های audit.
+ * @param rootDir - پوشه‌ای که باید audit شود (مثل dist).
+ * @param options - گزینه‌های audit.
  * @returns نتیجه‌ی audit.
  */
 export async function runLighthouseAudit(

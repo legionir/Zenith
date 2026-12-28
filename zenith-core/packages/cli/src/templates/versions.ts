@@ -60,6 +60,7 @@ const sourceVersions: Readonly<Record<string, string>> = {
   '@zenith/testing-e2e': '2.0.0-rc.1',
   '@zenith/ui': '2.0.0-rc.1',
 };
+/** Handles the `dependencyVersion` operation. */
 export function dependencyVersion(name: string): string {
   const versions =
     typeof __ZENITH_PACKAGE_VERSIONS__ === 'undefined'

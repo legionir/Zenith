@@ -6,8 +6,11 @@ interface Edit {
   end: number;
   text: string;
 }
+/** Represents the `Migration` API type. */
 export interface Migration {
+  /** The `source` property. */
   source: string;
+  /** The `changes` property. */
   changes: string[];
 }
 const classes: Readonly<Record<string, string>> = {

@@ -15,15 +15,24 @@ import { projectAt, object } from './project';
 import { dependencyVersion } from '../templates/versions';
 import { migrateSource } from './migrations';
 
+/** Represents the `UpgradeChange` API type. */
 export interface UpgradeChange {
+  /** The `path` property. */
   path: string;
+  /** The `migrations` property. */
   migrations: string[];
 }
+/** Represents the `UpgradeReport` API type. */
 export interface UpgradeReport {
+  /** The `root` property. */
   root: string;
+  /** The `applied` property. */
   applied: boolean;
+  /** The `changes` property. */
   changes: UpgradeChange[];
+  /** The `backups` property. */
   backups: string[];
+  /** The `manual` property. */
   manual: string[];
 }
 interface PlannedFile {

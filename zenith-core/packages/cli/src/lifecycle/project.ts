@@ -2,21 +2,34 @@ import { readFileSync, realpathSync, existsSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
 import { CliFailure } from '../failure';
 
+/** Represents the `ProjectManifest` API type. */
 export interface ProjectManifest {
+  /** The `name` property. */
   name?: string;
+  /** The `version` property. */
   version?: string;
+  /** The `packageManager` property. */
   packageManager?: string;
+  /** The `scripts` property. */
   scripts?: Record<string, string>;
+  /** The `engines` property. */
   engines?: { node?: string };
+  /** The `dependencies` property. */
   dependencies?: Record<string, string>;
+  /** The `devDependencies` property. */
   devDependencies?: Record<string, string>;
+  /** The `optionalDependencies` property. */
   optionalDependencies?: Record<string, string>;
+  /** The `peerDependencies` property. */
   peerDependencies?: Record<string, string>;
+  /** The `peerDependenciesMeta` property. */
   peerDependenciesMeta?: Record<string, { optional?: boolean }>;
 }
+/** Handles the `object` operation. */
 export function object(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
+/** Handles the `readManifest` operation. */
 export function readManifest(file: string): ProjectManifest {
   let parsed: unknown;
   try {

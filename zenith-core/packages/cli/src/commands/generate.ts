@@ -4,6 +4,7 @@ import path from 'node:path';
 import { output } from '../output';
 import { CliFailure } from '../failure';
 import { componentTemplate, pageTemplate, actionTemplate } from '../templates';
+/** Handles the `registerGenerateCommand` operation. */
 export function registerGenerateCommand(program: Command): void {
   program
     .command('generate <type> <name>')

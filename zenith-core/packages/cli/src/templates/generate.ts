@@ -1,3 +1,4 @@
+/** Handles the `componentTemplate` operation. */
 export function componentTemplate(name: string): string {
   // تبدیل نام به kebab-case (مثلا UserCard → user-card).
   const kebabName = name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();

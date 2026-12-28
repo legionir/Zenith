@@ -38,9 +38,6 @@ export function getLineColumn(content: string, offset: number): { line: number; 
 /**
  * استخراج نام directive از نام attribute.
  * مثال: zen-text → "zen-text"
- */
-
-/**
  * استخراج expression از value یک attribute.
  * مثال: "$user.name" → "$user.name"
  *       "click:saveUser" → "saveUser"

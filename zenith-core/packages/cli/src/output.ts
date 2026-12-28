@@ -56,22 +56,32 @@ export const output = {
     return sessions.getStore()?.json ?? false;
   },
 };
-/** Each invocation has isolated capture; library callers do not mutate process.exitCode. */
-/** Options for `withOutputSession(command, options)`. @public */
+/**
+ * Each invocation has isolated capture; library callers do not mutate process.exitCode.
+ * Options for `withOutputSession(command, options)`. @public
+ */
 export interface OutputSessionOptions {
+  /** The `json` property. */
   json?: boolean;
+  /** The `action` property. */
   action: () => Promise<void>;
 }
+/** Handles the `withOutputSession` operation. */
 export async function withOutputSession(
   command: string,
   options: OutputSessionOptions,
 ): Promise<0 | 1 | 2>;
-/** @deprecated Use `withOutputSession(command, { json, action })` instead. */
+/**
+ * Handles the `withOutputSession` operation.
+ *
+ * @deprecated Use `withOutputSession(command, { json, action })` instead.
+ */
 export async function withOutputSession(
   command: string,
   json: boolean,
   action: () => Promise<void>,
 ): Promise<0 | 1 | 2>;
+/** Handles the `withOutputSession` operation. */
 export async function withOutputSession(
   command: string,
   jsonOrOptions: boolean | OutputSessionOptions,

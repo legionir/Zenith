@@ -129,7 +129,7 @@ function collectFormData(formEl: HTMLFormElement): Record<string, unknown> {
  * Action: crudList — Refresh یک Resource.
  *
  * HTML:
- *   <button zen-action="crudList" zen-bind:data-resource="users">Refresh</button>
+ *   \<button zen-action="crudList" zen-bind:data-resource="users"\>Refresh\</button\>
  */
 Zen.action('crudList', ({ element }) => {
   const resourceName = element.getAttribute('data-resource');
@@ -151,11 +151,11 @@ Zen.action('crudList', ({ element }) => {
  * Action: crudCreate — ایجاد آیتم جدید از فرم.
  *
  * HTML:
- *   <form zen-action:submit.prevent="crudCreate" zen-bind:data-resource="users">
- *     <input name="name">
- *     <input name="email">
- *     <button type="submit">Create</button>
- *   </form>
+ *   \<form zen-action:submit.prevent="crudCreate" zen-bind:data-resource="users"\>
+ *     \<input name="name"\>
+ *     \<input name="email"\>
+ *     \<button type="submit"\>Create\</button\>
+ *   \</form\>
  */
 Zen.action('crudCreate', async ({ element }) => {
   const resourceName = element.getAttribute('data-resource');
@@ -199,10 +199,10 @@ Zen.action('crudCreate', async ({ element }) => {
  * Action: crudUpdate — به‌روزرسانی آیتم.
  *
  * HTML:
- *   <button zen-action="crudUpdate"
+ *   \<button zen-action="crudUpdate"
  *           zen-bind:data-resource="users"
  *           zen-bind:data-id="$user.id"
- *           zen-bind:data-body="$user">Update</button>
+ *           zen-bind:data-body="$user"\>Update\</button\>
  */
 Zen.action('crudUpdate', async ({ element }) => {
   const resourceName = element.getAttribute('data-resource');
@@ -237,9 +237,9 @@ Zen.action('crudUpdate', async ({ element }) => {
  * Action: crudDelete — حذف آیتم.
  *
  * HTML:
- *   <button zen-action="crudDelete"
+ *   \<button zen-action="crudDelete"
  *           zen-bind:data-resource="users"
- *           zen-bind:data-id="$user.id">Delete</button>
+ *           zen-bind:data-id="$user.id"\>Delete\</button\>
  */
 Zen.action('crudDelete', async ({ element }) => {
   const resourceName = element.getAttribute('data-resource');
@@ -303,9 +303,9 @@ Zen.action('crudRefresh', ({ element }) => {
  * مفید برای حذف گروهی آیتم‌های انتخاب شده توسط کاربر.
  *
  * HTML:
- *   <button zen-action="crudBulkDelete"
+ *   \<button zen-action="crudBulkDelete"
  *           zen-bind:data-resource="users"
- *           data-ids='["1","2","3"]'>Delete Selected</button>
+ *           data-ids='["1","2","3"]'\>Delete Selected\</button\>
  *
  * نکته: data-ids باید یک JSON array از string IDها باشد.
  */
@@ -350,9 +350,9 @@ Zen.action('crudBulkDelete', async ({ element }) => {
  * می‌دهد تا crud-engine صفحه را تصحیح کند.
  *
  * HTML:
- *   <button zen-action="crudSmartDelete"
+ *   \<button zen-action="crudSmartDelete"
  *           zen-bind:data-resource="users"
- *           zen-bind:data-id="$user.id">Delete</button>
+ *           zen-bind:data-id="$user.id"\>Delete\</button\>
  */
 Zen.action('crudSmartDelete', async ({ element }) => {
   const resourceName = element.getAttribute('data-resource');
@@ -380,8 +380,9 @@ Zen.action('crudSmartDelete', async ({ element }) => {
 /**
  * ثبت همه‌ی CRUD actions.
  * این تابع باید در زمان init صدا زده شود.
+ *
+ * @public
  */
-/** @public */
 export function registerCrudActions(): void {
   // Actions قبلاً ثبت شده‌اند (در module load).
   // این تابع برای API completeness وجود دارد.

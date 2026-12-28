@@ -5,13 +5,21 @@ import { CliFailure } from '../failure';
 import { output } from '../output';
 import { projectAt, resolvePackage, object } from './project';
 
+/** Represents the `RunnerOptions` API type. */
 export interface RunnerOptions {
+  /** The `cwd` property. */
   cwd?: string;
+  /** The `config` property. */
   config?: string;
+  /** The `host` property. */
   host?: string;
+  /** The `port` property. */
   port?: string;
+  /** The `watch` property. */
   watch?: boolean;
+  /** The `timeout` property. */
   timeout?: string;
+  /** The `args` property. */
   args?: string[];
 }
 function npmEntry(): string {
