@@ -18,8 +18,9 @@ let counter = 0;
 /**
  * شناسهٔ ترتیبی قطعی: `zen-1`، `zen-2` … (یا با prefix سفارشی).
  * امنیتی **نیست** — برای id/label/ARIA به کار می‌رود.
+ *
+ * @public
  */
-/** @public */
 export function createId(prefix: string = DEFAULT_ID_PREFIX): string {
   counter += 1;
   return `${prefix}-${counter}`;
@@ -28,8 +29,9 @@ export function createId(prefix: string = DEFAULT_ID_PREFIX): string {
 /**
  * شمارندهٔ `createId` را صفر می‌کند. هدف: شروع deterministic هر درخواست SSR
  * (و تست). بین دو reset، خروجی همیشه یکسان است → hydration mismatch ندارد.
+ *
+ * @public
  */
-/** @public */
 export function resetIdCounter(): void {
   counter = 0;
 }
@@ -37,10 +39,10 @@ export function resetIdCounter(): void {
 /**
  * شناسهٔ امن hex با `bytes` بایت آنتروپی از `crypto.getRandomValues` (#64).
  *
- * @param bytes تعداد بایت (پیش‌فرض ۱۶ = ۱۲۸ بیت)، صحیح ۱..۱۰۲۴.
+ * @param bytes - تعداد بایت (پیش‌فرض ۱۶ = ۱۲۸ بیت)، صحیح ۱..۱۰۲۴.
  * @returns hex کوچک با طول `bytes * 2`.
- * @throws {ZenithError} ZEN-403 برای طول نامعتبر یا نبود crypto (fallback غیرامن نداریم).
- 
+ * @throws ZEN-403 برای طول نامعتبر یا نبود crypto (fallback غیرامن نداریم).
+ *
  * @public
  */
 export function secureId(bytes: number = DEFAULT_BYTES): string {

@@ -5,12 +5,18 @@ import { getNestedValue } from './values';
 export type TableGridInput<T extends object> = Pick<
   DataTableApi<T>,
   'visibleColumns' | 'virtualWindow' | 'pageData' | 'sortState' | 'totalRows' | 'isRowSelected'
-> & { virtualCfg: TableVirtualConfig; rowKey: string };
-/** #100: APG grid pattern — horizontal arrows follow the effective direction
+> & {
+  /** The `virtualCfg` property. */
+  virtualCfg: TableVirtualConfig; /** The `rowKey` property. */
+  rowKey: string;
+};
+/**
+ * #100: APG grid pattern — horizontal arrows follow the effective direction
  * (explicit dir → inherited dir → computed style, same resolution as
- * virtual-list/a11y; steps match `resolveHorizontalStep` in @zenith/i18n,
+ * virtual-list/a11y; steps match `resolveHorizontalStep` in \@zenith/i18n,
  * inlined here so data-table keeps its dependency surface). Read per keydown
- * so a runtime dir switch needs no re-render. */
+ * so a runtime dir switch needs no re-render.
+ */
 function gridRtl(container: HTMLElement): boolean {
   const explicit =
     container.getAttribute('dir') || container.closest?.('[dir]')?.getAttribute('dir');

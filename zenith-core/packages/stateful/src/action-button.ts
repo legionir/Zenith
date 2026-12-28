@@ -62,13 +62,13 @@ const buttonStates = new WeakMap<HTMLElement, ButtonState>();
  * این تابع توسط walker (از طریق custom directive registry) فراخوانی
  * می‌شود.
  *
- * @param el         عنصر <zen-action-button>.
- * @param configAttr مقدار attribute `action` (نام اکشن).
- * @param context    Context والد (در این کامپوننت استفاده نمی‌شود اما برای
+ * @param el - عنصر \<zen-action-button\>.
+ * @param configAttr - مقدار attribute `action` (نام اکشن).
+ * @param context - Context والد (در این کامپوننت استفاده نمی‌شود اما برای
  *                   یکنواختی با سایر کامپوننت‌ها پذیرفته می‌شود).
- * @param state      State اصلی (برای پاس دادن به ActionContext).
+ * @param state - State اصلی (برای پاس دادن به ActionContext).
  * @returns تابع Dispose.
- 
+ *
  * @public
  */
 export function processActionButton(

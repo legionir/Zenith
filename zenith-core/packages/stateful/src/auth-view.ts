@@ -70,9 +70,7 @@ function isAuthLike(value: unknown): value is AuthLike {
   );
 }
 
-/**
- * Type guard: بررسی اینکه آیا مقدار یک Pick<Signal<AuthState>, 'get'> است.
- */
+/** Type guard: بررسی اینکه آیا مقدار یک Pick\<Signal\<AuthState\>, 'get'\> است. */
 function isAuthSignal(value: unknown): value is Pick<Signal<AuthState>, 'get'> {
   return (
     value !== null &&
@@ -87,12 +85,12 @@ function isAuthSignal(value: unknown): value is Pick<Signal<AuthState>, 'get'> {
 /**
  * پردازشگر دایرکتیو zen-auth-view.
  *
- * @param el         عنصر <zen-auth-view>.
- * @param configAttr مقدار attribute `config` (مثلاً `"$auth"`).
- * @param context    Context والد.
- * @param state      State اصلی (شامل Auth instance).
+ * @param el - عنصر \<zen-auth-view\>.
+ * @param configAttr - مقدار attribute `config` (مثلاً `"$auth"`).
+ * @param context - Context والد.
+ * @param state - State اصلی (شامل Auth instance).
  * @returns تابع Dispose.
- 
+ *
  * @public
  */
 export function processAuthView(

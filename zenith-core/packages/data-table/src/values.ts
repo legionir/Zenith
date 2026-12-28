@@ -8,6 +8,7 @@ export function getNestedValue(obj: unknown, path: string): unknown {
     );
 }
 
+/** Handles the `setNestedValue` operation. */
 export function setNestedValue(obj: object, input: { path: string; value: unknown }): void {
   const { path, value } = input;
   const read = (target: unknown, key: string): unknown => Reflect.get(Object(target), key);
@@ -41,6 +42,7 @@ export function compareValues(a: unknown, b: unknown): number {
   return String(a).localeCompare(String(b));
 }
 
+/** Handles the `downloadFile` operation. */
 export function downloadFile(content: string, options: { filename: string; type: string }) {
   const { filename, type } = options;
   if (typeof document === 'undefined') return;

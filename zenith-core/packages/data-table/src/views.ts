@@ -13,10 +13,15 @@ export type TableViewInput<T extends object> = Pick<
   | 'pageSize'
   | 'selectedRows'
 > & {
+  /** The `hiddenColumns` property. */
   hiddenColumns: Signal<Set<string>>;
+  /** The `rowKey` property. */
   rowKey: string;
+  /** The `filtering` property. */
   filtering: NonNullable<DataTableOptions<T>['filtering']>;
+  /** The `sorting` property. */
   sorting: NonNullable<DataTableOptions<T>['sorting']>;
+  /** The `pagination` property. */
   pagination: NonNullable<DataTableOptions<T>['pagination']>;
 };
 /** Construct once in the caller's active reactive owner. @internal */

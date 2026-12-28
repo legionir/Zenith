@@ -64,7 +64,7 @@ const runtime = _getStateRuntime();
  * اگر تنظیم شود، خطاهای Effectها به جای throw شدن، به این handler
  * داده می‌شوند و Effect به‌طور خودکار از گراف حذف می‌شود.
  *
- * @param handler تابع handler یا null برای پاک کردن.
+ * @param handler - تابع handler یا null برای پاک کردن.
  * @returns #116 cleanup protocol: یک `Cleanup` idempotent که اگر هنوز همین
  *           handler فعال باشد، آن را پاک می‌کند (handler=null بدون اثر قبلی).
  * @public
@@ -94,8 +94,11 @@ export type EffectFn = EffectSubscriber;
  * @public
  */
 export type EffectOptions = {
+  /** The `priority` property. */
   priority?: Priority | string;
+  /** The `owner` property. */
   owner?: Owner | null;
+  /** The `onError` property. */
   onError?: (err: Error) => void;
 };
 
@@ -127,15 +130,15 @@ const effectPriorityMap = runtime.priorities;
  * تنظیم اولویت پیش‌فرض برای Effectهای جدید.
  *
  * استفاده در event handlers:
- *   import { setCurrentPriority } from '@zenith/state';
+ *   import \{ setCurrentPriority \} from '\@zenith/state';
  *   setCurrentPriority('urgent');
- *   try {
+ *   try \{
  *     // ... handle event ...
- *   } finally {
+ *   \} finally \{
  *     setCurrentPriority('normal');
- *   }
+ *   \}
  *
- * @param priority اولویت پیش‌فرض جدید.
+ * @param priority - اولویت پیش‌فرض جدید.
  * @returns اولویت قبلی (برای restore کردن).
  * @public
  */
@@ -172,8 +175,8 @@ export function getCurrentPriority(): Priority {
  * این تابع بلافاصله fn را اجرا می‌کند تا وابستگی‌های اولیه ثبت شوند،
  * و یک تابع Dispose برمی‌گرداند که برای از بین بردن Effect استفاده می‌شود.
  *
- * @param fn تابعی که باید واکنش‌گرا شود.
- * @param priority اولویت Effect (پیش‌فرض: 'normal').
+ * @param fn - تابعی که باید واکنش‌گرا شود.
+ * @param priority - اولویت Effect (پیش‌فرض: 'normal').
  *                 'urgent' — قبل از رندر بعدی (state حیاتی، navigation)
  *                 'normal' — آپدیت DOM معمولی
  *                 'idle'   — analytics، logging، pre-render
@@ -317,7 +320,7 @@ export function getEffectPriority(effectFn: EffectSubscriber): Priority {
  * نکته: ابتدا یک کپی از Set می‌گیریم چون ممکن است در حین اجرای یک Effect،
  * Effectهای جدیدی به subscribers اضافه یا حذف شوند.
  *
- * @param effects لیست Effectهایی که باید اجرا شوند.
+ * @param effects - لیست Effectهایی که باید اجرا شوند.
  * @deprecated این تابع فقط برای backward compatibility نگه داشته شده.
  *             در فاز ۷، signal.set() از scheduleEffect استفاده می‌کند.
  */

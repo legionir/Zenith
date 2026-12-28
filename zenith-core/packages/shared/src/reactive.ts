@@ -8,8 +8,11 @@
 
 import type { Cleanup, Disposable, MaybeReactive, Readable } from './types';
 
-/** True اگر `value` یک `Readable` باشد (فقط آبجکت با `get` تابعی). */
-/** @public */
+/**
+ * True اگر `value` یک `Readable` باشد (فقط آبجکت با `get` تابعی).
+ *
+ * @public
+ */
 export function isReadable(value: unknown): value is Readable<unknown> {
   return (
     value !== null &&
@@ -22,16 +25,19 @@ export function isReadable(value: unknown): value is Readable<unknown> {
  * خواندن مقدار یک `MaybeReactive` — یا عینِ مقدار، یا `get()` ظرف.
  *
  * @example
- *   const delay = toValue(cfg.delay); // cfg.delay: MaybeReactive<number>
- 
+ *   const delay = toValue(cfg.delay); // cfg.delay: MaybeReactive\<number\>
+ *
  * @public
  */
 export function toValue<T>(value: MaybeReactive<T>): T {
   return isReadable(value) ? (value as Readable<T>).get() : (value as T);
 }
 
-/** جمع‌کنندهٔ cleanup با ترتیب LIFO و dispose idempotent (SPEC §۰.۱). */
-/** @public */
+/**
+ * جمع‌کنندهٔ cleanup با ترتیب LIFO و dispose idempotent (SPEC §۰.۱).
+ *
+ * @public
+ */
 export type Disposer = Disposable & {
   /** یک cleanup یا Disposable ثبت می‌کند (بعد از dispose بی‌اثر است). */
   add(cleanup: Cleanup | Disposable): void;
@@ -47,8 +53,9 @@ export type Disposer = Disposable & {
  * سازندهٔ جمع‌کنندهٔ cleanup. `dispose()` همان `run()` است و idempotency را
  * تضمین می‌کند: بعد از بار اول، هیچ cleanup دیگری اجرا نمی‌شود و افزودن
  * تازه بی‌اثر است (نشت زودرس ندارد).
+ *
+ * @public
  */
-/** @public */
 export function createDisposer(): Disposer {
   const cleanups: Array<Cleanup | Disposable> = [];
   let disposed = false;

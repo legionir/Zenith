@@ -17,7 +17,7 @@ import { setDevMode } from '@zenith/errors';
 import { setErrorLogger } from '@zenith/errors';
 import { ZenithError as ZenithError_2 } from '@zenith/errors';
 
-// @public (undocumented)
+// @public
 export interface AsyncComputeContext {
     readonly signal: AbortSignal;
 }
@@ -25,7 +25,7 @@ export interface AsyncComputeContext {
 // @public
 export const asyncComputed: typeof createAsync;
 
-// @public (undocumented)
+// @public
 export interface AsyncOptions<T> {
     immediate?: boolean;
     initial?: T;
@@ -33,7 +33,7 @@ export interface AsyncOptions<T> {
     onError?: (error: unknown) => void;
 }
 
-// @public (undocumented)
+// @public
 export interface AsyncSignal<T> {
     abort(): void;
     readonly data: ReadonlySignal<T | undefined>;
@@ -44,7 +44,7 @@ export interface AsyncSignal<T> {
     refresh(): Promise<T | undefined>;
 }
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function batch(fn: () => void): void;
 
 export { clearErrorHistory }
@@ -55,13 +55,9 @@ export class Computed<T> implements ReadonlySignal<T> {
         owner?: Owner | null;
     });
     dispose(): void;
-    // (undocumented)
     get(): T;
-    // (undocumented)
     peek(): T;
-    // (undocumented)
     removeSubscriber(subscriber: Parameters<Signal<T>['removeSubscriber']>[0]): void;
-    // (undocumented)
     get subscriberCount(): number;
 }
 
@@ -123,7 +119,7 @@ export { getErrorHistory }
 // @public
 export function getOwner(): Owner | null;
 
-// @public (undocumented)
+// @public
 export function getSignalObserver(): SignalObserver | null;
 
 // @public
@@ -137,7 +133,7 @@ export function isReadable(value: unknown): value is Readable<unknown>;
 // @public
 export function isWritable(value: unknown): value is WritableCapability;
 
-// @public (undocumented)
+// @public
 export type MaybeSignal<T> = T | Readable<T>;
 
 // @public
@@ -150,15 +146,10 @@ export { onError }
 
 // @public
 export interface Owner {
-    // (undocumented)
     children: Set<Owner>;
-    // (undocumented)
     cleanup: Set<() => void>;
-    // (undocumented)
     disposed: boolean;
-    // (undocumented)
     id?: string;
-    // (undocumented)
     parent?: Owner | null;
 }
 
@@ -166,7 +157,6 @@ export { Priority }
 
 // @public
 export interface Readable<T = unknown> {
-    // (undocumented)
     get(): T;
 }
 
@@ -193,13 +183,11 @@ export class Signal<T> {
     });
     dispose(): void;
     get(): T;
-    // (undocumented)
     peek(): T;
     removeSubscriber(effect: EffectSubscriber): void;
     set(newValue: T): void;
     // @internal
     get subscriberCount(): number;
-    // (undocumented)
     update(fn: (current: T) => T): void;
 }
 
@@ -208,38 +196,34 @@ export function signal<T>(initialValue: T, options?: {
     readonly?: boolean;
 }): Signal<T>;
 
-// @public (undocumented)
+// @public
 export interface SignalObserver {
-    // (undocumented)
     onChange?<T>(sig: Signal<T>, oldValue: T, newValue: T): void;
-    // (undocumented)
     onCreate?<T>(sig: Signal<T>, name?: string): void;
-    // (undocumented)
     onDispose?<T>(sig: Signal<T>): void;
-    // (undocumented)
     onName?<T>(sig: ReadonlySignal<T>, name: string): void;
 }
 
-// @public (undocumented)
+// @public
 export function untrack<T>(fn: () => T): T;
 
 // @public
 export function watch<T>(source: WatchSource<T>, cb: WatchCallback<T, T | undefined>, options?: WatchOptions): () => void;
 
-// @public (undocumented)
+// @public
 export function watch<T extends readonly WatchSource<unknown>[]>(sources: [...T], cb: WatchCallback<{
     [K in keyof T]: T[K] extends WatchSource<infer V> ? V : never;
 }, {
     [K in keyof T]: T[K] extends WatchSource<infer V> ? V : never;
 } | undefined>, options?: WatchOptions): () => void;
 
-// @public (undocumented)
+// @public
 export type WatchCallback<V = unknown, OV = V | undefined> = (newValue: V, oldValue: OV, onCleanup: WatchCleanupRegistrar) => void;
 
-// @public (undocumented)
+// @public
 export type WatchCleanupRegistrar = (cleanupFn: () => void) => void;
 
-// @public (undocumented)
+// @public
 export interface WatchOptions {
     deep?: boolean;
     flush?: 'pre' | 'post' | 'sync';
@@ -247,19 +231,18 @@ export interface WatchOptions {
     once?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export type WatchSource<T = unknown> = Readable<T> | (() => T);
 
 // @public
 export interface WritableCapability {
-    // (undocumented)
     set(value: never): unknown;
 }
 
 // @public
 export const ZENITH_READABLE: symbol;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export type ZenithError = ZenithError_2;
 
 // (No @packageDocumentation comment for this package)

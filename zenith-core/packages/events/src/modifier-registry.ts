@@ -11,23 +11,29 @@ import { developerError, deprecate, onGlobalReset } from '@zenith/errors';
  * Plugin ها می‌توانند با `registerEventModifier(name, handler)` رفتارهای
  * سفارشی برای modifier های رویداد تعریف کنند. مثلاً:
  *
- *   registerEventModifier('longpress', (event, modifiers, element) => {
+ *   registerEventModifier('longpress', (event, modifiers, element) =\> \{
  *     // event: رویداد اصلی. element: عنصر delegate.
  *     // modifiers: کل لیست modifier ها.
  *     // return false برای جلوگیری از اجرای اکشن.
  *     return true;
- *   });
+ *   \});
  *
  * Handler قبل از اجرای اکشن صدا زده می‌شود. اگر `false` برگرداند،
  * اکشن اجرا نمی‌شود. اگر `true` یا `undefined` برگرداند، اکشن اجرا می‌شود.
  *
  * Built-in modifier ها (`prevent`, `stop`, `immediate`, `self`, `enter`,
  * `escape`, ...) توسط فریم‌ورک مدیریت می‌شوند و قابل override نیستند.
+ *
+ * @public
  */
-/** @public */
 export interface EventModifierHandler {
+  /** Callable signature. */
   (event: Event, options: { modifiers: string[]; element: HTMLElement }): boolean | void;
-  /** @deprecated #55 — positional form; use `handler(event, { modifiers, element })`. */
+  /**
+   * Callable signature.
+   *
+   * @deprecated #55 — positional form; use `handler(event, { modifiers, element })`.
+   */
   (event: Event, modifiers: string[], element: HTMLElement): boolean | void;
 }
 
@@ -45,8 +51,9 @@ export const _customModifiers = new Map<string, EventModifierHandler>();
  *
  * این موارد قابل ثبت مجزا توسط plugin ها نیستند — اگر کاربر سعی کند
  * یکی از این نام‌ها را ثبت کند، `registerEventModifier` استثنا پرتاب می‌کند.
+ *
+ * @public
  */
-/** @public */
 export const BUILTIN_MODIFIERS = new Set<string>([
   'prevent',
   'stop',
@@ -79,21 +86,21 @@ export const BUILTIN_MODIFIERS = new Set<string>([
  * FEATURE (v1.3.0): ثبت یک Event Modifier سفارشی.
  *
  * مثال:
- *   registerEventModifier('longpress', (event, modifiers, element) => {
+ *   registerEventModifier('longpress', (event, modifiers, element) =\> \{
  *     // پیاده‌سازی longpress
  *     return true;
- *   });
+ *   \});
  *
  *   // حالا در HTML:
- *   // <button zen-action:click.longpress="save">Long press to save</button>
+ *   // \<button zen-action:click.longpress="save"\>Long press to save\</button\>
  *
- * @param name    نام modifier (بدون نقطه). مثلاً `'longpress'`.
- * @param handler تابعی که قبل از اجرای اکشن صدا زده می‌شود.
+ * @param name - نام modifier (بدون نقطه). مثلاً `'longpress'`.
+ * @param handler - تابعی که قبل از اجرای اکشن صدا زده می‌شود.
  *                اگر `false` برگرداند، اکشن اجرا نمی‌شود.
  * @throws اگر نام خالی باشد، یک built-in باشد، یا handler تابع نباشد.
  * @returns #116 cleanup protocol: یک `Cleanup` idempotent که فقط در صورتی
  *           modifier را حذف می‌کند که همان handler هنوز ثبت باشد.
- 
+ *
  * @public
  */
 export function registerEventModifier(name: string, handler: EventModifierHandler): () => void {
@@ -131,8 +138,9 @@ export function registerEventModifier(name: string, handler: EventModifierHandle
 
 /**
  * FEATURE (v1.3.0): حذف یک Event Modifier سفارشی.
+ *
+ * @public
  */
-/** @public */
 export function unregisterEventModifier(name: string): boolean {
   return _customModifiers.delete(name);
 }
@@ -141,8 +149,9 @@ export function unregisterEventModifier(name: string): boolean {
  * FEATURE (v1.3.0): پاکسازی تمام Event Modifier های سفارشی.
  *
  * مفید برای HMR و تست‌ها.
+ *
+ * @public
  */
-/** @public */
 export function clearEventModifiers(): void {
   deprecate('ZEN-DEPR-061', 'clearEventModifiers', 'resetForTesting() (@zenith/testing)');
   clearEventModifiersInternal();
@@ -159,16 +168,18 @@ export function clearEventModifiersInternal(): void {
 
 /**
  * FEATURE (v1.3.0): بررسی وجود یک Event Modifier سفارشی.
+ *
+ * @public
  */
-/** @public */
 export function hasEventModifier(name: string): boolean {
   return _customModifiers.has(name);
 }
 
 /**
  * FEATURE (v1.3.0): دریافت یک Event Modifier سفارشی.
+ *
+ * @public
  */
-/** @public */
 export function getEventModifier(name: string): EventModifierHandler | undefined {
   return _customModifiers.get(name);
 }

@@ -110,12 +110,12 @@ interface RenderedItem {
  * می‌شود. خروجی آن یک تابع dispose است که effect اصلی و تمام آیتم‌های
  * رندرشده را پاکسازی می‌کند.
  *
- * @param el         عنصر <zen-resource-view>.
- * @param configAttr مقدار attribute `config` (مثلاً `"$usersResource"`).
- * @param context    Context والد (شامل getterهای `$user`, `$usersResource` و ...).
- * @param state      State اصلی (شامل Signalها و Resourceها).
+ * @param el - عنصر \<zen-resource-view\>.
+ * @param configAttr - مقدار attribute `config` (مثلاً `"$usersResource"`).
+ * @param context - Context والد (شامل getterهای `$user`, `$usersResource` و ...).
+ * @param state - State اصلی (شامل Signalها و Resourceها).
  * @returns تابع Dispose.
- 
+ *
  * @public
  */
 export function processResourceView(

@@ -6,9 +6,9 @@
 /**
  * آیا کاربر کاهش حرکت را درخواست کرده است؟
  *
- * @param doc سند هدف (پیش‌فرض: سند جهانی) — برای تست/چند-سندی.
+ * @param doc - سند هدف (پیش‌فرض: سند جهانی) — برای تست/چند-سندی.
  * @returns `true` اگر `prefers-reduced-motion: reduce` فعال باشد؛ در SSR `false`.
- 
+ *
  * @public
  */
 export function prefersReducedMotion(doc?: Document): boolean {

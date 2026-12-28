@@ -20,20 +20,21 @@
 /**
  * The signature of a Zenith event handler. Mirrors the ActionFn shape but
  * without the ActionContext wrapper, so it can wrap any callback.
+ *
+ * @public
  */
-/** @public */
 export type TimedHandler = (event: Event) => void;
 
 /**
  * Wrap a handler with debounce or throttle behavior based on the modifier
  * list. Returns the original handler if no timing modifier is present.
  *
- * @param handler   The underlying event handler.
- * @param modifiers The modifier list (e.g. ['debounce', '300', 'prevent']).
+ * @param handler - The underlying event handler.
+ * @param modifiers - The modifier list (e.g. ['debounce', '300', 'prevent']).
  * @returns The wrapped handler. The returned function also carries a
  *          `.cancel()` method so callers can flush pending timers during
  *          teardown.
- 
+ *
  * @public
  */
 export function applyTimingModifiers(

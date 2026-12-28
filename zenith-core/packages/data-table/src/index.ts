@@ -1,6 +1,4 @@
-/**
- * @zenith/data-table - Advanced reactive data table
- */
+/** \@zenith/data-table - Advanced reactive data table */
 
 export * from './data-table';
 export { createDataTable } from './data-table';
@@ -18,7 +16,7 @@ export type {
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/data-table` (`DataTableOptions`).
- * @default { pageSize: 10, initialPage: 1, selectable: false, multiSort: false }
+ * @default \{ pageSize: 10, initialPage: 1, selectable: false, multiSort: false \}
  * @since 1.4.0
  * @public
  */

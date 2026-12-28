@@ -10,9 +10,20 @@ type Container = {
 };
 /** Private observation graph, never asserted to be the caller's T. @internal */
 export type WatchValueSnapshot =
-  | { kind: 'value'; value: unknown }
-  | { kind: 'reference'; id: number }
-  | { kind: 'budget' }
+  | {
+      /** The `kind` property. */
+      kind: 'value'; /** The `value` property. */
+      value: unknown;
+    }
+  | {
+      /** The `kind` property. */
+      kind: 'reference'; /** The `id` property. */
+      id: number;
+    }
+  | {
+      /** The `kind` property. */
+      kind: 'budget';
+    }
   | Container;
 
 /** Track nested reads separately from the actual callback payload. @internal */

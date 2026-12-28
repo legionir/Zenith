@@ -14,12 +14,15 @@ export type { ColumnFilter, ColumnSort, DataTableState };
 
 /** Minimal column reference used by the pure table helpers. @public */
 export interface TableColumnRef {
+  /** The `key` property. */
   key: string;
+  /** The `dataIndex` property. */
   dataIndex?: string;
 }
 
 /** Column definition with a header title for CSV output. @public */
 export interface TableCsvColumn extends TableColumnRef {
+  /** The `title` property. */
   title: string;
 }
 
@@ -51,10 +54,15 @@ export interface TablePageOptions {
 
 /** Result of `paginate`. @public */
 export interface TablePageResult<T> {
+  /** The `pageData` property. */
   pageData: T[];
+  /** The `totalRows` property. */
   totalRows: number;
+  /** The `totalPages` property. */
   totalPages: number;
+  /** The `page` property. */
   page: number;
+  /** The `pageSize` property. */
   pageSize: number;
 }
 

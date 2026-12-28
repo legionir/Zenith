@@ -37,10 +37,10 @@ let cache: Cache<ASTNode> = createCache<ASTNode>({ ttl: 'never', maxSize: MAX_CA
  *   1) اگر در Cache هست، برگردان (cache.get لمس LRU و آمار hit را انجام می‌دهد).
  *   2) وگرنه، parse کن، validate کن، cache کن، برگردان.
  *
- * @param expression رشته‌ی Expression.
+ * @param expression - رشته‌ی Expression.
  * @returns درخت AST.
  * @throws Error در صورت شکست syntax یا validation.
- 
+ *
  * @public
  */
 export function compile(expression: string): ASTNode {
@@ -66,22 +66,28 @@ export function compile(expression: string): ASTNode {
 
 /**
  * پاک کردن Cache (برای استفاده در تست‌ها یا بعد از تغییرات بزرگ).
+ *
+ * @public
  */
-/** @public */
 export function clearCache(): void {
   cache.clear();
 }
 
 /**
  * فقط برای Debug: تعداد Expressionهای Cache شده.
+ *
+ * @public
  */
-/** @public */
 export function getCacheSize(): number {
   return cache.size;
 }
 
 // ── I-2: پیکربندی Cache ──
-/** @public */
+/**
+ * Handles the `configureCache` operation.
+ *
+ * @public
+ */
 export function configureCache(options: { maxSize?: number }): void {
   if (options.maxSize !== undefined && options.maxSize !== MAX_CACHE_SIZE) {
     MAX_CACHE_SIZE = options.maxSize;
@@ -98,7 +104,11 @@ export function configureCache(options: { maxSize?: number }): void {
 }
 
 // ── I-3: آمار Cache ──
-/** @public */
+/**
+ * Handles the `getCacheStats` operation.
+ *
+ * @public
+ */
 export function getCacheStats() {
   // سازگاه API عمومی expressions: بدون staleHits/pending/tagKeys/bytes
   const { size, maxSize, hits, misses, hitRatio } = cache.stats();

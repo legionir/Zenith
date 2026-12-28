@@ -23,7 +23,11 @@ const _defaultRegistry = new ActionRegistry();
  */
 let _actionStoreProvider: (() => ActionRegistry | null) | null = null;
 
-/** @public */
+/**
+ * Handles the `setActionRegistryStore` operation.
+ *
+ * @public
+ */
 export function setActionRegistryStore(provider: (() => ActionRegistry | null) | null): void {
   _actionStoreProvider = provider;
 }
@@ -35,13 +39,13 @@ function getActiveActionRegistry(): ActionRegistry {
 /**
  * ثبت (یا بازنویسی) یک Action روی Registry پیش‌فرض.
  *
- * @param name     نام اکشن — همان رشته‌ای که در HTML نوشته می‌شود.
- * @param fn       تابعی که هنگام رخ دادن رویداد اجرا می‌شود.
- * @param metadata FEATURE (v1.3.0): متادیتای اختیاری برای DevTools.
+ * @param name - نام اکشن — همان رشته‌ای که در HTML نوشته می‌شود.
+ * @param fn - تابعی که هنگام رخ دادن رویداد اجرا می‌شود.
+ * @param metadata - FEATURE (v1.3.0): متادیتای اختیاری برای DevTools.
  * @returns #116 cleanup protocol: یک `Cleanup` idempotent که فقط در صورتی
  *           اکشن را حذف می‌کند که هنوز همین تابع ثبت باشد (بازنویسی
  *           بعدی محافظت می‌شود).
- 
+ *
  * @public
  */
 export function registerAction(name: string, fn: ActionFn, metadata?: ActionMetadata): () => void {
@@ -63,8 +67,9 @@ export function registerAction(name: string, fn: ActionFn, metadata?: ActionMeta
  * مفید برای:
  *   - HMR: وقتی ماژول JS دوباره load می‌شود، اکشن قدیمی پاک شود.
  *   - تست‌ها: بین هر test، registry خالی شود.
+ *
+ * @public
  */
-/** @public */
 export function unregisterAction(name: string): boolean {
   return getActiveActionRegistry().unregister(name);
 }
@@ -86,8 +91,9 @@ export function getAction(name: string): ActionFn | undefined {
 
 /**
  * FEATURE (v1.3.0): دریافت متادیتای یک Action از Registry پیش‌فرض.
+ *
+ * @public
  */
-/** @public */
 export function getActionMeta(name: string): ActionMetadata | undefined {
   const scoped = _actionStoreProvider?.();
   if (scoped && scoped.has(name)) {
@@ -98,8 +104,9 @@ export function getActionMeta(name: string): ActionMetadata | undefined {
 
 /**
  * بررسی وجود Action در Registry پیش‌فرض.
+ *
+ * @public
  */
-/** @public */
 export function hasAction(name: string): boolean {
   const scoped = _actionStoreProvider?.();
   if (scoped && scoped.has(name)) {
@@ -112,8 +119,9 @@ export function hasAction(name: string): boolean {
  * پاکسازی کل Registry پیش‌فرض (فقط برای تست‌ها و teardown کامل).
  *
  * ⚠️ در Production استفاده نکنید — این عملیات تمام اکشن‌های فعال را حذف می‌کند.
+ *
+ * @public
  */
-/** @public */
 export function clearActions(): void {
   deprecate('ZEN-DEPR-054', 'clearActions', 'resetForTesting() (@zenith/testing)');
   clearActionsInternal();
@@ -134,8 +142,9 @@ export function clearActionsInternal(): void {
  * FEATURE (v1.3.0): لیست تمام Action های ثبت‌شده در Registry پیش‌فرض.
  *
  * برای DevTools و documentation generation استفاده می‌شود.
+ *
+ * @public
  */
-/** @public */
 export function listActions(): Array<{ name: string; metadata?: ActionMetadata }> {
   const scoped = _actionStoreProvider?.();
   if (scoped) {
@@ -152,8 +161,9 @@ export function listActions(): Array<{ name: string; metadata?: ActionMetadata }
  *
  * مفید برای `Zen.start({ registry })` یا برای plugin هایی که می‌خواهند
  * مستقیماً روی registry پیش‌فرض کار کنند.
+ *
+ * @public
  */
-/** @public */
 export function getDefaultRegistry(): ActionRegistry {
   return _defaultRegistry;
 }
@@ -163,8 +173,9 @@ export function getDefaultRegistry(): ActionRegistry {
  *
  * معادل `registerAction` است اما با نام کوتاه‌تر برای استفاده‌ی راحت‌تر در HTML.
  * FEATURE (v1.3.0): متدهای `list` و `getMeta` اضافه شدند.
+ *
+ * @public
  */
-/** @public */
 export const action = {
   register: registerAction,
   unregister: unregisterAction,
@@ -175,15 +186,15 @@ export const action = {
   /**
    * IMP-ACT-01 (v1.3.0): افزودن middleware به default registry.
    *
-   * @param mw تابع middleware.
+   * @param mw - تابع middleware.
    */
   use: (mw: ActionMiddleware) => _defaultRegistry.use(mw),
   /**
    * IMP-ACT-01 (v1.3.0): اجرای Action از طریق default registry
    * با عبور از middleware pipeline.
    *
-   * @param name نام Action.
-   * @param ctx  Context اجرا.
+   * @param name - نام Action.
+   * @param ctx - Context اجرا.
    */
   execute: (name: string, ctx: ActionContext) => _defaultRegistry.execute(name, ctx),
 };

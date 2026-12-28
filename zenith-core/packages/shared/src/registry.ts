@@ -1,18 +1,31 @@
 import { invariant } from './assert';
 import type { Cleanup, Disposable } from './types';
-/** A reference registry: registering a borrowed value does not transfer its lifecycle. */
-/** @public */
+/**
+ * A reference registry: registering a borrowed value does not transfer its lifecycle.
+ *
+ * @public
+ */
 export interface ReferenceRegistry<T> extends Disposable {
+  /** Handles the `register` operation. */
   register(name: string, value: T): Cleanup;
+  /** Handles the `get` operation. */
   get(name: string): T | undefined;
+  /** Handles the `has` operation. */
   has(name: string): boolean;
+  /** Handles the `list` operation. */
   list(): string[];
+  /** Handles the `entries` operation. */
   entries(): Array<[string, T]>;
+  /** Handles the `unregister` operation. */
   unregister(name: string): boolean;
+  /** Handles the `subscribe` operation. */
   subscribe(listener: (name: string | null) => void): Cleanup;
 }
-/** Each registration owns its token, including replacement with the same object. */
-/** @public */
+/**
+ * Each registration owns its token, including replacement with the same object.
+ *
+ * @public
+ */
 export function createReferenceRegistry<T>(
   options: { onObserverError?: () => void; legacyMap?: Map<string, T> } = {},
 ): ReferenceRegistry<T> {
@@ -82,9 +95,15 @@ export function createReferenceRegistry<T>(
     },
   };
 }
-/** @internal Lower-layer adapters can resolve an owner without importing runtime-core. */
+/**
+ * Represents the `RegistryOwner` API type.
+ *
+ * @internal Lower-layer adapters can resolve an owner without importing runtime-core.
+ */
 export interface RegistryOwner {
+  /** The `registries` property. */
   registries: Readonly<Record<string, ReferenceRegistry<unknown>>>;
+  /** Handles the `addCleanup` operation. */
   addCleanup(cleanup: Cleanup): void;
 }
 type RegistryOwnerProviderEntry = { resolve: () => RegistryOwner | null; priority: number };
@@ -101,8 +120,11 @@ function getRegistryOwnerProviders(): RegistryOwnerProviderEntry[] {
   }
   return providers;
 }
-/** Install synchronous access to an App or an async-context-local SSR owner. */
-/** @internal */
+/**
+ * Install synchronous access to an App or an async-context-local SSR owner.
+ *
+ * @internal
+ */
 export function registerRegistryOwnerProvider(
   provider: () => RegistryOwner | null,
   options: { priority?: number } = {},
@@ -127,8 +149,11 @@ function resolveOwner(): RegistryOwner | undefined {
   }
   return undefined;
 }
-/** Map-shaped compatibility adapter. Capture register cleanup, never resolve an owner at teardown. */
-/** @public */
+/**
+ * Map-shaped compatibility adapter. Capture register cleanup, never resolve an owner at teardown.
+ *
+ * @public
+ */
 export function createScopedRegistry<T>(
   namespace: string,
   options: { fallback?: () => ReferenceRegistry<T> } = {},

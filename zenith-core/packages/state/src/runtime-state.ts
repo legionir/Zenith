@@ -8,12 +8,18 @@ import type { LegacyRegistryRuntime } from './registry-runtime';
 
 /** Private installation token. Equal observer objects are still different leases. */
 export interface ObserverLease {
+  /** The `value` property. */
   value: SignalObserver | null;
+  /** The `previous` property. */
   previous: ObserverLease | null;
+  /** The `next` property. */
   next: ObserverLease | null;
+  /** The `disposed` property. */
   disposed: boolean;
 }
+/** Represents the `EffectErrorRegistration` API type. */
 export interface EffectErrorRegistration {
+  /** The `handler` property. */
   handler: ((error: unknown, subscriber: EffectSubscriber) => void) | null;
 }
 interface LegacyHooks {

@@ -35,7 +35,7 @@ export { TokenType, type Token } from './token';
  *
  * سطح پایین — خانهٔ canonical ‏`@zenith/expressions/internal` است. @internal
  *
- * @param input رشته‌ی Expression.
+ * @param input - رشته‌ی Expression.
  * @returns آرایه‌ای از Tokenها.
  */
 export function lex(input: string): Token[] {

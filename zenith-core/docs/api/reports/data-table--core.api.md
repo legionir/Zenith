@@ -7,42 +7,30 @@
 // @public
 export function applyFilters<T extends object>(rows: readonly T[], options: TableFilterOptions): T[];
 
-// @public (undocumented)
+// @public
 export interface ColumnFilter {
-    // (undocumented)
     key: string;
-    // (undocumented)
     operator?: 'contains' | 'equals' | 'startsWith' | 'endsWith' | 'greaterThan' | 'lessThan';
-    // (undocumented)
     value: string;
 }
 
-// @public (undocumented)
+// @public
 export interface ColumnSort {
-    // (undocumented)
     direction: SortDirection;
-    // (undocumented)
     key: string;
 }
 
 // @public
 export function compareValues(a: unknown, b: unknown): number;
 
-// @public (undocumented)
+// @public
 export interface DataTableState {
-    // (undocumented)
     filters: ColumnFilter[];
-    // (undocumented)
     globalSearch: string;
-    // (undocumented)
     hiddenColumns: string[];
-    // (undocumented)
     page: number;
-    // (undocumented)
     pageSize: number;
-    // (undocumented)
     selectedRows: unknown[];
-    // (undocumented)
     sort: ColumnSort[];
 }
 
@@ -57,15 +45,12 @@ export function sortRows<T extends object>(rows: readonly T[], options: TableSor
 
 // @public
 export interface TableColumnRef {
-    // (undocumented)
     dataIndex?: string;
-    // (undocumented)
     key: string;
 }
 
 // @public
 export interface TableCsvColumn extends TableColumnRef {
-    // (undocumented)
     title: string;
 }
 
@@ -92,15 +77,10 @@ export interface TablePageOptions {
 
 // @public
 export interface TablePageResult<T> {
-    // (undocumented)
     page: number;
-    // (undocumented)
     pageData: T[];
-    // (undocumented)
     pageSize: number;
-    // (undocumented)
     totalPages: number;
-    // (undocumented)
     totalRows: number;
 }
 

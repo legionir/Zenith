@@ -3,9 +3,9 @@
  *
  * Provides foundation for type-safe evaluation of template expressions at compile time.
  * This module can be extended later to integrate with TypeScript type checking.
+ *
+ * @public
  */
-
-/** @public */
 export type ExpressionType =
   | 'string'
   | 'number'
@@ -17,15 +17,27 @@ export type ExpressionType =
   | 'function'
   | 'unknown';
 
-/** @public */
+/**
+ * Represents the `TypeCheckResult` API type.
+ *
+ * @public
+ */
 export interface TypeCheckResult {
+  /** The `type` property. */
   type: ExpressionType;
+  /** The `valid` property. */
   valid: boolean;
+  /** The `errors` property. */
   errors: string[];
+  /** The `warnings` property. */
   warnings: string[];
 }
 
-/** @public */
+/**
+ * Represents the `TypeContext` API type.
+ *
+ * @public
+ */
 export interface TypeContext {
   /** Known variable types in scope */
   variables: Record<string, ExpressionType>;

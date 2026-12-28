@@ -36,13 +36,17 @@ import type { EffectSubscriber } from './effect-subscriber';
  * در حالت Development، یک بار `logger.warn` چاپ می‌شود تا به توسعه‌دهنده اطلاع
  * داده شود که استفاده از `batch()` غیرضروری است.
  *
- * @param fn تابعی که باید اجرا شود.
+ * @param fn - تابعی که باید اجرا شود.
  */
 // IMP-05 (v1.3.0): استفاده از DevTools Helper یکپارچه.
 import { logger } from '@zenith/logger';
 import { isDevtoolsEnabled } from './devtools';
 
-/** @public @deprecated Scheduler batching is automatic; this compatibility helper only invokes fn. */
+/**
+ * Handles the `batch` operation.
+ *
+ * @public @deprecated Scheduler batching is automatic; this compatibility helper only invokes fn.
+ */
 export function batch(fn: () => void): void {
   // IMP-05 (v1.3.0): به‌جای دسترسی مستقیم به globalThis از isDevtoolsEnabled استفاده کن.
   // #39: هشدار یک‌بار از طریق logger.warnOnce (به‌جای پلیگل سراسری دستی).

@@ -1,6 +1,7 @@
 import type { StorePersistStorage } from './types';
 import { storeRegistry, ownerForStore } from './registry';
 import { memoryFor } from './storage-state';
+/** Handles the `resolvePersistStorage` operation. */
 export function resolvePersistStorage(
   custom: StorePersistStorage | undefined,
   store: object,

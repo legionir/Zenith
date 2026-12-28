@@ -7,6 +7,7 @@
  */
 import { developerError, ErrorCode } from '@zenith/errors';
 
+/** Handles the `binaryOperation` operation. */
 export function binaryOperation(
   operator: string,
   operands: { left: unknown; right: unknown },

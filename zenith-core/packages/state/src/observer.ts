@@ -9,16 +9,25 @@ import type { Signal, ReadonlySignal } from './signal';
 import { _getStateRuntime, type ObserverLease } from './runtime-state';
 import { isGlobalObservationEnabled } from './context';
 
-/** @public */
+/**
+ * Represents the `SignalObserver` API type.
+ *
+ * @public
+ */
 export interface SignalObserver {
+  /** Handles the `onCreate` operation. */
   onCreate?<T>(sig: Signal<T>, name?: string): void;
+  /** Handles the `onChange` operation. */
   onChange?<T>(sig: Signal<T>, oldValue: T, newValue: T): void;
+  /** Handles the `onDispose` operation. */
   onDispose?<T>(sig: Signal<T>): void;
+  /** Handles the `onName` operation. */
   onName?<T>(sig: ReadonlySignal<T>, name: string): void;
 }
 
 const runtime = _getStateRuntime();
 
+/** Handles the `_setLegacyRegistryHooks` operation. */
 export function _setLegacyRegistryHooks(
   onCreate: <T>(sig: Signal<T>, name?: string) => void,
   onChange: <T>(sig: Signal<T>, oldValue: T, newValue: T) => void,
@@ -55,28 +64,36 @@ export function setSignalObserver(observer: SignalObserver | null): () => void {
   };
 }
 
-/** @public */
+/**
+ * Handles the `getSignalObserver` operation.
+ *
+ * @public
+ */
 export function getSignalObserver(): SignalObserver | null {
   return runtime.observer?.value ?? null;
 }
 
+/** Handles the `notifySignalCreate` operation. */
 export function notifySignalCreate<T>(sig: Signal<T>, name?: string): void {
   const observer = getSignalObserver();
   if (observer && isGlobalObservationEnabled()) observer.onCreate?.(sig, name);
   runtime.legacyHooks?.create(sig, name);
 }
 
+/** Handles the `notifySignalChange` operation. */
 export function notifySignalChange<T>(sig: Signal<T>, oldValue: T, newValue: T): void {
   const observer = getSignalObserver();
   if (observer && isGlobalObservationEnabled()) observer.onChange?.(sig, oldValue, newValue);
   runtime.legacyHooks?.change(sig, oldValue, newValue);
 }
 
+/** Handles the `notifySignalDispose` operation. */
 export function notifySignalDispose<T>(sig: Signal<T>): void {
   const observer = getSignalObserver();
   if (observer && isGlobalObservationEnabled()) observer.onDispose?.(sig);
 }
 
+/** Handles the `notifySignalName` operation. */
 export function notifySignalName<T>(sig: ReadonlySignal<T>, name: string): void {
   const observer = getSignalObserver();
   if (observer && isGlobalObservationEnabled()) observer.onName?.(sig, name);

@@ -32,7 +32,11 @@ function maybeCleanupDisposedSignals(registry: LegacyRegistryRuntime): void {
   }
 }
 
-/** @internal Constructor hook, without a deprecation diagnostic or dependency tracking. */
+/**
+ * Handles the `_registerSignalInternal` operation.
+ *
+ * @internal Constructor hook, without a deprecation diagnostic or dependency tracking.
+ */
 export function _registerSignalInternal(sig: InspectedSignal, name?: string): number {
   if (!isDevtoolsEnabled()) return -1;
   const registry = _getLegacyRegistryRuntime();
@@ -120,7 +124,11 @@ function recordInRegistry(
   }
 }
 
-/** @internal Native notification follows real Signal identity, not the writer's context. */
+/**
+ * Handles the `_recordStateChangeInternal` operation.
+ *
+ * @internal Native notification follows real Signal identity, not the writer's context.
+ */
 export function _recordStateChangeInternal(
   sig: InspectedSignal,
   oldValue: unknown,
@@ -137,7 +145,11 @@ export function _recordStateChangeInternal(
   }
 }
 
-/** @internal */
+/**
+ * Handles the `_getAllSignalsInternal` operation.
+ *
+ * @internal
+ */
 export function _getAllSignalsInternal(): SignalInfo[] {
   if (!isDevtoolsEnabled()) return [];
   const registry = _getLegacyRegistryRuntime();
@@ -145,17 +157,29 @@ export function _getAllSignalsInternal(): SignalInfo[] {
   return Array.from(registry.idToInfo.values());
 }
 
-/** @internal */
+/**
+ * Handles the `_getSignalInfoInternal` operation.
+ *
+ * @internal
+ */
 export function _getSignalInfoInternal(id: number): SignalInfo | undefined {
   return isDevtoolsEnabled() ? _getLegacyRegistryRuntime().idToInfo.get(id) : undefined;
 }
 
-/** @internal */
+/**
+ * Handles the `_getStateTimelineInternal` operation.
+ *
+ * @internal
+ */
 export function _getStateTimelineInternal(limit: number = 100): StateChange[] {
   return isDevtoolsEnabled() ? _getLegacyRegistryRuntime().timeline.slice(-limit) : [];
 }
 
-/** @internal */
+/**
+ * Handles the `_onStateChangeInternal` operation.
+ *
+ * @internal
+ */
 export function _onStateChangeInternal(callback: (change: StateChange) => void): () => void {
   if (!isDevtoolsEnabled()) return () => {};
   const registry = _getLegacyRegistryRuntime();
@@ -177,13 +201,21 @@ export function _onStateChangeInternal(callback: (change: StateChange) => void):
   };
 }
 
-/** @internal */
+/**
+ * Handles the `_nameSignalInternal` operation.
+ *
+ * @internal
+ */
 export function _nameSignalInternal(sig: InspectedSignal, name: string): void {
   notifySignalName(sig, name);
   if (isDevtoolsEnabled()) _registerSignalInternal(sig, name);
 }
 
-/** @internal */
+/**
+ * Handles the `_clearRegistryInternal` operation.
+ *
+ * @internal
+ */
 export function _clearRegistryInternal(): void {
   _clearLegacyRegistry(_getLegacyRegistryRuntime());
 }

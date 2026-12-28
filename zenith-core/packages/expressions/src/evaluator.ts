@@ -68,8 +68,8 @@ const FORBIDDEN_PROPERTIES_RT = FORBIDDEN_PROPERTIES;
 /**
  * محاسبه‌ی یک AST Node در برابر یک Context.
  *
- * @param node نود AST.
- * @param context آبجکت Context (شامل مقادیر متغیرها).
+ * @param node - نود AST.
+ * @param context - آبجکت Context (شامل مقادیر متغیرها).
  * @returns نتیجه‌ی محاسبه.
  * @public
  */

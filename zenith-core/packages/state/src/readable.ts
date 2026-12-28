@@ -35,6 +35,7 @@ export const ZENITH_READABLE: symbol = Symbol.for('zenith.readable');
  * @public
  */
 export interface Readable<T = unknown> {
+  /** Handles the `get` operation. */
   get(): T;
 }
 
@@ -54,13 +55,14 @@ export function isReadable(value: unknown): value is Readable<unknown> {
 
 /** A setter was observed, but its accepted domain is not known. @public */
 export interface WritableCapability {
+  /** Handles the `set` operation. */
   set(value: never): unknown;
 }
 
 /**
  * Detect setter capability only, without inventing a getter or a writable
- * Signal<unknown>. Unknown consumers must not pass arbitrary values; known
- * application-owned Signal<T> values retain their original typed methods.
+ * Signal\<unknown\>. Unknown consumers must not pass arbitrary values; known
+ * application-owned Signal\<T\> values retain their original typed methods.
  * Runtime detection intentionally still accepts setter-only objects.
  * @public
  */

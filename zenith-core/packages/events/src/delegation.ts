@@ -48,14 +48,16 @@ import type { DelegationPhase } from './binding-cache';
  * - `Document`: حالت پیش‌فرض. تمام صفحه پوشش داده می‌شود.
  * - `ShadowRoot`: برای اجزای Web Component با Shadow DOM.
  * - `HTMLElement`: برای یک subtree خاص (مثلاً یک micro-frontend).
+ *
+ * @public
  */
-/** @public */
 export type DelegationRoot = Document | ShadowRoot | HTMLElement;
 
 /**
  * FEATURE (v1.3.0): Options برای `initEventDelegation`.
+ *
+ * @public
  */
-/** @public */
 export interface InitEventDelegationOptions {
   /**
    * ریشه‌ای که Listener ها روی آن ثبت می‌شوند.
@@ -82,15 +84,15 @@ export interface InitEventDelegationOptions {
  *   const teardown = initEventDelegation(state);
  *
  *   // Shadow DOM:
- *   const teardown = initEventDelegation(state, { root: hostEl.shadowRoot });
+ *   const teardown = initEventDelegation(state, \{ root: hostEl.shadowRoot \});
  *
  *   // Subtree خاص:
- *   const teardown = initEventDelegation(state, { root: myContainerEl });
+ *   const teardown = initEventDelegation(state, \{ root: myContainerEl \});
  *
- * @param state   آبجکت State کاربر.
- * @param options FEATURE (v1.3.0): `{ root }` برای custom delegation root.
+ * @param state - آبجکت State کاربر.
+ * @param options - FEATURE (v1.3.0): `{ root }` برای custom delegation root.
  * @returns تابع teardown برای حذف تمام Listenerها.
- 
+ *
  * @public
  */
 export function initEventDelegation(

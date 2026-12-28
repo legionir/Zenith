@@ -10,20 +10,36 @@ import type { Readable } from './readable';
 import { captureWatchValue, equalWatchValue, type WatchValueSnapshot } from './watch-values';
 import { Priority } from '@zenith/scheduler';
 
-/** @public */
+/**
+ * Represents the `WatchSource` API type.
+ *
+ * @public
+ */
 export type WatchSource<T = unknown> = Readable<T> | (() => T);
 
-/** @public */
+/**
+ * Represents the `WatchCleanupRegistrar` API type.
+ *
+ * @public
+ */
 export type WatchCleanupRegistrar = (cleanupFn: () => void) => void;
 
-/** @public */
+/**
+ * Represents the `WatchCallback` API type.
+ *
+ * @public
+ */
 export type WatchCallback<V = unknown, OV = V | undefined> = (
   newValue: V,
   oldValue: OV,
   onCleanup: WatchCleanupRegistrar,
 ) => void;
 
-/** @public */
+/**
+ * Represents the `WatchOptions` API type.
+ *
+ * @public
+ */
 export interface WatchOptions {
   /** اجرای فوری callback در زمان ثبت با مقدار اولیه (`oldValue = undefined`). */
   immediate?: boolean;
@@ -58,7 +74,11 @@ export function watch<T>(
   cb: WatchCallback<T, T | undefined>,
   options?: WatchOptions,
 ): () => void;
-/** @public */
+/**
+ * Handles the `watch` operation.
+ *
+ * @public
+ */
 export function watch<T extends readonly WatchSource<unknown>[]>(
   sources: [...T],
   cb: WatchCallback<
@@ -67,6 +87,7 @@ export function watch<T extends readonly WatchSource<unknown>[]>(
   >,
   options?: WatchOptions,
 ): () => void;
+/** Handles the `watch` operation. */
 export function watch(
   source: WatchSource<unknown> | readonly WatchSource<unknown>[],
   cb: (...args: never[]) => unknown,

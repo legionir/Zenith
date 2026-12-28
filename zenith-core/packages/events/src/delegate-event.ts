@@ -28,8 +28,9 @@ import {
  * #48 — جداسازی وابستگی معکوس `events -> router`.
  * هندلر ناوبری لینک‌های `[zen-link]` از بیرون (توسط `@zenith/runtime` یا `@zenith/router`)
  * تزریق می‌شود تا `@zenith/events` هیچ وابستگی مستقیمی به `@zenith/router` نداشته باشد.
+ *
+ * @public
  */
-/** @public */
 export type LinkNavigationHandler = (path: string) => void | Promise<void>;
 
 let _linkNavigationHandler: LinkNavigationHandler | null = null;
@@ -37,8 +38,9 @@ let _linkNavigationHandler: LinkNavigationHandler | null = null;
 /**
  * ثبت هندلر ناوبری برای لینک‌های `[zen-link]`.
  * یک تابع `Cleanup` idempotent برمی‌گرداند (#116).
+ *
+ * @public
  */
-/** @public */
 export function setLinkNavigationHandler(handler: LinkNavigationHandler | null): () => void {
   const prev = _linkNavigationHandler;
   _linkNavigationHandler = handler;
@@ -52,7 +54,11 @@ export function setLinkNavigationHandler(handler: LinkNavigationHandler | null):
   };
 }
 
-/** @public */
+/**
+ * Handles the `getLinkNavigationHandler` operation.
+ *
+ * @public
+ */
 export function getLinkNavigationHandler(): LinkNavigationHandler | null {
   return _linkNavigationHandler;
 }
@@ -62,7 +68,13 @@ export function getLinkNavigationHandler(): LinkNavigationHandler | null {
  */
 export type TimedHandlerCache = Map<
   HTMLElement,
-  Map<string, TimedHandler & { cancel: () => void }>
+  Map<
+    string,
+    TimedHandler & {
+      /** The `cancel` property. */
+      cancel: () => void;
+    }
+  >
 >;
 
 /**
@@ -72,20 +84,26 @@ export type TimedHandlerCache = Map<
  * اگر binding شامل `(...)` باشد (مثلاً `save($item)`), آرگومان‌ها با
  * `evaluateExpression` ارزیابی و در `ctx.args` قرار می‌گیرند.
  *
- * @param event رویداد DOM.
- * @param options.state آبجکت State کاربر.
- * @param options.eventName نام رویداد.
- * @param options.timedHandlerCache کش per-element از timed handlers.
- * @param options.root ریشه‌ی delegation برای مرزبندی walk.
+ * @param event - رویداد DOM.
+ * @param options - .state آبجکت State کاربر.
+ * @param options - .eventName نام رویداد.
+ * @param options - .timedHandlerCache کش per-element از timed handlers.
+ * @param options - .root ریشه‌ی delegation برای مرزبندی walk.
+ * Options for `delegateEvent(event, options)`.
  */
-/** Options for `delegateEvent(event, options)`. */
 export interface DelegateEventOptions {
+  /** The `state` property. */
   state: Record<string, unknown>;
+  /** The `eventName` property. */
   eventName: DelegatedEventName;
+  /** The `timedHandlerCache` property. */
   timedHandlerCache: TimedHandlerCache;
+  /** The `root` property. */
   root: Document | ShadowRoot | HTMLElement;
+  /** The `phase` property. */
   phase?: DelegationPhase;
 }
+/** Handles the `delegateEvent` operation. */
 export function delegateEvent(event: Event, options: DelegateEventOptions): void {
   const { state, eventName, timedHandlerCache, root, phase = 'any' } = options;
   const target = event.target;

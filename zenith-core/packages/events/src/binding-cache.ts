@@ -51,8 +51,6 @@ export function computeBindingSignature(el: HTMLElement): string {
  *
  * `signature` برای invalidation استفاده می‌شود. `byEvent` نتیجه‌ی parse
  * را برای هر eventName cache می‌کند (می‌تواند `null` باشد = no binding).
- */
-/**
  * #136: which root listener is dispatching. `.capture` bindings are handled by the capture-phase
  * listener (before descendants' own listeners), every other binding by the bubble-phase one;
  * non-bubbling events (scroll) use a single capture listener for both (`any`).
@@ -65,7 +63,7 @@ interface CachedBinding {
 }
 
 /**
- * BUG-EVT-01: Binding Cache — WeakMap<HTMLElement, CachedBinding>.
+ * BUG-EVT-01: Binding Cache — WeakMap\<HTMLElement, CachedBinding\>.
  *
  * این cache از re-parse شدن `zen-action*` attribute ها در هر رویداد جلوگیری
  * می‌کند. وقتی یک رویداد رخ می‌دهد و همان element دوباره target می‌شود،
@@ -90,8 +88,9 @@ export let _bindingCache = new WeakMap<HTMLElement, CachedBinding>();
  * تمام cacheهای قبلی به مرور توسط GC جمع‌آوری می‌شوند.
  *
  * مفید برای HMR و تست‌ها. در production معمولاً نیاز نیست.
+ *
+ * @public
  */
-/** @public */
 export function clearBindingCache(): void {
   _bindingCache = new WeakMap<HTMLElement, CachedBinding>();
 }
@@ -105,14 +104,17 @@ export function clearBindingCache(): void {
  *   3) در غیر این صورت، روی attributes بچرخ و binding را پیدا کن.
  *   4) نتیجه را در cache ذخیره کن.
  *
- * @param el عنصری که target.closest('[zen-action…]') روی آن applica شده.
- * @param options.eventName نام رویداد فعلی (مثلاً 'click', 'keydown').
+ * @param el - عنصری که target.closest('[zen-action…]') روی آن applica شده.
+ * @param options - .eventName نام رویداد فعلی (مثلاً 'click', 'keydown').
+ * Options for `findBinding(el, options)`.
  */
-/** Options for `findBinding(el, options)`. */
 export interface FindBindingOptions {
+  /** The `eventName` property. */
   eventName: string;
+  /** The `phase` property. */
   phase?: DelegationPhase;
 }
+/** Handles the `findBinding` operation. */
 export function findBinding(el: HTMLElement, options: FindBindingOptions): BindingMatch | null {
   const { eventName, phase = 'any' } = options;
   // ── FEATURE (v1.3.0): Binding Cache lookup ──
@@ -183,18 +185,22 @@ export function findBinding(el: HTMLElement, options: FindBindingOptions): Bindi
  * FEATURE (v1.3.0): پارامتر `root` برای stop کردن walk در مرز root.
  * این برای Shadow DOM و subtree delegation ضروری است.
  *
- * @param target عنصر target رویداد.
- * @param options.eventName نام رویداد فعلی.
- * @param options.root ریشه‌ی delegation (Document/ShadowRoot/HTMLElement).
+ * @param target - عنصر target رویداد.
+ * @param options - .eventName نام رویداد فعلی.
+ * @param options - .root ریشه‌ی delegation (Document/ShadowRoot/HTMLElement).
  *                  walk در این مرز متوقف می‌شود.
  * @returns اولین HTMLElement که zen-action برای این رویداد دارد، یا null.
+ * Options for `findClosestActionElement(target, options)`.
  */
-/** Options for `findClosestActionElement(target, options)`. */
 export interface FindClosestActionElementOptions {
+  /** The `eventName` property. */
   eventName: string;
+  /** The `root` property. */
   root?: Document | ShadowRoot | HTMLElement;
+  /** The `phase` property. */
   phase?: DelegationPhase;
 }
+/** Handles the `findClosestActionElement` operation. */
 export function findClosestActionElement(
   target: Element,
   options: FindClosestActionElementOptions,

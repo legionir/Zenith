@@ -36,9 +36,6 @@ import { FORBIDDEN_PROPERTIES, isForbiddenIdentifier } from './security-constant
  *   `__proto__` به‌طور پیش‌فرض در هر contextی یافت می‌شوند (ارث‌بری از
  *   Object.prototype). بدون این بلاک، expression تک‌توکنی `constructor` به
  *   کاربر ارجاع به `Object` (constructor function) می‌دهد که یک sandbox escape است.
- */
-
-/**
  * لیست پراپرتی‌های ممنوعه در MemberExpression.
  *
  * FIX (v1.2.8): P1-1 — این لیست اکنون از `./security-constants` ایمپورت
@@ -211,10 +208,12 @@ export function validateAst(node: ASTNode): void {
 }
 
 /**
+ * Handles the `validate` operation.
+ *
  * @deprecated #119 — نام `validate` با `@zenith/schema.validate(schema, input)`
  * هم‌نام و مبهم بود (این یکی AST را برای sandbox بررسی می‌کند). از `validateAst`
  * استفاده کنید (ZEN-DEPR-049؛ حذف در ۲.۰).
- 
+ *
  * @public
  */
 export function validate(node: ASTNode): void {

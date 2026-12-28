@@ -1,5 +1,5 @@
 /**
- * @zenith/data-table - Advanced reactive data table
+ * \@zenith/data-table - Advanced reactive data table
  *
  * Features:
  *  - Sorting (single & multi-column)
@@ -34,8 +34,9 @@ import { setNestedValue } from './values';
 
 /**
  * Create a fully-featured reactive data table
+ *
+ * @public
  */
-/** @public */
 export function createDataTable<T extends object>(options: DataTableOptions<T>): DataTableApi<T> {
   const {
     columns: initialColumns,

@@ -19,8 +19,11 @@
  * @public
  */
 export interface ActionContext {
+  /** The `event` property. */
   event: Event;
+  /** The `state` property. */
   state: Record<string, unknown>;
+  /** The `element` property. */
   element: HTMLElement;
   /**
    * FEATURE (v1.3.0): Evaluated arguments for parameterized actions.
@@ -38,8 +41,9 @@ export interface ActionContext {
  * FEATURE (v1.3.0): پارامتر دوم `args` اختیاری است. اگر Action با parens
  * فراخوانی شود (`save($item)`), آرگومان‌های ارزیابی‌شده در `ctx.args`
  * قرار می‌گیرند.
+ *
+ * @public
  */
-/** @public */
 export type ActionFn = (ctx: ActionContext) => void | Promise<void>;
 
 /**
@@ -55,17 +59,22 @@ export type ActionFn = (ctx: ActionContext) => void | Promise<void>;
  * برای عبور به Action بعدی در زنجیره، `next()` را صدا بزنید.
  * اگر `next()` صدا زده نشود، Action اصلی اجرا نمی‌شود.
  *
- * @param name  نام Action در حال اجرا.
- * @param options  Context اکشن (قابل تغییر) و تابع مرحله بعدی زنجیره.
- 
+ * @param name - نام Action در حال اجرا.
+ * @param options - Context اکشن (قابل تغییر) و تابع مرحله بعدی زنجیره.
+ *
  * @public
  */
 export interface ActionMiddleware {
+  /** Callable signature. */
   (
     name: string,
     options: { ctx: ActionContext; next: () => void | Promise<void> },
   ): void | Promise<void>;
-  /** @deprecated #55 — positional form; use `middleware(name, { ctx, next })`. */
+  /**
+   * Callable signature.
+   *
+   * @deprecated #55 — positional form; use `middleware(name, { ctx, next })`.
+   */
   (name: string, ctx: ActionContext, next: () => void | Promise<void>): void | Promise<void>;
 }
 
@@ -74,8 +83,9 @@ export interface ActionMiddleware {
  *
  * این متادیتا برای DevTools، Documentation Generation و Permission Checks
  * استفاده می‌شود. هیچ‌کدام از فیلدها اجباری نیستند.
+ *
+ * @public
  */
-/** @public */
 export interface ActionMetadata {
   /** توضیح کوتاه برای DevTools و documentation. */
   description?: string;

@@ -17,13 +17,21 @@ import { emitError } from './error';
 import { developerError } from '@zenith/errors';
 import { ZENITH_READABLE } from './readable';
 
-/** @public */
+/**
+ * Represents the `AsyncComputeContext` API type.
+ *
+ * @public
+ */
 export interface AsyncComputeContext {
   /** سیگنال لغو که با تغییر وابستگی یا dispose شدن، abort می‌شود. */
   readonly signal: AbortSignal;
 }
 
-/** @public */
+/**
+ * Represents the `AsyncOptions` API type.
+ *
+ * @public
+ */
 export interface AsyncOptions<T> {
   /** مقدار اولیهٔ `data` پیش از اولین resolve. */
   initial?: T;
@@ -35,7 +43,11 @@ export interface AsyncOptions<T> {
   onError?: (error: unknown) => void;
 }
 
-/** @public */
+/**
+ * Represents the `AsyncSignal` API type.
+ *
+ * @public
+ */
 export interface AsyncSignal<T> {
   readonly [ZENITH_READABLE]: true;
   /** سیگنال مقدار فعلی. */

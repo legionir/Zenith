@@ -6,7 +6,7 @@
 
 import { Disposable as Disposable_2 } from '@zenith/shared';
 
-// @public (undocumented)
+// @public
 export const action: {
     register: typeof registerAction;
     unregister: typeof unregisterAction;
@@ -21,18 +21,15 @@ export const action: {
 // @public
 export interface ActionContext {
     args?: unknown[];
-    // (undocumented)
     element: HTMLElement;
-    // (undocumented)
     event: Event;
-    // (undocumented)
     state: Record<string, unknown>;
 }
 
-// @public (undocumented)
+// @public
 export type ActionFn = (ctx: ActionContext) => void | Promise<void>;
 
-// @public (undocumented)
+// @public
 export interface ActionMetadata {
     [key: string]: unknown;
     category?: string;
@@ -43,24 +40,21 @@ export interface ActionMetadata {
 
 // @public
 export interface ActionMiddleware {
-    // (undocumented)
     (name: string, options: {
         ctx: ActionContext;
         next: () => void | Promise<void>;
     }): void | Promise<void>;
-    // @deprecated (undocumented)
+    // @deprecated
     (name: string, ctx: ActionContext, next: () => void | Promise<void>): void | Promise<void>;
 }
 
 // @public
 export interface ActionRegisterOptions {
-    // (undocumented)
     fn: ActionFn;
-    // (undocumented)
     metadata?: ActionMetadata;
 }
 
-// @public (undocumented)
+// @public
 export class ActionRegistry implements Disposable_2 {
     clear(): void;
     dispose(): void;
@@ -73,14 +67,14 @@ export class ActionRegistry implements Disposable_2 {
         metadata?: ActionMetadata;
     }>;
     register(name: string, options: ActionRegisterOptions): this;
-    // @deprecated (undocumented)
+    // @deprecated
     register(name: string, fn: ActionFn, metadata?: ActionMetadata): this;
     get size(): number;
     unregister(name: string): boolean;
     use(mw: ActionMiddleware): this;
 }
 
-// @public (undocumented)
+// @public
 export function clearActions(): void;
 
 // @public
@@ -89,16 +83,16 @@ export const DEFAULTS: Readonly<{}>;
 // @public
 export function getAction(name: string): ActionFn | undefined;
 
-// @public (undocumented)
+// @public
 export function getActionMeta(name: string): ActionMetadata | undefined;
 
-// @public (undocumented)
+// @public
 export function getDefaultRegistry(): ActionRegistry;
 
-// @public (undocumented)
+// @public
 export function hasAction(name: string): boolean;
 
-// @public (undocumented)
+// @public
 export function listActions(): Array<{
     name: string;
     metadata?: ActionMetadata;
@@ -107,10 +101,10 @@ export function listActions(): Array<{
 // @public
 export function registerAction(name: string, fn: ActionFn, metadata?: ActionMetadata): () => void;
 
-// @public (undocumented)
+// @public
 export function setActionRegistryStore(provider: (() => ActionRegistry | null) | null): void;
 
-// @public (undocumented)
+// @public
 export function unregisterAction(name: string): boolean;
 
 // (No @packageDocumentation comment for this package)

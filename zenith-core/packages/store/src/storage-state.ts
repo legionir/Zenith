@@ -15,6 +15,7 @@ export function memoryFor(
   }
   return values;
 }
+/** Handles the `clearMemoryFor` operation. */
 export function clearMemoryFor(scope: object): void {
   scopes.get(scope)?.clear();
 }

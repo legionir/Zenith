@@ -9,30 +9,38 @@ import { ZenithError, RESERVED_ERROR_CODES } from '@zenith/errors';
 
 const CODE = 'ZEN-1090';
 
-/** امضای assertion تابع (SPEC §۲.۱: `asserts cond`) — نوعِ تابعِ overloadشدهٔ `invariant`. */
-/** @public */
+/**
+ * امضای assertion تابع (SPEC §۲.۱: `asserts cond`) — نوعِ تابعِ overloadشدهٔ `invariant`.
+ *
+ * @public
+ */
 export type InvariantFn = typeof invariant;
 
 /**
  * اگر `cond` falsy باشد `ZenithError` با کد ZEN-1090 پرتاب می‌کند.
  *
- * @param cond شرطی که باید برقرار باشد.
- * @param options پیام فارسی اختصاصی (حداقل یک کاراکتر غیر فاصله) و
+ * @param cond - شرطی که باید برقرار باشد.
+ * @param options - پیام فارسی اختصاصی (حداقل یک کاراکتر غیر فاصله) و
  *                `details` برای diagnostics و `cause` برای زنجیرهٔ خطا.
- * @throws {ZenithError} ZEN-1090 — آرگومان نامعتبر.
- 
+ * @throws ZEN-1090 — آرگومان نامعتبر.
+ *
  * @public
  */
 export function invariant(
   cond: unknown,
   options: { message: string; details?: Record<string, unknown>; cause?: unknown },
 ): asserts cond;
-/** @deprecated #55 — positional form; use `invariant(cond, { message, details?, cause? })`.  @public */
+/**
+ * Handles the `invariant` operation.
+ *
+ * @deprecated #55 — positional form; use `invariant(cond, { message, details?, cause? })`.  @public
+ */
 export function invariant(
   cond: unknown,
   message: string,
   opts?: { details?: Record<string, unknown>; cause?: unknown },
 ): asserts cond;
+/** Handles the `invariant` operation. */
 export function invariant(
   cond: unknown,
   messageOrOptions:

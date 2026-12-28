@@ -27,12 +27,12 @@ import { type ASTNode } from './parser';
  *   1) Expression را compile (parse + validate + cache) می‌کند.
  *   2) AST حاصل را در Context ارزیابی می‌کند.
  *
- * @param expr رشته‌ی Expression.
- * @param context آبجکت Context.
+ * @param expr - رشته‌ی Expression.
+ * @param context - آبجکت Context.
  * @returns نتیجه‌ی ارزیابی.
  *
  * @example
- *   evaluateExpression('$user.age > 18', { $user: { age: 25 } })
+ *   evaluateExpression('$user.age \> 18', \{ $user: \{ age: 25 \} \})
  *   // → true
  *
  * @public
@@ -60,24 +60,24 @@ export function evaluateExpression(expr: string, context: object): unknown {
  *     می‌کند — یعنی صفر Map operation در Hot Path.
  *
  * استفاده‌ی معمول در directive processor:
- *   ```ts
+ * ```ts
  *   const evalFn = compileExpression(expr);  // یک‌بار در setup
  *   const dispose = effect(() => {
  *     const value = evalFn(context);          // فقط evaluate — بدون compile overhead
  *     el.textContent = String(value);
  *   });
- *   ```
+ * ```
  *
  * امنیت: همانند `compile`، validation قبل از cache انجام می‌شود. اگر Expression
  * نامعتبر باشد، `compile` خطا پرتاب می‌کند و این تابع هرگز closure برنمی‌گرداند.
  *
- * @param expr رشته‌ی Expression.
+ * @param expr - رشته‌ی Expression.
  * @returns تابعی که با گرفتن Context، نتیجه‌ی ارزیابی را برمی‌گرداند.
  *
  * @example
- *   const fn = compileExpression('$user.age > 18');
- *   fn({ $user: { age: 25 } }) // → true
- *   fn({ $user: { age: 15 } }) // → false
+ *   const fn = compileExpression('$user.age \> 18');
+ *   fn(\{ $user: \{ age: 25 \} \}) // → true
+ *   fn(\{ $user: \{ age: 15 \} \}) // → false
  *
  * @public
  */

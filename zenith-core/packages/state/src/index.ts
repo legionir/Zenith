@@ -56,7 +56,11 @@ export {
 //   dependency اعلام‌نشده در نصب تمیز peer-single-instance (#46) منجر می‌شد.
 //   هر دو تعریف ساختاراً یکی‌اند (`T | { get(): T }`) و تست نوعِ
 //   packages/shared/test/types.test-d.ts همین هم‌ارزی دوطرفه را قفل می‌کند.
-/** @public */
+/**
+ * Represents the `MaybeSignal` API type.
+ *
+ * @public
+ */
 export type MaybeSignal<T> = T | Readable<T>;
 export { createRoot } from './root';
 export { batch } from './batch';
@@ -86,7 +90,7 @@ export type { InspectedSignal } from './registry';
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/state` (`AsyncOptions` / `WatchOptions`).
- * @default { immediate: true, flush: 'sync' }
+ * @default \{ immediate: true, flush: 'sync' \}
  * @public
  * @since 1.4.0
  */

@@ -4,43 +4,34 @@
 
 ```ts
 
-// @public (undocumented)
+// @public
 export type Cleanup = () => void;
 
-// @public (undocumented)
+// @public
 interface Disposable_2 {
     dispose(): void;
 }
 export { Disposable_2 as Disposable }
 
-// @public (undocumented)
+// @public
 export interface ReferenceRegistry<T> extends Disposable_2 {
-    // (undocumented)
     entries(): Array<[string, T]>;
-    // (undocumented)
     get(name: string): T | undefined;
-    // (undocumented)
     has(name: string): boolean;
-    // (undocumented)
     list(): string[];
-    // (undocumented)
     register(name: string, value: T): Cleanup;
-    // (undocumented)
     subscribe(listener: (name: string | null) => void): Cleanup;
-    // (undocumented)
     unregister(name: string): boolean;
 }
 
-// @internal (undocumented)
+// @internal
 export function registerRegistryOwnerProvider(provider: () => RegistryOwner | null, options?: {
     priority?: number;
 }): Cleanup;
 
 // @internal
 export interface RegistryOwner {
-    // (undocumented)
     addCleanup(cleanup: Cleanup): void;
-    // (undocumented)
     registries: Readonly<Record<string, ReferenceRegistry<unknown>>>;
 }
 

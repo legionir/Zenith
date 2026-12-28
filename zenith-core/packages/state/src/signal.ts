@@ -105,7 +105,7 @@ export class Signal<T> {
    *   پایان تیک اجرا می‌شوند — نه به ازای هر set.
    *
    *   برای اجرای اجباری و Synchronous، می‌توان از `flushSync()` استفاده کرد:
-   *     import { flushSync } from '@zenith/scheduler';
+   *     import \{ flushSync \} from '\@zenith/scheduler';
    *     signal.set(1);
    *     flushSync();  // Effectها همین‌جا اجرا می‌شوند.
    */
@@ -179,6 +179,7 @@ export class Signal<T> {
   // recordStateChange receives the correct previous value (not the new one).
   // BUG-07 FIX (v1.3.0): Added Object.is guard to skip notifications when
   // the computed result is referentially equal to the current value.
+  /** Handles the `update` operation. */
   update(fn: (current: T) => T): void {
     const oldValue = this._value;
     const next = fn(oldValue);
@@ -209,6 +210,7 @@ export class Signal<T> {
   //     const cache = items.peek();     // ← no track (doesn't re-run on items change)
   //     if (!cache[userId]) fetch(userId);
   //   });
+  /** Handles the `peek` operation. */
   peek(): T {
     return this._value;
   }
@@ -223,8 +225,8 @@ export class Signal<T> {
  *   count.set(5);  // مقداردهی
  *
  * @example
- *   const count = signal(0); // Signal<number>
- *   const name = signal<string>('Ali'); // explicit type
+ *   const count = signal(0); // Signal\<number\>
+ *   const name = signal\<string\>('Ali'); // explicit type
  * @public
  */
 export function signal<T>(initialValue: T, options?: { readonly?: boolean }): Signal<T> {
@@ -236,9 +238,9 @@ export function signal<T>(initialValue: T, options?: { readonly?: boolean }): Si
 Reflect.set(Signal.prototype, ZENITH_READABLE, true);
 
 /**
- * Read-only signal capability backed by real methods, not Omit<Signal, 'set'>:
+ * Read-only signal capability backed by real methods, not Omit\<Signal, 'set'\>:
  * update() is also a write operation and must not leak into a readonly view.
- * For get-only containers use Readable<T>; computed() supplies this full view.
+ * For get-only containers use Readable\<T\>; computed() supplies this full view.
  * @public
  */
 export type ReadonlySignal<T> = Pick<
@@ -255,7 +257,11 @@ export type ReadonlySignal<T> = Pick<
 //     const userId = user.get();            // ← tracks
 //     const cached = untrack(() => cache.get()); // ← no track
 //   });
-/** @public */
+/**
+ * Handles the `untrack` operation.
+ *
+ * @public
+ */
 export function untrack<T>(fn: () => T): T {
   const context = _getMutableContext();
   const prev = context.activeEffect;

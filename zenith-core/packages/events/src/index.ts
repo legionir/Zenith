@@ -46,7 +46,7 @@ export { applyTimingModifiers, type TimedHandler } from './timing-modifiers';
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/events` (`InitEventDelegationOptions`).
- * @default { debounceMs: 250, throttleMs: 250 }
+ * @default \{ debounceMs: 250, throttleMs: 250 \}
  * @unit ms
  * @since 1.4.0
  * @public

@@ -7,12 +7,12 @@
 // @public
 export function assertType<T>(value: unknown, guard: (v: unknown) => v is T): value is T;
 
-// @public (undocumented)
+// @public
 export type ASTNode = {
-    type: 'Literal';
+    type: 'Literal'; /** The `value` property. */
     value: unknown;
 } | {
-    type: 'Identifier';
+    type: 'Identifier'; /** The `name` property. */
     name: string;
 } | {
     type: 'MemberExpression';
@@ -64,7 +64,7 @@ export type ASTNode = {
     body: ASTNode;
 };
 
-// @public (undocumented)
+// @public
 function clearCache(): void;
 export { clearCache }
 export { clearCache as clearExpressionCache }
@@ -75,7 +75,7 @@ export function compile(expression: string): ASTNode;
 // @public
 export function compileExpression(expr: string): (context: object) => unknown;
 
-// @public (undocumented)
+// @public
 export function configureCache(options: {
     maxSize?: number;
 }): void;
@@ -92,19 +92,19 @@ export function evaluate(node: ASTNode, context: object): unknown;
 // @public
 export function evaluateExpression(expr: string, context: object): unknown;
 
-// @public (undocumented)
+// @public
 export type ExpressionType = 'string' | 'number' | 'boolean' | 'null' | 'undefined' | 'object' | 'array' | 'function' | 'unknown';
 
-// @public (undocumented)
+// @public
 export const FORBIDDEN_IDENTIFIERS: readonly string[];
 
-// @public (undocumented)
+// @public
 export const FORBIDDEN_PROPERTIES: readonly string[];
 
-// @public (undocumented)
+// @public
 export function getCacheSize(): number;
 
-// @public (undocumented)
+// @public
 export function getCacheStats(): {
     size: number;
     maxSize: number;
@@ -119,25 +119,21 @@ export function inferType(value: unknown): ExpressionType;
 // @public
 export function isAssignableTo(value: unknown, expected: ExpressionType): boolean;
 
-// @public (undocumented)
+// @public
 export function isForbiddenIdentifier(name: string): boolean;
 
-// @public (undocumented)
+// @public
 export function sanitizeExpression(expr: string): string;
 
-// @public (undocumented)
+// @public
 export interface TypeCheckResult {
-    // (undocumented)
     errors: string[];
-    // (undocumented)
     type: ExpressionType;
-    // (undocumented)
     valid: boolean;
-    // (undocumented)
     warnings: string[];
 }
 
-// @public (undocumented)
+// @public
 export interface TypeContext {
     variables: Record<string, ExpressionType>;
 }
@@ -152,7 +148,7 @@ export const TypeGuards: {
     isFunction: (v: unknown) => v is (...args: never[]) => unknown;
 };
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function validate(node: ASTNode): void;
 
 // @public

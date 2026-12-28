@@ -13,10 +13,15 @@
  * سطح پایین — خانهٔ canonical ‏`@zenith/expressions/internal` است. @internal
  */
 export enum TokenType {
+  /** The `Number` enum member. */
   Number,
+  /** The `String` enum member. */
   String,
+  /** The `Identifier` enum member. */
   Identifier,
+  /** The `Punctuator` enum member. */
   Punctuator,
+  /** The `EOF` enum member. */
   EOF,
 }
 
@@ -28,10 +33,27 @@ export enum TokenType {
  *
  * سطح پایین — خانهٔ canonical ‏`@zenith/expressions/internal` است. @internal
  */
-export type Token = { start: number; end: number } & (
-  | { type: TokenType.Number; value: number }
-  | { type: TokenType.String | TokenType.Identifier | TokenType.Punctuator; value: string }
-  | { type: TokenType.EOF; value: null }
+export type Token = {
+  /** The `start` property. */
+  start: number; /** The `end` property. */
+  end: number;
+} & (
+  | {
+      /** The `type` property. */
+      type: TokenType.Number; /** The `value` property. */
+      value: number;
+    }
+  | {
+      /** The `type` property. */
+      type:
+        TokenType.String | TokenType.Identifier | TokenType.Punctuator; /** The `value` property. */
+      value: string;
+    }
+  | {
+      /** The `type` property. */
+      type: TokenType.EOF; /** The `value` property. */
+      value: null;
+    }
 );
 
 /**
@@ -77,4 +99,5 @@ export const PUNCTUATORS = [
 ];
 
 // Pre-sort برای جلوگیری از sort در هر iteration حلقه
+/** The `SORTED_PUNCTUATORS` constant. */
 export const SORTED_PUNCTUATORS = [...PUNCTUATORS].sort((a, b) => b.length - a.length);

@@ -13,16 +13,18 @@ import type { ActionContext, ActionFn, ActionMiddleware, ActionMetadata } from '
  *
  * مثال:
  *   const registry = new ActionRegistry();
- *   registry.register('cart.save', (ctx) => { ... }, { description: '...' });
- *   Zen.start({ state, registry });
+ *   registry.register('cart.save', (ctx) =\> \{ ... \}, \{ description: '...' \});
+ *   Zen.start(\{ state, registry \});
  *
  * پیش از v1.3.0، Registry یک Singleton module-level بود. این هنوز هم
  * کار می‌کند (از طریق نمونه‌ی پیش‌فرض در `./default-registry`)، اما حالا
  * برنامه‌های متعدد در یک صفحه می‌توانند Registry های مستقل داشته باشند.
+ * Options for `ActionRegistry.register(name, options)`. @public
  */
-/** Options for `ActionRegistry.register(name, options)`. @public */
 export interface ActionRegisterOptions {
+  /** The `fn` property. */
   fn: ActionFn;
+  /** The `metadata` property. */
   metadata?: ActionMetadata;
 }
 
@@ -30,13 +32,17 @@ export interface ActionRegisterOptions {
  * #53: پیش‌فرض‌های منجمد برای `@zenith/actions` (`ActionRegisterOptions`).
  * این Options هیچ پیش‌فرض اسکالری ندارد (`fn` اجباری است و `metadata`
  * اختیاری بدون مقدار پیش‌فرض می‌ماند)؛ ثابت خالی قرارداد #53 را کامل می‌کند.
- * @default {}
+ * @default \{\}
  * @since 1.5.0
  * @public
  */
 export const DEFAULTS = /* @__PURE__ */ Object.freeze({});
 
-/** @public */
+/**
+ * Represents the `ActionRegistry` API type.
+ *
+ * @public
+ */
 export class ActionRegistry implements Disposable {
   // #116: فلگ dispose برای idempotency (alias destroy همان را می‌خواند).
   private _disposed = false;
@@ -54,7 +60,7 @@ export class ActionRegistry implements Disposable {
   /**
    * IMP-ACT-01 (v1.3.0): افزودن middleware به Pipeline.
    *
-   * @param mw تابع middleware.
+   * @param mw - تابع middleware.
    * @returns `this` برای method chaining.
    */
   use(mw: ActionMiddleware): this {
@@ -65,8 +71,8 @@ export class ActionRegistry implements Disposable {
   /**
    * IMP-ACT-01 (v1.3.0): اجرای Action با عبور از middleware pipeline.
    *
-   * @param name نام Action.
-   * @param ctx  Context اجرا.
+   * @param name - نام Action.
+   * @param ctx - Context اجرا.
    */
   async execute(name: string, ctx: ActionContext): Promise<void> {
     if (this._disposed) {
@@ -121,20 +127,23 @@ export class ActionRegistry implements Disposable {
    * BUG-ACT-03 (v1.3.0): اگر اکشن قبلاً ثبت شده باشد،
    * اخطار در کنسول چاپ می‌شود تا از override ناخواسته جلوگیری کند.
    *
-   * @param name     نام اکشن. از v1.3.0 به بعد، نام می‌تواند شامل `.` برای
+   * @param name - نام اکشن. از v1.3.0 به بعد، نام می‌تواند شامل `.` برای
    *                 namespacing باشد (مثلاً `cart.save`, `admin.delete-user`).
-   * @param options  تابع اکشن و متادیتای اختیاری برای DevTools.
+   * @param options - تابع اکشن و متادیتای اختیاری برای DevTools.
    * @returns `this` برای method chaining.
    */
   register(name: string, options: ActionRegisterOptions): this;
   /**
+   * Handles the `register` operation.
+   *
    * @deprecated Use `register(name, { fn, metadata })` instead.
-   * @param name     نام اکشن.
-   * @param fn       تابعی که هنگام رخ دادن رویداد اجرا می‌شود.
-   * @param metadata FEATURE (v1.3.0): متادیتای اختیاری برای DevTools.
+   * @param name - نام اکشن.
+   * @param fn - تابعی که هنگام رخ دادن رویداد اجرا می‌شود.
+   * @param metadata - FEATURE (v1.3.0): متادیتای اختیاری برای DevTools.
    * @returns `this` برای method chaining.
    */
   register(name: string, fn: ActionFn, metadata?: ActionMetadata): this;
+  /** Handles the `register` operation. */
   register(
     name: string,
     fnOrOptions: ActionFn | ActionRegisterOptions,

@@ -7,7 +7,7 @@
 import { ReadonlySignal } from '@zenith/state';
 import { Signal } from '@zenith/state';
 
-// @public (undocumented)
+// @public
 export interface ColumnDef<T = Record<string, unknown>> {
     align?: 'left' | 'center' | 'right';
     className?: string;
@@ -28,142 +28,96 @@ export interface ColumnDef<T = Record<string, unknown>> {
     width?: string | number;
 }
 
-// @public (undocumented)
+// @public
 export interface ColumnFilter {
-    // (undocumented)
     key: string;
-    // (undocumented)
     operator?: 'contains' | 'equals' | 'startsWith' | 'endsWith' | 'greaterThan' | 'lessThan';
-    // (undocumented)
     value: string;
 }
 
 // @public
 export interface ColumnFilterOptions {
-    // (undocumented)
     operator?: ColumnFilter['operator'];
-    // (undocumented)
     value: string;
 }
 
-// @public (undocumented)
+// @public
 export interface ColumnSort {
-    // (undocumented)
     direction: SortDirection;
-    // (undocumented)
     key: string;
 }
 
-// @public (undocumented)
+// @public
 export function createDataTable<T extends object>(options: DataTableOptions<T>): DataTableApi<T>;
 
-// @public (undocumented)
+// @public
 export interface CsvExportOptions {
     bom?: boolean;
     columns?: string[];
     download?: boolean;
-    // (undocumented)
     filename?: string;
-    // (undocumented)
     includeHeaders?: boolean;
     selectedOnly?: boolean;
-    // (undocumented)
     separator?: string;
 }
 
-// @public (undocumented)
+// @public
 export interface DataTableApi<T = Record<string, unknown>> {
     appendRows: (rows: T[]) => void;
-    // (undocumented)
     cancelEditing: () => void;
-    // (undocumented)
     clearFilters: () => void;
-    // (undocumented)
     clearSelection: () => void;
-    // (undocumented)
     clearSort: () => void;
-    // (undocumented)
     columnFilters: Signal<ColumnFilter[]>;
-    // (undocumented)
     columns: Signal<ColumnDef<T>[]>;
-    // (undocumented)
     currentPage: Signal<number>;
     data: Signal<T[]>;
-    // (undocumented)
     editingCell: Signal<{
         rowKey: unknown;
         columnKey: string;
     } | null>;
     exportCsv: (options?: CsvExportOptions) => string;
-    // (undocumented)
     exportToCSV: (filename?: string, options?: {
         includeHeaders?: boolean;
         separator?: string;
     }) => void;
-    // (undocumented)
     exportToJSON: (filename?: string) => void;
     filteredData: ReadonlySignal<T[]>;
-    // (undocumented)
     getState: () => DataTableState;
-    // (undocumented)
     globalSearch: Signal<string>;
-    // (undocumented)
     goToPage: (page: number) => void;
-    // (undocumented)
     isRowSelected: (key: unknown) => boolean;
-    // (undocumented)
     loadState: (state: DataTableState) => void;
-    // (undocumented)
     nextPage: () => void;
     pageData: ReadonlySignal<T[]>;
-    // (undocumented)
     pageSize: Signal<number>;
-    // (undocumented)
     previousPage: () => void;
     removeRows: (keys: unknown[]) => void;
-    // (undocumented)
     renderAriaGrid: (container: HTMLElement) => () => void;
-    // (undocumented)
     reset: () => void;
-    // (undocumented)
     saveEditing: (value: unknown) => Promise<void>;
-    // (undocumented)
     selectAll: () => void;
-    // (undocumented)
     selectedRowData: ReadonlySignal<T[]>;
-    // (undocumented)
     selectedRows: Signal<Set<unknown>>;
-    // (undocumented)
     setColumnFilter(key: string, options: ColumnFilterOptions): void;
-    // @deprecated (undocumented)
+    // @deprecated
     setColumnFilter(key: string, value: string, operator?: ColumnFilter['operator']): void;
     setData: (data: T[]) => void;
-    // (undocumented)
     setPageSize: (size: number) => void;
-    // (undocumented)
     setScrollTop: (scrollTop: number) => void;
-    // (undocumented)
     sort: (key: string, direction?: SortDirection) => void;
-    // (undocumented)
     sortState: Signal<ColumnSort[]>;
-    // (undocumented)
     startEditing: (rowKey: unknown, columnKey: string) => void;
-    // (undocumented)
     toggleColumn: (key: string, visible?: boolean) => void;
-    // (undocumented)
     toggleRowSelection: (key: unknown) => void;
-    // (undocumented)
     totalPages: ReadonlySignal<number>;
-    // (undocumented)
     totalRows: ReadonlySignal<number>;
     updateRow: (key: unknown, changes: Partial<T>) => void;
-    // (undocumented)
     virtualWindow: ReadonlySignal<DataTableVirtualWindow<T>>;
-    // (undocumented)
     visibleColumns: ReadonlySignal<ColumnDef<T>[]>;
 }
 
-// @public (undocumented)
+// @public
 export interface DataTableOptions<T = Record<string, unknown>> {
     columnGroups?: Array<{
         title: string;
@@ -202,35 +156,23 @@ export interface DataTableOptions<T = Record<string, unknown>> {
     };
 }
 
-// @public (undocumented)
+// @public
 export interface DataTableState {
-    // (undocumented)
     filters: ColumnFilter[];
-    // (undocumented)
     globalSearch: string;
-    // (undocumented)
     hiddenColumns: string[];
-    // (undocumented)
     page: number;
-    // (undocumented)
     pageSize: number;
-    // (undocumented)
     selectedRows: unknown[];
-    // (undocumented)
     sort: ColumnSort[];
 }
 
-// @public (undocumented)
+// @public
 export interface DataTableVirtualWindow<T = Record<string, unknown>> {
-    // (undocumented)
     endIndex: number;
-    // (undocumented)
     offsetTop: number;
-    // (undocumented)
     startIndex: number;
-    // (undocumented)
     totalHeight: number;
-    // (undocumented)
     visibleRows: T[];
 }
 
@@ -242,7 +184,7 @@ export const DEFAULTS: Readonly<{
     multiSort: false;
 }>;
 
-// @public (undocumented)
+// @public
 export type SortDirection = 'asc' | 'desc' | null;
 
 // (No @packageDocumentation comment for this package)

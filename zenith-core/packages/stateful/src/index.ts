@@ -66,8 +66,8 @@ export { processAuthView } from './auth-view';
  *
  * نمونه‌ی استفاده:
  *
- *   import { Zen } from '@zenith/runtime';
- *   import { ZenithStatefulPlugin } from '@zenith/stateful';
+ *   import \{ Zen \} from '\@zenith/runtime';
+ *   import \{ ZenithStatefulPlugin \} from '\@zenith/stateful';
  *   Zen.use(ZenithStatefulPlugin);
  *
  * نکته: نصب این پلاگین idempotent است (به‌واسطه‌ی `Zen.use`). اگر دوباره

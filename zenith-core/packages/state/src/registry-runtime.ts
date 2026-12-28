@@ -2,18 +2,28 @@ import { _getMutableContext } from './context';
 import { _getStateRuntime } from './runtime-state';
 import type { InspectedSignal, SignalInfo, StateChange } from './registry-types';
 
+/** Represents the `LegacyListener` API type. */
 export interface LegacyListener {
+  /** The `callback` property. */
   callback: ((change: StateChange) => void) | null;
 }
 /** A context-owned record set; Signal identity and sequence allocation stay shared. */
 export interface LegacyRegistryRuntime {
+  /** The `signalToId` property. */
   signalToId: WeakMap<InspectedSignal, number>;
+  /** The `idToInfo` property. */
   idToInfo: Map<number, SignalInfo>;
+  /** The `timeline` property. */
   timeline: StateChange[];
+  /** The `listeners` property. */
   listeners: Set<LegacyListener>;
+  /** The `finalizer` property. */
   finalizer: FinalizationRegistry<number> | null;
+  /** The `lastCleanupTime` property. */
   lastCleanupTime: number;
+  /** The `generation` property. */
   generation: number;
+  /** The `closed` property. */
   closed: boolean;
 }
 
@@ -38,6 +48,7 @@ export function _clearLegacyRegistry(registry: LegacyRegistryRuntime, close = fa
   // Never rewind the shared sequence: an old finalizer cannot delete a new ID.
 }
 
+/** Handles the `_getLegacyRegistryRuntime` operation. */
 export function _getLegacyRegistryRuntime(): LegacyRegistryRuntime {
   const context = _getMutableContext();
   const runtime = _getStateRuntime();

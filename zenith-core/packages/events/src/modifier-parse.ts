@@ -8,8 +8,8 @@
  *
  * @example
  * parseAttributeName('zen-action:keydown.enter')
- *   → { event: 'keydown', modifiers: ['enter'] }
- 
+ *   → \{ event: 'keydown', modifiers: ['enter'] \}
+ *
  * @public
  */
 export interface ParsedEventBinding {
@@ -23,15 +23,15 @@ export interface ParsedEventBinding {
  * تجزیه‌ی بخش «binding» از نام Attribute.
  *
  * این تابع فقط بخش بعد از `zen-action:` را می‌گیرد:
- *   "click"             → { eventName: 'click',   modifiers: [] }
- *   "click.prevent"     → { eventName: 'click',   modifiers: ['prevent'] }
- *   "keydown.enter"     → { eventName: 'keydown', modifiers: ['enter'] }
- *   "keydown.shift.enter" → { eventName: 'keydown', modifiers: ['shift', 'enter'] }
+ *   "click"             → \{ eventName: 'click',   modifiers: [] \}
+ *   "click.prevent"     → \{ eventName: 'click',   modifiers: ['prevent'] \}
+ *   "keydown.enter"     → \{ eventName: 'keydown', modifiers: ['enter'] \}
+ *   "keydown.shift.enter" → \{ eventName: 'keydown', modifiers: ['shift', 'enter'] \}
  *
  * نکته: نام رویداد همیشه اولین قسمت است (قبل از اولین `.`).
  *
- * @param rawBinding بخش بعد از `zen-action:` در نام attribute.
- 
+ * @param rawBinding - بخش بعد از `zen-action:` در نام attribute.
+ *
  * @public
  */
 export function parseBinding(rawBinding: string): ParsedEventBinding {
@@ -56,10 +56,10 @@ export function parseBinding(rawBinding: string): ParsedEventBinding {
  *
  * اگر هیچ key-modifier ای در لیست نباشد، `true` برمی‌گردد (یعنی کلید مهم نیست).
  *
- * @param event     رویداد کیبورد.
- * @param modifiers لیست modifier ها.
+ * @param event - رویداد کیبورد.
+ * @param modifiers - لیست modifier ها.
  * @returns `true` اگر رویداد مجاز به اجرای اکشن است.
- 
+ *
  * @public
  */
 export function checkKeyboardModifiers(event: KeyboardEvent, modifiers: string[]): boolean {

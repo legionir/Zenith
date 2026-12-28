@@ -3,19 +3,23 @@ import { deprecate, onGlobalReset } from '@zenith/errors';
 import { clearMemoryFor } from './storage-state';
 import type { Store, StorePlugin } from './types';
 // Type erasure is private to this heterogeneous store registry.
+/** The `storeRegistry` constant. */
 export const storeRegistry =
   createScopedRegistry<Pick<Store<unknown, Record<never, never>, Record<never, never>>, 'dispose'>>(
     'stores',
   );
 const owners = new WeakMap<object, ReturnType<typeof storeRegistry.capture>>();
+/** Handles the `setStoreOwner` operation. */
 export function setStoreOwner(store: object): void {
   owners.set(store, storeRegistry.capture());
 }
+/** Handles the `ownerForStore` operation. */
 export function ownerForStore(store: object) {
   return owners.get(store);
 }
 type ScopePlugin = StorePlugin<unknown, Record<never, never>, Record<never, never>>;
 const plugins = new WeakMap<object, Set<ScopePlugin>>();
+/** Handles the `storePluginsFor` operation. */
 export function storePluginsFor(): Set<ScopePlugin> {
   const scope = storeRegistry.capture();
   let values = plugins.get(scope);
@@ -42,33 +46,49 @@ export function useStorePlugin(plugin: StorePlugin): () => void {
   storeRegistry.own(release);
   return release;
 }
-/** @public */
+/**
+ * Handles the `getStore` operation.
+ *
+ * @public
+ */
 export function getStore<S = unknown, G = Record<never, never>, A = Record<never, never>>(
   id: string,
 ): Store<S, G, A> | undefined {
   return storeRegistry.get(id) as Store<S, G, A> | undefined;
 }
 
-/** #118: ثبت مستقیم Store در رجیستری با بازگشت Cleanup idempotent. */
-/** @public */
+/**
+ * #118: ثبت مستقیم Store در رجیستری با بازگشت Cleanup idempotent.
+ *
+ * @public
+ */
 export function registerStore<S, G, A>(name: string, store: Store<S, G, A>): () => void {
   return storeRegistry.register(name, store);
 }
 
-/** #118: بررسی وجود Store ثبت‌شده (`hasX`). */
-/** @public */
+/**
+ * #118: بررسی وجود Store ثبت‌شده (`hasX`).
+ *
+ * @public
+ */
 export function hasStore(name: string): boolean {
   return storeRegistry.has(name);
 }
 
-/** #118: فهرست نام تمام Storeهای ثبت‌شده (`listXs`). */
-/** @public */
+/**
+ * #118: فهرست نام تمام Storeهای ثبت‌شده (`listXs`).
+ *
+ * @public
+ */
 export function listStores(): string[] {
   return Array.from(storeRegistry.keys());
 }
 
-/** #118: حذف یک Store با نام از رجیستری (`unregisterX`). */
-/** @public */
+/**
+ * #118: حذف یک Store با نام از رجیستری (`unregisterX`).
+ *
+ * @public
+ */
 export function unregisterStore(name: string): boolean {
   const existing = storeRegistry.get(name);
   if (!existing) return false;
@@ -79,8 +99,9 @@ export function unregisterStore(name: string): boolean {
 
 /**
  * پاکسازی همه‌ی store ها (برای تست‌ها).
+ *
+ * @public
  */
-/** @public */
 export function clearStores(): void {
   deprecate('ZEN-DEPR-059', 'clearStores', 'resetForTesting() (@zenith/testing)');
   clearStoresInternal();

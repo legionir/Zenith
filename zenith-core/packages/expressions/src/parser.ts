@@ -33,15 +33,28 @@ import { lex, type Token, TokenType } from './lexer';
  *
  * طراحی Discriminated Union: فیلد type به عنوان tag عمل می‌کند
  * و TypeScript می‌تواند در switch روی آن Type Narrowing دقیق انجام دهد.
+ *
+ * @public
  */
-/** @public */
 export type ASTNode =
-  | { type: 'Literal'; value: unknown }
-  | { type: 'Identifier'; name: string }
   | {
+      /** The `type` property. */
+      type: 'Literal'; /** The `value` property. */
+      value: unknown;
+    }
+  | {
+      /** The `type` property. */
+      type: 'Identifier'; /** The `name` property. */
+      name: string;
+    }
+  | {
+      /** The `type` property. */
       type: 'MemberExpression';
+      /** The `object` property. */
       object: ASTNode;
+      /** The `property` property. */
       property: ASTNode;
+      /** The `computed` property. */
       computed: boolean;
       /**
        * BUG-17 FIX (v1.2.2): optional flag برای پشتیبانی از optional chaining
@@ -51,49 +64,77 @@ export type ASTNode =
       optional?: boolean;
     }
   | {
+      /** The `type` property. */
       type: 'CallExpression';
+      /** The `callee` property. */
       callee: ASTNode;
+      /** The `args` property. */
       args: ASTNode[];
     }
   | {
+      /** The `type` property. */
       type: 'BinaryExpression';
+      /** The `operator` property. */
       operator: string;
+      /** The `left` property. */
       left: ASTNode;
+      /** The `right` property. */
       right: ASTNode;
     }
   | {
+      /** The `type` property. */
       type: 'LogicalExpression';
+      /** The `operator` property. */
       operator: string;
+      /** The `left` property. */
       left: ASTNode;
+      /** The `right` property. */
       right: ASTNode;
     }
   | {
+      /** The `type` property. */
       type: 'UnaryExpression';
+      /** The `operator` property. */
       operator: string;
+      /** The `argument` property. */
       argument: ASTNode;
     }
   | {
+      /** The `type` property. */
       type: 'ConditionalExpression';
+      /** The `test` property. */
       test: ASTNode;
+      /** The `consequent` property. */
       consequent: ASTNode;
+      /** The `alternate` property. */
       alternate: ASTNode;
     }
   | {
+      /** The `type` property. */
       type: 'ObjectExpression';
+      /** The `properties` property. */
       properties: Array<{ key: string; value: ASTNode }>;
     }
   | {
+      /** The `type` property. */
       type: 'ArrayExpression';
+      /** The `elements` property. */
       elements: ASTNode[];
     }
   | {
+      /** The `type` property. */
       type: 'NullishCoalescing';
+      /** The `left` property. */
       left: ASTNode;
+      /** The `right` property. */
       right: ASTNode;
     }
   | {
+      /** The `type` property. */
       type: 'ArrowFunction';
+      /** The `params` property. */
       params: Array<{ name: string }>;
+      /** The `body` property. */
       body: ASTNode;
     };
 
@@ -190,9 +231,9 @@ export class Parser {
    *
    * @example
    *   // غلط:
-   *   if (this.current().value === '!') { ... }
+   *   if (this.current().value === '!') \{ ... \}
    *   // درست:
-   *   if (this.match('!')) { ... }
+   *   if (this.match('!')) \{ ... \}
    */
   private match(value: string): boolean {
     const token = this.current();
@@ -294,9 +335,7 @@ export class Parser {
     return left;
   }
 
-  /**
-   * عملگرهای Relational: < > <= >=
-   */
+  /** عملگرهای Relational: \< \> \<= \>= */
   private parseRelational(): ASTNode {
     let left = this.parseAdditive();
     while (this.matchAny(['<', '>', '<=', '>='])) {
@@ -583,14 +622,14 @@ export class Parser {
    * در هر دو حالت، در AST به صورت string ذخیره می‌شود.
    *
    * مثال:
-   *   { active: $isActive, 'text-red': $hasError }
+   *   \{ active: $isActive, 'text-red': $hasError \}
    *   →
-   *   ObjectExpression {
+   *   ObjectExpression \{
    *     properties: [
-   *       { key: 'active', value: Identifier($isActive) },
-   *       { key: 'text-red', value: Identifier($hasError) },
+   *       \{ key: 'active', value: Identifier($isActive) \},
+   *       \{ key: 'text-red', value: Identifier($hasError) \},
    *     ]
-   *   }
+   *   \}
    */
   private parseObjectExpression(): ASTNode {
     this.expect('{');

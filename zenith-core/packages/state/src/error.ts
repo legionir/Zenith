@@ -19,7 +19,7 @@ import {
 import { registerStateContextToken } from './context';
 
 /**
- * #34: Register a module instance of @zenith/state and emit a one-time ZEN-0301
+ * #34: Register a module instance of \@zenith/state and emit a one-time ZEN-0301
  * warning if more than one module copy is loaded in the same process.
  * @internal
  */
@@ -53,6 +53,8 @@ export {
 } from '@zenith/errors';
 
 /**
+ * Represents the `ZenithError` API type.
+ *
  * @deprecated #115: interface محلی state حذف شد؛ مدل واحد، کلاس
  * `ZenithError` از `@zenith/errors` است. این alias فقط برای سازگاری نام
  * type باقی مانده و در ۲.۰ حذف می‌شود (DEC-026).

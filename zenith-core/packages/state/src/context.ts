@@ -32,16 +32,23 @@ import type { EffectSubscriber } from './effect-subscriber';
  * @public
  */
 export interface Owner {
+  /** The `id` property. */
   id?: string;
+  /** The `parent` property. */
   parent?: Owner | null;
+  /** The `children` property. */
   children: Set<Owner>;
+  /** The `cleanup` property. */
   cleanup: Set<() => void>;
+  /** The `disposed` property. */
   disposed: boolean;
 }
 
 /** Host integration context; canonical home is `@zenith/state/internal`. @internal */
 export interface EffectContext {
+  /** The `owner` property. */
   owner: Owner | null;
+  /** The `activeEffect` property. */
   activeEffect: EffectSubscriber | null;
   /** Synchronous priority scope; independent native requests do not inherit it. */
   priority?: Priority;
@@ -54,12 +61,13 @@ export interface EffectContext {
   // #116: register ممکن است یک Cleanup (`() => void`) برای حذف cleanup از
   // صف برگرداند. نوع inline است چون state نمی‌تواند shared را import کند
   // (چرخهٔ DEC-021).
+  /** The `activeCleanupRegistration` property. */
   activeCleanupRegistration: ((cleanup: () => void) => void | (() => void)) | null;
 }
 
 /**
  * #75: Global singleton state keyed via Symbol.for so dual ESM/CJS loads
- * of @zenith/state share a single reactive tracking context and owner tree.
+ * of \@zenith/state share a single reactive tracking context and owner tree.
  */
 const STATE_CONTEXT_SYMBOL = Symbol.for('zenith.state.context.v1');
 const STATE_MODULE_TOKEN = {};
@@ -93,7 +101,7 @@ function getStateContextSingleton(): GlobalStateContextSingleton {
 }
 
 /**
- * #34: Register a module instance of @zenith/state and emit a one-time ZEN-0301
+ * #34: Register a module instance of \@zenith/state and emit a one-time ZEN-0301
  * warning if more than one module copy is loaded in the same process.
  */
 export function registerStateContextToken(
@@ -311,7 +319,7 @@ export type CleanupFn = () => void;
  * هر Signal در get() از این مکانیزم استفاده می‌کند تا وقتی Effect
  * دوباره اجرا شد یا dispose شد، خودش را از subscribers حذف کند.
  *
- * @param cleanup تابع پاکسازی.
+ * @param cleanup - تابع پاکسازی.
  * @returns #116 cleanup protocol: یک `Cleanup` که fn را از صف cleanup جاری
  *           حذف می‌کند (تا پیش از اجرا). اگر خارج از Effect ثبت شود، no-op.
  */

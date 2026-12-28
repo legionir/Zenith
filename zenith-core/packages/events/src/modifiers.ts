@@ -22,8 +22,9 @@ import { _customModifiers, BUILTIN_MODIFIERS } from './modifier-registry';
 /**
  * #136: استخراج گزینه‌های استاندارد `AddEventListenerOptions` (`once`, `passive`, `capture`)
  * از لیست modifierهای رویداد.
+ *
+ * @public
  */
-/** @public */
 export function extractListenerOptions(modifiers: string[]): AddEventListenerOptions {
   return {
     once: modifiers.includes('once'),
@@ -43,8 +44,11 @@ function warnPassivePreventOnce(eventType: string): void {
   );
 }
 
-/** For tests/HMR: forget which passive+prevent warnings were already printed. */
-/** @public */
+/**
+ * For tests/HMR: forget which passive+prevent warnings were already printed.
+ *
+ * @public
+ */
 export function resetPassiveWarnings(): void {
   _passivePreventWarned.clear();
 }
@@ -63,12 +67,13 @@ export function resetPassiveWarnings(): void {
  *
  * ترتیب اعمال: self → prevent → stop → immediate → custom modifiers.
  *
- * @param event     رویداد اصلی.
- * @param modifiers لیست modifier ها.
- * @param options   گزینه‌ها (`{ element, listenerIsPassive }`) یا — قدیمی — element و flag.
+ * @param event - رویداد اصلی.
+ * @param modifiers - لیست modifier ها.
+ * @param options - گزینه‌ها (`{ element, listenerIsPassive }`) یا — قدیمی — element و flag.
  * @returns `true` اگر رویداد مجاز به ادامه است، `false` اگر باید متوقف شود.
+ *
+ * @public
  */
-/** @public */
 export interface ApplyBehaviorModifiersOptions {
   /** عنصری که zen-action روی آن تعریف شده (برای `.self`). */
   element?: HTMLElement;
@@ -76,19 +81,28 @@ export interface ApplyBehaviorModifiersOptions {
   listenerIsPassive?: boolean;
 }
 
-/** @public */
+/**
+ * Handles the `applyBehaviorModifiers` operation.
+ *
+ * @public
+ */
 export function applyBehaviorModifiers(
   event: Event,
   modifiers: string[],
   options?: ApplyBehaviorModifiersOptions,
 ): boolean;
-/** @public @deprecated #55 — امضای positional؛ از `applyBehaviorModifiers(event, modifiers, { element, listenerIsPassive })` استفاده کنید (ZEN-DEPR-071، حذف در ۲.۰). */
+/**
+ * Handles the `applyBehaviorModifiers` operation.
+ *
+ * @public @deprecated #55 — امضای positional؛ از `applyBehaviorModifiers(event, modifiers, { element, listenerIsPassive })` استفاده کنید (ZEN-DEPR-071، حذف در ۲.۰).
+ */
 export function applyBehaviorModifiers(
   event: Event,
   modifiers: string[],
   element?: HTMLElement,
   listenerIsPassive?: boolean,
 ): boolean;
+/** Handles the `applyBehaviorModifiers` operation. */
 export function applyBehaviorModifiers(
   event: Event,
   modifiers: string[],
@@ -181,8 +195,6 @@ export function applyBehaviorModifiers(
  * focus/blur که نیاز به useCapture:true دارند).
  *
  * نکته: `submit` روی فرم‌ها هم bubble می‌کند (در HTML5 اصلاح شد).
- */
-/**
  * IMP-EVT-04: لیست رویدادهای DOM که با Event Delegation پشتیبانی می‌شوند.
  *
  * اضافه شدن:
@@ -192,8 +204,9 @@ export function applyBehaviorModifiers(
  *   - `pointerdown` / `pointerup`: برای pointer events (در touch و mouse)
  *
  * این رویدادها همگی bubble می‌کنند و برای delegation مناسب هستند.
+ *
+ * @public
  */
-/** @public */
 export const DELEGATED_EVENTS = [
   'click',
   'dblclick',
@@ -219,8 +232,9 @@ export const DELEGATED_EVENTS = [
  * #136: events the delegation root listens to as `passive: true` (the platform's own default
  * for document-level wheel/touch listeners, and what keeps scrolling smooth). `preventDefault()`
  * is a no-op there, so `.prevent` on these events is ignored with a one-time warning.
+ *
+ * @public
  */
-/** @public */
 export const PASSIVE_BY_DEFAULT_EVENTS: ReadonlySet<string> = new Set([
   'wheel',
   'touchstart',
@@ -228,9 +242,16 @@ export const PASSIVE_BY_DEFAULT_EVENTS: ReadonlySet<string> = new Set([
   'scroll',
 ]);
 
-/** #136: events that do not bubble — observed through a capture-phase root listener only. */
-/** @public */
+/**
+ * #136: events that do not bubble — observed through a capture-phase root listener only.
+ *
+ * @public
+ */
 export const NON_BUBBLING_EVENTS: ReadonlySet<string> = new Set(['scroll']);
 
-/** @public */
+/**
+ * Represents the `DelegatedEventName` API type.
+ *
+ * @public
+ */
 export type DelegatedEventName = (typeof DELEGATED_EVENTS)[number];

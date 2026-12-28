@@ -9,16 +9,18 @@ import { isReadable } from '@zenith/state';
  * نتیجه‌ی parsing یک Action Call.
  *
  * مثلاً `save($item, $product.id)` تبدیل می‌شود به:
- *   { name: 'save', argExprs: ['$item', '$product.id'] }
+ *   \{ name: 'save', argExprs: ['$item', '$product.id'] \}
  *
  * اگر اکشن بدون parens باشد (`save`):
- *   { name: 'save', argExprs: null }
+ *   \{ name: 'save', argExprs: null \}
  *
  * `argExprs === null` یعنی backward-compatible: `ctx.args` برابر `undefined` است.
  * `argExprs === []` یعنی اکشن با parens خالی صدا زده شده (`save()`): `ctx.args = []`.
  */
 export interface ParsedActionCall {
+  /** The `name` property. */
   name: string;
+  /** The `argExprs` property. */
   argExprs: string[] | null;
 }
 
@@ -31,7 +33,7 @@ export interface ParsedActionCall {
  * نکته‌ی مهم: کاما داخل string ها، parentheses، brackets و braces نادیده گرفته
  * می‌شود. مثلاً `foo(a, b), bar([1, 2, 3])` به `['foo(a, b)', 'bar([1, 2, 3])']` تبدیل می‌شود.
  *
- * @param argsStr محتوای داخل پرانتز (مثلاً `'$item, $product.id'`).
+ * @param argsStr - محتوای داخل پرانتز (مثلاً `'$item, $product.id'`).
  * @returns آرایه‌ای از expression string ها.
  */
 function splitActionArgs(argsStr: string): string[] {
@@ -82,16 +84,16 @@ function splitActionArgs(argsStr: string): string[] {
  * FEATURE (v1.3.0): Parsing یک Action Call string.
  *
  * مثال‌ها:
- *   `save`                  → { name: 'save', argExprs: null }
- *   `save()`                → { name: 'save', argExprs: [] }
- *   `save($item)`           → { name: 'save', argExprs: ['$item'] }
- *   `save($item, $p.id)`    → { name: 'save', argExprs: ['$item', '$p.id'] }
- *   `save($obj.method(a,b))`→ { name: 'save', argExprs: ['$obj.method(a,b)'] }
+ *   `save`                  → \{ name: 'save', argExprs: null \}
+ *   `save()`                → \{ name: 'save', argExprs: [] \}
+ *   `save($item)`           → \{ name: 'save', argExprs: ['$item'] \}
+ *   `save($item, $p.id)`    → \{ name: 'save', argExprs: ['$item', '$p.id'] \}
+ *   `save($obj.method(a,b))`→ \{ name: 'save', argExprs: ['$obj.method(a,b)'] \}
  *
  * اگر parsing ناموفق باشد (مثلاً پرانتز بسته نشده)، به‌صورت backward-compatible
  * عمل می‌کند و کل رشته را به‌عنوان نام اکشن در نظر می‌گیرد.
  *
- * @param actionAttr مقدار attribute `zen-action` یا `zen-action:<event>`.
+ * @param actionAttr - مقدار attribute `zen-action` یا `zen-action:<event>`.
  */
 export function parseActionCall(actionAttr: string): ParsedActionCall {
   const trimmed = actionAttr.trim();
@@ -136,7 +138,7 @@ export function parseActionCall(actionAttr: string): ParsedActionCall {
  * به `context.$user` (getter) تبدیل می‌شود. اگر state از قبل `$` دارد (مثل
  * `state.$product`), همان نام حفظ می‌شود.
  *
- * @param state آبجکت State کاربر.
+ * @param state - آبجکت State کاربر.
  * @returns Context قابل استفاده در evaluateExpression.
  */
 export function createContextForEval(state: Record<string, unknown>): Record<string, unknown> {

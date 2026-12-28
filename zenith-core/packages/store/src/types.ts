@@ -1,43 +1,76 @@
 import type { Signal, Computed } from '@zenith/state';
 
-/** @public */
+/**
+ * Represents the `StorePersistStorage` API type.
+ *
+ * @public
+ */
 export interface StorePersistStorage {
+  /** Handles the `getItem` operation. */
   getItem(key: string): string | null;
+  /** Handles the `setItem` operation. */
   setItem(key: string, value: string): void;
+  /** Handles the `removeItem` operation. */
   removeItem?(key: string): void;
 }
 
-/** @public */
+/**
+ * Represents the `StorePersistOptions` API type.
+ *
+ * @public
+ */
 export interface StorePersistOptions<S = unknown> {
+  /** The `key` property. */
   key?: string;
+  /** The `storage` property. */
   storage?: StorePersistStorage;
+  /** The `version` property. */
   version?: number;
+  /** The `migrate` property. */
   migrate?: (persistedState: unknown, oldVersion: number) => S;
+  /** The `pick` property. */
   pick?: Array<keyof S & string>;
+  /** The `omit` property. */
   omit?: Array<keyof S & string>;
 }
 
-/** @public */
+/**
+ * Represents the `StoreActionContext` API type.
+ *
+ * @public
+ */
 export interface StoreActionContext<
   S = unknown,
   G = Record<never, never>,
   A = Record<never, never>,
 > {
+  /** The `name` property. */
   name: string;
+  /** The `store` property. */
   store: Store<S, G, A>;
+  /** The `args` property. */
   args: unknown[];
+  /** The `after` property. */
   after: (cb: (result: unknown) => void) => void;
+  /** The `onError` property. */
   onError: (cb: (error: unknown) => void) => void;
 }
 
-/** @public */
+/**
+ * Represents the `StorePlugin` API type.
+ *
+ * @public
+ */
 export type StorePlugin<
   S = unknown,
   G = Record<never, never>,
   A = Record<never, never>,
 > = (context: {
+  /** The `name` property. */
   name: string;
+  /** The `store` property. */
   store: Store<S, G, A>;
+  /** The `options` property. */
   options: StoreDefinition<S, G, A>;
 }) => void | (() => void);
 

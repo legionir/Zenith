@@ -8,41 +8,62 @@
 // دارای `get(): T` یک `Readable` است و `Signal`/`Computed` همان را برآورده
 // می‌کنند (تست: test/types.test-d.ts با expectTypeOf).
 
-/** قرارداد آزادسازی (SPEC §۰.۱): هر `createX` یک `X & Disposable` برمی‌گرداند. */
-/** @public */
+/**
+ * قرارداد آزادسازی (SPEC §۰.۱): هر `createX` یک `X & Disposable` برمی‌گرداند.
+ *
+ * @public
+ */
 export interface Disposable {
   /** آزادسازی؛ باید idempotent باشد. */
   dispose(): void;
 }
 
-/** تابع پاکسازی؛ خروجی هر `registerX`/`onX`/`bindX` (SPEC §۰.۱). */
-/** @public */
+/**
+ * تابع پاکسازی؛ خروجی هر `registerX`/`onX`/`bindX` (SPEC §۰.۱).
+ *
+ * @public
+ */
 export type Cleanup = () => void;
 
-/** هر ظرف واکنش‌گرای قابل‌خواندن حداقل یک `get()` دارد (ساختاری، DEC-021). */
-/** @public */
+/**
+ * هر ظرف واکنش‌گرای قابل‌خواندن حداقل یک `get()` دارد (ساختاری، DEC-021).
+ *
+ * @public
+ */
 export interface Readable<T = unknown> {
+  /** Handles the `get` operation. */
   get(): T;
 }
 
-/** مقدار یا ظرف قابل‌خواندن. `state` این را با نام `MaybeSignal` re-export می‌کند. */
-/** @public */
+/**
+ * مقدار یا ظرف قابل‌خواندن. `state` این را با نام `MaybeSignal` re-export می‌کند.
+ *
+ * @public
+ */
 export type MaybeReactive<T> = T | Readable<T>;
 
 /**
  * فلگ‌های سراسری `__ZENITH_*` (SPEC §۲.۱). این interface منبع نام‌هاست؛
  * مصرف‌کننده می‌تواند با declaration merging کلید خودش را اضافه کند.
+ *
+ * @public
  */
-/** @public */
 export interface ZenithGlobals {
   /** per-#47/DEC-019: `false` یعنی هشدارهای dev (ZEN-DEPR) خاموش شوند. */
   __ZENITH_DEV__?: boolean;
+  /** The `__ZENITH_DEVTOOLS__` property. */
   __ZENITH_DEVTOOLS__?: boolean;
+  /** The `__ZENITH_STATE__` property. */
   __ZENITH_STATE__?: Record<string, unknown>;
+  /** The `__ZENITH_CONTEXT__` property. */
   __ZENITH_CONTEXT__?: Record<string, unknown>;
+  /** The `__ZENITH_ACTIONS__` property. */
   __ZENITH_ACTIONS__?: Record<string, unknown>;
+  /** The `__ZENITH_ROUTE__` property. */
   __ZENITH_ROUTE__?: Record<string, unknown>;
+  /** The `__ZENITH_RELOAD__` property. */
   __ZENITH_RELOAD__?: boolean;
+  /** The `__ZENITH__` property. */
   __ZENITH__?: Record<string, unknown>;
 }
 

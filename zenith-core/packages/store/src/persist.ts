@@ -1,7 +1,11 @@
 import type { Store, StorePersistOptions } from './types';
 import { resolvePersistStorage } from './storage';
 
-/** @public */
+/**
+ * Handles the `persistStore` operation.
+ *
+ * @public
+ */
 export function persistStore<S = unknown, G = Record<never, never>, A = Record<never, never>>(
   store: Store<S, G, A>,
   options: StorePersistOptions<S> = {},

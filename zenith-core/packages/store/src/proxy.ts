@@ -1,6 +1,7 @@
 /** Keys that can mutate or impersonate an object's prototype are not state patches. */
 export const isSafeStateKey = (key: PropertyKey): boolean =>
   key !== '__proto__' && key !== 'constructor' && key !== 'prototype';
+/** Handles the `isPlainStateObject` operation. */
 export function isPlainStateObject(value: unknown): value is Record<PropertyKey, unknown> {
   if (!value || typeof value !== 'object') return false;
   const prototype: unknown = Object.getPrototypeOf(value);
@@ -8,6 +9,7 @@ export function isPlainStateObject(value: unknown): value is Record<PropertyKey,
 }
 // BUG-STO-02: سقف عمق ۱۰ برای deepMerge — merge عمیق بی‌نهایت بازگشتی ندارد.
 const DEEP_MERGE_MAX_DEPTH = 10;
+/** Handles the `deepMerge` operation. */
 export function deepMerge<T>(target: T, source: Partial<T>): T {
   const merge = <U>(current: U, patch: Partial<U>, depth: number): U => {
     const result = { ...current } as Record<PropertyKey, unknown>;

@@ -7,18 +7,15 @@
 import { Priority } from '@zenith/scheduler';
 import { resetErrorHubForTesting } from '@zenith/errors/internal';
 
-// @internal (undocumented)
+// @internal
 export function _clearRegistryInternal(): void;
 
 // @internal
 export interface EffectContext {
-    // (undocumented)
     activeCleanupRegistration: ((cleanup: () => void) => void | (() => void)) | null;
-    // (undocumented)
     activeEffect: EffectSubscriber | null;
     bind?: <Args extends unknown[], T>(callback: (...args: Args) => T) => (...args: Args) => T;
     globalObservation?: boolean;
-    // (undocumented)
     owner: Owner | null;
     priority?: Priority;
     registerDisposal?: (cleanup: () => void) => void;
@@ -27,38 +24,33 @@ export interface EffectContext {
 // @public
 export type EffectSubscriber = () => void;
 
-// @internal (undocumented)
+// @internal
 export function _getAllSignalsInternal(): SignalInfo[];
 
 // @internal
 export function getEffectPriority(effectFn: EffectSubscriber): Priority;
 
-// @internal (undocumented)
+// @internal
 export function _getSignalInfoInternal(id: number): SignalInfo | undefined;
 
-// @internal (undocumented)
+// @internal
 export function _getStateTimelineInternal(limit?: number): StateChange[];
 
 // @internal
 export function isGlobalObservationEnabled(): boolean;
 
-// @internal (undocumented)
+// @internal
 export function _nameSignalInternal(sig: InspectedSignal, name: string): void;
 
-// @internal (undocumented)
+// @internal
 export function _onStateChangeInternal(callback: (change: StateChange) => void): () => void;
 
 // @public
 export interface Owner {
-    // (undocumented)
     children: Set<Owner>;
-    // (undocumented)
     cleanup: Set<() => void>;
-    // (undocumented)
     disposed: boolean;
-    // (undocumented)
     id?: string;
-    // (undocumented)
     parent?: Owner | null;
 }
 

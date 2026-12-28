@@ -2,9 +2,13 @@ import { computed, type Signal } from '@zenith/state';
 import type { DataTableApi, DataTableVirtualWindow } from './types';
 /** Resolved layout numbers; shared by windowing and rendering. @internal */
 export interface TableVirtualConfig {
+  /** The `enabled` property. */
   enabled: boolean;
+  /** The `rowHeight` property. */
   rowHeight: number;
+  /** The `overscan` property. */
   overscan: number;
+  /** The `viewportHeight` property. */
   viewportHeight: number;
 }
 /** Keep window allocation in the engine's original construction order. @internal */

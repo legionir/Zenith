@@ -21,7 +21,7 @@ export {
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/store` (`StorePersistOptions`).
- * @default { version: 1, debounceMs: 200, encrypt: false }
+ * @default \{ version: 1, debounceMs: 200, encrypt: false \}
  * @since 1.4.0
  * @public
  */

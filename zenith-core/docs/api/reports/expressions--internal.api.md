@@ -4,12 +4,12 @@
 
 ```ts
 
-// @public (undocumented)
+// @public
 export type ASTNode = {
-    type: 'Literal';
+    type: 'Literal'; /** The `value` property. */
     value: unknown;
 } | {
-    type: 'Identifier';
+    type: 'Identifier'; /** The `name` property. */
     name: string;
 } | {
     type: 'MemberExpression';
@@ -72,30 +72,25 @@ export class Parser {
 
 // @internal
 export type Token = {
-    start: number;
+    start: number; /** The `end` property. */
     end: number;
 } & ({
-    type: TokenType.Number;
+    type: TokenType.Number; /** The `value` property. */
     value: number;
 } | {
-    type: TokenType.String | TokenType.Identifier | TokenType.Punctuator;
+    type: TokenType.String | TokenType.Identifier | TokenType.Punctuator; /** The `value` property. */
     value: string;
 } | {
-    type: TokenType.EOF;
+    type: TokenType.EOF; /** The `value` property. */
     value: null;
 });
 
 // @internal
 export enum TokenType {
-    // (undocumented)
     EOF = 4,
-    // (undocumented)
     Identifier = 2,
-    // (undocumented)
     Number = 0,
-    // (undocumented)
     Punctuator = 3,
-    // (undocumented)
     String = 1
 }
 

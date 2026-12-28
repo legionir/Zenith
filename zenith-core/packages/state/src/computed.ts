@@ -53,6 +53,7 @@ export class Computed<T> implements ReadonlySignal<T> {
     });
   }
 
+  /** Handles the `get` operation. */
   get(): T {
     const state = this._state;
     if (state.kind === 'ready') {
@@ -77,12 +78,15 @@ export class Computed<T> implements ReadonlySignal<T> {
     return initialize().get();
   }
 
+  /** Handles the `peek` operation. */
   peek(): T {
     return untrack(() => this.get());
   }
+  /** The `subscriberCount` property. */
   get subscriberCount(): number {
     return this._state.kind === 'ready' ? this._state.signal.subscriberCount : 0;
   }
+  /** Handles the `removeSubscriber` operation. */
   removeSubscriber(subscriber: Parameters<Signal<T>['removeSubscriber']>[0]): void {
     if (this._state.kind === 'ready') this._state.signal.removeSubscriber(subscriber);
   }

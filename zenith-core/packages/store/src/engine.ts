@@ -7,7 +7,11 @@ import { deepMerge, createProxyFactory, isSafeStateKey, isPlainStateObject } fro
 import { persistStore } from './persist';
 import { assignStateKey } from './state-write';
 
-/** @public */
+/**
+ * Handles the `defineStore` operation.
+ *
+ * @public
+ */
 export function defineStore<
   S,
   G extends Record<string, (state: S) => unknown> = Record<never, never>,

@@ -7,7 +7,7 @@
 import { Computed } from '@zenith/state';
 import { Signal } from '@zenith/state';
 
-// @public (undocumented)
+// @public
 export function clearStores(): void;
 
 // @public
@@ -17,22 +17,22 @@ export const DEFAULTS: Readonly<{
     encrypt: false;
 }>;
 
-// @public (undocumented)
+// @public
 export function defineStore<S, G extends Record<string, (state: S) => unknown> = Record<never, never>, A extends Record<string, (...args: never[]) => unknown> = Record<never, never>>(id: string, def: StoreDefinition<S, G, A>): () => Store<S, G, A>;
 
-// @public (undocumented)
+// @public
 export function getStore<S = unknown, G = Record<never, never>, A = Record<never, never>>(id: string): Store<S, G, A> | undefined;
 
-// @public (undocumented)
+// @public
 export function hasStore(name: string): boolean;
 
-// @public (undocumented)
+// @public
 export function listStores(): string[];
 
-// @public (undocumented)
+// @public
 export function persistStore<S = unknown, G = Record<never, never>, A = Record<never, never>>(store: Store<S, G, A>, options?: StorePersistOptions<S>): () => void;
 
-// @public (undocumented)
+// @public
 export function registerStore<S, G, A>(name: string, store: Store<S, G, A>): () => void;
 
 // @public
@@ -42,17 +42,12 @@ export type Store<S, G, A> = StoreBase<S, G, A> & {
     [K in keyof A]: A[K];
 };
 
-// @public (undocumented)
+// @public
 export interface StoreActionContext<S = unknown, G = Record<never, never>, A = Record<never, never>> {
-    // (undocumented)
     after: (cb: (result: unknown) => void) => void;
-    // (undocumented)
     args: unknown[];
-    // (undocumented)
     name: string;
-    // (undocumented)
     onError: (cb: (error: unknown) => void) => void;
-    // (undocumented)
     store: Store<S, G, A>;
 }
 
@@ -91,40 +86,31 @@ export interface StoreDefinition<S, G, A> {
     state: () => S;
 }
 
-// @public (undocumented)
+// @public
 export interface StorePersistOptions<S = unknown> {
-    // (undocumented)
     key?: string;
-    // (undocumented)
     migrate?: (persistedState: unknown, oldVersion: number) => S;
-    // (undocumented)
     omit?: Array<keyof S & string>;
-    // (undocumented)
     pick?: Array<keyof S & string>;
-    // (undocumented)
     storage?: StorePersistStorage;
-    // (undocumented)
     version?: number;
 }
 
-// @public (undocumented)
+// @public
 export interface StorePersistStorage {
-    // (undocumented)
     getItem(key: string): string | null;
-    // (undocumented)
     removeItem?(key: string): void;
-    // (undocumented)
     setItem(key: string, value: string): void;
 }
 
-// @public (undocumented)
+// @public
 export type StorePlugin<S = unknown, G = Record<never, never>, A = Record<never, never>> = (context: {
     name: string;
     store: Store<S, G, A>;
     options: StoreDefinition<S, G, A>;
 }) => void | (() => void);
 
-// @public (undocumented)
+// @public
 export function unregisterStore(name: string): boolean;
 
 // @public

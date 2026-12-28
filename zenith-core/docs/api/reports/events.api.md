@@ -4,13 +4,13 @@
 
 ```ts
 
-// @public (undocumented)
+// @public
 export function applyBehaviorModifiers(event: Event, modifiers: string[], options?: ApplyBehaviorModifiersOptions): boolean;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function applyBehaviorModifiers(event: Event, modifiers: string[], element?: HTMLElement, listenerIsPassive?: boolean): boolean;
 
-// @public (undocumented)
+// @public
 export interface ApplyBehaviorModifiersOptions {
     element?: HTMLElement;
     listenerIsPassive?: boolean;
@@ -21,16 +21,16 @@ export function applyTimingModifiers(handler: TimedHandler, modifiers: string[])
     cancel: () => void;
 };
 
-// @public (undocumented)
+// @public
 export const BUILTIN_MODIFIERS: Set<string>;
 
 // @public
 export function checkKeyboardModifiers(event: KeyboardEvent, modifiers: string[]): boolean;
 
-// @public (undocumented)
+// @public
 export function clearBindingCache(): void;
 
-// @public (undocumented)
+// @public
 export function clearEventModifiers(): void;
 
 // @public
@@ -39,50 +39,49 @@ export const DEFAULTS: Readonly<{
     throttleMs: 250;
 }>;
 
-// @public (undocumented)
+// @public
 export const DELEGATED_EVENTS: readonly ["click", "dblclick", "contextmenu", "input", "change", "submit", "keydown", "keyup", "focusin", "focusout", "wheel", "pointerdown", "pointerup", "touchstart", "touchmove", "touchend", "scroll"];
 
-// @public (undocumented)
+// @public
 export type DelegatedEventName = (typeof DELEGATED_EVENTS)[number];
 
-// @public (undocumented)
+// @public
 export type DelegationRoot = Document | ShadowRoot | HTMLElement;
 
-// @public (undocumented)
+// @public
 export interface EventModifierHandler {
-    // (undocumented)
     (event: Event, options: {
         modifiers: string[];
         element: HTMLElement;
     }): boolean | void;
-    // @deprecated (undocumented)
+    // @deprecated
     (event: Event, modifiers: string[], element: HTMLElement): boolean | void;
 }
 
-// @public (undocumented)
+// @public
 export function extractListenerOptions(modifiers: string[]): AddEventListenerOptions;
 
-// @public (undocumented)
+// @public
 export function getEventModifier(name: string): EventModifierHandler | undefined;
 
-// @public (undocumented)
+// @public
 export function getLinkNavigationHandler(): LinkNavigationHandler | null;
 
-// @public (undocumented)
+// @public
 export function hasEventModifier(name: string): boolean;
 
 // @public
 export function initEventDelegation(state: Record<string, unknown>, options?: InitEventDelegationOptions): () => void;
 
-// @public (undocumented)
+// @public
 export interface InitEventDelegationOptions {
     root?: DelegationRoot;
 }
 
-// @public (undocumented)
+// @public
 export type LinkNavigationHandler = (path: string) => void | Promise<void>;
 
-// @public (undocumented)
+// @public
 export const NON_BUBBLING_EVENTS: ReadonlySet<string>;
 
 // @public
@@ -94,22 +93,22 @@ export interface ParsedEventBinding {
     modifiers: string[];
 }
 
-// @public (undocumented)
+// @public
 export const PASSIVE_BY_DEFAULT_EVENTS: ReadonlySet<string>;
 
 // @public
 export function registerEventModifier(name: string, handler: EventModifierHandler): () => void;
 
-// @public (undocumented)
+// @public
 export function resetPassiveWarnings(): void;
 
-// @public (undocumented)
+// @public
 export function setLinkNavigationHandler(handler: LinkNavigationHandler | null): () => void;
 
-// @public (undocumented)
+// @public
 export type TimedHandler = (event: Event) => void;
 
-// @public (undocumented)
+// @public
 export function unregisterEventModifier(name: string): boolean;
 
 // (No @packageDocumentation comment for this package)
