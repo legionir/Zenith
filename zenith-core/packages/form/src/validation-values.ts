@@ -1,4 +1,8 @@
-/** @public */
+/**
+ * Handles the `getNestedValue` operation.
+ *
+ * @public
+ */
 export function getNestedValue(values: Record<string, unknown>, path: string): unknown {
   if (!path.includes('.')) return values[path];
   const parts = path.split('.');
@@ -38,7 +42,7 @@ export function setNestedValue(
 
 /**
  * ساخت یک flat object از nested values برای validation.
- * مثلاً { address: { city: 'Tehran' } } → { 'address.city': 'Tehran' }
+ * مثلاً \{ address: \{ city: 'Tehran' \} \} → \{ 'address.city': 'Tehran' \}
  * @public
  */
 export function flattenValues(

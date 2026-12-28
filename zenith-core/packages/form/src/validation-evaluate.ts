@@ -9,12 +9,17 @@ export function evaluateField(
   value: unknown,
   options: { rules: string; allValues?: Record<string, unknown> },
 ): FieldValidation;
-/** @deprecated Use `evaluateField(value, { rules, allValues })`. */
+/**
+ * Handles the `evaluateField` operation.
+ *
+ * @deprecated Use `evaluateField(value, { rules, allValues })`.
+ */
 export function evaluateField(
   value: unknown,
   rulesStr: string,
   allValues?: Record<string, unknown>,
 ): FieldValidation;
+/** Handles the `evaluateField` operation. */
 export function evaluateField(
   value: unknown,
   rulesOrOptions: string | { rules: string; allValues?: Record<string, unknown> },
@@ -41,19 +46,25 @@ export function evaluateField(
  * اعتبارسنجی async یک فیلد (برای rules مثل uniqueness).
  *
  * FEATURE (v1.0.0): پشتیبانی از AbortSignal برای لغو درخواست‌های قبلی.
+ *
+ * @internal
  */
-/** @internal */
 export async function evaluateFieldAsync(
   value: unknown,
   options: { rules: string; allValues?: Record<string, unknown>; signal?: AbortSignal },
 ): Promise<FieldValidation>;
-/** @deprecated Use `evaluateFieldAsync(value, { rules, allValues, signal })`. */
+/**
+ * Handles the `evaluateFieldAsync` operation.
+ *
+ * @deprecated Use `evaluateFieldAsync(value, { rules, allValues, signal })`.
+ */
 export async function evaluateFieldAsync(
   value: unknown,
   rulesStr: string,
   allValues?: Record<string, unknown>,
   signal?: AbortSignal,
 ): Promise<FieldValidation>;
+/** Handles the `evaluateFieldAsync` operation. */
 export async function evaluateFieldAsync(
   value: unknown,
   rulesOrOptions:
@@ -91,9 +102,9 @@ export async function evaluateFieldAsync(
  * اعتبارسنجی کل فرم با پشتیبانی از nested fields (dot notation).
  *
  * FEATURE (v1.0.0): rules با کلیدهای dot notation پشتیبانی می‌شوند.
- * مثلاً { 'address.city': 'required', 'address.zip': 'required,min:5' }
+ * مثلاً \{ 'address.city': 'required', 'address.zip': 'required,min:5' \}
+ * Private evaluator; legacy operands bypass canonical validation. @internal
  */
-/** Private evaluator; legacy operands bypass canonical validation. @internal */
 export function evaluateForm(
   values: Record<string, unknown>,
   rules: Record<string, string>,
@@ -115,18 +126,24 @@ export function evaluateForm(
 
 /**
  * اعتبارسنجی async کل فرم.
+ *
+ * @internal
  */
-/** @internal */
 export async function evaluateFormAsync(
   values: Record<string, unknown>,
   options: { rules: Record<string, string>; signal?: AbortSignal },
 ): Promise<FormValidation>;
-/** @deprecated Use `evaluateFormAsync(values, { rules, signal })`. */
+/**
+ * Handles the `evaluateFormAsync` operation.
+ *
+ * @deprecated Use `evaluateFormAsync(values, { rules, signal })`.
+ */
 export async function evaluateFormAsync(
   values: Record<string, unknown>,
   rules: Record<string, string>,
   signal?: AbortSignal,
 ): Promise<FormValidation>;
+/** Handles the `evaluateFormAsync` operation. */
 export async function evaluateFormAsync(
   values: Record<string, unknown>,
   rulesOrOptions: Record<string, string> | { rules: Record<string, string>; signal?: AbortSignal },
@@ -159,19 +176,25 @@ export async function evaluateFormAsync(
 
 /**
  * اجرای validation با lifecycle hooks.
+ *
+ * @internal
  */
-/** @internal */
 export async function evaluateWithLifecycle(
   values: Record<string, unknown>,
   options: { rules: Record<string, string>; lifecycle: FormValidationLifecycle; async?: boolean },
 ): Promise<FormValidation>;
-/** @deprecated Use `evaluateWithLifecycle(values, { rules, lifecycle, async })`. */
+/**
+ * Handles the `evaluateWithLifecycle` operation.
+ *
+ * @deprecated Use `evaluateWithLifecycle(values, { rules, lifecycle, async })`.
+ */
 export async function evaluateWithLifecycle(
   values: Record<string, unknown>,
   rules: Record<string, string>,
   lifecycle: FormValidationLifecycle,
   async?: boolean,
 ): Promise<FormValidation>;
+/** Handles the `evaluateWithLifecycle` operation. */
 export async function evaluateWithLifecycle(
   values: Record<string, unknown>,
   rulesOrOptions:

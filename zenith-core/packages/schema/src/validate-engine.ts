@@ -18,8 +18,11 @@ function run<T>(schema: Schema<T>, input: unknown, opts?: ValidateOptions): Safe
   return { ok: false, issues: ctx.issues };
 }
 
-/** اعتبارسنجی بدون throw؛ `{ ok:true, value }` یا `{ ok:false, issues }`. */
-/** @public */
+/**
+ * اعتبارسنجی بدون throw؛ `{ ok:true, value }` یا `{ ok:false, issues }`.
+ *
+ * @public
+ */
 export function safeValidate<T>(
   schema: Schema<T>,
   input: unknown,
@@ -48,8 +51,9 @@ function fail(res: SafeResult<unknown> & { ok: false }, resolved: ResolvedValida
  *  - throw (dev پیش‌فرض): ZEN-1001/1002/1004 با مسیر/انتظار/مقدار در details.
  *  - warn (prod پیش‌فرض): reporter تزریق‌شده را صدا می‌زند؛ مقدار خام برمی‌گردد.
  *  - result: بدون اثر جانبی؛ مقدار خام برمی‌گردد.
+ *
+ * @public
  */
-/** @public */
 export function validate<T>(schema: Schema<T>, input: unknown, opts?: ValidateOptions): T {
   const resolved = resolveOpts(opts);
   const res = run(schema, input, { ...opts, mode: 'result' });

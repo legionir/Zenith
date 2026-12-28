@@ -7,8 +7,11 @@ import { defineDefaults } from '@zenith/shared';
 import { createReservedError } from '@zenith/errors';
 import type { DirectiveMeta } from './types';
 
-/** ثبت و اعتبارسنجی یک متادیتا؛ خروجی عمیقاً فریزشده است. */
-/** @public */
+/**
+ * ثبت و اعتبارسنجی یک متادیتا؛ خروجی عمیقاً فریزشده است.
+ *
+ * @public
+ */
 export function defineDirectiveMeta(meta: DirectiveMeta): DirectiveMeta {
   if (!meta || typeof meta.name !== 'string' || !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(meta.name)) {
     throw createReservedError('ZEN-1001', {
@@ -37,8 +40,11 @@ export function defineDirectiveMeta(meta: DirectiveMeta): DirectiveMeta {
 
 const registeredMetas = new Map<string, DirectiveMeta>();
 
-/** کپی مرتب‌شدهٔ رجیستری ثبت‌شده (ورودی toDirectiveManifest در CI). */
-/** @public */
+/**
+ * کپی مرتب‌شدهٔ رجیستری ثبت‌شده (ورودی toDirectiveManifest در CI).
+ *
+ * @public
+ */
 export function getRegisteredDirectiveMetas(): DirectiveMeta[] {
   return [...registeredMetas.values()];
 }
@@ -47,16 +53,27 @@ function structuredCloned<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
 
-/** ساختار سند zenith.meta.json (نسخۀ ثابت — اسنپ‌شات CI). */
-/** @public */
+/**
+ * ساختار سند zenith.meta.json (نسخۀ ثابت — اسنپ‌شات CI).
+ *
+ * @public
+ */
 export interface ZenithMetaDoc {
+  /** The `$schema` property. */
   readonly $schema: './zenith.meta.schema.json';
+  /** The `version` property. */
   readonly version: 1;
+  /** The `generatedFrom` property. */
   readonly generatedFrom: 'defineDirectiveMeta registry';
+  /** The `directives` property. */
   readonly directives: readonly DirectiveMeta[];
 }
 
-/** @public */
+/**
+ * Handles the `toDirectiveManifest` operation.
+ *
+ * @public
+ */
 export function toDirectiveManifest(metas: readonly DirectiveMeta[]): ZenithMetaDoc {
   const names = new Set<string>();
   for (const m of metas) {
@@ -77,11 +94,17 @@ export function toDirectiveManifest(metas: readonly DirectiveMeta[]): ZenithMeta
   };
 }
 
-/** تبدیل manifest به فرمت VS Code html.customData (tags همیشگی [] است). */
-/** @public */
+/**
+ * تبدیل manifest به فرمت VS Code html.customData (tags همیشگی [] است).
+ *
+ * @public
+ */
 export interface HtmlCustomData {
+  /** The `version` property. */
   version: 1;
+  /** The `tags` property. */
   tags: unknown[];
+  /** The `globalAttributes` property. */
   globalAttributes: Record<
     string,
     {
@@ -91,7 +114,11 @@ export interface HtmlCustomData {
   >;
 }
 
-/** @public */
+/**
+ * Handles the `toHtmlCustomData` operation.
+ *
+ * @public
+ */
 export function toHtmlCustomData(metas: readonly DirectiveMeta[]): HtmlCustomData {
   const globalAttributes: HtmlCustomData['globalAttributes'] = {};
   for (const m of toDirectiveManifest(metas).directives) {

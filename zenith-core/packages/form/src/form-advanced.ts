@@ -5,7 +5,11 @@ import { createFormScope, createFormSignal, type FormScope } from './form-scope'
 import { installFormAutosave } from './form-autosave';
 import { createAdvancedValidation } from './form-advanced-validation';
 import type { AdvancedFormOptions, AdvancedFormApi, FieldState, FieldArrayApi } from './form-types';
-/** @public */
+/**
+ * Handles the `createAdvancedForm` operation.
+ *
+ * @public
+ */
 export function createAdvancedForm<T extends Record<string, unknown>>(
   options: AdvancedFormOptions<T>,
 ): AdvancedFormApi<T> {

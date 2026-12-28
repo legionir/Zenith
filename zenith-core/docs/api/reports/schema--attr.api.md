@@ -6,7 +6,7 @@
 
 import { ZenithError } from '@zenith/errors';
 
-// @public (undocumented)
+// @public
 export function parseConfigAttr<T>(el: Element, attr: string, schema: Schema<T>): T;
 
 // @public
@@ -14,7 +14,7 @@ export function parseJsonAttr<T>(el: Element, options: ParseJsonAttrOptions<T> &
     attr: string;
 }): T;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function parseJsonAttr<T>(el: Element, attr: string, options: ParseJsonAttrOptions<T>): T;
 
 // @public
@@ -29,12 +29,10 @@ export function parseJsonValue<T = unknown>(raw: string | null, options?: {
     onError?: (error: ZenithError) => void;
 }): T | string | null;
 
-// @public (undocumented)
+// @public
 export interface Schema<T = unknown> {
-    // (undocumented)
     readonly [key: string]: unknown;
     readonly __type?: T;
-    // (undocumented)
     readonly kind: string;
 }
 

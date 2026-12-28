@@ -57,7 +57,7 @@ export { createFormFromSchema } from './schema';
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/form` (`FormOptions`).
- * @default { debounceMs: 300, validateOnChange: true, validateOnBlur: true }
+ * @default \{ debounceMs: 300, validateOnChange: true, validateOnBlur: true \}
  * @unit ms (debounceMs)
  * @public
  * @since 1.4.0

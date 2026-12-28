@@ -27,6 +27,7 @@ export function createResetState(
   };
 }
 
+/** Handles the `readFormValues` operation. */
 export function readFormValues(state: FormStoreState): Record<string, unknown> {
   const values: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(state.fields) as [string, FormFieldState][])

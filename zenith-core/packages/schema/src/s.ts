@@ -8,19 +8,30 @@ import { isPlainObject } from './validate-check';
 /**
  * schema تایپ‌شده: همان `SchemaNode` با برند نوعِ خروجی `__type` (فقط در
  * سطح type؛ هیچ‌وقت در runtime مقدار نمی‌گیرد).
+ *
+ * @public
  */
-/** @public */
 export interface Schema<T = unknown> {
+  /** The `kind` property. */
   readonly kind: string;
+  /** Additional indexed entries. */
   readonly [key: string]: unknown;
   /** فانتوم‌تایپ — inference-only. */
   readonly __type?: T;
 }
 
-/** @public */
+/**
+ * Represents the `Infer` API type.
+ *
+ * @public
+ */
 export type Infer<S> = S extends Schema<infer T> ? T : never;
 
-/** @public */
+/**
+ * Represents the `ShapeOf` API type.
+ *
+ * @public
+ */
 export type ShapeOf<S extends Record<string, Schema<unknown>>> = {
   [K in keyof S]: Infer<S[K]>;
 };
@@ -29,21 +40,38 @@ function node<T>(n: SchemaNode): Schema<T> {
   return n as unknown as Schema<T>;
 }
 
-/** @public */
+/**
+ * Represents the `StringOpts` API type.
+ *
+ * @public
+ */
 export interface StringOpts {
+  /** The `min` property. */
   min?: number;
+  /** The `max` property. */
   max?: number;
+  /** The `pattern` property. */
   pattern?: string;
 }
-/** @public */
+/**
+ * Represents the `NumberOpts` API type.
+ *
+ * @public
+ */
 export interface NumberOpts {
+  /** The `min` property. */
   min?: number;
+  /** The `max` property. */
   max?: number;
+  /** The `int` property. */
   int?: boolean;
 }
 
-/** سازنده‌های گره schema (SPEC §۲.۲ `s`). */
-/** @public */
+/**
+ * سازنده‌های گره schema (SPEC §۲.۲ `s`).
+ *
+ * @public
+ */
 export const s = {
   string(opts: StringOpts = {}): Schema<string> {
     return node({ kind: 'string', ...opts });
@@ -98,8 +126,11 @@ export const s = {
   },
 };
 
-/** آیا مقدار یک گره schema معتبر است؟ (سازگار با serialize/JSON round-trip جز `custom`). */
-/** @public */
+/**
+ * آیا مقدار یک گره schema معتبر است؟ (سازگار با serialize/JSON round-trip جز `custom`).
+ *
+ * @public
+ */
 export function isSchemaNode(value: unknown): value is SchemaNode {
   return isPlainObject(value) && typeof value.kind === 'string';
 }

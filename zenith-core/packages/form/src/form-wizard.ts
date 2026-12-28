@@ -2,7 +2,11 @@ import { effect, computed } from '@zenith/state';
 import { createAdvancedForm } from './form-advanced';
 import { createFormScope, createFormSignal, type FormScope } from './form-scope';
 import type { AdvancedFormOptions, WizardStep, WizardFormApi } from './form-types';
-/** @public */
+/**
+ * Handles the `createWizardForm` operation.
+ *
+ * @public
+ */
 export function createWizardForm<T extends Record<string, unknown>>(
   options: AdvancedFormOptions<T> & { steps: WizardStep[] },
 ): WizardFormApi<T> {

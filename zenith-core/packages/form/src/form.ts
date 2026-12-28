@@ -17,12 +17,17 @@ export { createForm } from './form-factory';
  * @public
  */
 export interface FormOptions<T extends Record<string, unknown> = Record<string, unknown>> {
+  /** The `initialValues` property. */
   initialValues?: T;
   /** #128: قواعد رشته‌ای اعتبارسنجی به ازای هر فیلد (مثلاً `'required|email'`) */
   rules?: Partial<Record<keyof T, string>>;
+  /** The `validation` property. */
   validation?: { [K in keyof T]?: ValidationRule<T[K]> | ValidationRule<T[K]>[] };
+  /** The `validate` property. */
   validate?: { [K in keyof T]?: Validator<T[K], T> | Validator<T[K], T>[] };
+  /** The `validateForm` property. */
   validateForm?: (values: T) => ValidationResult;
+  /** The `schema` property. */
   schema?: {
     parse: (values: unknown) => unknown;
     safeParse: (values: unknown) => {
@@ -36,21 +41,28 @@ export interface FormOptions<T extends Record<string, unknown> = Record<string, 
   };
   /** #128: گام‌های چندمرحله‌ای (Wizard) در همان ورودی یکپارچهٔ `createForm` */
   steps?: WizardStep[];
+  /** The `onSubmit` property. */
   onSubmit?: (values: T) => void | Promise<void>;
+  /** The `autoSave` property. */
   autoSave?: {
     enabled: boolean;
     interval?: number;
     handler: (values: T) => void | Promise<void>;
   };
+  /** The `validateOnChange` property. */
   validateOnChange?: boolean;
+  /** The `validateOnBlur` property. */
   validateOnBlur?: boolean;
 }
 
 /**
+ * Represents the `AdvancedFormOptions` API type.
+ *
  * @deprecated از `FormOptions<T>` یکپارچه استفاده کنید (#50).
  * @public
  */
 export interface AdvancedFormOptions<T extends Record<string, unknown>> extends FormOptions<T> {
+  /** The `initialValues` property. */
   initialValues: T;
 }
 

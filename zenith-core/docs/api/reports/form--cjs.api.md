@@ -11,74 +11,55 @@ import { Signal } from '@zenith/state';
 
 // @public
 export interface AddFormFieldOptions {
-    // (undocumented)
     initial: unknown;
-    // (undocumented)
     name: string;
-    // (undocumented)
     rules?: string;
 }
 
-// @public (undocumented)
+// @public
 export interface AdvancedFormApi<T extends Record<string, unknown>> extends FormState<T> {
-    // (undocumented)
     array: <K = unknown>(path: string) => FieldArrayApi<K>;
     dispose: () => void;
-    // (undocumented)
     endSubmit: () => void;
-    // (undocumented)
     field: <K extends keyof T>(name: K) => FieldState<T[K]>;
-    // (undocumented)
     nested: <K = unknown>(path: string) => FieldState<K>;
-    // (undocumented)
     reset: (values?: T) => void;
-    // (undocumented)
     setFieldError: (name: string, error: string | null) => void;
-    // (undocumented)
     setFieldTouched: (name: string, touched?: boolean) => void;
     setFieldValue: <K extends Extract<keyof T, string>>(name: K, value: T[K]) => void;
-    // (undocumented)
     startSubmit: () => void;
-    // (undocumented)
     submit: () => Promise<void>;
-    // (undocumented)
     validate: () => Promise<boolean>;
-    // (undocumented)
     validateField: (name: string) => Promise<string | null>;
 }
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export interface AdvancedFormOptions<T extends Record<string, unknown>> extends FormOptions<T> {
-    // (undocumented)
     initialValues: T;
 }
 
-// @public (undocumented)
+// @public
 export interface AsyncFieldValidationOptions extends FieldValidationOptions {
-    // (undocumented)
     signal?: AbortSignal;
 }
 
-// @public (undocumented)
+// @public
 export type AsyncFieldValidationRule = (value: unknown, allValues: Record<string, unknown>, param?: string, signal?: AbortSignal) => Promise<FieldValidation>;
 
 // @public
 export interface AsyncFormValidationOptions {
-    // (undocumented)
     rules: Record<string, string>;
-    // (undocumented)
     signal?: AbortSignal;
-    // (undocumented)
     values: Record<string, unknown>;
 }
 
-// @public (undocumented)
+// @public
 export function clearCustomRules(): void;
 
-// @public (undocumented)
+// @public
 export function createAdvancedForm<T extends Record<string, unknown>>(options: AdvancedFormOptions<T>): AdvancedFormApi<T>;
 
-// @public (undocumented)
+// @public
 export function createForm<T extends Record<string, unknown>>(options: FormOptions<T> & {
     initialValues: T;
     steps: WizardStep[];
@@ -90,7 +71,7 @@ export function createForm(options: FormOptions<Record<string, unknown>> & {
     steps: WizardStep[];
 }): WizardFormApi<Record<string, unknown>>;
 
-// @public (undocumented)
+// @public
 export function createForm<T extends Record<string, unknown>>(options: FormOptions<T> & {
     initialValues: T;
 }): AdvancedFormApi<T>;
@@ -117,7 +98,7 @@ export function createReactiveForm<T extends Record<string, unknown>>(options: F
 // @public
 export function createReactiveForm<T extends Record<string, unknown>>(options: FormOptions<T>): ReactiveFormApi<T | Record<string, unknown>>;
 
-// @public (undocumented)
+// @public
 export function createWizardForm<T extends Record<string, unknown>>(options: AdvancedFormOptions<T> & {
     steps: WizardStep[];
 }): WizardFormApi<T>;
@@ -132,62 +113,44 @@ export const DEFAULTS: Readonly<{
 // @public
 export function defineAsyncRule(name: string, fn: AsyncFieldValidationRule): Cleanup;
 
-// @public (undocumented)
+// @public
 export function defineRule(name: string, fn: FieldValidationRule): Cleanup;
 
-// @public (undocumented)
+// @public
 export interface FieldArrayApi<T> {
-    // (undocumented)
     clear: () => void;
-    // (undocumented)
     insert: (index: number, item: T) => void;
-    // (undocumented)
     items: ReadonlySignal<T[]>;
-    // (undocumented)
     length: ReadonlySignal<number>;
-    // (undocumented)
     move: (from: number, to: number) => void;
-    // (undocumented)
     push: (item: T) => void;
-    // (undocumented)
     remove: (index: number) => void;
-    // (undocumented)
     swap: (indexA: number, indexB: number) => void;
 }
 
-// @public (undocumented)
+// @public
 export interface FieldState<T = unknown> {
-    // (undocumented)
     dirty: ReadonlySignal<boolean>;
-    // (undocumented)
     error: ReadonlySignal<string | null>;
-    // (undocumented)
     touched: ReadonlySignal<boolean>;
-    // (undocumented)
     validating: Signal<boolean>;
-    // (undocumented)
     value: ReadonlySignal<T>;
 }
 
-// @public (undocumented)
+// @public
 export interface FieldValidation {
-    // (undocumented)
     error: string | null;
-    // (undocumented)
     rule?: string;
-    // (undocumented)
     valid: boolean;
 }
 
 // @public
 export interface FieldValidationOptions {
-    // (undocumented)
     allValues?: Record<string, unknown>;
-    // (undocumented)
     rules: string;
 }
 
-// @public (undocumented)
+// @public
 export type FieldValidationRule = (value: unknown, allValues: Record<string, unknown>, param?: string) => FieldValidation;
 
 // @public
@@ -195,42 +158,32 @@ export function flattenValues(values: Record<string, unknown>, prefix?: string):
 
 // @public
 export interface FormFieldDefinition {
-    // (undocumented)
     initial: unknown;
-    // (undocumented)
     rules?: string;
 }
 
 // @public
 export type FormFieldDefinitions = Record<string, FormFieldDefinition>;
 
-// @public (undocumented)
+// @public
 export interface FormFieldState {
-    // (undocumented)
     dirty: boolean;
-    // (undocumented)
     touched: boolean;
     validating: boolean;
-    // (undocumented)
     validation: FieldValidation;
-    // (undocumented)
     value: unknown;
 }
 
 // @public
 export interface FormOptions<T extends Record<string, unknown> = Record<string, unknown>> {
-    // (undocumented)
     autoSave?: {
         enabled: boolean;
         interval?: number;
         handler: (values: T) => void | Promise<void>;
     };
-    // (undocumented)
     initialValues?: T;
-    // (undocumented)
     onSubmit?: (values: T) => void | Promise<void>;
     rules?: Partial<Record<keyof T, string>>;
-    // (undocumented)
     schema?: {
         parse: (values: unknown) => unknown;
         safeParse: (values: unknown) => {
@@ -246,124 +199,86 @@ export interface FormOptions<T extends Record<string, unknown> = Record<string, 
         };
     };
     steps?: WizardStep[];
-    // (undocumented)
     validate?: {
         [K in keyof T]?: Validator<T[K], T> | Validator<T[K], T>[];
     };
-    // (undocumented)
     validateForm?: (values: T) => ValidationResult;
-    // (undocumented)
     validateOnBlur?: boolean;
-    // (undocumented)
     validateOnChange?: boolean;
-    // (undocumented)
     validation?: {
         [K in keyof T]?: ValidationRule<T[K]> | ValidationRule<T[K]>[];
     };
 }
 
-// @public (undocumented)
+// @public
 export interface FormSchema {
-    // (undocumented)
     fields: Record<string, SchemaField>;
     nested?: Record<string, FormSchema>;
-    // (undocumented)
     submitLabel?: string;
 }
 
-// @public (undocumented)
+// @public
 export interface FormState<T> {
-    // (undocumented)
     dirty: ReadonlySignal<boolean>;
-    // (undocumented)
     errors: Signal<Record<string, string | null>>;
-    // (undocumented)
     formError: Signal<string | null>;
-    // (undocumented)
     submitting: Signal<boolean>;
-    // (undocumented)
     touched: ReadonlySignal<boolean>;
-    // (undocumented)
     valid: ReadonlySignal<boolean>;
-    // (undocumented)
     validating: Signal<boolean>;
-    // (undocumented)
     values: Signal<T>;
 }
 
-// @public (undocumented)
+// @public
 export class FormStore implements Disposable_2 {
     constructor(fields: FormFieldDefinitions);
-    // (undocumented)
     addField(options: AddFormFieldOptions): void;
-    // @deprecated (undocumented)
+    // @deprecated
     addField(name: string, initial: unknown, rules?: string): void;
     dispose(): void;
-    // (undocumented)
     endSubmit(): void;
-    // (undocumented)
     getValue(name: string): unknown;
-    // (undocumented)
     getValues(): Record<string, unknown>;
-    // (undocumented)
     isValid(): boolean;
-    // (undocumented)
     moveItem(fieldName: string, options: MoveFormItemOptions): void;
-    // @deprecated (undocumented)
+    // @deprecated
     moveItem(fieldName: string, from: number, to: number): void;
-    // (undocumented)
     pushItem(fieldName: string, item: unknown): void;
     removeField(name: string): void;
-    // (undocumented)
     removeItem(fieldName: string, index: number): void;
-    // (undocumented)
     reset(): void;
     setFieldDebounce(field: string, ms: number): void;
-    // (undocumented)
     setFormError(error: string | null): void;
-    // (undocumented)
     setValue(name: string, value: unknown): void;
     setValueAndTouch(name: string, value: unknown): void;
-    // (undocumented)
     get signal(): Signal<FormStoreState>;
-    // (undocumented)
     startSubmit(): void;
     submit(handler: (values: Record<string, unknown>) => Promise<void> | void): Promise<boolean>;
-    // (undocumented)
     touch(name: string): void;
-    // (undocumented)
     touchAll(): void;
-    // (undocumented)
     validate(): FormValidation;
     validateAsync(): Promise<FormValidation>;
     _validateFieldAsync(name: string): Promise<void>;
 }
 
-// @public (undocumented)
+// @public
 export interface FormStoreState {
-    // (undocumented)
     dirty: boolean;
-    // (undocumented)
     fields: Record<string, FormFieldState>;
     formError: string | null;
-    // (undocumented)
     submitted: boolean;
-    // (undocumented)
     submitting: boolean;
-    // (undocumented)
     valid: boolean;
     validating: boolean;
 }
 
-// @public (undocumented)
+// @public
 export interface FormValidation {
-    // (undocumented)
     fields: Record<string, FieldValidation>;
-    // (undocumented)
     valid: boolean;
 }
 
-// @public (undocumented)
+// @public
 export interface FormValidationLifecycle {
     onAfterValidate?: (result: FormValidation, values: Record<string, unknown>) => void;
     onBeforeValidate?: (values: Record<string, unknown>) => boolean | Promise<boolean>;
@@ -373,168 +288,137 @@ export interface FormValidationLifecycle {
     onFormValid?: (values: Record<string, unknown>) => void;
 }
 
-// @public (undocumented)
+// @public
 export function getAsyncRule(name: string): AsyncFieldValidationRule | undefined;
 
-// @public (undocumented)
+// @public
 export function getNestedValue(values: Record<string, unknown>, path: string): unknown;
 
-// @public (undocumented)
+// @public
 export function getRule(name: string): FieldValidationRule | undefined;
 
-// @public (undocumented)
+// @public
 export function hasAsyncRule(name: string): boolean;
 
-// @public (undocumented)
+// @public
 export function hasRule(name: string): boolean;
 
-// @public (undocumented)
+// @public
 export interface LifecycleValidationOptions {
-    // (undocumented)
     async?: boolean;
-    // (undocumented)
     lifecycle: FormValidationLifecycle;
-    // (undocumented)
     rules: Record<string, string>;
 }
 
-// @public (undocumented)
+// @public
 export function listAsyncRules(): string[];
 
-// @public (undocumented)
+// @public
 export function listRules(): string[];
 
-// @public (undocumented)
+// @public
 export interface MoveFormItemOptions {
-    // (undocumented)
     from: number;
-    // (undocumented)
     to: number;
 }
 
 // @public
 export interface ReactiveFormApi<T extends Record<string, unknown>> {
-    // (undocumented)
     dispose(): void;
-    // (undocumented)
     endSubmit(): Promise<void>;
-    // (undocumented)
     errors: Signal<Record<string, string>>;
-    // (undocumented)
     startSubmit(): Promise<void>;
-    // (undocumented)
     submitting: Signal<boolean>;
-    // (undocumented)
     values: Signal<T>;
 }
 
-// @public (undocumented)
+// @public
 export interface SchemaField {
-    // (undocumented)
     initial?: unknown;
-    // (undocumented)
     label?: string;
-    // (undocumented)
     options?: Array<{
         value: string;
         label: string;
     }>;
-    // (undocumented)
     placeholder?: string;
-    // (undocumented)
     rules?: string;
-    // (undocumented)
     type?: 'text' | 'number' | 'email' | 'password' | 'checkbox' | 'select' | 'textarea';
 }
 
-// @public (undocumented)
+// @public
 export function schemaToFormConfig(schema: FormSchema): Record<string, {
     initial: unknown;
     rules?: string;
 }>;
 
-// @public (undocumented)
+// @public
 export function schemaToHtml(schema: FormSchema, formVar?: string): string;
 
 // @public
 export function setNestedValue(values: Record<string, unknown>, path: string, value: unknown): Record<string, unknown>;
 
-// @public (undocumented)
+// @public
 export function unregisterAsyncRule(name: string): boolean;
 
-// @public (undocumented)
+// @public
 export function unregisterRule(name: string): boolean;
 
-// @public (undocumented)
+// @public
 export function validateField(value: unknown, options: FieldValidationOptions): FieldValidation;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function validateField(value: unknown, rules: string, allValues?: Record<string, unknown>): FieldValidation;
 
-// @public (undocumented)
+// @public
 export function validateFieldAsync(value: unknown, options: AsyncFieldValidationOptions): Promise<FieldValidation>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function validateFieldAsync(value: unknown, rules: string, allValues?: Record<string, unknown>, signal?: AbortSignal): Promise<FieldValidation>;
 
 // @public
 export function validateForm(values: Record<string, unknown>, rules: Record<string, string>): FormValidation;
 
-// @public (undocumented)
+// @public
 export function validateFormAsync(options: AsyncFormValidationOptions): Promise<FormValidation>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function validateFormAsync(values: Record<string, unknown>, rules: Record<string, string>, signal?: AbortSignal): Promise<FormValidation>;
 
-// @public (undocumented)
+// @public
 export function validateWithLifecycle(values: Record<string, unknown>, options: LifecycleValidationOptions): Promise<FormValidation>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function validateWithLifecycle(values: Record<string, unknown>, rules: Record<string, string>, lifecycle: FormValidationLifecycle, async?: boolean): Promise<FormValidation>;
 
-// @public (undocumented)
+// @public
 export type ValidationResult = boolean | string | Promise<boolean | string>;
 
-// @public (undocumented)
+// @public
 export interface ValidationRule<T = unknown> {
-    // (undocumented)
     message?: string;
-    // (undocumented)
     validate: (value: T) => boolean | string | Promise<boolean | string>;
 }
 
-// @public (undocumented)
+// @public
 export type Validator<T = unknown, Values = Record<string, unknown>> = (value: T, formValues: Values) => ValidationResult;
 
-// @public (undocumented)
+// @public
 export interface WizardFormApi<T extends Record<string, unknown>> extends AdvancedFormApi<T> {
-    // (undocumented)
     canGoBack: ReadonlySignal<boolean>;
-    // (undocumented)
     canGoNext: Signal<boolean>;
-    // (undocumented)
     currentStep: Signal<number>;
-    // (undocumented)
     goToStep: (index: number) => void;
-    // (undocumented)
     isStepComplete: (index: number) => boolean;
-    // (undocumented)
     next: () => Promise<void>;
-    // (undocumented)
     previous: () => void;
-    // (undocumented)
     steps: Signal<WizardStep[]>;
 }
 
-// @public (undocumented)
+// @public
 export interface WizardStep {
-    // (undocumented)
     fields: string[];
-    // (undocumented)
     id: string;
-    // (undocumented)
     title: string;
-    // (undocumented)
     validate?: () => Promise<boolean>;
 }
 

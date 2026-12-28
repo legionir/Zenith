@@ -1,22 +1,42 @@
-/** @public */
+/**
+ * Represents the `SchemaField` API type.
+ *
+ * @public
+ */
 export interface SchemaField {
+  /** The `initial` property. */
   initial?: unknown;
+  /** The `rules` property. */
   rules?: string;
+  /** The `label` property. */
   label?: string;
+  /** The `type` property. */
   type?: 'text' | 'number' | 'email' | 'password' | 'checkbox' | 'select' | 'textarea';
+  /** The `options` property. */
   options?: Array<{ value: string; label: string }>;
+  /** The `placeholder` property. */
   placeholder?: string;
 }
 
-/** @public */
+/**
+ * Represents the `FormSchema` API type.
+ *
+ * @public
+ */
 export interface FormSchema {
+  /** The `fields` property. */
   fields: Record<string, SchemaField>;
+  /** The `submitLabel` property. */
   submitLabel?: string;
   /** FEATURE (v1.0.0): Nested schema برای sub-forms. */
   nested?: Record<string, FormSchema>;
 }
 
-/** @public */
+/**
+ * Handles the `schemaToFormConfig` operation.
+ *
+ * @public
+ */
 export function schemaToFormConfig(
   schema: FormSchema,
 ): Record<string, { initial: unknown; rules?: string }> {
@@ -42,7 +62,7 @@ export function schemaToFormConfig(
 /**
  * FIX (v1.2.3): escape کاراکترهای HTML برای جلوگیری از XSS در schemaToHtml.
  * قبلاً label/placeholder/option.value/option.label مستقیماً در رشته‌ی HTML
- * قرار می‌گرفتند که اگر کاربر رشته‌ای با <script> در label داشت، XSS رخ می‌داد.
+ * قرار می‌گرفتند که اگر کاربر رشته‌ای با \<script\> در label داشت، XSS رخ می‌داد.
  */
 function escapeHTML(str: string): string {
   return String(str)
@@ -53,7 +73,11 @@ function escapeHTML(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
-/** @public */
+/**
+ * Handles the `schemaToHtml` operation.
+ *
+ * @public
+ */
 export function schemaToHtml(schema: FormSchema, formVar = '$form'): string {
   const lines: string[] = [];
   for (const [name, field] of Object.entries(schema.fields)) {

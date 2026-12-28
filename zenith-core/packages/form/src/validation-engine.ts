@@ -23,14 +23,23 @@ import {
 } from './validation-evaluate';
 export type { FormValidationLifecycle } from './validation-types';
 
-/** @public */
+/**
+ * Handles the `validateField` operation.
+ *
+ * @public
+ */
 export function validateField(value: unknown, options: FieldValidationOptions): FieldValidation;
-/** @public @deprecated Use validateField(value, { rules, allValues }) (ZEN-DEPR-095; removal in 2.0). */
+/**
+ * Handles the `validateField` operation.
+ *
+ * @public @deprecated Use validateField(value, \{ rules, allValues \}) (ZEN-DEPR-095; removal in 2.0).
+ */
 export function validateField(
   value: unknown,
   rules: string,
   allValues?: Record<string, unknown>,
 ): FieldValidation;
+/** Handles the `validateField` operation. */
 export function validateField(
   value: unknown,
   optionsOrRules: FieldValidationOptions | string,
@@ -48,18 +57,27 @@ export function validateField(
   return evaluateField(value, rules, allValues);
 }
 
-/** @public */
+/**
+ * Handles the `validateFieldAsync` operation.
+ *
+ * @public
+ */
 export function validateFieldAsync(
   value: unknown,
   options: AsyncFieldValidationOptions,
 ): Promise<FieldValidation>;
-/** @public @deprecated Use validateFieldAsync(value, { rules, allValues, signal }) (ZEN-DEPR-096; removal in 2.0). */
+/**
+ * Handles the `validateFieldAsync` operation.
+ *
+ * @public @deprecated Use validateFieldAsync(value, \{ rules, allValues, signal \}) (ZEN-DEPR-096; removal in 2.0).
+ */
 export function validateFieldAsync(
   value: unknown,
   rules: string,
   allValues?: Record<string, unknown>,
   signal?: AbortSignal,
 ): Promise<FieldValidation>;
+/** Handles the `validateFieldAsync` operation. */
 export function validateFieldAsync(
   value: unknown,
   optionsOrRules: AsyncFieldValidationOptions | string,
@@ -90,14 +108,23 @@ export function validateForm(
   return evaluateForm(values, rules);
 }
 
-/** @public */
+/**
+ * Handles the `validateFormAsync` operation.
+ *
+ * @public
+ */
 export function validateFormAsync(options: AsyncFormValidationOptions): Promise<FormValidation>;
-/** @public @deprecated Use validateFormAsync({ values, rules, signal }) (ZEN-DEPR-097; removal in 2.0). */
+/**
+ * Handles the `validateFormAsync` operation.
+ *
+ * @public @deprecated Use validateFormAsync(\{ values, rules, signal \}) (ZEN-DEPR-097; removal in 2.0).
+ */
 export function validateFormAsync(
   values: Record<string, unknown>,
   rules: Record<string, string>,
   signal?: AbortSignal,
 ): Promise<FormValidation>;
+/** Handles the `validateFormAsync` operation. */
 export function validateFormAsync(
   optionsOrValues: AsyncFormValidationOptions | Record<string, unknown>,
   legacyRules?: Record<string, string>,
@@ -123,18 +150,27 @@ export function validateFormAsync(
   }
 }
 
-/** @public */
+/**
+ * Handles the `validateWithLifecycle` operation.
+ *
+ * @public
+ */
 export function validateWithLifecycle(
   values: Record<string, unknown>,
   options: LifecycleValidationOptions,
 ): Promise<FormValidation>;
-/** @public @deprecated Use validateWithLifecycle(values, { rules, lifecycle, async }) (ZEN-DEPR-098; removal in 2.0). */
+/**
+ * Handles the `validateWithLifecycle` operation.
+ *
+ * @public @deprecated Use validateWithLifecycle(values, \{ rules, lifecycle, async \}) (ZEN-DEPR-098; removal in 2.0).
+ */
 export function validateWithLifecycle(
   values: Record<string, unknown>,
   rules: Record<string, string>,
   lifecycle: FormValidationLifecycle,
   async?: boolean,
 ): Promise<FormValidation>;
+/** Handles the `validateWithLifecycle` operation. */
 export function validateWithLifecycle(
   values: Record<string, unknown>,
   optionsOrRules: LifecycleValidationOptions | Record<string, string>,

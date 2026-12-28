@@ -7,6 +7,7 @@ import { parseDuration } from '@zenith/shared';
 import { isDev } from './validate-reporter';
 import type { Issue, ResolvedValidateOptions, SchemaNode, ValidateOptions } from './types';
 
+/** Handles the `resolveOpts` operation. */
 export function resolveOpts(opts?: ValidateOptions): ResolvedValidateOptions {
   return {
     mode: opts?.mode ?? (isDev() ? 'throw' : 'warn'),
@@ -38,6 +39,7 @@ function issue(
   };
 }
 
+/** Handles the `isPlainObject` operation. */
 export function isPlainObject(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
@@ -61,11 +63,15 @@ function coerceValue(node: SchemaNode, value: unknown): unknown {
   return value;
 }
 
+/** Represents the `Ctx` API type. */
 export interface Ctx {
+  /** The `opts` property. */
   opts: ResolvedValidateOptions;
+  /** The `issues` property. */
   issues: Issue[];
   // #116/DEC-032: این «stop» یک فیلد بولی نتیجه است، نه متد چرخهٔ عمر —
   // در گیت cleanup-hygiene allowlist شده.
+  /** The `stop` property. */
   stop: boolean;
 }
 
@@ -76,6 +82,7 @@ export interface Ctx {
 // budget (#142), so it was removed rather than kept honest. Do not re-add
 // an options overload without callers.
 // eslint-disable-next-line zenith/options-object -- see note above
+/** Handles the `check` operation. */
 export function check(
   node: SchemaNode,
   value: unknown,

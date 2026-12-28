@@ -11,9 +11,10 @@ import type { Schema } from './s';
 
 /**
  * خواندن JSON از attribute element با اعتبارسنجی schema.
- * نبود attribute ⇒ فقط پیش‌فرض‌های schema (resolve({}))؛ JSON خراب ⇒ ZEN-1003.
+ * نبود attribute ⇒ فقط پیش‌فرض‌های schema (resolve(\{\}))؛ JSON خراب ⇒ ZEN-1003.
+ *
+ * @public
  */
-/** @public */
 export function parseConfigAttr<T>(el: Element, attr: string, schema: Schema<T>): T {
   const raw = el.getAttribute(attr);
   if (raw === null || raw.trim() === '') {

@@ -91,6 +91,7 @@ const requiresFieldRule: FieldValidationRule = (value, allValues, param) => {
     rule: 'requiresField',
   };
 };
+/** The `builtinRules` constant. */
 export const builtinRules: Record<string, FieldValidationRule> = {
   required: (value) => {
     // FIX (v1.2.3): قبلاً `false` برای checkbox‌های required قبول می‌شد. حالا

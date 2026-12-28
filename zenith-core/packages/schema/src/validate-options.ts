@@ -33,18 +33,26 @@ function collectDefaults(node: SchemaNode): unknown | typeof MISSING {
 }
 const MISSING = Symbol('missing');
 
-/** @public */
+/**
+ * Represents the `DefinedOptions` API type.
+ *
+ * @public
+ */
 export interface DefinedOptions<T> {
+  /** The `DEFAULTS` property. */
   readonly DEFAULTS: Readonly<T>;
+  /** Handles the `resolve` operation. */
   resolve(user?: unknown): T;
+  /** The `schema` property. */
   readonly schema: Schema<T>;
 }
 
 /**
  * قرارداد SPEC §۰.۲: هر پکیج `DEFAULTS` فریزشده + resolveٔ اعتبارسنجی‌شده دارد.
  * `defaults` صریح بر مقادیر `s.default` در schema اولویت دارد.
+ *
+ * @public
  */
-/** @public */
 export function defineOptions<T>(
   name: string,
   schema: Schema<T>,

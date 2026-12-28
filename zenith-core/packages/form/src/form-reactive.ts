@@ -9,6 +9,7 @@ export function createReactiveForm<T extends Record<string, unknown>>(
 export function createReactiveForm<T extends Record<string, unknown>>(
   options: FormOptions<T>,
 ): ReactiveFormApi<T | Record<string, unknown>>;
+/** Handles the `createReactiveForm` operation. */
 export function createReactiveForm<T extends Record<string, unknown>>(
   options: FormOptions<T>,
 ): ReactiveFormApi<T | Record<string, unknown>> {

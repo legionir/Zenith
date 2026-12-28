@@ -16,6 +16,7 @@ export class StoreValidation {
     private rules: Record<string, string>,
   ) {}
 
+  /** Handles the `invalidate` operation. */
   invalidate(): void {
     this.epoch++;
     this.allRun++;
@@ -25,6 +26,7 @@ export class StoreValidation {
     this.controller = new AbortController();
     previous.abort();
   }
+  /** Handles the `dispose` operation. */
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
@@ -44,6 +46,7 @@ export class StoreValidation {
   private busy(fields: Record<string, FormFieldState>): boolean {
     return this.allPending || Object.values(fields).some((field) => field.validating);
   }
+  /** Handles the `field` operation. */
   async field(name: string): Promise<void> {
     if (this.disposed) return;
     const snapshot = this.state.peek(),
@@ -93,6 +96,7 @@ export class StoreValidation {
       }
     }
   }
+  /** Handles the `all` operation. */
   async all(): Promise<FormValidation> {
     const snapshot = this.state.peek();
     if (this.disposed) return readFormValidation(snapshot);

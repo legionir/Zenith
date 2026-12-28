@@ -42,8 +42,8 @@ export interface ParseJsonAttrOptions<T> {
  * پراکنده). attribute غایب/خالی ⇒ `fallback` بدون خطا؛ JSON خراب ⇒ ZEN-1003 به
  * `onError` و برگشت `fallback`؛ عدم تطابق schema ⇒ ZEN-1001 و برگشت `fallback`.
  *
- * @param el عنصری که attribute روی آن است.
- * @param options `{ attr, fallback, schema?, onError? }`.
+ * @param el - عنصری که attribute روی آن است.
+ * @param options - `{ attr, fallback, schema?, onError? }`.
  * @returns مقدار parse‌شده یا `fallback`.
  * @public
  */
@@ -52,10 +52,13 @@ export function parseJsonAttr<T>(
   options: ParseJsonAttrOptions<T> & { attr: string },
 ): T;
 /**
- * @deprecated Use parseJsonAttr(el, { attr, ...options }) (removal in 2.0).
+ * Handles the `parseJsonAttr` operation.
+ *
+ * @deprecated Use parseJsonAttr(el, \{ attr, ...options \}) (removal in 2.0).
  * @public
  */
 export function parseJsonAttr<T>(el: Element, attr: string, options: ParseJsonAttrOptions<T>): T;
+/** Handles the `parseJsonAttr` operation. */
 export function parseJsonAttr<T>(
   el: Element,
   attrOrOptions: string | (ParseJsonAttrOptions<T> & { attr: string }),

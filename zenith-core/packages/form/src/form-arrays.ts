@@ -33,8 +33,13 @@ export function moveItem(
   fieldName: string,
   options: { from: number; to: number },
 ): void;
-/** @deprecated Use `moveItem(fieldName, { from, to })` (ZEN-DEPR-099; removal in 2.0). */
+/**
+ * Handles the `moveItem` operation.
+ *
+ * @deprecated Use `moveItem(fieldName, { from, to })` (ZEN-DEPR-099; removal in 2.0).
+ */
 export function moveItem(this: FormStore, fieldName: string, from: number, to: number): void;
+/** Handles the `moveItem` operation. */
 export function moveItem(
   this: FormStore,
   fieldName: string,

@@ -40,33 +40,57 @@ const lifecycle = s.custom<FormValidationLifecycle>(
     }),
   'validation lifecycle callbacks',
 );
-/** @internal */
+/**
+ * The `fieldValidationOptions` constant.
+ *
+ * @internal
+ */
 export const fieldValidationOptions = /* @__PURE__ */ defineOptions<FieldValidationOptions>(
   'FieldValidationOptions',
   s.object({ rules: s.string(), allValues: s.optional(record) }),
 );
-/** @internal */
+/**
+ * The `asyncFieldValidationOptions` constant.
+ *
+ * @internal
+ */
 export const asyncFieldValidationOptions =
   /* @__PURE__ */ defineOptions<AsyncFieldValidationOptions>(
     'AsyncFieldValidationOptions',
     s.object({ rules: s.string(), allValues: s.optional(record), signal: s.optional(abort) }),
   );
-/** @internal */
+/**
+ * The `asyncFormValidationOptions` constant.
+ *
+ * @internal
+ */
 export const asyncFormValidationOptions = /* @__PURE__ */ defineOptions<AsyncFormValidationOptions>(
   'AsyncFormValidationOptions',
   s.object({ values: record, rules: s.record(s.string()), signal: s.optional(abort) }),
 );
-/** @internal */
+/**
+ * The `lifecycleValidationOptions` constant.
+ *
+ * @internal
+ */
 export const lifecycleValidationOptions = /* @__PURE__ */ defineOptions<LifecycleValidationOptions>(
   'LifecycleValidationOptions',
   s.object({ rules: s.record(s.string()), lifecycle, async: s.optional(s.boolean()) }),
 );
-/** @internal */
+/**
+ * The `moveFormItemOptions` constant.
+ *
+ * @internal
+ */
 export const moveFormItemOptions = /* @__PURE__ */ defineOptions<MoveFormItemOptions>(
   'MoveFormItemOptions',
   s.object({ from: s.number({ int: true, min: 0 }), to: s.number({ int: true, min: 0 }) }),
 );
-/** @internal */
+/**
+ * The `addFormFieldOptions` constant.
+ *
+ * @internal
+ */
 export const addFormFieldOptions = /* @__PURE__ */ defineOptions<AddFormFieldOptions>(
   'AddFormFieldOptions',
   s.object({

@@ -10,7 +10,11 @@ import type { FormStoreState, FormFieldState, FormFieldDefinitions } from './for
 import { pushItem, removeItem, moveItem } from './form-arrays';
 import { StoreValidation } from './form-store-validation';
 import { idleFormValidation, readFormValidation } from './form-reset';
-/** @public */
+/**
+ * Represents the `FormStore` API type.
+ *
+ * @public
+ */
 export class FormStore implements Disposable {
   private _signal: Signal<FormStoreState>;
   private _initialValues: Record<string, unknown>;
@@ -56,14 +60,17 @@ export class FormStore implements Disposable {
     this._offOwnerCleanup = onCleanup(() => this.dispose());
   }
 
+  /** The `signal` property. */
   get signal(): Signal<FormStoreState> {
     return this._signal;
   }
 
+  /** Handles the `getValue` operation. */
   getValue(name: string): unknown {
     return this._signal.get().fields[name]?.value;
   }
 
+  /** Handles the `setValue` operation. */
   setValue(name: string, value: unknown): void {
     if (this._disposed) return;
     this._updateField(name, value, false);
@@ -163,6 +170,7 @@ export class FormStore implements Disposable {
     await this._validation.field(name);
   }
 
+  /** Handles the `touch` operation. */
   touch(name: string): void {
     if (this._disposed) return;
     const state = this._signal.peek();
@@ -170,12 +178,14 @@ export class FormStore implements Disposable {
     if (next !== state) this._signal.set(next);
   }
 
+  /** Handles the `touchAll` operation. */
   touchAll(): void {
     if (this._disposed) return;
     const state = this._signal.peek();
     this._signal.set(touchFormState(state));
   }
 
+  /** Handles the `validate` operation. */
   validate(): FormValidation {
     const state = this._signal.peek();
     if (this._disposed) return readFormValidation(state);
@@ -199,14 +209,17 @@ export class FormStore implements Disposable {
     return this._validation.all();
   }
 
+  /** Handles the `isValid` operation. */
   isValid(): boolean {
     return this._signal.get().valid;
   }
 
+  /** Handles the `startSubmit` operation. */
   startSubmit(): void {
     if (this._disposed) return;
     this._signal.set({ ...this._signal.peek(), submitting: true });
   }
+  /** Handles the `endSubmit` operation. */
   endSubmit(): void {
     if (this._disposed) return;
     this._signal.set({ ...this._signal.peek(), submitting: false, submitted: true });
@@ -250,20 +263,31 @@ export class FormStore implements Disposable {
     }
   }
 
+  /** Handles the `getValues` operation. */
   getValues(): Record<string, unknown> {
     return readFormValues(this._signal.get());
   }
 
+  /** Handles the `setFormError` operation. */
   setFormError(error: string | null): void {
     if (this._disposed) return;
     this._signal.set({ ...this._signal.peek(), formError: error });
   }
 
   // ── Form Arrays ──
-  /** @public */
+  /**
+   * Handles the `addField` operation.
+   *
+   * @public
+   */
   addField(options: AddFormFieldOptions): void;
-  /** @public @deprecated Use addField({ name, initial, rules }) (ZEN-DEPR-100; removal in 2.0). */
+  /**
+   * Handles the `addField` operation.
+   *
+   * @public @deprecated Use addField(\{ name, initial, rules \}) (ZEN-DEPR-100; removal in 2.0).
+   */
   addField(name: string, initial: unknown, rules?: string): void;
+  /** Handles the `addField` operation. */
   addField(
     optionsOrName: AddFormFieldOptions | string,
     legacyInitial?: unknown,
@@ -310,16 +334,27 @@ export class FormStore implements Disposable {
     this._signal.set(idleFormValidation(withFieldSummary(state, newFields)));
   }
 
+  /** Handles the `pushItem` operation. */
   pushItem(fieldName: string, item: unknown): void {
     if (!this._disposed) pushItem.call(this, fieldName, item);
   }
+  /** Handles the `removeItem` operation. */
   removeItem(fieldName: string, index: number): void {
     if (!this._disposed) removeItem.call(this, fieldName, index);
   }
-  /** @public */
+  /**
+   * Handles the `moveItem` operation.
+   *
+   * @public
+   */
   moveItem(fieldName: string, options: MoveFormItemOptions): void;
-  /** @public @deprecated Use moveItem(fieldName, { from, to }) (ZEN-DEPR-099; removal in 2.0). */
+  /**
+   * Handles the `moveItem` operation.
+   *
+   * @public @deprecated Use moveItem(fieldName, \{ from, to \}) (ZEN-DEPR-099; removal in 2.0).
+   */
   moveItem(fieldName: string, from: number, to: number): void;
+  /** Handles the `moveItem` operation. */
   moveItem(
     fieldName: string,
     optionsOrFrom: MoveFormItemOptions | number,
@@ -339,6 +374,7 @@ export class FormStore implements Disposable {
     }
   }
 
+  /** Handles the `reset` operation. */
   reset(): void {
     if (this._disposed) return;
     for (const timer of this._asyncValidationTimers.values()) clearTimeout(timer);

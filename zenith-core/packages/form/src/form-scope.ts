@@ -2,11 +2,17 @@ import { createOwner, disposeOwner, getOwner, setOwner, signal, type Signal } fr
 import { developerError } from '@zenith/errors';
 /** Private live ownership lease, never a fabricated public Form instance. @internal */
 export interface FormScope {
+  /** The `disposed` property. */
   readonly disposed: boolean;
+  /** The `version` property. */
   readonly version: number;
+  /** Handles the `invalidate` operation. */
   invalidate(): void;
+  /** Handles the `run` operation. */
   run<T>(fn: () => T): T;
+  /** Handles the `onDispose` operation. */
   onDispose(fn: () => void): () => void;
+  /** Handles the `dispose` operation. */
   dispose(): void;
 }
 /** Child ownership follows the caller, while later field views use this lease. @internal */

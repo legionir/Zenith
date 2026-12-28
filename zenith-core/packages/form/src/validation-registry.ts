@@ -1,10 +1,16 @@
 import { onGlobalReset } from '@zenith/errors';
 import type { Cleanup } from '@zenith/shared';
 import type { FieldValidationRule, AsyncFieldValidationRule } from './validation-types';
+/** The `customRules` constant. */
 export const customRules = new Map<string, FieldValidationRule>();
+/** The `asyncRules` constant. */
 export const asyncRules = new Map<string, AsyncFieldValidationRule>();
 
-/** @public */
+/**
+ * Handles the `defineRule` operation.
+ *
+ * @public
+ */
 export function defineRule(name: string, fn: FieldValidationRule): Cleanup {
   customRules.set(name, fn);
   let done = false;
@@ -28,47 +34,83 @@ export function defineAsyncRule(name: string, fn: AsyncFieldValidationRule): Cle
   };
 }
 
-/** @public */
+/**
+ * Handles the `getRule` operation.
+ *
+ * @public
+ */
 export function getRule(name: string): FieldValidationRule | undefined {
   return customRules.get(name);
 }
 
-/** @public */
+/**
+ * Handles the `hasRule` operation.
+ *
+ * @public
+ */
 export function hasRule(name: string): boolean {
   return customRules.has(name);
 }
 
-/** @public */
+/**
+ * Handles the `listRules` operation.
+ *
+ * @public
+ */
 export function listRules(): string[] {
   return [...customRules.keys()];
 }
 
-/** @public */
+/**
+ * Handles the `unregisterRule` operation.
+ *
+ * @public
+ */
 export function unregisterRule(name: string): boolean {
   return customRules.delete(name);
 }
 
-/** @public */
+/**
+ * Handles the `getAsyncRule` operation.
+ *
+ * @public
+ */
 export function getAsyncRule(name: string): AsyncFieldValidationRule | undefined {
   return asyncRules.get(name);
 }
 
-/** @public */
+/**
+ * Handles the `hasAsyncRule` operation.
+ *
+ * @public
+ */
 export function hasAsyncRule(name: string): boolean {
   return asyncRules.has(name);
 }
 
-/** @public */
+/**
+ * Handles the `listAsyncRules` operation.
+ *
+ * @public
+ */
 export function listAsyncRules(): string[] {
   return [...asyncRules.keys()];
 }
 
-/** @public */
+/**
+ * Handles the `unregisterAsyncRule` operation.
+ *
+ * @public
+ */
 export function unregisterAsyncRule(name: string): boolean {
   return asyncRules.delete(name);
 }
 
-/** @public */
+/**
+ * Handles the `parseRules` operation.
+ *
+ * @public
+ */
 export function parseRules(rulesStr: string): Array<{ name: string; param?: string }> {
   return rulesStr
     .split(',')
@@ -80,7 +122,11 @@ export function parseRules(rulesStr: string): Array<{ name: string; param?: stri
     });
 }
 
-/** @public */
+/**
+ * Handles the `clearCustomRules` operation.
+ *
+ * @public
+ */
 export function clearCustomRules(): void {
   customRules.clear();
   asyncRules.clear();

@@ -14,6 +14,7 @@ import type { Issue, SafeResult } from './types';
 
 /** حداقل رابط موردنیاز از یک zod schema (zod v3/v4 safeParse). @public */
 export interface ZodLike {
+  /** Handles the `safeParse` operation. */
   safeParse(data: unknown): {
     success: boolean;
     data?: unknown;

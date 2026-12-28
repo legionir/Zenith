@@ -78,18 +78,27 @@ async function evaluateField<T extends Record<string, unknown>, K extends keyof 
 
 /** Validation state signals owned by the form. @internal */
 export interface AdvancedValidationState<T extends Record<string, unknown>> {
+  /** The `values` property. */
   values: Signal<T>;
+  /** The `errors` property. */
   errors: Signal<Record<string, string | null>>;
+  /** The `formError` property. */
   formError: Signal<string | null>;
+  /** The `validating` property. */
   validating: Signal<boolean>;
 }
 
 /** Validation controller returned by createAdvancedValidation. @internal */
 export interface AdvancedValidation {
+  /** Handles the `checkField` operation. */
   checkField(name: string): Promise<string | null>;
+  /** Handles the `checkInBackground` operation. */
   checkInBackground(name: string): void;
+  /** Handles the `validateAll` operation. */
   validateAll(): Promise<boolean>;
+  /** Handles the `invalidate` operation. */
   invalidate(): void;
+  /** Handles the `supersedeField` operation. */
   supersedeField(name: string): void;
 }
 
@@ -98,12 +107,17 @@ export function createAdvancedValidation<T extends Record<string, unknown>>(
   scope: FormScope,
   options: AdvancedFormOptions<T> & { state: AdvancedValidationState<T> },
 ): AdvancedValidation;
-/** @deprecated Use createAdvancedValidation(scope, { ...options, state }) (removal in 2.0). @internal */
+/**
+ * Handles the `createAdvancedValidation` operation.
+ *
+ * @deprecated Use createAdvancedValidation(scope, \{ ...options, state \}) (removal in 2.0). @internal
+ */
 export function createAdvancedValidation<T extends Record<string, unknown>>(
   scope: FormScope,
   options: AdvancedFormOptions<T>,
   state: AdvancedValidationState<T>,
 ): AdvancedValidation;
+/** Handles the `createAdvancedValidation` operation. */
 export function createAdvancedValidation<T extends Record<string, unknown>>(
   scope: FormScope,
   options: AdvancedFormOptions<T> & { state?: AdvancedValidationState<T> },

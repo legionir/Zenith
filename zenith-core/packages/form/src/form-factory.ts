@@ -29,7 +29,11 @@ function hasOptions(value: object): boolean {
   return optionKeys.some((key) => key in value);
 }
 
-/** @public */
+/**
+ * Handles the `createForm` operation.
+ *
+ * @public
+ */
 export function createForm<T extends Record<string, unknown>>(
   options: FormOptions<T> & { initialValues: T; steps: WizardStep[] },
 ): WizardFormApi<T>;
@@ -40,7 +44,11 @@ export function createForm(
     steps: WizardStep[];
   },
 ): WizardFormApi<Record<string, unknown>>;
-/** @public */
+/**
+ * Handles the `createForm` operation.
+ *
+ * @public
+ */
 export function createForm<T extends Record<string, unknown>>(
   options: FormOptions<T> & { initialValues: T },
 ): AdvancedFormApi<T>;
@@ -64,6 +72,7 @@ export function createForm<F extends FormFieldDefinitions>(
 export function createForm(
   fields: FormFieldDefinitions,
 ): FormStore | AdvancedFormApi<Record<string, unknown>> | WizardFormApi<Record<string, unknown>>;
+/** Handles the `createForm` operation. */
 export function createForm<T extends DynamicValues>(
   input: Ready<T> | Empty | FormFieldDefinitions,
 ):

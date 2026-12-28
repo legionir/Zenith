@@ -7,38 +7,31 @@
 // @public
 export function fromZod(zodSchema: ZodLike): Schema<unknown>;
 
-// @public (undocumented)
+// @public
 export interface Issue {
-    // (undocumented)
     readonly code: IssueCode;
-    // (undocumented)
     readonly expected: string;
-    // (undocumented)
     readonly message: string;
-    // (undocumented)
     readonly path: readonly (string | number)[];
-    // (undocumented)
     readonly received: string;
 }
 
-// @public (undocumented)
+// @public
 export type IssueCode = 'ZEN-1001' | 'ZEN-1002' | 'ZEN-1004';
 
-// @public (undocumented)
+// @public
 export type SafeResult<T> = {
-    ok: true;
+    ok: true; /** The `value` property. */
     value: T;
 } | {
-    ok: false;
+    ok: false; /** The `issues` property. */
     issues: readonly Issue[];
 };
 
-// @public (undocumented)
+// @public
 export interface Schema<T = unknown> {
-    // (undocumented)
     readonly [key: string]: unknown;
     readonly __type?: T;
-    // (undocumented)
     readonly kind: string;
 }
 
@@ -47,7 +40,6 @@ export function validateWithZod(zodSchema: ZodLike, input: unknown): SafeResult<
 
 // @public
 export interface ZodLike {
-    // (undocumented)
     safeParse(data: unknown): {
         success: boolean;
         data?: unknown;

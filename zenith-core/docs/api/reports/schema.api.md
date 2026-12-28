@@ -10,29 +10,24 @@ export const DEFAULTS: Readonly<{
     coerce: false;
 }>;
 
-// @public (undocumented)
+// @public
 export function defineDirectiveMeta(meta: DirectiveMeta): DirectiveMeta;
 
-// @public (undocumented)
+// @public
 export interface DefinedOptions<T> {
-    // (undocumented)
     readonly DEFAULTS: Readonly<T>;
-    // (undocumented)
     resolve(user?: unknown): T;
-    // (undocumented)
     readonly schema: Schema<T>;
 }
 
-// @public (undocumented)
+// @public
 export function defineOptions<T>(name: string, schema: Schema<T>, defaults?: Partial<T>): DefinedOptions<T>;
 
-// @public (undocumented)
+// @public
 export interface DirectiveMeta {
     readonly attributes?: readonly string[];
-    // (undocumented)
     readonly description: string;
     readonly docs?: string;
-    // (undocumented)
     readonly name: string;
     readonly syntax?: string;
     readonly values?: readonly string[];
@@ -41,12 +36,11 @@ export interface DirectiveMeta {
 // @public
 export function fromJsonSchema(doc: JsonSchema): Schema<unknown>;
 
-// @public (undocumented)
+// @public
 export function getRegisteredDirectiveMetas(): DirectiveMeta[];
 
-// @public (undocumented)
+// @public
 export interface HtmlCustomData {
-    // (undocumented)
     globalAttributes: Record<string, {
         description: {
             kind: 'markdown';
@@ -57,57 +51,47 @@ export interface HtmlCustomData {
             url: string;
         }[];
     }>;
-    // (undocumented)
     tags: unknown[];
-    // (undocumented)
     version: 1;
 }
 
-// @public (undocumented)
+// @public
 export type Infer<S> = S extends Schema<infer T> ? T : never;
 
-// @public (undocumented)
+// @public
 export function isSchemaNode(value: unknown): value is SchemaNode;
 
-// @public (undocumented)
+// @public
 export interface Issue {
-    // (undocumented)
     readonly code: IssueCode;
-    // (undocumented)
     readonly expected: string;
-    // (undocumented)
     readonly message: string;
-    // (undocumented)
     readonly path: readonly (string | number)[];
-    // (undocumented)
     readonly received: string;
 }
 
-// @public (undocumented)
+// @public
 export type IssueCode = 'ZEN-1001' | 'ZEN-1002' | 'ZEN-1004';
 
-// @public (undocumented)
+// @public
 export type JsonSchema = Record<string, unknown>;
 
-// @public (undocumented)
+// @public
 export interface NumberOpts {
-    // (undocumented)
     int?: boolean;
-    // (undocumented)
     max?: number;
-    // (undocumented)
     min?: number;
 }
 
-// @public (undocumented)
+// @public
 export function parseConfigAttr<T>(el: Element, attr: string, schema: Schema<T>): T;
 
-// @public (undocumented)
+// @public
 export type ResolvedValidateOptions = Required<Omit<ValidateOptions, 'name'>> & {
     name?: string;
 };
 
-// @public (undocumented)
+// @public
 export const s: {
     string(opts?: StringOpts): Schema<string>;
     number(opts?: NumberOpts): Schema<number>;
@@ -133,49 +117,47 @@ export const s: {
     custom<T = unknown>(check: (v: unknown) => boolean, expected?: string): Schema<T>;
 };
 
-// @public (undocumented)
+// @public
 export type SafeResult<T> = {
-    ok: true;
+    ok: true; /** The `value` property. */
     value: T;
 } | {
-    ok: false;
+    ok: false; /** The `issues` property. */
     issues: readonly Issue[];
 };
 
-// @public (undocumented)
+// @public
 export function safeValidate<T>(schema: Schema<T>, input: unknown, opts?: Omit<ValidateOptions, 'mode'>): SafeResult<T>;
 
-// @public (undocumented)
+// @public
 export interface Schema<T = unknown> {
-    // (undocumented)
     readonly [key: string]: unknown;
     readonly __type?: T;
-    // (undocumented)
     readonly kind: string;
 }
 
-// @public (undocumented)
+// @public
 export type SchemaKind = SchemaNode['kind'];
 
-// @public (undocumented)
+// @public
 export type SchemaNode = {
-    kind: 'string';
-    min?: number;
-    max?: number;
+    kind: 'string'; /** The `min` property. */
+    min?: number; /** The `max` property. */
+    max?: number; /** The `pattern` property. */
     pattern?: string;
 } | {
-    kind: 'number';
-    min?: number;
-    max?: number;
+    kind: 'number'; /** The `min` property. */
+    min?: number; /** The `max` property. */
+    max?: number; /** The `int` property. */
     int?: boolean;
 } | {
     kind: 'boolean';
 } | {
-    kind: 'enum';
+    kind: 'enum'; /** The `values` property. */
     values: readonly unknown[];
 } | {
-    kind: 'duration';
-    min?: number;
+    kind: 'duration'; /** The `min` property. */
+    min?: number; /** The `max` property. */
     max?: number;
 } | {
     kind: 'fn';
@@ -184,64 +166,61 @@ export type SchemaNode = {
 } | {
     kind: 'element';
 } | {
-    kind: 'array';
+    kind: 'array'; /** The `item` property. */
     item: SchemaNode;
 } | {
-    kind: 'record';
+    kind: 'record'; /** The `value` property. */
     value: SchemaNode;
 } | {
-    kind: 'object';
+    kind: 'object'; /** The `shape` property. */
     shape: Record<string, SchemaNode>;
 } | {
-    kind: 'union';
+    kind: 'union'; /** The `options` property. */
     options: readonly SchemaNode[];
 } | {
-    kind: 'optional';
+    kind: 'optional'; /** The `inner` property. */
     inner: SchemaNode;
 } | {
-    kind: 'default';
-    inner: SchemaNode;
+    kind: 'default'; /** The `inner` property. */
+    inner: SchemaNode; /** The `value` property. */
     value: unknown;
 } | {
-    kind: 'custom';
-    check: (v: unknown) => boolean;
+    kind: 'custom'; /** The `check` property. */
+    check: (v: unknown) => boolean; /** The `expected` property. */
     expected: string;
 };
 
-// @public (undocumented)
+// @public
 export function setSchemaWarnReporter(fn: WarnReporter | undefined): void;
 
-// @public (undocumented)
+// @public
 export type ShapeOf<S extends Record<string, Schema<unknown>>> = {
     [K in keyof S]: Infer<S[K]>;
 };
 
-// @public (undocumented)
+// @public
 export interface StringOpts {
-    // (undocumented)
     max?: number;
-    // (undocumented)
     min?: number;
-    // (undocumented)
     pattern?: string;
 }
 
-// @public (undocumented)
+// @public
 export function toDirectiveManifest(metas: readonly DirectiveMeta[]): ZenithMetaDoc;
 
-// @public (undocumented)
+// @public
 export function toHtmlCustomData(metas: readonly DirectiveMeta[]): HtmlCustomData;
 
 // @public
 export function toJsonSchema<T>(schema: Schema<T>): JsonSchema;
 
-// @public (undocumented)
+// @public
 export function validate<T>(schema: Schema<T>, input: unknown, opts?: ValidateOptions): T;
 
-// @public (undocumented)
+// @public
 export type ValidateMode = 'throw' | 'warn' | 'result';
 
-// @public (undocumented)
+// @public
 export interface ValidateOptions {
     abortEarly?: boolean;
     coerce?: boolean;
@@ -250,18 +229,14 @@ export interface ValidateOptions {
     strict?: boolean;
 }
 
-// @public (undocumented)
+// @public
 export type WarnReporter = (message: string, issues: readonly Issue[]) => void;
 
-// @public (undocumented)
+// @public
 export interface ZenithMetaDoc {
-    // (undocumented)
     readonly $schema: './zenith.meta.schema.json';
-    // (undocumented)
     readonly directives: readonly DirectiveMeta[];
-    // (undocumented)
     readonly generatedFrom: 'defineDirectiveMeta registry';
-    // (undocumented)
     readonly version: 1;
 }
 

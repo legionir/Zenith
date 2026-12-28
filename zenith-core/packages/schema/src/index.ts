@@ -58,7 +58,7 @@ export {
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/schema` (`ValidateOptions`).
  * @public
- * @default { strict: true, coerce: false }
+ * @default \{ strict: true, coerce: false \}
  * @since 1.4.0
  */
 export const DEFAULTS = /* @__PURE__ */ Object.freeze({
