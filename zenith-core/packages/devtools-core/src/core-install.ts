@@ -30,8 +30,9 @@ import {
 /**
  * نصب هستهٔ DevTools و اتصال به `setSignalObserver` در `@zenith/state`.
  * در SSR به‌طور کامل no-op است.
+ *
+ * @public
  */
-/** @public */
 export function installDevtoolsCore(opts?: DevtoolsCoreOptions): Disposable {
   return untrack(() => installCore(opts));
 }
@@ -111,22 +112,28 @@ function installCore(opts?: DevtoolsCoreOptions): Disposable {
 }
 
 /**
+ * Handles the `registerCache` operation.
+ *
  * @deprecated #119 — نام `registerCache` با `@zenith/cache.registerCache`
  * (رجیستری واقعی کش) هم‌نام و مبهم بود؛ این تابع رجیستری **پنل devtools** است.
  * از `registerDevtoolsCache` استفاده کنید (ZEN-DEPR-042؛ حذف در ۲.۰).
+ *
+ * @public
  */
-/** @public */
 export function registerCache(name: string, cache: unknown): Cleanup {
   deprecate('ZEN-DEPR-042', 'registerCache()', 'registerDevtoolsCache');
   return registerDevtoolsCache(name, cache);
 }
 
 /**
+ * Handles the `registerStore` operation.
+ *
  * @deprecated #119 — نام `registerStore` با `@zenith/store.registerStore`
  * (رجیستری واقعی storeها) هم‌نام و مبهم بود؛ این تابع رجیستری **پنل devtools**
  * است. از `registerDevtoolsStore` استفاده کنید (ZEN-DEPR-043؛ حذف در ۲.۰).
+ *
+ * @public
  */
-/** @public */
 export function registerStore(name: string, store: unknown): Cleanup {
   deprecate('ZEN-DEPR-043', 'registerStore()', 'registerDevtoolsStore');
   return registerDevtoolsStore(name, store);

@@ -5,7 +5,9 @@ import type { AnalyticsOptions } from './types';
 
 /** Minimal structural integration avoids a runtime-core dependency from L2. @public */
 export interface AnalyticsAppHost {
+  /** Handles the `provide` operation. */
   provide(key: string | symbol, value: unknown): unknown;
+  /** Handles the `directive` operation. */
   directive(definition: {
     name: string;
     bind(
@@ -16,6 +18,7 @@ export interface AnalyticsAppHost {
 }
 /** Native string-route routers and object-route adapters share one hook. @public */
 export interface AnalyticsPluginOptions extends AnalyticsOptions {
+  /** The `router` property. */
   router?: { afterEach(callback: (route: string | { path: string }) => void): Cleanup };
 }
 /** Each installed App owns its engine, consent, bindings and router subscription. @public */

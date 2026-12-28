@@ -52,25 +52,39 @@ import { canObserveHost } from './observation-policy';
 
 /**
  * نسخه‌ی فریم‌ورک (برای نمایش در DevTools).
+ *
+ * @public
  */
-/** @public */
 export const DEVTOOLS_VERSION = '1.0.0';
 
-/** @public */
+/**
+ * Represents the `StaticForOptions` API type.
+ *
+ * @public
+ */
 export interface StaticForOptions {
+  /** The `expr` property. */
   expr: string;
+  /** The `itemCount` property. */
   itemCount: number;
 }
-/** @public */
+/**
+ * Represents the `ResourceDestroyOptions` API type.
+ *
+ * @public
+ */
 export interface ResourceDestroyOptions {
+  /** The `url` property. */
   url: string;
+  /** The `stack` property. */
   stack?: string;
 }
 
 /**
  * ساختار شیء `window.__ZENITH__` که برای افزونه مرورگر expose می‌شود.
+ *
+ * @public
  */
-/** @public */
 export interface ZenithDevtoolsHook {
   /** نسخه‌ی فریم‌ورک. */
   version: string;
@@ -89,13 +103,23 @@ export interface ZenithDevtoolsHook {
   getDependencyGraph(): GraphSnapshot;
   /** Native graph options protocol. Older foreign hooks need not advertise it. */
   readonly graphProtocolVersion: 2;
+  /** Handles the `addSignal` operation. */
   addSignal(id: string, options: GraphSignalOptions): void;
-  /** @deprecated Use addSignal(id, { name, value }) (ZEN-DEPR-101). */
+  /**
+   * Handles the `addSignal` operation.
+   *
+   * @deprecated Use addSignal(id, \{ name, value \}) (ZEN-DEPR-101).
+   */
   addSignal(id: string, name: string, value: unknown): void;
   /** ثبت یک Effect در گراف. */
   addEffect(id: string, deps?: string[]): void;
+  /** Handles the `addDirective` operation. */
   addDirective(id: string, options: GraphDirectiveOptions): void;
-  /** @deprecated Use addDirective(id, { directiveType, elementSelector, expression }) (ZEN-DEPR-102). */
+  /**
+   * Handles the `addDirective` operation.
+   *
+   * @deprecated Use addDirective(id, \{ directiveType, elementSelector, expression \}) (ZEN-DEPR-102).
+   */
   addDirective(id: string, type: string, elementSelector: string, expression?: string): void;
   /** ثبت یک نود DOM در گراف. */
   addDom(id: string, tag: string): void;
@@ -110,13 +134,21 @@ export interface ZenithDevtoolsHook {
   // ── FEATURE (v1.0.0): zen-static, Resource.destroy, compileExpression, SSR ──
   /** FEATURE (v1.0.0): ثبت یک zen-for با zen-static fast path. */
   addStaticFor(id: string, options: StaticForOptions): void;
-  /** @deprecated Use addStaticFor(id, { expr, itemCount }) (ZEN-DEPR-104). */
+  /**
+   * Handles the `addStaticFor` operation.
+   *
+   * @deprecated Use addStaticFor(id, \{ expr, itemCount \}) (ZEN-DEPR-104).
+   */
   addStaticFor(id: string, expr: string, itemCount: number): void;
   /** FEATURE (v1.0.0): دریافت لیست zen-for های static. */
   getStaticFors(): Array<{ id: string; expr: string; itemCount: number; createdAt: number }>;
   /** FEATURE (v1.0.0): ثبت destroy یک Resource. */
   recordResourceDestroy(name: string, options: ResourceDestroyOptions): void;
-  /** @deprecated Use recordResourceDestroy(name, { url, stack }) (ZEN-DEPR-105). */
+  /**
+   * Handles the `recordResourceDestroy` operation.
+   *
+   * @deprecated Use recordResourceDestroy(name, \{ url, stack \}) (ZEN-DEPR-105).
+   */
   recordResourceDestroy(name: string, url: string, stack?: string): void;
   /** FEATURE (v1.0.0): دریافت لیست Resource های destroyed. */
   getDestroyedResources(): Array<{
@@ -127,6 +159,7 @@ export interface ZenithDevtoolsHook {
   }>;
   /** FEATURE (v1.0.0): ثبت cache hit/miss برای compileExpression. */
   recordCacheHit(expr: string): void;
+  /** Handles the `recordCacheMiss` operation. */
   recordCacheMiss(expr: string): void;
   /** FEATURE (v1.0.0): دریافت آمار cache. */
   getCacheStats(): {
@@ -485,11 +518,19 @@ export function initDevTools(): void {
   }
 }
 
-/** @public */
+/**
+ * Handles the `getDevtoolsVersion` operation.
+ *
+ * @public
+ */
 export function getDevtoolsVersion(): string {
   return DEVTOOLS_VERSION;
 }
-/** @public */
+/**
+ * Handles the `isDevtoolsHookInstalled` operation.
+ *
+ * @public
+ */
 export function isDevtoolsHookInstalled(): boolean {
   return current !== null && live(current);
 }

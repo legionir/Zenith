@@ -14,35 +14,55 @@ import type { SignalInfo, StateChange, UntypedSignal } from './core-types';
 
 // ── وضعیت داخلی ──
 
+/** The `currentConfig` constant. */
 export let currentConfig: Required<DevtoolsCoreOptions> = {
   ...DEVTOOLS_CORE_DEFAULTS,
   redact: [...DEVTOOLS_CORE_DEFAULTS.redact],
 };
 
+/** The `signalToId` constant. */
 export let signalToId = new WeakMap<UntypedSignal, string>();
+/** The `idToInfo` constant. */
 export const idToInfo = new Map<string, SignalInfo>();
+/** The `nextSignalSeq` constant. */
 export let nextSignalSeq = 1;
+/** The `nextChangeSeq` constant. */
 export let nextChangeSeq = 1;
+/** The `timeline` constant. */
 export const timeline: StateChange[] = [];
+/** Represents the `StateChangeListener` API type. */
 export interface StateChangeListener {
+  /** The `callback` property. */
   callback: ((change: StateChange) => void) | null;
 }
+/** The `stateChangeListeners` constant. */
 export const stateChangeListeners = new Set<StateChangeListener>();
+/** The `pendingRegistrations` constant. */
 export const pendingRegistrations = new WeakSet<UntypedSignal>();
+/** The `registryGeneration` constant. */
 export let registryGeneration = 0;
+/** The `restoringOperations` constant. */
 export const restoringOperations = new Set<object>();
 // The shared State observer can have several live scoped installations. One
 // older disposer must not unpublish the hook still used by another installation.
+/** The `activeInstallations` constant. */
 export const activeInstallations = new Set<object>();
 
+/** Represents the `PanelRegistration` API type. */
 export interface PanelRegistration {
+  /** The `value` property. */
   value: unknown;
 }
+/** The `registeredCaches` constant. */
 export const registeredCaches = new Map<string, PanelRegistration>();
+/** The `registeredStores` constant. */
 export const registeredStores = new Map<string, PanelRegistration>();
+/** The `registeredApps` constant. */
 export const registeredApps = new Map<string, PanelRegistration>();
+/** The `noopCleanup` constant. */
 export const noopCleanup: Cleanup = () => {};
 
+/** The `finalizationRegistry` constant. */
 export const finalizationRegistry: FinalizationRegistry<string> | null =
   typeof FinalizationRegistry !== 'undefined'
     ? new FinalizationRegistry<string>((id: string) => {
@@ -50,10 +70,12 @@ export const finalizationRegistry: FinalizationRegistry<string> | null =
       })
     : null;
 
+/** Handles the `isSSRContext` operation. */
 export function isSSRContext(): boolean {
   return !isGlobalDiagnosticsAllowed();
 }
 
+/** Handles the `isTrackingEnabled` operation. */
 export function isTrackingEnabled(): boolean {
   if (isSSRContext()) return false;
   const g = globalThis as Record<string, unknown>;
@@ -70,6 +92,7 @@ export function isTrackingEnabled(): boolean {
   return currentConfig.enabled;
 }
 
+/** Handles the `formatCapturedValue` operation. */
 export function formatCapturedValue(val: unknown): unknown {
   if (!currentConfig.captureValues) {
     if (val === null) return '[null]';
@@ -90,6 +113,7 @@ export function formatCapturedValue(val: unknown): unknown {
   return out;
 }
 
+/** Handles the `cleanupDeadSignals` operation. */
 export function cleanupDeadSignals(): void {
   for (const [id, info] of idToInfo) {
     if (info.signalRef.deref() === undefined) {

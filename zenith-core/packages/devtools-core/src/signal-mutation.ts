@@ -1,9 +1,9 @@
 /**
  * Time-travel is an explicit dynamic mutation boundary, not a claim that a
- * heterogeneous Signal<T> can safely accept every unknown value. Snapshot
+ * heterogeneous Signal\<T\> can safely accept every unknown value. Snapshot
  * callers own payload compatibility; callers catch readonly/disposed failures.
  * Reflect.apply preserves the real receiver without manufacturing a writable
- * Signal<unknown> or erasing generics with `any`.
+ * Signal\<unknown\> or erasing generics with `any`.
  * @internal
  */
 export function writeInspectedSignal(signal: object, value: unknown): void {

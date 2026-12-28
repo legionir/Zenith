@@ -3,29 +3,39 @@
 // #143 — @zenith/logger (SPEC §۲.۳): قرارداد نوع لاگر.
 import type { Cleanup, Disposable } from '@zenith/shared';
 
-/** سطوح لاگ. `silent` فقط برای فیلتر است (خود لاگ نمی‌شود). */
-/** @public */
+/**
+ * سطوح لاگ. `silent` فقط برای فیلتر است (خود لاگ نمی‌شود).
+ *
+ * @public
+ */
 export type LogLevel = 'debug' | 'info' | 'warn' | 'error' | 'silent';
 
-/** سطوح واقعی یک ورودی (بدون silent). */
-/** @public */
+/**
+ * سطوح واقعی یک ورودی (بدون silent).
+ *
+ * @public
+ */
 export type LogRecordLevel = Exclude<LogLevel, 'silent'>;
 
 /**
  * ورودی لاگ که به sinkها داده می‌شود. `text` خروجی تابع `format` لاگر است؛
  * sinkهای متنی (console در مرورگر) از آن استفاده می‌کنند. فیلدهای خام همیشه
  * می‌مانند تا sinkهای ساخت‌یافته (JSON/beacon) خودشان رندر کنند.
+ *
+ * @public
  */
-/** @public */
 export interface LogEntry {
+  /** The `level` property. */
   level: LogRecordLevel;
   /** مسیر scope با «:» — ریشه `'zen'`، مثال `'zen:form:email'`. */
   scope: string;
+  /** The `message` property. */
   message: string;
   /** timestamp از `clock` (پیش‌فرض `Date.now`). */
   t: number;
   /** کد خطا (مثلاً `ZEN-1091`/`ZEN-DEPR-001`) فقط وقتی ورودی از ZenithError است. */
   code?: string;
+  /** The `suggestion` property. */
   suggestion?: string;
   /** details پس از اعمال redact. */
   details?: Record<string, unknown>;
@@ -37,19 +47,28 @@ export interface LogEntry {
  * sink: تابعی که یک ورودی را می‌نویسد. `dispose` اختیاری است تا توابع ساده
  * (تست/استفادهٔ سریع) هم sink معتبر باشند؛ لاگر هنگام آزادسازی آن را صدا
  * می‌زند (SPEC §۰.۱ — پاک‌سازی زنجیره‌ای).
+ *
+ * @public
  */
-/** @public */
 export interface LogSink {
+  /** Callable signature. */
   (entry: LogEntry): void | Promise<void>;
+  /** Handles the `dispose` operation. */
   dispose?(): void;
 }
 
-/** امضای تابع فرمت؛ خروجی در `entry.text` و در consoleSink (مرورگر) مصرف می‌شود. */
-/** @public */
+/**
+ * امضای تابع فرمت؛ خروجی در `entry.text` و در consoleSink (مرورگر) مصرف می‌شود.
+ *
+ * @public
+ */
 export type LogFormat = (entry: LogEntry) => string;
 
-/** گزینه‌های `createLogger` (SPEC §۲.۳ جدول گزینه‌ها). */
-/** @public */
+/**
+ * گزینه‌های `createLogger` (SPEC §۲.۳ جدول گزینه‌ها).
+ *
+ * @public
+ */
 export interface LoggerOptions {
   /** پیشوند scope؛ پیش‌فرض `'zen'`. */
   scope?: string;
@@ -71,15 +90,23 @@ export interface LoggerOptions {
   clock?: () => number;
 }
 
-/** رابط عمومی لاگر (SPEC §۲.۳). نمونهٔ برگشتی `createLogger` یک `Disposable` هم هست. */
-/** @public */
+/**
+ * رابط عمومی لاگر (SPEC §۲.۳). نمونهٔ برگشتی `createLogger` یک `Disposable` هم هست.
+ *
+ * @public
+ */
 export interface Logger {
+  /** Handles the `debug` operation. */
   debug(msgOrError: string | Error, details?: Record<string, unknown>): void;
+  /** Handles the `info` operation. */
   info(msgOrError: string | Error, details?: Record<string, unknown>): void;
+  /** Handles the `warn` operation. */
   warn(msgOrError: string | Error, details?: Record<string, unknown>): void;
+  /** Handles the `error` operation. */
   error(msgOrError: string | Error, details?: Record<string, unknown>): void;
   /** لاگر فرزند با scope به‌هم‌پیوسته: `parent.child('form')` ⇒ `[zen:form]`. */
   child(scope: string): Logger;
+  /** Handles the `isEnabled` operation. */
   isEnabled(level: LogLevel): boolean;
   /** sink اضافه می‌کند؛ `Cleanup` حذفش می‌کند (SPEC §۰.۱). */
   addSink(sink: LogSink): Cleanup;
@@ -87,8 +114,11 @@ export interface Logger {
   warnOnce(key: string, msg: string): void;
 }
 
-/** لاگر کامل: `Logger & Disposable` (قرارداد §۰.۱ برای همهٔ createXها) + setLevel. */
-/** @public */
+/**
+ * لاگر کامل: `Logger & Disposable` (قرارداد §۰.۱ برای همهٔ createXها) + setLevel.
+ *
+ * @public
+ */
 export type FullLogger = Logger &
   Disposable & {
     /**

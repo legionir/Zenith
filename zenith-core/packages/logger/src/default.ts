@@ -10,16 +10,20 @@ import type { Logger } from './types';
 import { createLogger } from './logger';
 import type { FullLogger } from './types';
 
-/** لاگر پیش‌فرض با scope `zen`؛ سطح/sinkهای پیش‌فرض از SPEC §۲.۳. */
-/** @public */
+/**
+ * لاگر پیش‌فرض با scope `zen`؛ سطح/sinkهای پیش‌فرض از SPEC §۲.۳.
+ *
+ * @public
+ */
 export const logger: FullLogger = createLogger();
 
 /**
  * Install the diagnostic bridge explicitly. It is not an import-time effect:
  * primitive-only consumers must not retain the default logger/console sink.
  * Standalone errors can use this or setErrorLogger for an explicit host policy.
+ *
+ * @public
  */
-/** @public */
 export function installDiagnosticLogger(next: Logger = logger): Cleanup {
   return setHostPrinter((severity, { title, payload }) => {
     const details =

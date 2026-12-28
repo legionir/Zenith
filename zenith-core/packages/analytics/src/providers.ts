@@ -23,7 +23,11 @@ export function beaconProvider(options: {
     },
   };
 }
-/** @public */
+/**
+ * Handles the `gtagProvider` operation.
+ *
+ * @public
+ */
 export function gtagProvider(options: { id: string }): AnalyticsProvider {
   return {
     name: `gtag:${options.id}`,
@@ -42,7 +46,11 @@ export function gtagProvider(options: { id: string }): AnalyticsProvider {
     },
   };
 }
-/** @public */
+/**
+ * Handles the `plausibleProvider` operation.
+ *
+ * @public
+ */
 export function plausibleProvider(options: { domain: string }): AnalyticsProvider {
   return {
     name: `plausible:${options.domain}`,

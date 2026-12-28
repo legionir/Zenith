@@ -8,27 +8,19 @@ import { Cleanup } from '@zenith/shared';
 import { Disposable as Disposable_2 } from '@zenith/shared';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export interface Analytics extends Disposable_2 {
-    // (undocumented)
     flush(): Promise<void>;
-    // (undocumented)
     hasConsent(): boolean;
-    // (undocumented)
     identify(id: string, traits?: Record<string, unknown>): void;
-    // (undocumented)
     page(path?: string, props?: Record<string, unknown>): void;
-    // (undocumented)
     setConsent(granted: boolean): void;
-    // (undocumented)
     track(name: string, props?: Record<string, unknown>): void;
-    // (undocumented)
     use(provider: AnalyticsProvider): Cleanup;
 }
 
 // @public
 export interface AnalyticsAppHost {
-    // (undocumented)
     directive(definition: {
         name: string;
         bind(el: HTMLElement, context: {
@@ -37,49 +29,37 @@ export interface AnalyticsAppHost {
             state?: Record<string, unknown>;
         }): Cleanup;
     }): Cleanup;
-    // (undocumented)
     provide(key: string | symbol, value: unknown): unknown;
 }
 
-// @public (undocumented)
+// @public
 export interface AnalyticsEvent {
-    // (undocumented)
     readonly name: string;
-    // (undocumented)
     readonly props?: Readonly<Record<string, unknown>>;
-    // (undocumented)
     readonly sessionId?: string;
-    // (undocumented)
     readonly timestamp: number;
-    // (undocumented)
     readonly type: 'track' | 'page' | 'identify';
 }
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export type AnalyticsInstance = Analytics;
 
-// @public (undocumented)
+// @public
 export interface AnalyticsOptions {
     autoPageViews?: boolean;
-    // (undocumented)
     batch?: {
         size?: number;
         interval?: number;
     };
-    // (undocumented)
     consent?: {
         required?: boolean;
         default?: boolean;
     };
     maxInFlight?: number;
     maxQueueSize?: number;
-    // (undocumented)
     now?: () => number;
-    // (undocumented)
     providers?: readonly AnalyticsProvider[];
-    // (undocumented)
     random?: () => number;
-    // (undocumented)
     redact?: readonly string[];
     respectDNT?: boolean;
     sampleRate?: number;
@@ -87,7 +67,7 @@ export interface AnalyticsOptions {
     sessionTimeout?: number;
 }
 
-// @public (undocumented)
+// @public
 export const analyticsOptionsSchema: _zenith_schema.Schema<AnalyticsOptions>;
 
 // @public
@@ -98,7 +78,6 @@ export function analyticsPlugin(options?: AnalyticsPluginOptions): {
 
 // @public
 export interface AnalyticsPluginOptions extends AnalyticsOptions {
-    // (undocumented)
     router?: {
         afterEach(callback: (route: string | {
             path: string;
@@ -106,11 +85,9 @@ export interface AnalyticsPluginOptions extends AnalyticsOptions {
     };
 }
 
-// @public (undocumented)
+// @public
 export interface AnalyticsProvider {
-    // (undocumented)
     readonly name: string;
-    // (undocumented)
     send(event: AnalyticsEvent): void | Promise<void>;
 }
 
@@ -129,7 +106,7 @@ export function consoleProvider(sink?: (event: AnalyticsEvent) => void): Analyti
 // @public
 export function createAnalytics(options?: AnalyticsOptions): Analytics;
 
-// @public (undocumented)
+// @public
 export const DEFAULTS: Readonly<{
     consent: {
         required: boolean;
@@ -151,28 +128,25 @@ export const DEFAULTS: Readonly<{
 // @public
 export function doNotTrack(): boolean;
 
-// @public (undocumented)
+// @public
 export function gtagProvider(options: {
     id: string;
 }): AnalyticsProvider;
 
-// @public (undocumented)
+// @public
 export function plausibleProvider(options: {
     domain: string;
 }): AnalyticsProvider;
 
-// @public (undocumented)
+// @public
 export interface TrackBindingOptions {
-    // (undocumented)
     analytics: Pick<Analytics, 'track'>;
-    // (undocumented)
     context?: Record<string, unknown>;
-    // (undocumented)
     expression?: string;
     onDispose?(reason?: 'manual' | 'once' | 'removed'): void;
 }
 
-// @public (undocumented)
+// @public
 export function validateAnalyticsOptions(value: unknown): value is AnalyticsOptions;
 
 // (No @packageDocumentation comment for this package)

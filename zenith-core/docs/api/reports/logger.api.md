@@ -7,47 +7,43 @@
 import { Cleanup } from '@zenith/shared';
 import { Disposable as Disposable_2 } from '@zenith/shared';
 
-// @public (undocumented)
+// @public
 export function addSink(sink: LogSink): Cleanup;
 
-// @public (undocumented)
+// @public
 export function beaconSink(opts: BeaconSinkOptions): LogSink;
 
-// @public (undocumented)
+// @public
 export interface BeaconSinkOptions {
     batchSize: number;
     flushInterval: number;
-    // (undocumented)
     headers?: Record<string, string>;
-    // (undocumented)
     url: string;
 }
 
-// @public (undocumented)
+// @public
 export interface BufferSink extends LogSink {
-    // (undocumented)
     clear(): void;
-    // (undocumented)
     entries(): LogEntry[];
 }
 
-// @public (undocumented)
+// @public
 export function bufferSink(opts?: BufferSinkOptions): BufferSink;
 
-// @public (undocumented)
+// @public
 export interface BufferSinkOptions {
     maxEntries?: number;
 }
 
-// @public (undocumented)
+// @public
 export function consoleSink(opts?: ConsoleSinkOptions): LogSink;
 
-// @public (undocumented)
+// @public
 export interface ConsoleSinkOptions {
     requestId?: () => string | null;
 }
 
-// @public (undocumented)
+// @public
 export function createLogger(opts?: LoggerOptions): FullLogger;
 
 // @public
@@ -57,56 +53,48 @@ export const DEFAULTS: Readonly<{
     maxBufferSize: 100;
 }>;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function deprecate(oldName: string, newName: string, since: string, opts?: OnceOptions): void;
 
-// @public (undocumented)
+// @public
 export type FullLogger = Logger & Disposable_2 & {
     setLevel(level: LogLevel): void;
 };
 
-// @public (undocumented)
+// @public
 export function installDiagnosticLogger(next?: Logger): Cleanup;
 
-// @public (undocumented)
+// @public
 export interface LogEntry {
     code?: string;
     details?: Record<string, unknown>;
-    // (undocumented)
     level: LogRecordLevel;
-    // (undocumented)
     message: string;
     scope: string;
-    // (undocumented)
     suggestion?: string;
     t: number;
     text?: string;
 }
 
-// @public (undocumented)
+// @public
 export type LogFormat = (entry: LogEntry) => string;
 
-// @public (undocumented)
+// @public
 export interface Logger {
     addSink(sink: LogSink): Cleanup;
     child(scope: string): Logger;
-    // (undocumented)
     debug(msgOrError: string | Error, details?: Record<string, unknown>): void;
-    // (undocumented)
     error(msgOrError: string | Error, details?: Record<string, unknown>): void;
-    // (undocumented)
     info(msgOrError: string | Error, details?: Record<string, unknown>): void;
-    // (undocumented)
     isEnabled(level: LogLevel): boolean;
-    // (undocumented)
     warn(msgOrError: string | Error, details?: Record<string, unknown>): void;
     warnOnce(key: string, msg: string): void;
 }
 
-// @public (undocumented)
+// @public
 export const logger: FullLogger;
 
-// @public (undocumented)
+// @public
 export interface LoggerOptions {
     clock?: () => number;
     format?: LogFormat;
@@ -116,33 +104,30 @@ export interface LoggerOptions {
     sinks?: LogSink[];
 }
 
-// @public (undocumented)
+// @public
 export type LogLevel = 'debug' | 'info' | 'warn' | 'error' | 'silent';
 
-// @public (undocumented)
+// @public
 export type LogRecordLevel = Exclude<LogLevel, 'silent'>;
 
-// @public (undocumented)
+// @public
 export interface LogSink {
-    // (undocumented)
     (entry: LogEntry): void | Promise<void>;
-    // (undocumented)
     dispose?(): void;
 }
 
-// @public (undocumented)
+// @public
 export interface OnceOptions {
-    // (undocumented)
     logger?: Logger;
 }
 
-// @public (undocumented)
+// @public
 export function setLogLevel(level: LogLevel): void;
 
-// @public (undocumented)
+// @public
 export function warnDeprecated(oldName: string, newName: string, since: string, opts?: OnceOptions): void;
 
-// @public (undocumented)
+// @public
 export function warnOnce(key: string, msg: string, opts?: OnceOptions): void;
 
 // (No @packageDocumentation comment for this package)

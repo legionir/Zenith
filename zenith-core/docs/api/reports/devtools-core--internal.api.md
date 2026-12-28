@@ -9,7 +9,7 @@ import * as _zenith_schema from '@zenith/schema';
 // @internal
 export function clearDevtoolsRegistryInternal(): void;
 
-// @public (undocumented)
+// @public
 export interface DevtoolsCoreOptions {
     captureValues?: boolean;
     enabled?: boolean;

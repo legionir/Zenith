@@ -30,7 +30,11 @@ export function entryJson(entry: LogEntry, requestId?: string | null): string {
   return JSON.stringify(r);
 }
 
-/** @public */
+/**
+ * Represents the `ConsoleSinkOptions` API type.
+ *
+ * @public
+ */
 export interface ConsoleSinkOptions {
   /**
    * SSR (SPEC §۲.۳): در سرور هر ورودی JSON خط‌به‌خط است و اگر این تابع
@@ -44,8 +48,9 @@ export interface ConsoleSinkOptions {
  * sink پیش‌فرض لاگر.
  * - مرورگر: متد هم‌نام سطح روی console (`debug/info/warn/error`) با `entry.text`.
  * - سرور (`isServer()`): یک خط JSON کامل در `console.log` با `requestId` اختیاری.
+ *
+ * @public
  */
-/** @public */
 export function consoleSink(opts?: ConsoleSinkOptions): LogSink {
   return (entry) =>
     typeof window === 'undefined'
@@ -53,21 +58,33 @@ export function consoleSink(opts?: ConsoleSinkOptions): LogSink {
       : console[entry.level as 'debug' | 'info' | 'warn' | 'error'](entry.text ?? entry.message);
 }
 
-/** @public */
+/**
+ * Represents the `BufferSinkOptions` API type.
+ *
+ * @public
+ */
 export interface BufferSinkOptions {
   /** سقف حلقوی؛ پیش‌فرض ۱۰۰. ورودی جدید وقتی پر است قدیمی‌ترین را حذف می‌کند. */
   maxEntries?: number;
 }
 
-/** sink بافر با API خواندن (`entries`/`clear`) — برای devtools (#147) و تست. */
-/** @public */
+/**
+ * sink بافر با API خواندن (`entries`/`clear`) — برای devtools (#147) و تست.
+ *
+ * @public
+ */
 export interface BufferSink extends LogSink {
+  /** Handles the `entries` operation. */
   entries(): LogEntry[];
+  /** Handles the `clear` operation. */
   clear(): void;
 }
 
-/** بافر درون‌حافظه‌ای؛ `entries()` کپی تدافعی است. */
-/** @public */
+/**
+ * بافر درون‌حافظه‌ای؛ `entries()` کپی تدافعی است.
+ *
+ * @public
+ */
 export function bufferSink(opts?: BufferSinkOptions): BufferSink {
   const max = opts?.maxEntries ?? 100;
   const store: LogEntry[] = [];
@@ -82,13 +99,19 @@ export function bufferSink(opts?: BufferSinkOptions): BufferSink {
   return sink;
 }
 
-/** @public */
+/**
+ * Represents the `BeaconSinkOptions` API type.
+ *
+ * @public
+ */
 export interface BeaconSinkOptions {
+  /** The `url` property. */
   url: string;
   /** حداکثر ورودی در هر درخواست؛ رسیدن ⇒ flush فوری. */
   batchSize: number;
   /** حداکثر فاصلهٔ بین دو flush (ms) حتی اگر batch کامل نشده باشد. */
   flushInterval: number;
+  /** The `headers` property. */
   headers?: Record<string, string>;
 }
 
@@ -96,8 +119,9 @@ export interface BeaconSinkOptions {
  * sink شبکه‌ای دسته‌ای (ndjson). هرگز throw نمی‌کند؛ خطای transport
  * best-effort خورده می‌شود. `dispose()` (که لاگر هنگام آزادسازی sink صدا
  * می‌زند) batch باز را flush و تایمر را پاک می‌کند.
+ *
+ * @public
  */
-/** @public */
 export function beaconSink(opts: BeaconSinkOptions): LogSink {
   const queue: LogEntry[] = [];
   let timer: ReturnType<typeof setTimeout> | null = null;

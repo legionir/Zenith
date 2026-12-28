@@ -7,63 +7,45 @@
 import { Cleanup } from '@zenith/shared';
 import { Disposable as Disposable_2 } from '@zenith/shared';
 
-// @public (undocumented)
+// @public
 export interface Analytics extends Disposable_2 {
-    // (undocumented)
     flush(): Promise<void>;
-    // (undocumented)
     hasConsent(): boolean;
-    // (undocumented)
     identify(id: string, traits?: Record<string, unknown>): void;
-    // (undocumented)
     page(path?: string, props?: Record<string, unknown>): void;
-    // (undocumented)
     setConsent(granted: boolean): void;
-    // (undocumented)
     track(name: string, props?: Record<string, unknown>): void;
-    // (undocumented)
     use(provider: AnalyticsProvider): Cleanup;
 }
 
-// @public (undocumented)
+// @public
 export interface AnalyticsEvent {
-    // (undocumented)
     readonly name: string;
-    // (undocumented)
     readonly props?: Readonly<Record<string, unknown>>;
-    // (undocumented)
     readonly sessionId?: string;
-    // (undocumented)
     readonly timestamp: number;
-    // (undocumented)
     readonly type: 'track' | 'page' | 'identify';
 }
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export type AnalyticsInstance = Analytics;
 
-// @public (undocumented)
+// @public
 export interface AnalyticsOptions {
     autoPageViews?: boolean;
-    // (undocumented)
     batch?: {
         size?: number;
         interval?: number;
     };
-    // (undocumented)
     consent?: {
         required?: boolean;
         default?: boolean;
     };
     maxInFlight?: number;
     maxQueueSize?: number;
-    // (undocumented)
     now?: () => number;
-    // (undocumented)
     providers?: readonly AnalyticsProvider[];
-    // (undocumented)
     random?: () => number;
-    // (undocumented)
     redact?: readonly string[];
     respectDNT?: boolean;
     sampleRate?: number;
@@ -71,11 +53,9 @@ export interface AnalyticsOptions {
     sessionTimeout?: number;
 }
 
-// @public (undocumented)
+// @public
 export interface AnalyticsProvider {
-    // (undocumented)
     readonly name: string;
-    // (undocumented)
     send(event: AnalyticsEvent): void | Promise<void>;
 }
 
@@ -91,12 +71,12 @@ export function consoleProvider(sink?: (event: AnalyticsEvent) => void): Analyti
 // @public @deprecated
 export function createAnalytics(options?: AnalyticsOptions): Analytics;
 
-// @public (undocumented)
+// @public
 export function gtagProvider(options: {
     id: string;
 }): AnalyticsProvider;
 
-// @public (undocumented)
+// @public
 export function plausibleProvider(options: {
     domain: string;
 }): AnalyticsProvider;

@@ -38,7 +38,11 @@ import type { SignalInfo, StateChange, UntypedSignal, ZenithDevtoolsCoreHook } f
 
 const hookListeners = new Map<string, Set<(payload: unknown) => void>>();
 
-/** @public */
+/**
+ * The `hook` constant.
+ *
+ * @public
+ */
 export const hook: ZenithDevtoolsCoreHook = {
   version: DEVTOOLS_HOOK_VERSION,
   emit(event, payload) {
@@ -77,8 +81,9 @@ export const hook: ZenithDevtoolsCoreHook = {
 
 /**
  * بررسی سازگاری نسخهٔ hook؛ در صورت عدم تطابق، خطای `ZEN-2401` پرتاب می‌کند.
+ *
+ * @public
  */
-/** @public */
 export function assertHookVersion(
   version: unknown,
   expected: string = DEVTOOLS_HOOK_VERSION,
@@ -224,14 +229,22 @@ export function recordStateChange<T = unknown>(
   return change;
 }
 
-/** @public */
+/**
+ * Handles the `getAllSignals` operation.
+ *
+ * @public
+ */
 export function getAllSignals(): SignalInfo[] {
   if (!isTrackingEnabled()) return [];
   cleanupDeadSignals();
   return Array.from(idToInfo.values());
 }
 
-/** @public */
+/**
+ * Handles the `getSignalInfo` operation.
+ *
+ * @public
+ */
 export function getSignalInfo(id: string): SignalInfo | undefined {
   if (!isTrackingEnabled()) return undefined;
   const info = idToInfo.get(id);
@@ -242,7 +255,11 @@ export function getSignalInfo(id: string): SignalInfo | undefined {
   return info;
 }
 
-/** @public */
+/**
+ * Handles the `getTimeline` operation.
+ *
+ * @public
+ */
 export function getTimeline(limit?: number): StateChange[] {
   if (!isTrackingEnabled()) return [];
   if (limit === undefined) return timeline.slice();
@@ -250,7 +267,11 @@ export function getTimeline(limit?: number): StateChange[] {
   return timeline.slice(-limit);
 }
 
-/** @public */
+/**
+ * The `getStateTimeline` constant.
+ *
+ * @public
+ */
 export const getStateTimeline = getTimeline;
 
 /** Subscribe to diagnostic events without adding reactive dependencies. @public */
@@ -264,7 +285,11 @@ export function onStateChange(cb: (change: StateChange) => void): Cleanup {
   };
 }
 
-/** @public @deprecated Use resetForTesting() for an explicit process reset (ZEN-DEPR-064). */
+/**
+ * Handles the `clearRegistry` operation.
+ *
+ * @public @deprecated Use resetForTesting() for an explicit process reset (ZEN-DEPR-064).
+ */
 export function clearRegistry(): void {
   if (isSSRContext()) return;
   deprecate('ZEN-DEPR-064', 'clearRegistry()', 'resetForTesting()');
@@ -294,5 +319,9 @@ export function clearDevtoolsRegistryInternal(): void {
 
 onGlobalReset(clearDevtoolsRegistryInternal);
 
-/** @public @deprecated Use resetForTesting() for an explicit process reset (ZEN-DEPR-064). */
+/**
+ * The `clearDevtoolsRegistry` constant.
+ *
+ * @public @deprecated Use resetForTesting() for an explicit process reset (ZEN-DEPR-064).
+ */
 export const clearDevtoolsRegistry = clearRegistry;

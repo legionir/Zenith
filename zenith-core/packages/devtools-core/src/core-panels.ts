@@ -40,27 +40,51 @@ function readPanels(registry: Map<string, PanelRegistration>): ReadonlyMap<strin
   return view;
 }
 
-/** @public */
+/**
+ * Handles the `registerDevtoolsCache` operation.
+ *
+ * @public
+ */
 export function registerDevtoolsCache(name: string, cache: unknown): Cleanup {
   return registerPanel(registeredCaches, name, cache);
 }
-/** @public */
+/**
+ * Handles the `getRegisteredCaches` operation.
+ *
+ * @public
+ */
 export function getRegisteredCaches(): ReadonlyMap<string, unknown> {
   return readPanels(registeredCaches);
 }
-/** @public */
+/**
+ * Handles the `registerDevtoolsStore` operation.
+ *
+ * @public
+ */
 export function registerDevtoolsStore(name: string, store: unknown): Cleanup {
   return registerPanel(registeredStores, name, store);
 }
-/** @public */
+/**
+ * Handles the `getRegisteredStores` operation.
+ *
+ * @public
+ */
 export function getRegisteredStores(): ReadonlyMap<string, unknown> {
   return readPanels(registeredStores);
 }
-/** @public */
+/**
+ * Handles the `registerApp` operation.
+ *
+ * @public
+ */
 export function registerApp(name: string, app: unknown): Cleanup {
   return registerPanel(registeredApps, name, app);
 }
-/** @public */
+/**
+ * Handles the `getRegisteredApps` operation.
+ *
+ * @public
+ */
 export function getRegisteredApps(): ReadonlyMap<string, unknown> {
   return readPanels(registeredApps);
 }

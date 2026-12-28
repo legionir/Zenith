@@ -39,7 +39,11 @@ export { deprecate, warnDeprecated, warnOnce } from './deprecate';
 export { logger, installDiagnosticLogger };
 
 let globalBridgeInstalled = false;
-/** @public */
+/**
+ * Handles the `setLogLevel` operation.
+ *
+ * @public
+ */
 export function setLogLevel(level: LogLevel): void {
   if (!globalBridgeInstalled) {
     globalBridgeInstalled = true;
@@ -48,14 +52,18 @@ export function setLogLevel(level: LogLevel): void {
   logger.setLevel(level);
 }
 
-/** @public */
+/**
+ * Handles the `addSink` operation.
+ *
+ * @public
+ */
 export function addSink(sink: LogSink): Cleanup {
   return logger.addSink(sink);
 }
 
 /**
  * #53: پیش‌فرض‌های منجمد برای `@zenith/logger` (`LoggerOptions`).
- * @default { level: 'warn', scope: 'zen', maxBufferSize: 100 }
+ * @default \{ level: 'warn', scope: 'zen', maxBufferSize: 100 \}
  * @since 1.4.0
  * @public
  */

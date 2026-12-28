@@ -4,7 +4,11 @@ import { defineDefaults, secureId } from '@zenith/shared';
 import { s } from '@zenith/schema';
 import type { Analytics, AnalyticsEvent, AnalyticsOptions, AnalyticsProvider } from './types';
 
-/** @public */
+/**
+ * The `DEFAULTS` constant.
+ *
+ * @public
+ */
 export const DEFAULTS = defineDefaults({
   consent: { required: true, default: false },
   respectDNT: true,
@@ -17,7 +21,11 @@ export const DEFAULTS = defineDefaults({
   maxInFlight: 100,
 });
 
-/** @public */
+/**
+ * Handles the `validateAnalyticsOptions` operation.
+ *
+ * @public
+ */
 export function validateAnalyticsOptions(value: unknown): value is AnalyticsOptions {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const o = value as AnalyticsOptions;
@@ -58,7 +66,11 @@ export function validateAnalyticsOptions(value: unknown): value is AnalyticsOpti
     return false;
   return true;
 }
-/** @public */
+/**
+ * The `analyticsOptionsSchema` constant.
+ *
+ * @public
+ */
 export const analyticsOptionsSchema = s.custom<AnalyticsOptions>(
   validateAnalyticsOptions,
   'AnalyticsOptions',

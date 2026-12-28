@@ -8,37 +8,74 @@ import { untrack } from '@zenith/state';
 import { deprecate } from '@zenith/errors';
 import { isGlobalDiagnosticsAllowed } from './observation-policy';
 
-/** @public */
+/**
+ * Represents the `GraphNodeType` API type.
+ *
+ * @public
+ */
 export type GraphNodeType = 'signal' | 'effect' | 'directive' | 'dom';
-/** @public */
+/**
+ * Represents the `GraphEdgeType` API type.
+ *
+ * @public
+ */
 export type GraphEdgeType = 'read-by' | 'drives' | 'updates';
 
-/** @public */
+/**
+ * Represents the `GraphNode` API type.
+ *
+ * @public
+ */
 export interface GraphNode {
+  /** The `id` property. */
   id: string;
+  /** The `type` property. */
   type: GraphNodeType;
+  /** The `label` property. */
   label: string;
+  /** The `value` property. */
   value?: unknown;
+  /** The `deps` property. */
   deps?: string[];
+  /** The `directiveType` property. */
   directiveType?: string;
+  /** The `elementSelector` property. */
   elementSelector?: string;
+  /** The `expression` property. */
   expression?: string;
+  /** The `domTag` property. */
   domTag?: string;
+  /** The `createdAt` property. */
   createdAt: number;
 }
 
-/** @public */
+/**
+ * Represents the `GraphEdge` API type.
+ *
+ * @public
+ */
 export interface GraphEdge {
+  /** The `from` property. */
   from: string;
+  /** The `to` property. */
   to: string;
+  /** The `type` property. */
   type: GraphEdgeType;
 }
 
-/** @public */
+/**
+ * Represents the `GraphSnapshot` API type.
+ *
+ * @public
+ */
 export interface GraphSnapshot {
+  /** The `nodes` property. */
   nodes: GraphNode[];
+  /** The `edges` property. */
   edges: GraphEdge[];
+  /** The `generatedAt` property. */
   generatedAt: number;
+  /** The `counts` property. */
   counts: {
     signals: number;
     effects: number;
@@ -50,13 +87,18 @@ export interface GraphSnapshot {
 
 /** Metadata for a graph signal, not a writable Signal capability. @public */
 export interface GraphSignalOptions {
+  /** The `name` property. */
   name?: string;
+  /** The `value` property. */
   value?: unknown;
 }
 /** Directive graph metadata; strings remain data, not executable expressions. @public */
 export interface GraphDirectiveOptions {
+  /** The `directiveType` property. */
   directiveType: string;
+  /** The `elementSelector` property. */
   elementSelector: string;
+  /** The `expression` property. */
   expression?: string;
 }
 
@@ -76,7 +118,11 @@ function edgeKey(from: string, to: string, type: GraphEdgeType): string {
   return `${from.length}:${from}${to.length}:${to}:${type}`;
 }
 
-/** @public */
+/**
+ * Represents the `RuntimeGraph` API type.
+ *
+ * @public
+ */
 export class RuntimeGraph {
   private nodes: Map<string, GraphNode> = new Map();
   private edgeKeys: Set<string> = new Set();
@@ -99,10 +145,19 @@ export class RuntimeGraph {
     this.nodes.set(node.id, node);
   }
 
-  /** @public */
+  /**
+   * Handles the `addSignal` operation.
+   *
+   * @public
+   */
   addSignal(id: string, options: GraphSignalOptions): void;
-  /** @public @deprecated Use addSignal(id, { name, value }) (ZEN-DEPR-101; removal in 2.0). */
+  /**
+   * Handles the `addSignal` operation.
+   *
+   * @public @deprecated Use addSignal(id, \{ name, value \}) (ZEN-DEPR-101; removal in 2.0).
+   */
   addSignal(id: string, name: string, value: unknown): void;
+  /** Handles the `addSignal` operation. */
   addSignal(id: string, input: GraphSignalOptions | string, legacyValue?: unknown): void {
     if (!canAccessGraph(this)) return;
     const generation = generations.get(this);
@@ -123,6 +178,7 @@ export class RuntimeGraph {
     this.replaceNode({ id, type: 'signal', label: name || id, value, createdAt: Date.now() });
   }
 
+  /** Handles the `addEffect` operation. */
   addEffect(id: string, deps: string[] = []): void {
     if (!canAccessGraph(this)) return;
     const generation = generations.get(this);
@@ -142,15 +198,24 @@ export class RuntimeGraph {
     });
   }
 
-  /** @public */
+  /**
+   * Handles the `addDirective` operation.
+   *
+   * @public
+   */
   addDirective(id: string, options: GraphDirectiveOptions): void;
-  /** @public @deprecated Use addDirective(id, { directiveType, elementSelector, expression }) (ZEN-DEPR-102; removal in 2.0). */
+  /**
+   * Handles the `addDirective` operation.
+   *
+   * @public @deprecated Use addDirective(id, \{ directiveType, elementSelector, expression \}) (ZEN-DEPR-102; removal in 2.0).
+   */
   addDirective(
     id: string,
     directiveType: string,
     elementSelector: string,
     expression?: string,
   ): void;
+  /** Handles the `addDirective` operation. */
   addDirective(
     id: string,
     input: GraphDirectiveOptions | string,
@@ -194,6 +259,7 @@ export class RuntimeGraph {
     });
   }
 
+  /** Handles the `addDom` operation. */
   addDom(id: string, domTag: string): void {
     if (!canAccessGraph(this)) return;
     const existing = this.nodes.get(id);
@@ -211,14 +277,17 @@ export class RuntimeGraph {
     });
   }
 
+  /** Handles the `recordRead` operation. */
   recordRead(signalId: string, effectId: string): void {
     this.addEdge(signalId, effectId, 'read-by');
   }
 
+  /** Handles the `recordWrite` operation. */
   recordWrite(effectId: string, directiveId: string): void {
     this.addEdge(effectId, directiveId, 'drives');
   }
 
+  /** Handles the `recordDomUpdate` operation. */
   recordDomUpdate(directiveId: string, nodeId: string): void {
     this.addEdge(directiveId, nodeId, 'updates');
   }
@@ -245,6 +314,7 @@ export class RuntimeGraph {
     }
   }
 
+  /** Handles the `removeNode` operation. */
   removeNode(id: string): void {
     if (!canAccessGraph(this) || !this.nodes.delete(id)) return;
     this.edges = this.edges.filter((e) => {
@@ -256,6 +326,7 @@ export class RuntimeGraph {
     });
   }
 
+  /** Handles the `getGraph` operation. */
   getGraph(): GraphSnapshot {
     const allowed = canAccessGraph(this);
     const nodes = allowed
@@ -289,20 +360,29 @@ export class RuntimeGraph {
     };
   }
 
+  /** Handles the `clear` operation. */
   clear(): void {
     if (canAccessGraph(this)) resetters.get(this)?.();
   }
 }
 
-/** Alias سازگار با نام قدیمی در @zenith/devtools. @public */
+/** Alias سازگار با نام قدیمی در \@zenith/devtools. @public */
 export const DependencyGraph = RuntimeGraph;
-/** @public */
+/**
+ * Represents the `DependencyGraph` API type.
+ *
+ * @public
+ */
 export type DependencyGraph = RuntimeGraph;
 
 /** Realm-global graph; explicit new RuntimeGraph instances stay caller-owned. @public */
 export const runtimeGraph = new RuntimeGraph();
 realmGraphs.add(runtimeGraph);
-/** @public */
+/**
+ * The `graph` constant.
+ *
+ * @public
+ */
 export const graph = runtimeGraph;
 
 /** Explicit process reset bypasses the request-facing singleton policy. @internal */
@@ -310,19 +390,35 @@ export function resetRuntimeGraphInternal(): void {
   resetters.get(runtimeGraph)?.();
 }
 
-/** @public */
+/**
+ * Handles the `getRuntimeGraph` operation.
+ *
+ * @public
+ */
 export function getRuntimeGraph(): GraphSnapshot {
   return runtimeGraph.getGraph();
 }
 
-/** @public */
+/**
+ * Handles the `clearRuntimeGraph` operation.
+ *
+ * @public
+ */
 export function clearRuntimeGraph(): void {
   runtimeGraph.clear();
 }
 
-/** @public */
+/**
+ * The `getDependencyGraph` constant.
+ *
+ * @public
+ */
 export const getDependencyGraph = getRuntimeGraph;
-/** @public */
+/**
+ * The `clearDependencyGraph` constant.
+ *
+ * @public
+ */
 export const clearDependencyGraph = clearRuntimeGraph;
 
 type EdgeEvent = 'recordRead' | 'recordWrite' | 'recordDomUpdate';
@@ -366,16 +462,28 @@ function forwardEdge(event: EdgeEvent, operands: [string, string]): boolean {
   }
 }
 
-/** @public */
+/**
+ * Handles the `recordRead` operation.
+ *
+ * @public
+ */
 export function recordRead(signalId: string, effectId: string): void {
   if (!forwardEdge('recordRead', [signalId, effectId])) runtimeGraph.recordRead(signalId, effectId);
 }
-/** @public */
+/**
+ * Handles the `recordWrite` operation.
+ *
+ * @public
+ */
 export function recordWrite(effectId: string, directiveId: string): void {
   if (!forwardEdge('recordWrite', [effectId, directiveId]))
     runtimeGraph.recordWrite(effectId, directiveId);
 }
-/** @public */
+/**
+ * Handles the `recordDomUpdate` operation.
+ *
+ * @public
+ */
 export function recordDomUpdate(directiveId: string, nodeId: string): void {
   if (!forwardEdge('recordDomUpdate', [directiveId, nodeId]))
     runtimeGraph.recordDomUpdate(directiveId, nodeId);

@@ -40,19 +40,13 @@ export { clearDependencyGraph }
 
 export { clearRuntimeGraph }
 
-// @public (undocumented)
+// @public
 export interface ComponentInfo {
-    // (undocumented)
     children: string[];
-    // (undocumented)
     createdAt: number;
-    // (undocumented)
     id: string;
-    // (undocumented)
     mounted: boolean;
-    // (undocumented)
     name: string;
-    // (undocumented)
     parentId?: string;
 }
 
@@ -63,36 +57,23 @@ export { DependencyGraph }
 
 export { DEVTOOLS_HOOK_VERSION }
 
-// @public (undocumented)
+// @public
 export const DEVTOOLS_VERSION = "1.0.0";
 
-// @public (undocumented)
+// @public
 export interface DevToolsAPI {
-    // (undocumented)
     clearStateTimeline: () => void;
-    // (undocumented)
     disable: () => void;
-    // (undocumented)
     enable: () => void;
-    // (undocumented)
     enabled: boolean;
-    // (undocumented)
     getComponent: (id: string) => ComponentInfo | undefined;
-    // (undocumented)
     getComponentTree: () => ComponentInfo[];
-    // (undocumented)
     getEffect: (id: string) => EffectInfo | undefined;
-    // (undocumented)
     getEffects: () => EffectInfo[];
-    // (undocumented)
     getErrors: () => ReturnType<typeof getErrorHistory>;
-    // (undocumented)
     getSignal: (id: string) => SignalInfo | undefined;
-    // (undocumented)
     getSignals: () => SignalInfo[];
-    // (undocumented)
     getStateTimeline: (limit?: number) => StateChange[];
-    // (undocumented)
     getStats: () => {
         totalSignals: number;
         activeEffects: number;
@@ -100,68 +81,45 @@ export interface DevToolsAPI {
         totalComponents: number;
         timelineEntries: number;
     };
-    // (undocumented)
     subscribeToSignals: (callback: (signals: SignalInfo[]) => void) => () => void;
-    // (undocumented)
     subscribeToStateChanges: (callback: (change: StateChange) => void) => () => void;
-    // (undocumented)
     version: string;
 }
 
-// @public (undocumented)
+// @public
 export const devtoolsAPI: DevToolsAPI;
 
 export { devtoolsCoreHook }
 
-// @public (undocumented)
+// @public
 export interface DevToolsSignalInfo {
-    // (undocumented)
     computed: boolean;
-    // (undocumented)
     createdAt: number;
-    // (undocumented)
     id: string;
-    // (undocumented)
     name?: string;
-    // (undocumented)
     subscriberCount: number;
-    // (undocumented)
     value: unknown;
 }
 
-// @public (undocumented)
+// @public
 export interface DevToolsStateChange {
-    // (undocumented)
     id: string;
-    // (undocumented)
     newValue: unknown;
-    // (undocumented)
     oldValue: unknown;
-    // (undocumented)
     signalId: string;
-    // (undocumented)
     signalName?: string;
-    // (undocumented)
     stack?: string;
-    // (undocumented)
     timestamp: number;
 }
 
-// @public (undocumented)
+// @public
 export interface EffectInfo {
-    // (undocumented)
     active: boolean;
-    // (undocumented)
     createdAt: number;
-    // (undocumented)
     dependencies: string[];
-    // (undocumented)
     disposed: boolean;
-    // (undocumented)
     id: string;
-    // (undocumented)
     lastRunAt?: number;
-    // (undocumented)
     priority: number;
 }
 
@@ -170,7 +128,7 @@ export function exposeDevToolsAPI(): void;
 
 export { getDependencyGraph }
 
-// @public (undocumented)
+// @public
 export function getDevtoolsVersion(): string;
 
 export { getRuntimeGraph }
@@ -196,56 +154,51 @@ export function initDevTools(): void;
 
 export { installDevtoolsCore }
 
-// @public (undocumented)
+// @public
 export function isDevtoolsHookInstalled(): boolean;
 
-// @public (undocumented)
+// @public
 export function markEffectActive(id: string, dependencies: string[]): void;
 
-// @public (undocumented)
+// @public
 export function markEffectDisposed(id: string): void;
 
 // @public
 export interface PanelStateChangeOptions {
-    // (undocumented)
     newValue: unknown;
-    // (undocumented)
     oldValue: unknown;
-    // (undocumented)
     signalName?: string;
 }
 
 export { recordDomUpdate }
 
-// @public (undocumented)
+// @public
 export function recordPanelStateChange(signalId: string, options: PanelStateChangeOptions): void;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function recordPanelStateChange(signalId: string, oldValue: unknown, newValue: unknown, signalName?: string): void;
 
 export { recordRead }
 
-// @public (undocumented)
+// @public @deprecated
 export function recordStateChange(...args: Parameters<typeof recordPanelStateChange>): void;
 
 export { recordWrite }
 
-// @public (undocumented)
+// @public
 export function registerEffect(priority: number): string;
 
 // @public
 export function registerPanelSignal(source: Readable<unknown>, name?: string): void;
 
-// @public (undocumented)
+// @public @deprecated
 export function registerSignal(...args: Parameters<typeof registerPanelSignal>): void;
 
 export { replay }
 
-// @public (undocumented)
+// @public
 export interface ResourceDestroyOptions {
-    // (undocumented)
     stack?: string;
-    // (undocumented)
     url: string;
 }
 
@@ -255,36 +208,32 @@ export { RuntimeGraph }
 
 export { runtimeGraph }
 
-// @public (undocumented)
+// @public @deprecated
 export type SignalInfo = DevToolsSignalInfo;
 
 export { snapshot }
 
-// @public (undocumented)
+// @public @deprecated
 export type StateChange = DevToolsStateChange;
 
-// @public (undocumented)
+// @public
 export interface StaticForOptions {
-    // (undocumented)
     expr: string;
-    // (undocumented)
     itemCount: number;
 }
 
-// @public (undocumented)
+// @public
 export interface ZenithDevtoolsHook {
-    // (undocumented)
     addDirective(id: string, options: GraphDirectiveOptions): void;
-    // @deprecated (undocumented)
+    // @deprecated
     addDirective(id: string, type: string, elementSelector: string, expression?: string): void;
     addDom(id: string, tag: string): void;
     addEffect(id: string, deps?: string[]): void;
-    // (undocumented)
     addSignal(id: string, options: GraphSignalOptions): void;
-    // @deprecated (undocumented)
+    // @deprecated
     addSignal(id: string, name: string, value: unknown): void;
     addStaticFor(id: string, options: StaticForOptions): void;
-    // @deprecated (undocumented)
+    // @deprecated
     addStaticFor(id: string, expr: string, itemCount: number): void;
     clearDependencyGraph(): void;
     components: Map<string, HTMLTemplateElement>;
@@ -316,12 +265,11 @@ export interface ZenithDevtoolsHook {
     installedAt: number;
     onStateChange(callback: (change: StateChange_2) => void): () => void;
     recordCacheHit(expr: string): void;
-    // (undocumented)
     recordCacheMiss(expr: string): void;
     recordDomUpdate(directiveId: string, nodeId: string): void;
     recordRead(signalId: string, effectId: string): void;
     recordResourceDestroy(name: string, options: ResourceDestroyOptions): void;
-    // @deprecated (undocumented)
+    // @deprecated
     recordResourceDestroy(name: string, url: string, stack?: string): void;
     recordSSRStore(requestId: string): void;
     recordSSRStoreDone(requestId: string): void;

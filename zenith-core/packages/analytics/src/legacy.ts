@@ -8,7 +8,7 @@ export type {
   AnalyticsInstance,
   Analytics,
 } from './types';
-/** Preserve immediate legacy dispatch; the standalone engine defaults to bounded batching. @deprecated Import from @zenith/analytics. @public */
+/** Preserve immediate legacy dispatch; the standalone engine defaults to bounded batching. @deprecated Import from \@zenith/analytics. @public */
 export function createAnalytics(options: AnalyticsOptions = {}): Analytics {
   return createEngine({ ...options, batch: options.batch ?? { size: 1, interval: 0 } });
 }

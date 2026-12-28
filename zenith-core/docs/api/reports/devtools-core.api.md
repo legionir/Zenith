@@ -8,34 +8,34 @@ import { Cleanup } from '@zenith/shared';
 import { Disposable as Disposable_2 } from '@zenith/shared';
 import * as _zenith_schema from '@zenith/schema';
 
-// @public (undocumented)
+// @public
 export function assertHookVersion(version: unknown, expected?: string): void;
 
-// @public (undocumented)
+// @public
 export const clearDependencyGraph: typeof clearRuntimeGraph;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export const clearDevtoolsRegistry: typeof clearRegistry;
 
-// @public @deprecated (undocumented)
+// @public @deprecated
 export function clearRegistry(): void;
 
-// @public (undocumented)
+// @public
 export function clearRuntimeGraph(): void;
 
 // @public
 export const DependencyGraph: typeof RuntimeGraph;
 
-// @public (undocumented)
+// @public
 export type DependencyGraph = RuntimeGraph;
 
-// @public (undocumented)
+// @public
 export const DEVTOOLS_CORE_DEFAULTS: Readonly<Required<DevtoolsCoreOptions>>;
 
-// @public (undocumented)
+// @public
 export const DEVTOOLS_HOOK_VERSION = "2.0.0-rc.1";
 
-// @public (undocumented)
+// @public
 export interface DevtoolsCoreOptions {
     captureValues?: boolean;
     enabled?: boolean;
@@ -44,121 +44,96 @@ export interface DevtoolsCoreOptions {
     sampleRate?: number;
 }
 
-// @public (undocumented)
+// @public
 export const devtoolsCoreOptionsSchema: _zenith_schema.Schema<Required<DevtoolsCoreOptions>>;
 
-// @public (undocumented)
+// @public
 export interface DevtoolsHookEventMap {
-    // (undocumented)
     'signal:change': StateChange;
-    // (undocumented)
     'signal:create': SignalInfo;
-    // (undocumented)
     'signal:dispose': {
         id: string;
     };
-    // (undocumented)
     'signal:name': {
         id: string;
         name: string;
     };
-    // (undocumented)
     'snapshot:restore': Snapshot;
-    // (undocumented)
     [event: string]: unknown;
 }
 
-// @public (undocumented)
+// @public
 export function getAllSignals(): SignalInfo[];
 
-// @public (undocumented)
+// @public
 export const getDependencyGraph: typeof getRuntimeGraph;
 
-// @public (undocumented)
+// @public
 export function getRegisteredApps(): ReadonlyMap<string, unknown>;
 
-// @public (undocumented)
+// @public
 export function getRegisteredCaches(): ReadonlyMap<string, unknown>;
 
-// @public (undocumented)
+// @public
 export function getRegisteredStores(): ReadonlyMap<string, unknown>;
 
-// @public (undocumented)
+// @public
 export function getRuntimeGraph(): GraphSnapshot;
 
-// @public (undocumented)
+// @public
 export function getSignalInfo(id: string): SignalInfo | undefined;
 
-// @public (undocumented)
+// @public
 export const getStateTimeline: typeof getTimeline;
 
-// @public (undocumented)
+// @public
 export function getTimeline(limit?: number): StateChange[];
 
-// @public (undocumented)
+// @public
 export const graph: RuntimeGraph;
 
 // @public
 export interface GraphDirectiveOptions {
-    // (undocumented)
     directiveType: string;
-    // (undocumented)
     elementSelector: string;
-    // (undocumented)
     expression?: string;
 }
 
-// @public (undocumented)
+// @public
 export interface GraphEdge {
-    // (undocumented)
     from: string;
-    // (undocumented)
     to: string;
-    // (undocumented)
     type: GraphEdgeType;
 }
 
-// @public (undocumented)
+// @public
 export type GraphEdgeType = 'read-by' | 'drives' | 'updates';
 
-// @public (undocumented)
+// @public
 export interface GraphNode {
-    // (undocumented)
     createdAt: number;
-    // (undocumented)
     deps?: string[];
-    // (undocumented)
     directiveType?: string;
-    // (undocumented)
     domTag?: string;
-    // (undocumented)
     elementSelector?: string;
-    // (undocumented)
     expression?: string;
-    // (undocumented)
     id: string;
-    // (undocumented)
     label: string;
-    // (undocumented)
     type: GraphNodeType;
-    // (undocumented)
     value?: unknown;
 }
 
-// @public (undocumented)
+// @public
 export type GraphNodeType = 'signal' | 'effect' | 'directive' | 'dom';
 
 // @public
 export interface GraphSignalOptions {
-    // (undocumented)
     name?: string;
-    // (undocumented)
     value?: unknown;
 }
 
-// @public (undocumented)
+// @public
 export interface GraphSnapshot {
-    // (undocumented)
     counts: {
         signals: number;
         effects: number;
@@ -166,18 +141,15 @@ export interface GraphSnapshot {
         dom: number;
         edges: number;
     };
-    // (undocumented)
     edges: GraphEdge[];
-    // (undocumented)
     generatedAt: number;
-    // (undocumented)
     nodes: GraphNode[];
 }
 
-// @public (undocumented)
+// @public
 export const hook: ZenithDevtoolsCoreHook;
 
-// @public (undocumented)
+// @public
 export function installDevtoolsCore(opts?: DevtoolsCoreOptions): Disposable_2;
 
 // @public
@@ -186,34 +158,34 @@ export function nameSignal<T = unknown>(sig: UntypedSignal<T>, name: string): vo
 // @public
 export function onStateChange(cb: (change: StateChange) => void): Cleanup;
 
-// @public (undocumented)
+// @public
 export function recordDomUpdate(directiveId: string, nodeId: string): void;
 
-// @public (undocumented)
+// @public
 export function recordRead(signalId: string, effectId: string): void;
 
 // @public
 export function recordStateChange<T = unknown>(sig: UntypedSignal<T>, oldValue: unknown, newValue: unknown): StateChange | undefined;
 
-// @public (undocumented)
+// @public
 export function recordWrite(effectId: string, directiveId: string): void;
 
-// @public (undocumented)
+// @public
 export function registerApp(name: string, app: unknown): Cleanup;
 
-// @public (undocumented)
+// @public @deprecated
 export function registerCache(name: string, cache: unknown): Cleanup;
 
-// @public (undocumented)
+// @public
 export function registerDevtoolsCache(name: string, cache: unknown): Cleanup;
 
-// @public (undocumented)
+// @public
 export function registerDevtoolsStore(name: string, store: unknown): Cleanup;
 
 // @public
 export function registerSignal<T = unknown>(sig: UntypedSignal<T>, name?: string): string;
 
-// @public (undocumented)
+// @public @deprecated
 export function registerStore(name: string, store: unknown): Cleanup;
 
 // @public
@@ -221,45 +193,35 @@ export function replay(from: number, to: number, opts?: {
     speed?: number;
 }): Promise<void>;
 
-// @public (undocumented)
+// @public
 export const resolveDevtoolsCoreOptions: (opts?: unknown) => Required<DevtoolsCoreOptions>;
 
 // @public
 export function restore(input: unknown): void;
 
-// @public (undocumented)
+// @public
 export class RuntimeGraph {
     constructor();
-    // (undocumented)
     addDirective(id: string, options: GraphDirectiveOptions): void;
-    // @deprecated (undocumented)
+    // @deprecated
     addDirective(id: string, directiveType: string, elementSelector: string, expression?: string): void;
-    // (undocumented)
     addDom(id: string, domTag: string): void;
-    // (undocumented)
     addEffect(id: string, deps?: string[]): void;
-    // (undocumented)
     addSignal(id: string, options: GraphSignalOptions): void;
-    // @deprecated (undocumented)
+    // @deprecated
     addSignal(id: string, name: string, value: unknown): void;
-    // (undocumented)
     clear(): void;
-    // (undocumented)
     getGraph(): GraphSnapshot;
-    // (undocumented)
     recordDomUpdate(directiveId: string, nodeId: string): void;
-    // (undocumented)
     recordRead(signalId: string, effectId: string): void;
-    // (undocumented)
     recordWrite(effectId: string, directiveId: string): void;
-    // (undocumented)
     removeNode(id: string): void;
 }
 
 // @public
 export const runtimeGraph: RuntimeGraph;
 
-// @public (undocumented)
+// @public
 export interface SignalInfo {
     computed: boolean;
     createdAt: number;
@@ -270,30 +232,24 @@ export interface SignalInfo {
     value: unknown;
 }
 
-// @public (undocumented)
+// @public
 export interface Snapshot {
-    // (undocumented)
     signals: Record<string, SnapshotSignalEntry>;
-    // (undocumented)
     timelineLength: number;
-    // (undocumented)
     timestamp: number;
-    // (undocumented)
     version: string;
 }
 
 // @public
 export function snapshot(): Snapshot;
 
-// @public (undocumented)
+// @public
 export interface SnapshotSignalEntry {
-    // (undocumented)
     name?: string;
-    // (undocumented)
     value: unknown;
 }
 
-// @public (undocumented)
+// @public
 export interface StateChange {
     id: string;
     newValue: unknown;
@@ -305,21 +261,15 @@ export interface StateChange {
 
 // @public
 export interface UntypedSignal<T = unknown> {
-    // (undocumented)
     get(): T;
-    // (undocumented)
     peek?(): T;
-    // (undocumented)
     subscriberCount?: number;
 }
 
-// @public (undocumented)
+// @public
 export interface ZenithDevtoolsCoreHook {
-    // (undocumented)
     emit<K extends keyof DevtoolsHookEventMap>(event: K, payload: DevtoolsHookEventMap[K]): void;
-    // (undocumented)
     on<K extends keyof DevtoolsHookEventMap>(event: K, handler: (payload: DevtoolsHookEventMap[K]) => void): Cleanup;
-    // (undocumented)
     readonly version: string;
 }
 

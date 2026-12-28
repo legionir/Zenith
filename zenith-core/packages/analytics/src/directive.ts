@@ -3,10 +3,17 @@ import { createReservedError } from '@zenith/errors';
 import { logger } from '@zenith/logger';
 import type { Analytics } from './types';
 
-/** @public */
+/**
+ * Represents the `TrackBindingOptions` API type.
+ *
+ * @public
+ */
 export interface TrackBindingOptions {
+  /** The `analytics` property. */
   analytics: Pick<Analytics, 'track'>;
+  /** The `context` property. */
   context?: Record<string, unknown>;
+  /** The `expression` property. */
   expression?: string;
   /** Owner notification, including automatic DOM-removal cleanup. */
   onDispose?(reason?: 'manual' | 'once' | 'removed'): void;

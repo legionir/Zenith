@@ -13,91 +13,159 @@ import { canObserveHost } from './observation-policy';
 import { logger } from '@zenith/logger';
 import { deprecate, onGlobalReset } from '@zenith/errors';
 
-/** @public */
+/**
+ * Represents the `DevToolsSignalInfo` API type.
+ *
+ * @public
+ */
 export interface DevToolsSignalInfo {
+  /** The `id` property. */
   id: string;
+  /** The `name` property. */
   name?: string;
+  /** The `value` property. */
   value: unknown;
+  /** The `subscriberCount` property. */
   subscriberCount: number;
+  /** The `computed` property. */
   computed: boolean;
+  /** The `createdAt` property. */
   createdAt: number;
 }
 
 /**
+ * Represents the `SignalInfo` API type.
+ *
  * @deprecated از `SignalInfo` در `@zenith/devtools-core` یا `DevToolsSignalInfo` استفاده کنید (#50 / #147).
+ *
+ * @public
  */
-/** @public */
 export type SignalInfo = DevToolsSignalInfo;
 
-/** @public */
+/**
+ * Represents the `EffectInfo` API type.
+ *
+ * @public
+ */
 export interface EffectInfo {
+  /** The `id` property. */
   id: string;
+  /** The `active` property. */
   active: boolean;
+  /** The `disposed` property. */
   disposed: boolean;
+  /** The `priority` property. */
   priority: number;
+  /** The `dependencies` property. */
   dependencies: string[];
+  /** The `createdAt` property. */
   createdAt: number;
+  /** The `lastRunAt` property. */
   lastRunAt?: number;
 }
 
-/** @public */
+/**
+ * Represents the `ComponentInfo` API type.
+ *
+ * @public
+ */
 export interface ComponentInfo {
+  /** The `id` property. */
   id: string;
+  /** The `name` property. */
   name: string;
+  /** The `parentId` property. */
   parentId?: string;
+  /** The `children` property. */
   children: string[];
+  /** The `mounted` property. */
   mounted: boolean;
+  /** The `createdAt` property. */
   createdAt: number;
 }
 
-/** @public */
+/**
+ * Represents the `DevToolsStateChange` API type.
+ *
+ * @public
+ */
 export interface DevToolsStateChange {
+  /** The `id` property. */
   id: string;
+  /** The `signalId` property. */
   signalId: string;
+  /** The `signalName` property. */
   signalName?: string;
+  /** The `oldValue` property. */
   oldValue: unknown;
+  /** The `newValue` property. */
   newValue: unknown;
+  /** The `timestamp` property. */
   timestamp: number;
+  /** The `stack` property. */
   stack?: string;
 }
 
 /**
+ * Represents the `StateChange` API type.
+ *
  * @deprecated از `StateChange` در `@zenith/devtools-core` یا `DevToolsStateChange` استفاده کنید (#50 / #147).
+ *
+ * @public
  */
-/** @public */
 export type StateChange = DevToolsStateChange;
 
-/** @public */
+/**
+ * Represents the `DevToolsAPI` API type.
+ *
+ * @public
+ */
 export interface DevToolsAPI {
+  /** The `version` property. */
   version: string;
+  /** The `enabled` property. */
   enabled: boolean;
 
   // Control
+  /** The `enable` property. */
   enable: () => void;
+  /** The `disable` property. */
   disable: () => void;
 
   // Signals
+  /** The `getSignals` property. */
   getSignals: () => SignalInfo[];
+  /** The `getSignal` property. */
   getSignal: (id: string) => SignalInfo | undefined;
+  /** The `subscribeToSignals` property. */
   subscribeToSignals: (callback: (signals: SignalInfo[]) => void) => () => void;
 
   // Effects
+  /** The `getEffects` property. */
   getEffects: () => EffectInfo[];
+  /** The `getEffect` property. */
   getEffect: (id: string) => EffectInfo | undefined;
 
   // Components
+  /** The `getComponentTree` property. */
   getComponentTree: () => ComponentInfo[];
+  /** The `getComponent` property. */
   getComponent: (id: string) => ComponentInfo | undefined;
 
   // State timeline
+  /** The `getStateTimeline` property. */
   getStateTimeline: (limit?: number) => StateChange[];
+  /** The `clearStateTimeline` property. */
   clearStateTimeline: () => void;
+  /** The `subscribeToStateChanges` property. */
   subscribeToStateChanges: (callback: (change: StateChange) => void) => () => void;
 
   // Errors
+  /** The `getErrors` property. */
   getErrors: () => ReturnType<typeof getErrorHistory>;
 
   // Performance
+  /** The `getStats` property. */
   getStats: () => {
     totalSignals: number;
     activeEffects: number;
@@ -215,7 +283,11 @@ export function registerPanelSignal(source: Readable<unknown>, name?: string): v
     pending.delete(source);
   }
 }
-/** @public */
+/**
+ * Handles the `registerEffect` operation.
+ *
+ * @public
+ */
 export function registerEffect(priority: number): string {
   if (!capturing()) return '';
   const id = generateId('eff');
@@ -230,7 +302,11 @@ export function registerEffect(priority: number): string {
   boundRecords(effects);
   return id;
 }
-/** @public */
+/**
+ * Handles the `markEffectActive` operation.
+ *
+ * @public
+ */
 export function markEffectActive(id: string, dependencies: string[]): void {
   if (!capturing()) return;
   const epoch = generation,
@@ -242,7 +318,11 @@ export function markEffectActive(id: string, dependencies: string[]): void {
   record.dependencies = captured;
   record.lastRunAt = Date.now();
 }
-/** @public */
+/**
+ * Handles the `markEffectDisposed` operation.
+ *
+ * @public
+ */
 export function markEffectDisposed(id: string): void {
   if (!capturing()) return;
   const record = effects.get(id);
@@ -253,10 +333,13 @@ export function markEffectDisposed(id: string): void {
   }
 }
 
-/** Diagnostic event operands, not a decoder for a Signal<T> payload domain. @public */
+/** Diagnostic event operands, not a decoder for a Signal\<T\> payload domain. @public */
 export interface PanelStateChangeOptions {
+  /** The `oldValue` property. */
   oldValue: unknown;
+  /** The `newValue` property. */
   newValue: unknown;
+  /** The `signalName` property. */
   signalName?: string;
 }
 
@@ -265,20 +348,29 @@ export interface PanelStateChangeOptions {
  * این Optionsها عملوند فراخوانی‌اند، نه پیکربندی (`PanelStateChangeOptions`
  * بارِ رویداد است و `StaticForOptions`/`ResourceDestroyOptions` فیلد اجباری
  * دارند)؛ هیچ پیش‌فرض اسکالری ندارند. ثابت خالی قرارداد #53 را کامل می‌کند.
- * @default {}
+ * @default \{\}
  * @since 1.5.0
  * @public
  */
 export const DEFAULTS = /* @__PURE__ */ Object.freeze({});
-/** @public */
+/**
+ * Handles the `recordPanelStateChange` operation.
+ *
+ * @public
+ */
 export function recordPanelStateChange(signalId: string, options: PanelStateChangeOptions): void;
-/** @public @deprecated Use recordPanelStateChange(id, { oldValue, newValue, signalName }) (ZEN-DEPR-103; removal in 2.0). */
+/**
+ * Handles the `recordPanelStateChange` operation.
+ *
+ * @public @deprecated Use recordPanelStateChange(id, \{ oldValue, newValue, signalName \}) (ZEN-DEPR-103; removal in 2.0).
+ */
 export function recordPanelStateChange(
   signalId: string,
   oldValue: unknown,
   newValue: unknown,
   signalName?: string,
 ): void;
+/** Handles the `recordPanelStateChange` operation. */
 export function recordPanelStateChange(
   signalId: string,
   input: unknown,
@@ -339,7 +431,11 @@ export function recordPanelStateChange(
   if (epoch === generation) notifySignalSubscribers(signalListeners, epoch);
 }
 
-/** @public */
+/**
+ * The `devtoolsAPI` constant.
+ *
+ * @public
+ */
 export const devtoolsAPI: DevToolsAPI = {
   version: '1.4.0',
   get enabled() {
@@ -414,20 +510,26 @@ export function exposeDevToolsAPI(): void {
 }
 
 /**
+ * Handles the `registerSignal` operation.
+ *
  * @deprecated #119 — نام `registerSignal` با `@zenith/devtools-core.registerSignal`
  * هم‌نام و مبهم بود؛ از `registerPanelSignal` استفاده کنید (ZEN-DEPR-044؛ حذف در ۲.۰).
+ *
+ * @public
  */
-/** @public */
 export function registerSignal(...args: Parameters<typeof registerPanelSignal>): void {
   deprecate('ZEN-DEPR-044', 'registerSignal (@zenith/devtools)', 'registerPanelSignal');
   registerPanelSignal(...args);
 }
 
 /**
+ * Handles the `recordStateChange` operation.
+ *
  * @deprecated #119 — نام `recordStateChange` با `@zenith/devtools-core` هم‌نام بود؛
  * از `recordPanelStateChange` استفاده کنید (ZEN-DEPR-045؛ حذف در ۲.۰).
+ *
+ * @public
  */
-/** @public */
 export function recordStateChange(...args: Parameters<typeof recordPanelStateChange>): void {
   deprecate('ZEN-DEPR-045', 'recordStateChange (@zenith/devtools)', 'recordPanelStateChange');
   const [id, oldValue, newValue, signalName] = args;

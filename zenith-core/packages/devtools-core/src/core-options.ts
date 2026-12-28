@@ -5,12 +5,20 @@
 
 import { s, defineOptions } from '@zenith/schema';
 
-/** @public */
+/**
+ * The `DEVTOOLS_HOOK_VERSION` constant.
+ *
+ * @public
+ */
 export const DEVTOOLS_HOOK_VERSION = '2.0.0-rc.1';
 
 const DEFAULT_REDACT_KEYS = ['token', 'password', 'authorization', 'secret', 'cookie'] as const;
 
-/** @public */
+/**
+ * Represents the `DevtoolsCoreOptions` API type.
+ *
+ * @public
+ */
 export interface DevtoolsCoreOptions {
   /** فعال بودن ردیابی؛ پیش‌فرض: `__ZENITH_DEV__ !== false`. */
   enabled?: boolean;
@@ -36,10 +44,22 @@ export const devtoolsCoreOptions = defineOptions<Required<DevtoolsCoreOptions>>(
   }),
 );
 
-/** @public */
+/**
+ * The `DEVTOOLS_CORE_DEFAULTS` constant.
+ *
+ * @public
+ */
 export const DEVTOOLS_CORE_DEFAULTS = devtoolsCoreOptions.DEFAULTS;
-/** @public */
+/**
+ * The `devtoolsCoreOptionsSchema` constant.
+ *
+ * @public
+ */
 export const devtoolsCoreOptionsSchema = devtoolsCoreOptions.schema;
-/** @public */
+/**
+ * The `resolveDevtoolsCoreOptions` constant.
+ *
+ * @public
+ */
 export const resolveDevtoolsCoreOptions = (opts?: unknown): Required<DevtoolsCoreOptions> =>
   devtoolsCoreOptions.resolve(opts);
