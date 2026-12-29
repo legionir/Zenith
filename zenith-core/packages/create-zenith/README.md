@@ -115,7 +115,7 @@ create-zenith <name> [options]
 |---|---|---|
 | `parseCreateArgs` | `(argv: readonly string[], cwd?: string) => CreatePlan` | پارس argv (بدون node/bin)؛ خطای استفاده ⇒ `CreateCLIError` (exit 1) |
 | `runCreate` | `(argv: readonly string[], host?: Partial<CreateHost> & { cwd?: string }) => number` | اجرای کامل و برگرداندن کد خروج (0/1/2) |
-| `getCreateVersion` | `() => string` | نسخهٔ اسکافولدر از `package.json` (fallback: `'2.0.0-rc.1'`) |
+| `getCreateVersion` | `() => string` | نسخهٔ اسکافولدر از `package.json` (fallback: `'2.0.0'`) |
 | `CreateCLIError` | `class extends Error` | `exitCode: 1 \| 2` |
 | `DEFAULTS` | `Readonly<object>` | `{ template: 'spa', install: true, git: true, force: false, dryRun: false, yes: false, json: false }` |
 | `detectPackageManager` | `(options?: { pm?: CreatePackageManager; cwd?: string; userAgent?: string }) => CreatePackageManager` | اولویت: `--pm` ← `npm_config_user_agent` ← lockfile کنار `cwd` (`pnpm-lock.yaml`، `yarn.lock`، `bun.lockb`/`bun.lock`) ← `npm` |

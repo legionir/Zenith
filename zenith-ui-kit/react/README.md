@@ -3,7 +3,7 @@
 کیت **React** روی هستهٔ مشترک و بدون وابستگی به فریم‌ورک [`@zenith/ui-elements`](../shared/README.md).
 
 - `@zenith/ui-react`: `0.1.0`
-- `peerDependencies`: `@zenith/ui-elements@0.1.0`، پکیج‌های `zenith-core@^2.0.0-rc.1` و `react@>=18.0.0`
+- `peerDependencies`: `@zenith/ui-elements@0.1.0`، پکیج‌های `zenith-core@^2.0.0` و `react@>=18.0.0`
 - این کیت داخل مونوریپو به‌صورت **source-consumed** مصرف می‌شود (aliasهای workspace)، ولی برای npm خروجی library واقعی دارد (`dist-lib/` با `tsup`، فقط entry کیت). مستندات همهٔ حالت‌ها از جمله React در پورتال مستندات Angular ارائه می‌شود.
 
 ## شروع سریع

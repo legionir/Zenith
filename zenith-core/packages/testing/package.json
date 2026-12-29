@@ -1,6 +1,6 @@
 {
   "name": "@zenith/testing",
-  "version": "2.0.0-rc.1",
+  "version": "2.0.0",
   "description": "Zenith framework — Testing utilities for signals, effects, and components.",
   "type": "module",
   "main": "./dist/index.js",
@@ -49,13 +49,13 @@
     "provenance": true
   },
   "peerDependencies": {
-    "@zenith/state": "^2.0.0-rc.1",
-    "@zenith/scheduler": "^2.0.0-rc.1"
+    "@zenith/state": "^2.0.0",
+    "@zenith/scheduler": "^2.0.0"
   },
   "dependencies": {
-    "@zenith/errors": "2.0.0-rc.1",
-    "@zenith/mock": "2.0.0-rc.1",
-    "@zenith/schema": "2.0.0-rc.1"
+    "@zenith/errors": "2.0.0",
+    "@zenith/mock": "2.0.0",
+    "@zenith/schema": "2.0.0"
   },
   "zenith": {
     "target": "universal"

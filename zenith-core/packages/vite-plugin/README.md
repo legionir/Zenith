@@ -152,7 +152,7 @@ Zen.start(document.getElementById('app'), state);
 | نماد | توضیح |
 |---|---|
 | `zenithPlugin` / `default` | `(options?: ZenithPluginOptions) => Vite Plugin` |
-| `PLUGIN_VERSION` | نسخهٔ پلاگین (`'2.0.0-rc.1'`) |
+| `PLUGIN_VERSION` | نسخهٔ پلاگین (`'2.0.0'`) |
 | `zenithPluginOptions` / `zenithPluginOptionsSchema` / `ZENITH_PLUGIN_OPTIONS_DEFAULTS` / `resolveZenithPluginOptions` | قرارداد، schema، پیش‌فرض‌های منجمد و اعتبارسنجی گزینه‌ها |
 | `compileOptions` / `compileOptionsSchema` / `COMPILE_OPTIONS_DEFAULTS` / `resolveCompileOptions` | قرارداد و پیش‌فرض‌های `CompileOptions` |
 | `transformHtml` | `(html, { htmlPath, ...options }) => Promise<TransformResult>` (امضای قدیمی `(html, htmlPath, options?)` منسوخ است) |

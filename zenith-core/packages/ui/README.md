@@ -4,7 +4,7 @@
 
 > وضعیت: بسیاری از fixtureهای keyboard/axe/مرورگر در مخزن نوشته شده‌اند اما در این محیط اجرا نشده‌اند. این README قرارداد پیاده‌سازی فعلی است، نه گواهی پذیرش APG/مرورگر/حجم باندل.
 
-وابستگی‌ها: `@zenith/a11y`، `@zenith/errors`، `@zenith/expressions`، `@zenith/jalali`، `@zenith/schema`، `@zenith/shared`، `@zenith/transition`؛ peer: `@zenith/state ^2.0.0-rc.1`، `@zenith/scheduler ^2.0.0-rc.1`.
+وابستگی‌ها: `@zenith/a11y`، `@zenith/errors`، `@zenith/expressions`، `@zenith/jalali`، `@zenith/schema`، `@zenith/shared`، `@zenith/transition`؛ peer: `@zenith/state ^2.0.0`، `@zenith/scheduler ^2.0.0`.
 
 ## ورودی‌ها
 

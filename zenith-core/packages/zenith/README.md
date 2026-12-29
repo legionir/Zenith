@@ -70,9 +70,9 @@ const stop = watch(count, (next, prev) => {
 count.set(1);
 stop();
 
-// lockstep: همهٔ پکیج‌های LOCKSTEP با 2.0.0-rc.1 برابرند
+// lockstep: همهٔ پکیج‌های LOCKSTEP با 2.0.0 برابرند
 assertCompatible();
-export const version = ZENITH_VERSION; // '2.0.0-rc.1'
+export const version = ZENITH_VERSION; // '2.0.0'
 ```
 
 ## API
@@ -84,7 +84,7 @@ export const version = ZENITH_VERSION; // '2.0.0-rc.1'
 | `assertCompatible` | `(overrides?: Record<string, string>) => void` | بررسی lockstep نسخه‌ها؛ هر ناهمگامی ⇒ `ZEN-2320` |
 | `watch` | `(source, callback(value, oldValue), options?) => Cleanup` | ردیابی `Signal`/`Computed`/`Readable`/getter؛ callback داخل `untrack` |
 | `minimalPreset` / `spaPreset` / `fullPreset` | `Plugin` | پلاگین‌های پریست (`zenith:preset:minimal|spa|full`) |
-| `ZENITH_VERSION` | `'2.0.0-rc.1'` | نسخهٔ بستهٔ چتری |
+| `ZENITH_VERSION` | `'2.0.0'` | نسخهٔ بستهٔ چتری |
 | `ZENITH_OPTIONS_DEFAULTS` | `Readonly<object>` | پیش‌فرض‌های `ZenithOptions` |
 | `LOCKSTEP_PACKAGES` | `Readonly<Record<string, string>>` | نگاشت پکیج‌های هم‌نسخه (۱۷ پکیج هسته و L1) |
 | `ZenithPresetName` | `'minimal' \| 'spa' \| 'full'` | نام پریست |

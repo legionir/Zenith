@@ -4,7 +4,7 @@
 
 | محصول | پوشه | نسخه | مسئولیت |
 | :--- | :--- | :--- | :--- |
-| **Zenith Core** | [`zenith-core/`](zenith-core/README.md) | `2.0.0-rc.1` | پکیج‌های هسته (۶۴ پکیج)، ابزارها، مستندات پایه و ۲۰ دموی پایه |
+| **Zenith Core** | [`zenith-core/`](zenith-core/README.md) | `2.0.0` | پکیج‌های هسته (۶۴ پکیج)، ابزارها، مستندات پایه و ۲۰ دموی پایه |
 | **Zenith Demo** | [`zenith-demo/`](zenith-demo/README.md) | `0.1.0` | دموهای کاربردی و کامل: کلینیک، انبار، میز پشتیبانی، داشبورد و فروشگاه |
 | **Zenith UI Kit** | [`zenith-ui-kit/`](zenith-ui-kit/README.md) | هسته `0.1.0` + کیت‌ها و ابزارها `0.1.0` | کیت‌های رابط کاربری Angular، React و Vue روی یک هستهٔ مشترک (`@zenith/ui-elements`) به‌همراه ابزارهای مشترک |
 
@@ -40,9 +40,9 @@ scripts/publish-all.mjs # اسکریپت انتشار هماهنگ پکیج‌ه
 
 نسخهٔ هر محصول مستقل است:
 
-- **zenith-core**: `2.0.0-rc.1` (در `zenith-core/package.json` و پکیج‌های `packages/*`)
+- **zenith-core**: `2.0.0` (در `zenith-core/package.json` و پکیج‌های `packages/*`)
 - **zenith-demo**: `0.1.0` (private)
-- **zenith-ui-kit**: هستهٔ مشترک `@zenith/ui-elements@0.1.0`؛ کیت‌ها (`@zenith/ui-angular`، `@zenith/ui-react`، `@zenith/ui-vue`) و ابزارها (`@zenith/ui-cli`، `@zenith/figma-plugin`، `@zenith/storybook-preset`، `@zenith/ui-optimizer`) هر کدام `0.1.0`. همهٔ کیت‌ها پکیج‌های هسته را با `^2.0.0-rc.1` به‌عنوان `peerDependencies` اعلام می‌کنند.
+- **zenith-ui-kit**: هستهٔ مشترک `@zenith/ui-elements@0.1.0`؛ کیت‌ها (`@zenith/ui-angular`، `@zenith/ui-react`، `@zenith/ui-vue`) و ابزارها (`@zenith/ui-cli`، `@zenith/figma-plugin`، `@zenith/storybook-preset`، `@zenith/ui-optimizer`) هر کدام `0.1.0`. همهٔ کیت‌ها پکیج‌های هسته را با `^2.0.0` به‌عنوان `peerDependencies` اعلام می‌کنند.
 
 کیت Angular نسخه را فقط از `angular/package.json` می‌خواند (`src/app/version.ts`) و تست `version.spec.ts` هم‌خوانی را تضمین می‌کند؛ هیچ نسخهٔ دستی در عنوان صفحه یا manifest تکرار نشده است. جزئیات در [ARCHITECTURE.md](ARCHITECTURE.md).
 

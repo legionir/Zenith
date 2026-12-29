@@ -5,7 +5,7 @@
 ```text
                     ┌──────────────────────────────┐
                     │        zenith-core           │
-                    │ packages/* (64 pkg) 2.0.0-rc.1 │
+                    │ packages/* (64 pkg) 2.0.0 │
                     │  tools/* · docs · base demos │
                     └──────────────┬───────────────┘
                                    │ dist/* (aliasهای tsconfig و /packages/*)
@@ -46,9 +46,9 @@
 4. **ابزارهای مشترک.** `ZenCLI`، `ZenFigmaPlugin`، `ZenStorybookPlugin` و Optimizer (‏`ZenTreeShaker`، `ZenCodeSplitter`، `ZenImageOptimizer`، `ZenFontSubset`، `ZenCriticalCSS`) زیر `zenith-ui-kit/tools/*` هستند و همهٔ کیت‌ها از آن‌ها استفاده می‌کنند.
 
 5. **نسخه‌بندی مستقل.**
-   - `zenith-core`: `2.0.0-rc.1` (پکیج‌های داخل `packages/*` هم `2.0.0-rc.1`)
+   - `zenith-core`: `2.0.0` (پکیج‌های داخل `packages/*` هم `2.0.0`)
    - `zenith-demo`: `0.1.0`
-   - `zenith-ui-kit`: `@zenith/ui-elements@0.1.0`، کیت‌ها و ابزارها `0.1.0`؛ peer روی هسته `^2.0.0-rc.1`
+   - `zenith-ui-kit`: `@zenith/ui-elements@0.1.0`، کیت‌ها و ابزارها `0.1.0`؛ peer روی هسته `^2.0.0`
    - نسخهٔ پکیج Angular تنها منبع: `angular/package.json` ← `src/app/version.ts` ← عنوان/فوتر و تست `src/app/version.spec.ts`
 
 6. **مسیرهای TypeScript (aliasها).**

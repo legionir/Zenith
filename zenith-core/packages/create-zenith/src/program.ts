@@ -52,7 +52,7 @@ export function getCreateVersion(): string {
       // Unreadable candidate — try the next one.
     }
   }
-  return '2.0.0-rc.1';
+  return '2.0.0';
 }
 
 /**

@@ -1,6 +1,6 @@
 # @zenith/devtools
 
-ابزارهای توسعه برای زنیت — نصب یک hook روی `window.__ZENITH__` برای افزونهٔ مرورگر، API داخلی ثبت Signal/Effect/کامپوننت/تایم‌لاین برای پنل‌ها، و بازصدور گراف وابستگی‌ها (`Signal → Effect → Directive → DOM`) و time-travel از `@zenith/devtools-core`. وابستگی‌ها: `@zenith/components`، `@zenith/devtools-core`، `@zenith/logger`، `@zenith/errors`؛ peer: `@zenith/state ^2.0.0-rc.1`.
+ابزارهای توسعه برای زنیت — نصب یک hook روی `window.__ZENITH__` برای افزونهٔ مرورگر، API داخلی ثبت Signal/Effect/کامپوننت/تایم‌لاین برای پنل‌ها، و بازصدور گراف وابستگی‌ها (`Signal → Effect → Directive → DOM`) و time-travel از `@zenith/devtools-core`. وابستگی‌ها: `@zenith/components`، `@zenith/devtools-core`، `@zenith/logger`، `@zenith/errors`؛ peer: `@zenith/state ^2.0.0`.
 
 ## ویژگی‌ها
 

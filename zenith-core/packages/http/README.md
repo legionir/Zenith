@@ -1,6 +1,6 @@
 # @zenith/http
 
-کلاینت HTTP چرخهٔ‌محور زنیت: درخواست‌های `fetch` با اعتبارسنجی آپشن‌ها، رهگیرهای درخواست/پاسخ/خطا، retry با backoff نمایی، کش پاسخ روی `@zenith/cache` با TTL و برچسب، مهلت زمانی و لغو، گزارش پیشرفت آپلود/دانلود، `mockHttp` برای تست، و منبع واکنشی `http.resource` (Signals). وابستگی‌ها: `@zenith/cache`، `@zenith/errors`، `@zenith/schema`، `@zenith/realtime`؛ peer: `@zenith/state ^2.0.0-rc.1`.
+کلاینت HTTP چرخهٔ‌محور زنیت: درخواست‌های `fetch` با اعتبارسنجی آپشن‌ها، رهگیرهای درخواست/پاسخ/خطا، retry با backoff نمایی، کش پاسخ روی `@zenith/cache` با TTL و برچسب، مهلت زمانی و لغو، گزارش پیشرفت آپلود/دانلود، `mockHttp` برای تست، و منبع واکنشی `http.resource` (Signals). وابستگی‌ها: `@zenith/cache`، `@zenith/errors`، `@zenith/schema`، `@zenith/realtime`؛ peer: `@zenith/state ^2.0.0`.
 
 > `createRealtime`/`createWebSocket`/`createSSE` فقط بازصدور منسوخ (deprecated) از `@zenith/realtime/legacy` هستند؛ برای کد جدید مستقیم از `@zenith/realtime` استفاده کنید.
 

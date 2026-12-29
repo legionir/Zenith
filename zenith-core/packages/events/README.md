@@ -54,7 +54,7 @@ import {
 } from '@zenith/events';
 ```
 
-وابستگی‌ها: `@zenith/actions`، `@zenith/error-boundary`، `@zenith/errors`، `@zenith/expressions`، `@zenith/logger`؛ peer: `@zenith/state ^2.0.0-rc.1`، `@zenith/scheduler ^2.0.0-rc.1`. فقط ورودی `.` صادر می‌شود.
+وابستگی‌ها: `@zenith/actions`، `@zenith/error-boundary`، `@zenith/errors`، `@zenith/expressions`، `@zenith/logger`؛ peer: `@zenith/state ^2.0.0`، `@zenith/scheduler ^2.0.0`. فقط ورودی `.` صادر می‌شود.
 
 ## شروع سریع
 

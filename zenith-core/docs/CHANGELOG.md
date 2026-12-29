@@ -6,9 +6,21 @@
 
 ---
 
-## [Unreleased]
+## [2.0.0] — ۲۰۲۶-۱۲-۳۰
+
+### خلاصه
+
+نسخهٔ **Major Audit & Lockstep Release** — اولین انتشار هم‌گام (lockstep) پس از تثبیت زنجیرهٔ ابزار:
+کل ورک‌اسپیس روی `2.0.0` هم‌گام شد (حذف carve-out نسخهٔ «متولدهای 1.5.0» از `DEC-026`) و تغییرهای
+بازماندهٔ امنیتی، پکیج‌های نسل‌جدید و دروازه‌های CI که در ۴۳ فایل changeset ثبت شده بودند در این
+نسخه منتشر می‌شوند.
+
+> **یادداشت انتشار:** نسخه‌ها در مخزن هم‌گام شده‌اند (`scripts/version-sync.mjs`، `DEC-044`)؛
+> `2.0.0` از طریق GitHub Release با تگ `v2.0.0` منتشر می‌شود و npm publish فقط با تأیید جداگانهٔ مالک انجام می‌شود.
 
 ### 🚨 Breaking Changes
+
+- **حذف ۴۱ API منسوخ (`ZEN-DEPR-001`..`041`):** همهٔ APIهایی که برای حذف در ۲.۰ اعلام شده بودند از خروجی عمومی حذف شدند و کدهایشان رزرو می‌ماند؛ جدول کامل جایگزین‌ها در [`docs/MIGRATION-2.0.md`](../../docs/MIGRATION-2.0.md) است. نشانگرهای `@deprecated` باقی‌مانده (کدهای بالای ۰۴۱) تا ۳.۰.۰ حفظ می‌شوند ([`docs/deprecations/legacy-2.0.md`](deprecations/legacy-2.0.md)).
 
 - **Pure ESM در کل ورک‌اسپیس (DEC-027 / DEC-034):** هر ۶۴ پکیج `zenith-core` فقط یک خروجی ESM
   (`dist/<name>.js`) و یک اعلان `dist/<name>.d.ts` منتشر می‌کنند؛ شرط `require` از `exports`،
@@ -16,6 +28,13 @@
   مصرف CommonJS فقط از طریق `require(esm)` (Node `>= 22.12`) کار می‌کند و شرط `default`
   همان فایل ESM را برمی‌گرداند. دروازه‌های `pack-audit` و `attw` وجود هر `.cjs`/`.d.cts` یا شرط
   `require` را رد می‌کنند و بودجه‌های `.size-limit.json` سخت‌گیرانه‌تر شدند.
+
+- `@zenith/compiler` + `@zenith/unplugin-zenith`: کامپایلر HTML **به‌صورت پیش‌فرض hydration** می‌کند؛ رفتار پیشین فقط با opt-out صریح.
+- `@zenith/vite-plugin`: پشتیبانی از Vite `^6.4.4` و `^7.3.7`؛ **حذف Vite 5** و همهٔ نسخه‌های آسیب‌پذیر پیشین.
+- `@zenith/runtime-core`, `@zenith/runtime`, `@zenith/resource`, `@zenith/store`, `@zenith/errors`: رجیستری‌های صریح ارجاع App، ترنسپورت‌ها و قراردادهای remediation.
+- `@zenith/actions`, `@zenith/components`, `@zenith/compiler`, `@zenith/security`, `@zenith/crud`, `@zenith/data`, `@zenith/devtools`, `@zenith/devtools-core`, `@zenith/events`, `@zenith/expressions`, `@zenith/form`, `@zenith/http`, `@zenith/router`, `@zenith/ssr`, `@zenith/state`, `@zenith/stateful`, `@zenith/testing`, `@zenith/data-table`, `@zenith/suspense`, `@zenith/virtual-list`: مهاجرت به قرارداد API مشترک.
+- `@zenith/auth`: مهاجرت سازگاری/امنیت موتور احراز هویت (مسیر legacy functional).
+- `@zenith/ssr` (major): استخراج اصول a11y/headless مشترک با سطح عمومی یکسان‌سازی‌شده.
 
 ### 🧭 Deprecated
 
@@ -28,29 +47,6 @@
   - `processFetch` children callback: `(node, { context, disposes })` — `ZEN-DEPR-113`
   - `processSuspense` children callback: `(node, { context, disposes })` — `ZEN-DEPR-114`
   - `SyncBus.subscribe` onMessage: `(key, { removed, localWrite })` — `ZEN-DEPR-115`
-
----
-
-## [2.0.0] — ۲۰۲۶-۱۲-۲۳
-
-### خلاصه
-
-نسخهٔ **Major Audit & Lockstep Release** — اولین انتشار هم‌گام (lockstep) پس از تثبیت زنجیرهٔ ابزار:
-کل ورک‌اسپیس روی `2.0.0` هم‌گام شد (حذف carve-out نسخهٔ «متولدهای 1.5.0» از `DEC-026`) و تغییرهای
-بازماندهٔ امنیتی، پکیج‌های نسل‌جدید و دروازه‌های CI که در ۴۳ فایل changeset ثبت شده بودند در این
-نسخه منتشر می‌شوند.
-
-> **یادداشت انتشار:** نسخه‌ها در مخزن هم‌گام شده‌اند (`scripts/version-sync.mjs`، `DEC-044`)؛
-> انتشار تگ `v2.0.0` و بارگذاری روی npm با تأیید مالک انجام می‌شود.
-
-### 🚨 Breaking Changes
-
-- `@zenith/compiler` + `@zenith/unplugin-zenith`: کامپایلر HTML **به‌صورت پیش‌فرض hydration** می‌کند؛ رفتار پیشین فقط با opt-out صریح.
-- `@zenith/vite-plugin`: پشتیبانی از Vite `^6.4.4` و `^7.3.7`؛ **حذف Vite 5** و همهٔ نسخه‌های آسیب‌پذیر پیشین.
-- `@zenith/runtime-core`, `@zenith/runtime`, `@zenith/resource`, `@zenith/store`, `@zenith/errors`: رجیستری‌های صریح ارجاع App، ترنسپورت‌ها و قراردادهای remediation.
-- `@zenith/actions`, `@zenith/components`, `@zenith/compiler`, `@zenith/security`, `@zenith/crud`, `@zenith/data`, `@zenith/devtools`, `@zenith/devtools-core`, `@zenith/events`, `@zenith/expressions`, `@zenith/form`, `@zenith/http`, `@zenith/router`, `@zenith/ssr`, `@zenith/state`, `@zenith/stateful`, `@zenith/testing`, `@zenith/data-table`, `@zenith/suspense`, `@zenith/virtual-list`: مهاجرت به قرارداد API مشترک.
-- `@zenith/auth`: مهاجرت سازگاری/امنیت موتور احراز هویت (مسیر legacy functional).
-- `@zenith/ssr` (major): استخراج اصول a11y/headless مشترک با سطح عمومی یکسان‌سازی‌شده.
 
 ### ✨ Added
 

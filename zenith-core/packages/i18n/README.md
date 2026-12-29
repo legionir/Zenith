@@ -1,6 +1,6 @@
 # @zenith/i18n
 
-موتور چندزبانگی زنیت — پیام‌ها با زیرمجموعه‌ای از ICU MessageFormat (`plural`/`select`/`number`/`date`/لینک `@:`)، locale و جهت واکنشی (`dir`)، تشخیص خودکار locale، بارگذاری تنبل، همگام‌سازی `lang`/`dir` روی `<html>`، دایرکتیوها و expressionهای `zen-t*`/`$t…`، به‌همراه ابزارهای RTL/CSS منطقی و aliasهای سازگاری فارسی. وابستگی‌ها: `@zenith/cache`، `@zenith/errors`، `@zenith/jalali`، `@zenith/logger`، `@zenith/schema`، `@zenith/shared`؛ peer: `@zenith/state ^2.0.0-rc.1`.
+موتور چندزبانگی زنیت — پیام‌ها با زیرمجموعه‌ای از ICU MessageFormat (`plural`/`select`/`number`/`date`/لینک `@:`)، locale و جهت واکنشی (`dir`)، تشخیص خودکار locale، بارگذاری تنبل، همگام‌سازی `lang`/`dir` روی `<html>`، دایرکتیوها و expressionهای `zen-t*`/`$t…`، به‌همراه ابزارهای RTL/CSS منطقی و aliasهای سازگاری فارسی. وابستگی‌ها: `@zenith/cache`، `@zenith/errors`، `@zenith/jalali`، `@zenith/logger`، `@zenith/schema`، `@zenith/shared`؛ peer: `@zenith/state ^2.0.0`.
 
 > ⚠️ **مهاجرت:** تابع‌های تقویم جلالی در ۲.۰ از این پکیج حذف شدند (کدهای `ZEN-DEPR-006..015` رزرو می‌مانند)؛ از `@zenith/jalali` استفاده کنید. موتور جدید (`createI18n`) جایگزین توصیه‌شده است.
 

@@ -1,6 +1,6 @@
 {
   "name": "@zenith/icons",
-  "version": "2.0.0-rc.1",
+  "version": "2.0.0",
   "description": "Zenith framework — SVG icon registry with sanitize, a11y roles and zen-icon directive (tree-shakable).",
   "type": "module",
   "main": "./dist/index.js",
@@ -48,8 +48,8 @@
     "provenance": true
   },
   "dependencies": {
-    "@zenith/security": "2.0.0-rc.1",
-    "@zenith/shared": "2.0.0-rc.1"
+    "@zenith/security": "2.0.0",
+    "@zenith/shared": "2.0.0"
   },
   "zenith": {
     "target": "universal"

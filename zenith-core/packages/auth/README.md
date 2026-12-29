@@ -2,7 +2,7 @@
 
 احراز هویت چرخهٔ‌محور زنیت: یک موتور canonical (`Auth`/`createAuth`) با وضعیت واکنشی (Signal)، ورود/ثبت‌نام/خروج، مدیریت access/refresh token، تازه‌سازی خودکار پیش از انقضا (با توقف آفلاین و تلاش مجدد ۳۰ ثانیه‌ای)، ذخیره/بازیابی نسخه‌دار روی `@zenith/storage`، همگام‌سازی بین تب‌ها، پلاگین با مالکیت مستقل برای هر App، رجیستری نام‌دار، و لایهٔ سازگاری تابعی قدیمی که روی همان موتور پیش‌فرض کار می‌کند.
 
-وابستگی‌ها: `@zenith/errors`، `@zenith/logger`، `@zenith/schema`، `@zenith/shared`، `@zenith/storage`؛ peer: `@zenith/state ^2.0.0-rc.1`.
+وابستگی‌ها: `@zenith/errors`، `@zenith/logger`، `@zenith/schema`، `@zenith/shared`، `@zenith/storage`؛ peer: `@zenith/state ^2.0.0`.
 
 ## ویژگی‌ها
 

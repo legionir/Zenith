@@ -73,7 +73,7 @@ export interface ZenithOptions extends AppOptions {
  *
  * @public
  */
-export const ZENITH_VERSION = '2.0.0-rc.1';
+export const ZENITH_VERSION = '2.0.0';
 
 /**
  * The `ZENITH_OPTIONS_DEFAULTS` constant.
@@ -118,7 +118,7 @@ export const LOCKSTEP_PACKAGES: Readonly<Record<string, string>> = /* @__PURE__ 
 });
 
 /**
- * Verify that all loaded `@zenith/*` packages match the lockstep version (`2.0.0-rc.1`).
+ * Verify that all loaded `@zenith/*` packages match the lockstep version (`2.0.0`).
  * Throws `ZEN-2320` (`ZenithError`) on any version mismatch.
  *
  * @public

@@ -4,7 +4,7 @@
 
 > وضعیت: بخشی از fixtureهای concurrency/isolation در مخزن نوشته شده‌اند اما در این محیط اجرا نشده‌اند؛ این README قرارداد کد فعلی است، نه گواهی پذیرش استقرار/مرورگر.
 
-وابستگی‌ها: `@zenith/errors`، `@zenith/logger`، `@zenith/router`، `@zenith/runtime`، `@zenith/schema`، `@zenith/head`، `@zenith/shared`، `@zenith/runtime-core`؛ peer: `@zenith/state ^2.0.0-rc.1`، `@zenith/scheduler ^2.0.0-rc.1`، `jsdom ^24.0.0 || ^29.1.0` (برای مسیر Node؛ در ورودی `./edge` لازم نیست).
+وابستگی‌ها: `@zenith/errors`، `@zenith/logger`، `@zenith/router`، `@zenith/runtime`، `@zenith/schema`، `@zenith/head`، `@zenith/shared`، `@zenith/runtime-core`؛ peer: `@zenith/state ^2.0.0`، `@zenith/scheduler ^2.0.0`، `jsdom ^24.0.0 || ^29.1.0` (برای مسیر Node؛ در ورودی `./edge` لازم نیست).
 
 ## ورودی‌ها
 

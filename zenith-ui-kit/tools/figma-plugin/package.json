@@ -21,15 +21,15 @@
   "sideEffects": false,
   "peerDependencies": {
     "@zenith/ui-elements": "0.1.0",
-    "@zenith/errors": "^2.0.0-rc.1",
-    "@zenith/jalali": "^2.0.0-rc.1",
-    "@zenith/logger": "^2.0.0-rc.1",
-    "@zenith/mock": "^2.0.0-rc.1",
-    "@zenith/scheduler": "^2.0.0-rc.1",
-    "@zenith/schema": "^2.0.0-rc.1",
-    "@zenith/security": "^2.0.0-rc.1",
-    "@zenith/shared": "^2.0.0-rc.1",
-    "@zenith/state": "^2.0.0-rc.1"
+    "@zenith/errors": "^2.0.0",
+    "@zenith/jalali": "^2.0.0",
+    "@zenith/logger": "^2.0.0",
+    "@zenith/mock": "^2.0.0",
+    "@zenith/scheduler": "^2.0.0",
+    "@zenith/schema": "^2.0.0",
+    "@zenith/security": "^2.0.0",
+    "@zenith/shared": "^2.0.0",
+    "@zenith/state": "^2.0.0"
   },
   "peerDependenciesMeta": {
     "@zenith/ui-elements": {

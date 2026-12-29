@@ -3,7 +3,7 @@
 Tree-shaking, code-splitting, image/font/CSS optimizer helpers for Zenith UI Kit.
 
 - نسخه: `0.1.0` (مستقل از هستهٔ `zenith-core` و `@zenith/ui-elements`)
-- `peerDependencies`: `@zenith/ui-elements@0.1.0` و پکیج‌های `zenith-core@^2.0.0-rc.1` (اختیاری)
+- `peerDependencies`: `@zenith/ui-elements@0.1.0` و پکیج‌های `zenith-core@^2.0.0` (اختیاری)
 
 ## API
 

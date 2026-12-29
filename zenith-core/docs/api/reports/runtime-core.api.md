@@ -240,7 +240,7 @@ export function useApp(): App;
 export function useId(prefix?: string): string;
 
 // @public
-export const ZENITH_RUNTIME_CORE_VERSION = "2.0.0-rc.1";
+export const ZENITH_RUNTIME_CORE_VERSION = "2.0.0";
 
 // (No @packageDocumentation comment for this package)
 

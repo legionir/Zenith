@@ -220,7 +220,7 @@ export const ZENITH_OPTIONS_DEFAULTS: Readonly<{
 export { ZENITH_RUNTIME_CORE_VERSION }
 
 // @public
-export const ZENITH_VERSION = "2.0.0-rc.1";
+export const ZENITH_VERSION = "2.0.0";
 
 export { ZenithError }
 

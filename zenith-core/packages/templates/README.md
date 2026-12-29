@@ -56,7 +56,7 @@ export const kinds = TEMPLATE_KINDS.join(','); // 'spa,ssr,pwa,dashboard,minimal
 | `listTemplateFiles` | `(kind: ZenithTemplateKind) => string[]` | فهرست مرتب مسیرهای نسبی فایل‌های یک نوع |
 | `renderTemplateFile` | `(kind, { relative, vars }) => string` | رندر یک فایل قالب با overlay همان نوع و جایگزینی توکن‌ها (امضای positional `(kind, relative, vars)` منسوخ) |
 | `validateProjectName` | `(name: string, cwd?: string) => string \| null` | `null` ⇒ معتبر؛ در غیر این صورت پیام خطای قابل‌نمایش |
-| `dependencyVersion` | `(name: string) => string` | رنج caret برای پکیج Zenith (مثلاً `^2.0.0-rc.1`)؛ نام ناشناخته ⇒ `RangeError` |
+| `dependencyVersion` | `(name: string) => string` | رنج caret برای پکیج Zenith (مثلاً `^2.0.0`)؛ نام ناشناخته ⇒ `RangeError` |
 | `TEMPLATE_PACKAGE_VERSIONS` | `Readonly<Record<string, string>>` | جدول نسخه‌های پین‌شدهٔ پکیج‌ها (همگام با نسخهٔ انتشار) |
 | `MAX_PROJECT_NAME_LENGTH` | `number` | `100` |
 | `ScaffoldError` | `Error` | `code` یکی از `INVALID_NAME` / `DEST_EXISTS` / `PATH_ESCAPE` / `WRITE_FAILED`؛ `exitCode`: `1` (اعتبارسنجی/کاربرد) یا `2` (خطای عملیاتی) |

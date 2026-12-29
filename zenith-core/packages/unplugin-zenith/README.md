@@ -135,7 +135,7 @@ import { zenithRspack } from '@zenith/unplugin-zenith/rspack';
 - در **dev**: تزریق اسکریپت DevTools (`initDevTools()` از `@zenith/devtools`) وقتی `autoInjectDevtools` روشن است، و تزریق HMR client که رویداد `zenith:html-update` را به `window.__ZENITH_RELOAD__(path)` می‌رساند (در نبود آن full reload).
 - `handleHotUpdate`: تغییر `.ts`/`.js` اگر companion `.html` داشته باشد رویداد HMR همان HTML را می‌فرستد؛ تغییر HTML منطبق با `watchPatterns` (پیش‌فرض `/pages/**/*.html` و `/components/**/*.html`) رویداد `zenith:html-update` می‌فرستد و `[]` برمی‌گرداند (بدون full reload). اگر `enableHtmlHMR: false` باشد `[]` برمی‌گرداند.
 - `outputOptions`: chunk ماژول compile‌شده با نام مجازی‌اش (`<name>.zenith.js`) در ریشهٔ dist نوشته می‌شود؛ نام‌گذاری سایر chunkها حفظ می‌شود.
-- `PLUGIN_VERSION = '2.0.0-rc.1'`.
+- `PLUGIN_VERSION = '2.0.0'`.
 
 ## هوک‌های هستهٔ مشترک (`createCoreHooks`)
 
@@ -163,7 +163,7 @@ import { zenithRspack } from '@zenith/unplugin-zenith/rspack';
 | `globToRegex` | `(pattern: string) => RegExp` | glob ساده (`**`, `*`, `?`) به RegExp |
 | `clearCompileCache` / `getCompileCacheStats` | — | مدیریت/آمار کش compile |
 | `compileOptions` / `compileOptionsSchema` / `COMPILE_OPTIONS_DEFAULTS` / `resolveCompileOptions` | — | قرارداد و پیش‌فرض‌های `CompileOptions` |
-| `PLUGIN_VERSION` | `'2.0.0-rc.1'` | نسخهٔ پلاگین |
+| `PLUGIN_VERSION` | `'2.0.0'` | نسخهٔ پلاگین |
 | `TransformResult` / `TransformHtmlOptions` / `HtmlSourceMap` / `ZenithMetaRecord` / `CoreHooks` | `type` | قراردادهای عمومی |
 
 ## مستندات مرتبط

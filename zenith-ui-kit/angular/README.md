@@ -6,7 +6,7 @@
 
 - `@zenith/ui-angular`: `0.1.0` (از `package.json` — تنها منبع نسخه؛ تست `src/app/version.spec.ts` آن را تضمین می‌کند)
 - `@zenith/ui-elements`: `0.1.0`
-- پکیج‌های `zenith-core`: `^2.0.0-rc.1`
+- پکیج‌های `zenith-core`: `^2.0.0`
 
 ## آداپتر Angular
 

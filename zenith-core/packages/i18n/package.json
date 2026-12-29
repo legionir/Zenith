@@ -1,6 +1,6 @@
 {
   "name": "@zenith/i18n",
-  "version": "2.0.0-rc.1",
+  "version": "2.0.0",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -53,17 +53,17 @@
   },
   "module": "./dist/index.js",
   "dependencies": {
-    "@zenith/cache": "2.0.0-rc.1",
-    "@zenith/errors": "2.0.0-rc.1",
-    "@zenith/jalali": "2.0.0-rc.1",
-    "@zenith/logger": "2.0.0-rc.1",
-    "@zenith/schema": "2.0.0-rc.1",
-    "@zenith/shared": "2.0.0-rc.1"
+    "@zenith/cache": "2.0.0",
+    "@zenith/errors": "2.0.0",
+    "@zenith/jalali": "2.0.0",
+    "@zenith/logger": "2.0.0",
+    "@zenith/schema": "2.0.0",
+    "@zenith/shared": "2.0.0"
   },
   "zenith": {
     "target": "universal"
   },
   "peerDependencies": {
-    "@zenith/state": "^2.0.0-rc.1"
+    "@zenith/state": "^2.0.0"
   }
 }

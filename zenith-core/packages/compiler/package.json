@@ -1,6 +1,6 @@
 {
   "name": "@zenith/compiler",
-  "version": "2.0.0-rc.1",
+  "version": "2.0.0",
   "description": "Zenith framework — Template Compiler (Phase 12). Pre-compiles HTML templates to optimized JavaScript.",
   "type": "module",
   "main": "./dist/index.js",
@@ -48,11 +48,11 @@
     "provenance": true
   },
   "dependencies": {
-    "@zenith/dependency-graph": "2.0.0-rc.1",
-    "@zenith/errors": "2.0.0-rc.1",
-    "@zenith/expressions": "2.0.0-rc.1",
-    "@zenith/logger": "2.0.0-rc.1",
-    "@zenith/schema": "2.0.0-rc.1"
+    "@zenith/dependency-graph": "2.0.0",
+    "@zenith/errors": "2.0.0",
+    "@zenith/expressions": "2.0.0",
+    "@zenith/logger": "2.0.0",
+    "@zenith/schema": "2.0.0"
   },
   "devDependencies": {
     "jsdom": "^31.3.0"

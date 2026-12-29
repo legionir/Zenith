@@ -85,7 +85,7 @@ import {
 } from '@zenith/form';
 ```
 
-- فقط ورودی `.` (ESM + CJS). وابستگی‌ها: `@zenith/errors`، `@zenith/logger`، `@zenith/schema`، `@zenith/shared`؛ peer: `@zenith/state ^2.0.0-rc.1`.
+- فقط ورودی `.` (ESM + CJS). وابستگی‌ها: `@zenith/errors`، `@zenith/logger`، `@zenith/schema`، `@zenith/shared`؛ peer: `@zenith/state ^2.0.0`.
 - `FormStore` پیاده‌ساز `Disposable` از `@zenith/shared` است (`dispose()`).
 
 ## شروع سریع (فرم پیشرفته)

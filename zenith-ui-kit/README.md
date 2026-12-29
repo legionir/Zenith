@@ -35,7 +35,7 @@ zenith-ui-kit/
 | `@zenith/ui-react` | `0.1.0` |
 | `@zenith/ui-vue` | `0.1.0` |
 | ابزارها (`@zenith/ui-cli`، `@zenith/figma-plugin`، `@zenith/storybook-preset`، `@zenith/ui-optimizer`) | `0.1.0` |
-| پکیج‌های `zenith-core` (peer) | `^2.0.0-rc.1` |
+| پکیج‌های `zenith-core` (peer) | `^2.0.0` |
 
 ## وضعیت انتشار
 
