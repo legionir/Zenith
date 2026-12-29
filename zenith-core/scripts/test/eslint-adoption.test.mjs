@@ -103,7 +103,7 @@ describe('eslint-plugin adoption contract (#159)', () => {
       true,
     );
     const sharedPkg = JSON.parse(read('packages/templates/templates/shared/package.json'));
-    expect(sharedPkg.scripts.lint).toBe('eslint .');
+    expect(sharedPkg.scripts.lint).toBe('eslint . --max-warnings=0');
     // Version tokens carry the `_VERSION__` suffix so they cannot collide
     // with the `__ZENITH_STATE__` window global (templates/src/engine.ts).
     expect(sharedPkg.devDependencies['@zenith/eslint-plugin']).toBe(

@@ -171,7 +171,7 @@ describe('@zenith/templates', () => {
     for (const kind of TEMPLATE_KINDS) {
       const files = getTemplateManifest('linted', kind);
       const pkg = JSON.parse(files['package.json'] as string);
-      expect(pkg.scripts.lint).toBe('eslint .');
+      expect(pkg.scripts.lint).toBe('eslint . --max-warnings=0');
       // نسخه از جدول authority می‌آید (بدون regex دستی)؛ پیش‌انتشار RC هم درست گذر می‌کند (#159/#72).
       expect(pkg.devDependencies['@zenith/eslint-plugin']).toBe(
         dependencyVersion('@zenith/eslint-plugin'),

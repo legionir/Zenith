@@ -29,6 +29,8 @@ describe('branch protection automation (#80)', () => {
     'Format (Prettier)',
     'Type-check',
     'Unit tests + coverage',
+    'Memory leak harness',
+    'Deno edge runtime',
     'Unit tests (windows-latest)',
     'Unit tests (macos-15-intel)',
     'Vite 6 integration',
@@ -71,7 +73,7 @@ describe('branch protection automation (#80)', () => {
 
   it('derives the full required list from all three product workflows', () => {
     expect(contexts).toEqual(EXPECTED);
-    expect(contexts.length).toBe(24);
+    expect(contexts.length).toBe(26);
     expect(contexts).toContain('UI Kit CI');
     expect(contexts).toContain('Demo CI');
   });
