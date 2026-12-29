@@ -37,10 +37,10 @@ function capture() {
   return { stdout: () => stdout, stderr: () => stderr, envelope: () => JSON.parse(stdout) };
 }
 // Windows can keep a just-killed child's cwd locked past rmSync's own retry
-// budget (EBUSY/EPERM/ENOTEMPTY). Retry asynchronously for up to ~15s, then
+// budget (EBUSY/EPERM/ENOTEMPTY). Retry asynchronously for up to ~25s, then
 // rethrow so a real cleanup failure still fails the suite.
 async function removeDirectory(directory: string): Promise<void> {
-  for (let attempt = 0; attempt < 40; attempt++) {
+  for (let attempt = 0; attempt < 80; attempt++) {
     try {
       rmSync(directory, { recursive: true, force: true });
       return;

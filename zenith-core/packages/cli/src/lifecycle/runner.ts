@@ -232,21 +232,28 @@ export async function runLifecycle(
       clearTimeout(force);
       process.off('SIGINT', interrupt);
       process.off('SIGTERM', terminate);
-      output.result({
-        command,
-        cwd: invocation.cwd,
-        childExitCode: code,
-        signal,
-        interrupted,
-        timedOut: expired,
-      });
-      if (spawnFailed)
-        reject(new CliFailure(`Unable to start ${command}: ${spawnFailed.message}`, 2));
-      else if (expired) reject(new CliFailure(`${command} exceeded its timeout.`, 2));
-      else if (interrupted || signal) reject(new CliFailure(`${command} interrupted.`, 1));
-      else if (code !== 0)
-        reject(new CliFailure(`${command} failed with exit code ${String(code)}.`, 1));
-      else done();
+      const settle = () => {
+        output.result({
+          command,
+          cwd: invocation.cwd,
+          childExitCode: code,
+          signal,
+          interrupted,
+          timedOut: expired,
+        });
+        if (spawnFailed)
+          reject(new CliFailure(`Unable to start ${command}: ${spawnFailed.message}`, 2));
+        else if (expired) reject(new CliFailure(`${command} exceeded its timeout.`, 2));
+        else if (interrupted || signal) reject(new CliFailure(`${command} interrupted.`, 1));
+        else if (code !== 0)
+          reject(new CliFailure(`${command} failed with exit code ${String(code)}.`, 1));
+        else done();
+      };
+      // On Windows the direct child can close its stdio while the sweeper is
+      // still terminating late grandchildren that lock the project directory.
+      // Settle only after the sweep so ownership is fully released on return.
+      if (interrupted && process.platform === 'win32') void swept.then(settle, settle);
+      else settle();
     });
   });
 }
