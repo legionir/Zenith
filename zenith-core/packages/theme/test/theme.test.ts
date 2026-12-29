@@ -24,6 +24,7 @@ describe('@zenith/theme (#161)', () => {
     const plugin = themePlugin({ defaultMode: 'light', defaultDir: 'rtl' });
     expect(plugin.name).toBe('zenith:theme');
     const provided = new Map();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
     const cleanup = plugin.install({ provide: (k, v) => provided.set(k, v) } as any);
     expect(provided.has('zenith:theme')).toBe(true);
     (cleanup as () => void)();

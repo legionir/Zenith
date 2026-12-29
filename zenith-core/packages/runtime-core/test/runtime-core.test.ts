@@ -48,6 +48,7 @@ describe('@zenith/runtime-core (#148, SPEC §2.8)', () => {
     const badPrefix = catchError(() => createApp({ idPrefix: '' }));
     expect(badPrefix.code).toBe('ZEN-1004');
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
     const unknownOpt = catchError(() => createApp({ unknownKey: 1 } as any));
     expect(unknownOpt.code).toBe('ZEN-1002');
   });

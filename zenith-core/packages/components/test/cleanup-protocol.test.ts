@@ -46,6 +46,7 @@ describe('#116 processComponent cleanup', () => {
     const cleanup = processComponent(
       el,
       {},
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test fixture context holds untyped dynamic values
       (_n: HTMLElement, _c: Record<string, any>, _d: (() => void)[]) => {},
       disposes,
     );
@@ -66,6 +67,7 @@ describe('#116 processComponent cleanup', () => {
     const cleanup = processComponent(
       el,
       {},
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test fixture context holds untyped dynamic values
       (_n: HTMLElement, _c: Record<string, any>, d: (() => void)[]) => {
         d.push(() => childDisposed++);
       },

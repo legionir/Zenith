@@ -8,7 +8,9 @@ import { flushSync } from '@zenith/scheduler';
 import { processFetch } from '../src/fetcher';
 
 /** context مشابه createContext رانتایم: $url getter روی signal. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- test fixture context holds untyped dynamic values
 function makeCtx(url: ReturnType<typeof signal<string>>): Record<string, any> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test fixture context holds untyped dynamic values
   const ctx: Record<string, any> = {};
   Object.defineProperty(ctx, '$url', {
     get: () => url.get(),
@@ -43,6 +45,7 @@ describe('#116 processFetch cleanup', () => {
       document.createElement('div'),
       '$url',
       makeCtx($url),
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test fixture context holds untyped dynamic values
       (_n: HTMLElement, _c: Record<string, any>, _d: (() => void)[]) => {},
       disposes,
     );

@@ -59,38 +59,48 @@ describe('@zenith/http options validation (#52)', () => {
   it('validates RetryConfig and CacheConfig constraints (ZEN-1001 / ZEN-1002 / ZEN-1004)', () => {
     const negAttempts = catchError(() => resolveRetryConfig({ maxAttempts: -1 }));
     expect(negAttempts.code).toBe('ZEN-1004');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
     expect((negAttempts.details as any).path).toBe('maxAttempts');
 
     const badStatus = catchError(() => resolveRetryConfig({ retryOn: [999] }));
     expect(badStatus.code).toBe('ZEN-1004');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
     expect((badStatus.details as any).path).toBe('retryOn.0');
 
     const negTtl = catchError(() => resolveCacheConfig({ ttl: -100 }));
     expect(negTtl.code).toBe('ZEN-1004');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
     expect((negTtl.details as any).path).toBe('ttl');
 
     const unknownCacheKey = catchError(() => resolveCacheConfig({ maxAge: 1000 }));
     expect(unknownCacheKey.code).toBe('ZEN-1002');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
     expect((unknownCacheKey.details as any).path).toBe('maxAge');
   });
 
   it('validates setHttpConfig and request() at the entry boundary', async () => {
     const negTimeout = catchError(() => setHttpConfig({ timeout: -5 }));
     expect(negTimeout.code).toBe('ZEN-1004');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
     expect((negTimeout.details as any).path).toBe('timeout');
 
     const nestedRetryErr = catchError(() => setHttpConfig({ retry: { backoffMultiplier: 0.5 } }));
     expect(nestedRetryErr.code).toBe('ZEN-1004');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
     expect((nestedRetryErr.details as any).path).toBe('retry.backoffMultiplier');
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
     const unknownOptErr = catchError(() => setHttpConfig({ timout: 1000 } as any));
     expect(unknownOptErr.code).toBe('ZEN-1002');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
     expect((unknownOptErr.details as any).path).toBe('timout');
 
     const reqErr = await catchAsyncError(() =>
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
       request('/api/items', { cache: { enabled: 'yes' as any } }),
     );
     expect(reqErr.code).toBe('ZEN-1001');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
     expect((reqErr.details as any).path).toBe('cache.enabled');
 
     const cleanup = setHttpConfig({ timeout: 5000, retry: { maxAttempts: 1 } });

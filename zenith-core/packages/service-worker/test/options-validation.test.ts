@@ -56,7 +56,9 @@ describe('@zenith/service-worker options validation (#52)', () => {
       resolveRouteConfig({ urlPattern: '/api', strategy: 'fastestPossible' }),
     );
     expect(strategyErr.code).toBe('ZEN-1001');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
     expect((strategyErr.details as any).path).toBe('strategy');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
     expect((strategyErr.details as any).expected).toContain('enum');
 
     const timeoutErr = catchError(() =>
@@ -65,12 +67,14 @@ describe('@zenith/service-worker options validation (#52)', () => {
       }),
     );
     expect(timeoutErr.code).toBe('ZEN-1004');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
     expect((timeoutErr.details as any).path).toBe('routes.0.timeout');
 
     const unknownKeyErr = catchError(() =>
       zenithSWPlugin.install({}, { swUrl: '/sw.js', unknownFlag: true }),
     );
     expect(unknownKeyErr.code).toBe('ZEN-1002');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
     expect((unknownKeyErr.details as any).path).toBe('unknownFlag');
   });
 
@@ -79,18 +83,22 @@ describe('@zenith/service-worker options validation (#52)', () => {
     expect(emptyUrlErr.code).toBe('ZEN-1004');
 
     const badCallbackErr = catchError(() =>
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
       registerSW('/sw.js', { onUpdateFound: 'not-a-fn' as any }),
     );
     expect(badCallbackErr.code).toBe('ZEN-1001');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
     expect((badCallbackErr.details as any).path).toBe('onUpdateFound');
 
     const badRuntimeErr = catchError(() =>
       setupSW({
         precache: [],
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
         routes: [{ urlPattern: '/api', strategy: 'invalidStrategy' as any }],
       }),
     );
     expect(badRuntimeErr.code).toBe('ZEN-1001');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
     expect((badRuntimeErr.details as any).path).toBe('routes.0.strategy');
 
     expect(resolveRegisterSWOptions()).toEqual({ scope: '/' });

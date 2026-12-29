@@ -55,6 +55,7 @@ describe('#150 wave2 — zen-t* directives, expression globals, SSR seeding', ()
     app?.dispose();
     app = null;
     __resetActiveI18n(null);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (window as any).__ZENITH_I18N__;
     vi.restoreAllMocks();
   });
@@ -193,6 +194,7 @@ describe('#150 wave2 — zen-t* directives, expression globals, SSR seeding', ()
   });
 
   it('SSR: __ZENITH_I18N__ seed می‌شود، بدون fetch، سپس پاک؛ locale سرور حاکم', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (window as any).__ZENITH_I18N__ = {
       locale: 'fa',
       dir: 'rtl',
@@ -211,6 +213,7 @@ describe('#150 wave2 — zen-t* directives, expression globals, SSR seeding', ()
     const i18n = app.inject<I18n>('zenith:i18n')!;
     expect(i18n.locale.get()).toBe('fa');
     expect(loadMessages).not.toHaveBeenCalled();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     expect((window as any).__ZENITH_I18N__).toBeUndefined();
     expect(appEl.querySelector('span')!.textContent).toBe('سلام علی');
     await Promise.resolve(); // تکمیل setLocale داخلی plugin

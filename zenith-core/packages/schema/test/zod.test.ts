@@ -26,6 +26,7 @@ describe('fromZod (duck, no zod install)', () => {
       try {
         validate(s.object({ a: node }), { a: 1 });
       } catch (err) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
         return err as any;
       }
       throw new Error('expected throw');

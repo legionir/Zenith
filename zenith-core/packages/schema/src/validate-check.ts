@@ -81,7 +81,6 @@ export interface Ctx {
 // zero callers — its runtime detection alone cost ~350 bytes against the 4KB
 // budget (#142), so it was removed rather than kept honest. Do not re-add
 // an options overload without callers.
-// eslint-disable-next-line zenith/options-object -- see note above
 /** Handles the `check` operation. */
 export function check(
   node: SchemaNode,

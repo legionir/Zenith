@@ -72,6 +72,7 @@ describe('security: validator rejects dangerous expressions', () => {
       object: { type: 'Identifier', name: 'foo' },
       property: { type: 'Identifier', name: '__proto__' },
       computed: false,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     } as any;
     expect(() => validate(ast)).toThrow();
   });

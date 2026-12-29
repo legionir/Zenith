@@ -35,6 +35,7 @@ describe('zen-if uses the base transition API without deprecation noise (#47)', 
     // شروع با false: المان placeholder است؛ اولین toggle → enter (مسیر
     // transition) که در کد قدیمی حتماً ZEN-DEPR-002 را لاگ می‌کرد.
     const show = signal(false);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test fixture context holds untyped dynamic values
     const ctx: Record<string, any> = {};
     Object.defineProperty(ctx, '$show', { get: () => show.get(), enumerable: true });
 
@@ -61,6 +62,7 @@ describe('zen-if uses the base transition API without deprecation noise (#47)', 
       '<div id="p"><div id="t2" zen-if="$show" zen-transition="fade">hi</div></div>';
     const el = document.getElementById('t2')!;
     const show = signal(true);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test fixture context holds untyped dynamic values
     const ctx: Record<string, any> = {};
     Object.defineProperty(ctx, '$show', { get: () => show.get(), enumerable: true });
 

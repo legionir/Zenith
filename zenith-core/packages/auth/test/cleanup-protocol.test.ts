@@ -18,6 +18,7 @@ describe('#116 Auth dispose/cleanup', () => {
   afterEach(() => {
     vi.useRealTimers();
     resetDeprecationWarnings();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (globalThis as any).__ZENITH_DEV__;
   });
 
@@ -29,6 +30,7 @@ describe('#116 Auth dispose/cleanup', () => {
       // زمان‌بندی manual refresh timer (همان مسیری که login می‌رود) —
       // بدون network: مستقیم روی privateها.
       const expiry = Date.now() + 60_000;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
       (auth as any)._scheduleRefresh(expiry);
       expect(vi.getTimerCount()).toBeGreaterThan(0); // timer فعال ساخته شد
       const fn = () => {};

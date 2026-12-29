@@ -59,12 +59,15 @@ describe('@zenith/auth options validation (#52)', () => {
     });
 
     it('rejects missing or empty loginUrl with ZenithError (ZEN-1001 / ZEN-1004)', () => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
       const missingErr = catchError(() => createAuth({} as any));
       expect(missingErr.code).toBe('ZEN-1001');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
       expect((missingErr.details as any).path).toBe('loginUrl');
 
       const emptyErr = catchError(() => new Auth({ loginUrl: '' }));
       expect(emptyErr.code).toBe('ZEN-1004');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
       expect((emptyErr.details as any).path).toBe('loginUrl');
     });
 
@@ -73,32 +76,42 @@ describe('@zenith/auth options validation (#52)', () => {
         createAuth({ loginUrl: '/api/login', refreshThreshold: -10 }),
       );
       expect(negErr.code).toBe('ZEN-1004');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
       expect((negErr.details as any).path).toBe('refreshThreshold');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
       expect((negErr.details as any).expected).toContain('≥ 0');
 
       const enumErr = catchError(() =>
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
         createAuth({ loginUrl: '/api/login', tokenStorage: 'indexedDB' as any }),
       );
       expect(enumErr.code).toBe('ZEN-1001');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
       expect((enumErr.details as any).path).toBe('tokenStorage');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
       expect((enumErr.details as any).expected).toContain('enum');
     });
 
     it('rejects unknown keys in dev mode with ZEN-1002 and reports in warn mode', () => {
       const unknownErr = catchError(() =>
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
         createAuth({ loginUrl: '/api/login', loginEndpoint: '/x' } as any),
       );
       expect(unknownErr.code).toBe('ZEN-1002');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
       expect((unknownErr.details as any).path).toBe('loginEndpoint');
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
       const prevDev = (globalThis as any).__ZENITH_DEV__;
       const warnings: string[] = [];
       setSchemaWarnReporter((msg) => warnings.push(msg));
       try {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
         (globalThis as any).__ZENITH_DEV__ = false;
         authConfigOptions.resolve({ loginUrl: '/api/login', typoKey: true });
         expect(warnings.some((w) => w.includes('ZEN-1002') && w.includes('typoKey'))).toBe(true);
       } finally {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
         (globalThis as any).__ZENITH_DEV__ = prevDev;
         setSchemaWarnReporter(undefined);
       }
@@ -122,22 +135,28 @@ describe('@zenith/auth options validation (#52)', () => {
     });
 
     it('rejects invalid types, empty strings, and unknown keys on configureAuth', () => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
       const typeErr = catchError(() => configureAuth({ autoRefresh: 'yes' as any }));
       expect(typeErr.code).toBe('ZEN-1001');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
       expect((typeErr.details as any).path).toBe('autoRefresh');
 
       const nestedErr = catchError(() => configureAuth({ endpoints: { login: '' } }));
       expect(nestedErr.code).toBe('ZEN-1004');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
       expect((nestedErr.details as any).path).toBe('endpoints.login');
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
       const unknownNested = catchError(() => configureAuth({ endpoints: { signIn: '/x' } as any }));
       expect(unknownNested.code).toBe('ZEN-1002');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
       expect((unknownNested.details as any).path).toBe('endpoints.signIn');
 
       const unknownTop = catchError(() =>
         functionalAuthConfigOptions.resolve({ unknownProp: 123 }),
       );
       expect(unknownTop.code).toBe('ZEN-1002');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- validation error details are asserted structurally in this test
       expect((unknownTop.details as any).path).toBe('unknownProp');
     });
   });

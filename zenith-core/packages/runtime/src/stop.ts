@@ -28,6 +28,7 @@ export function stopRuntime(api: ZenApi, root: HTMLElement): void {
   // این کار برای HMR و تست‌ها ضروری است تا کامپوننت‌های قدیمی با تعاریف
   // جدید overwrite نشوند (یا برعکس). در حالت عادی production هم ضرری ندارد
   // چون در start دوباره loadComponents فراخوانی می‌شود.
+  // eslint-disable-next-line zenith/no-deprecated-api -- Zen.stop is the runtime teardown that must clear the global component registry; resetForTesting() is testing-only and not a runtime dependency.
   clearComponents();
 
   // ── ۴. پاکسازی Router ──
@@ -40,6 +41,7 @@ export function stopRuntime(api: ZenApi, root: HTMLElement): void {
   // ناوبری می‌کرد، Resourceهای قبلی در registry باقی می‌ماندند.
   // حالا در api.stop پاکسازی می‌شوند تا حافظه آزاد شود.
   try {
+    // eslint-disable-next-line zenith/no-deprecated-api -- Zen.stop must dispose all request resources owned by the document; the deprecated alias wraps the documented teardown semantics.
     resetResourceRegistry();
   } catch (e) {
     logger.error(
@@ -57,6 +59,7 @@ export function stopRuntime(api: ZenApi, root: HTMLElement): void {
   // ─ـ ۷. پاکسازی Action Registry (IMP-RUNT-10) ──
   // Prevent accumulation of stale action references in SPAs
   try {
+    // eslint-disable-next-line zenith/no-deprecated-api -- Zen.stop must clear the action registry to avoid stale handlers across SPA lifecycles; resetForTesting() is testing-only.
     clearActions();
   } catch (e) {
     logger.error(`[Zenith] clearActions failed: ${e instanceof Error ? e.message : String(e)}`);

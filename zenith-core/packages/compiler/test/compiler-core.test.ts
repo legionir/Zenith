@@ -50,6 +50,7 @@ describe('compileTemplate', () => {
     expect(res.effectCount).toBe(2);
     expect(res.elementCount).toBe(3);
     // dependency extraction from @zenith/dependency-graph
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     const depNames = res.dependencies.map((d: any) => String(d.name ?? d.id ?? JSON.stringify(d)));
     const joined = depNames.join(',');
     expect(joined).toMatch(/\$?a/);

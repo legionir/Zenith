@@ -26,6 +26,7 @@ describe('@zenith/devtools hook & dependency graph (#12 / BUG-DEV-01/03/08)', ()
     expect(isDevtoolsHookInstalled()).toBe(true);
     expect(getDevtoolsVersion()).toBe(DEVTOOLS_VERSION);
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     const hook = (window as any).__ZENITH__;
     expect(hook).toBeDefined();
     hook.addSignal('s1', 'count', 0);

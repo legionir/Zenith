@@ -28,6 +28,7 @@ describe('#116 Resource dispose/cleanup', () => {
     vi.unstubAllGlobals();
     resetDeprecationWarnings();
     resetResourceRegistry();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (globalThis as any).__ZENITH_DEV__;
   });
 
@@ -35,6 +36,7 @@ describe('#116 Resource dispose/cleanup', () => {
     const res = new Resource({ url: '/api/items' });
     res.startAutoRefresh(1000);
     expect(vi.getTimerCount()).toBeGreaterThan(0);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     const abort = (res as any)._abortController as AbortController;
     res.dispose();
     expect(vi.getTimerCount()).toBe(0); // interval پاک شد (نشت تایمر = صفر)
@@ -59,6 +61,7 @@ describe('#116 Resource dispose/cleanup', () => {
       el,
       '"/api/items"',
       {},
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test fixture context holds untyped dynamic values
       (_n: HTMLElement, _c: Record<string, any>, _d: (() => void)[]) => {},
       disposes,
     );

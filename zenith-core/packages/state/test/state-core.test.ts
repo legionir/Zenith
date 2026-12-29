@@ -68,6 +68,7 @@ describe('computed', () => {
   it('is readonly (no set exposed at runtime type)', () => {
     const a = signal(1);
     const c = computed(() => a.get() * 2);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     expect((c as any).set).toBeUndefined();
     expect(c.get()).toBe(2);
   });

@@ -8,6 +8,7 @@ import {
 } from '../src/index';
 import { RESERVED_ERROR_CODES } from '@zenith/errors';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
 function errOf(fn: () => unknown): any {
   try {
     fn();
@@ -41,6 +42,7 @@ describe('defineDirectiveMeta', () => {
   });
 
   it('خروجی از ورودی بیرونی copy است (mutate کردن input رجیستری را خراب نمی‌کند)', () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     const input: any = { name: 'zen-copy', description: 'اولیه' };
     const frozen = defineDirectiveMeta(input);
     input.description = 'دستکاری‌شده';

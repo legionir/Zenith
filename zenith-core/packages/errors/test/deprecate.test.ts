@@ -18,6 +18,7 @@ describe('deprecate() (#47)', () => {
   afterEach(() => {
     spy.mockRestore();
     resetDeprecationWarnings();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (globalThis as any).__ZENITH_DEV__;
   });
 
@@ -37,6 +38,7 @@ describe('deprecate() (#47)', () => {
   });
 
   it('is silent in production (__ZENITH_DEV__ === false)', () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (globalThis as any).__ZENITH_DEV__ = false;
     deprecate('ZEN-DEPR-010', 'oldThing', 'newThing');
     expect(calls).toHaveLength(0);

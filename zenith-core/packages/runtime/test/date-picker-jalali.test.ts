@@ -46,6 +46,7 @@ describe('zen-date-picker uses @zenith/jalali without deprecation noise (#146)',
 
   it('renders Farvardin (month 1) header with the Jalali month name in Persian', () => {
     document.body.innerHTML = '<zen-date-picker value="1403/01/01"></zen-date-picker>';
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test reads the custom element after DOM registration
     const el = document.querySelector('zen-date-picker') as any;
     const dispose = processDatePicker(el, {});
     // custom element خودش connectedCallback را اجرا می‌کند؛ سایه‌ریشه باید
@@ -58,8 +59,10 @@ describe('zen-date-picker uses @zenith/jalali without deprecation noise (#146)',
 
   it('selecting a day fires change with a Jalali YYYY/MM/DD value (no deprecation)', () => {
     document.body.innerHTML = '<zen-date-picker value="1403/02/01"></zen-date-picker>';
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test reads the custom element after DOM registration
     const el = document.querySelector('zen-date-picker') as any;
     const dispose = processDatePicker(el, {});
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     let detail: any = null;
     el.addEventListener('change', (e: Event) => {
       detail = (e as CustomEvent).detail;

@@ -14,11 +14,13 @@ describe('#116 processDOM cleanup', () => {
     const cleanup = processDOM(root, { count: $count });
     expect(typeof cleanup).toBe('function');
     expect(root.innerHTML).toContain('</span>');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     expect(Array.isArray((root as any).__zenithDisposes)).toBe(true);
 
     cleanup();
     cleanup(); // idempotent — نباید throw کند
     // disposes drain شده (سازگاری: همان آرایهٔ خالی روی root)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     expect((root as any).__zenithDisposes).toHaveLength(0);
     // اثر dispose: text دیگر با تغییر signal آپدیت نمی‌شود
     const before = root.querySelector('#t')!.textContent;

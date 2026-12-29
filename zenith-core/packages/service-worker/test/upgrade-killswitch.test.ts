@@ -6,6 +6,7 @@ import { unregisterSW, createKillSwitchScript } from '../src';
 import { setupSW, setupKillSwitchSW, cleanupSWListeners } from '../src/sw';
 
 describe('@zenith/service-worker — versioned cache cleanup & emergency kill switch (#96)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
   const originalCaches = (globalThis as any).caches;
   const originalServiceWorker = navigator.serviceWorker;
 
@@ -15,6 +16,7 @@ describe('@zenith/service-worker — versioned cache cleanup & emergency kill sw
 
   afterEach(() => {
     cleanupSWListeners();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (globalThis as any).caches = originalCaches;
     Object.defineProperty(navigator, 'serviceWorker', {
       value: originalServiceWorker,
@@ -31,6 +33,7 @@ describe('@zenith/service-worker — versioned cache cleanup & emergency kill sw
       ['zenith-v2-users', {}],
     ]);
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (globalThis as any).caches = {
       keys: vi.fn(async () => Array.from(store.keys())),
       delete: vi.fn(async (name: string) => store.delete(name)),
@@ -68,6 +71,7 @@ describe('@zenith/service-worker — versioned cache cleanup & emergency kill sw
       ['zenith-v1-precache', {}],
       ['zenith-v2-api', {}],
     ]);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (globalThis as any).caches = {
       keys: vi.fn(async () => Array.from(store.keys())),
       delete: vi.fn(async (name: string) => store.delete(name)),
@@ -76,8 +80,11 @@ describe('@zenith/service-worker — versioned cache cleanup & emergency kill sw
     const unregisterSpy = vi.fn(async () => true);
     const navigateSpy = vi.fn(async () => {});
     const skipWaitingSpy = vi.fn(async () => {});
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (self as any).skipWaiting = skipWaitingSpy;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (self as any).registration = { unregister: unregisterSpy };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (self as any).clients = {
       claim: vi.fn(async () => {}),
       matchAll: vi.fn(async () => [{ url: 'https://example.com/app', navigate: navigateSpy }]),
@@ -113,6 +120,7 @@ describe('@zenith/service-worker — versioned cache cleanup & emergency kill sw
 
   it('unregisterSW() unregisters active registrations and clears CacheStorage on the main thread', async () => {
     const store = new Map<string, unknown>([['zenith-v1-precache', {}]]);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (globalThis as any).caches = {
       keys: vi.fn(async () => Array.from(store.keys())),
       delete: vi.fn(async (name: string) => store.delete(name)),

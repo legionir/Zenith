@@ -26,7 +26,9 @@ describe('readable brand (#187)', () => {
   });
 
   it('brand lives on the prototype via Symbol.for (cross-build stable)', () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     expect((signal(1) as any)[ZENITH_READABLE]).toBe(true);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     expect((computed(() => 1) as any)[ZENITH_READABLE]).toBe(true);
     expect(ZENITH_READABLE).toBe(Symbol.for('zenith.readable'));
   });

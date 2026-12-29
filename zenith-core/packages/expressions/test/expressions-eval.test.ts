@@ -63,6 +63,7 @@ describe('evaluator: expression forms', () => {
 
   it('arrow functions can be created and applied', () => {
     // arrow evaluates to a callable; call it through a wrapper in context
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     const ctx = { $apply: (f: any, x: number) => f(x) };
     expect(evaluateExpression('$apply((n) => n * 2, 21)', ctx)).toBe(42);
   });
@@ -130,6 +131,7 @@ describe('type-check module', () => {
   it('createTypeContext copies variables (immutable source)', () => {
     const src = { $x: 'number' as const };
     const ctx = createTypeContext(src);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     (ctx.variables as any).$y = 'string';
     expect(Object.keys(src)).toEqual(['$x']);
     expect(ctx.variables.$y).toBe('string');

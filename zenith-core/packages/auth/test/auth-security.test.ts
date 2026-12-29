@@ -41,6 +41,7 @@ describe('dev-mode storage warning (#62)', () => {
   beforeEach(() => {
     buf = bufferSink();
     detach = logger.addSink(buf);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (globalThis as any).__ZENITH_DEV__;
     localStorage.clear();
   });
@@ -74,6 +75,7 @@ describe('dev-mode storage warning (#62)', () => {
   });
 
   it('does NOT warn in production (__ZENITH_DEV__ = false)', () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (globalThis as any).__ZENITH_DEV__ = false;
     const auth = new Auth({ ...baseConfig, tokenStorage: 'localStorage' });
     expect(buf.entries()).toHaveLength(0);
@@ -85,7 +87,9 @@ describe('refresh race guard (#62)', () => {
   let fetchMock: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (globalThis as any).__ZENITH_DEV__;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (globalThis as any).__ZENITH_DEV__ = false; // silence storage warn
     localStorage.clear();
     fetchMock = vi.fn(async (url: string, _init?: RequestInit) => {
@@ -146,6 +150,7 @@ describe('refresh race guard (#62)', () => {
 
 describe('logout (#62)', () => {
   beforeEach(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (globalThis as any).__ZENITH_DEV__ = false;
     localStorage.clear();
   });
@@ -185,6 +190,7 @@ describe('credentials mode (#62)', () => {
   });
 
   it('login fetches with credentials: same-origin by default', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (globalThis as any).__ZENITH_DEV__ = false;
     const fetchMock = vi.fn(async () =>
       jsonResponse({ token: 'T1', user: { id: 1, name: 'A', email: 'a@b.c' } }),
@@ -201,6 +207,7 @@ describe('credentials mode (#62)', () => {
   });
 
   it('secureLogout falls back to fetch with credentials: include when sendBeacon is unavailable', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (globalThis as any).__ZENITH_DEV__ = false;
     const fetchMock = vi.fn(async () => jsonResponse({}));
     vi.stubGlobal('fetch', fetchMock);

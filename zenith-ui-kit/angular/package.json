@@ -8,7 +8,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "ng lint",
+    "lint": "ng lint --max-warnings=0",
     "audit": "node scripts/audit-uikit.mjs",
     "test:audit": "node --test scripts/audit-uikit.test.mjs",
     "smoke": "node scripts/smoke-crawl.mjs",

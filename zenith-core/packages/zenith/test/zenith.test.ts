@@ -104,6 +104,7 @@ describe('zenith umbrella package (#149, SPEC §2.9)', () => {
     fApp.dispose();
 
     // Invalid preset throws ZEN-1001
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
     expect(() => createZenith({ preset: 'unknown' as any })).toThrowError(
       expect.objectContaining({ code: 'ZEN-1001' }),
     );

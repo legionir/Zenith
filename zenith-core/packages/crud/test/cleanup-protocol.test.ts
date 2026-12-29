@@ -16,6 +16,7 @@ describe('#116 CrudEngine dispose/cleanup', () => {
   afterEach(() => {
     resetDeprecationWarnings();
     resetResourceRegistry();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (globalThis as any).__ZENITH_DEV__;
   });
 
@@ -28,6 +29,7 @@ describe('#116 CrudEngine dispose/cleanup', () => {
   it('dispose() drains internal disposes and is idempotent', () => {
     const engine = makeEngine();
     engine.dispose();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     expect((engine as any).disposes).toHaveLength(0); // نشت = صفر
     expect(() => engine.dispose()).not.toThrow();
     expect(() => engine.dispose()).not.toThrow();

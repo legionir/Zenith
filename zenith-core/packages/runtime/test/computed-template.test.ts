@@ -16,6 +16,7 @@ describe('computed in zen-text end-to-end (#187)', () => {
     const count = signal(0);
     const double = computed(() => count.get() * 2);
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
     Zen.action('inc', ({ state }: any) => state.count.set(state.count.get() + 1));
     Zen.start(document.getElementById('app') as HTMLElement, { count, double });
     flushSync();
@@ -25,6 +26,7 @@ describe('computed in zen-text end-to-end (#187)', () => {
 
     document
       .getElementById('inc')!
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
       .dispatchEvent(new (globalThis as any).MouseEvent('click', { bubbles: true }));
     flushSync();
     flushSync();
@@ -35,9 +37,11 @@ describe('computed in zen-text end-to-end (#187)', () => {
 
     document
       .getElementById('inc')!
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
       .dispatchEvent(new (globalThis as any).MouseEvent('click', { bubbles: true }));
     document
       .getElementById('inc')!
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
       .dispatchEvent(new (globalThis as any).MouseEvent('click', { bubbles: true }));
     flushSync();
     flushSync();

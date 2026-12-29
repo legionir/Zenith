@@ -15,7 +15,7 @@
     "test:e2e": "playwright test",
     "test:deno": "node scripts/repro/edge-deno.mjs",
     "web-vitals": "playwright test e2e/web-vitals.spec.ts",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings=0",
     "typecheck": "node scripts/typecheck-all.mjs",
     "release": "node scripts/release.mjs",
     "test:coverage": "vitest run --coverage",

@@ -26,6 +26,7 @@ describe('error system (#115 model)', () => {
   beforeEach(() => clearErrorHistory());
 
   it('emitError stores history and notifies handlers', () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test collects arbitrary hook payloads for inspection
     const seen: any[] = [];
     const off = onError((e) => seen.push(e));
     const err = emitError({
@@ -108,6 +109,7 @@ describe('error system (#115 model)', () => {
 });
 
 describe('devtools registry (#10 Phase 10)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
   const env = globalThis as any;
   beforeEach(() => {
     env.__ZENITH_DEVTOOLS__ = true;
@@ -131,6 +133,7 @@ describe('devtools registry (#10 Phase 10)', () => {
   it('recordStateChange appends to timeline and notifies listeners', () => {
     const s = signal(1);
     registerSignal(s, 'sig');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test collects arbitrary hook payloads for inspection
     const seen: any[] = [];
     const off = onStateChange((c) => seen.push(c));
     s.set(2); // Signal.set records the change internally

@@ -147,11 +147,14 @@ describe('@zenith/ssr concurrent isolation & Edge runtime (#92)', () => {
     expect(getSSRRuntimeEnv()).toBe('node');
 
     // Node 18 has neither getBuiltinModule nor a global ALS constructor.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     const proc = (globalThis as any).process;
     const origGetBuiltin = proc.getBuiltinModule;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     const origGlobalAls = (globalThis as any).AsyncLocalStorage;
     try {
       proc.getBuiltinModule = undefined;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
       delete (globalThis as any).AsyncLocalStorage;
 
       const edgeStore = createAsyncContextStore<{ id: string }>();
@@ -164,6 +167,7 @@ describe('@zenith/ssr concurrent isolation & Edge runtime (#92)', () => {
     } finally {
       proc.getBuiltinModule = origGetBuiltin;
       if (origGlobalAls !== undefined) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
         (globalThis as any).AsyncLocalStorage = origGlobalAls;
       }
     }

@@ -34,6 +34,7 @@ describe('zenith size budget & tree-shaking (#149)', () => {
   it('tree-shakes `import { signal } from "zenith"` to <= 3 KB gzipped and drops unused namespaces', async () => {
     const workspacePlugin = {
       name: 'workspace-src',
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
       setup(b: any) {
         b.onResolve({ filter: /^zenith$/ }, () => ({
           path: resolve(zenithDir, 'src/index.ts'),
@@ -99,6 +100,7 @@ describe('zenith size budget & tree-shaking (#149)', () => {
     const browserEntry = resolve(zenithDir, 'src/browser.ts');
     const workspacePlugin = {
       name: 'workspace-src',
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
       setup(b: any) {
         b.onResolve({ filter: /^@zenith\// }, (args: { path: string }) => {
           const rest = args.path.slice('@zenith/'.length);
@@ -135,6 +137,7 @@ describe('zenith size budget & tree-shaking (#149)', () => {
     expect(sri).toMatch(/^sha384-[A-Za-z0-9+/=]+$/);
 
     // Execute the IIFE in an isolated VM context and verify window.Zenith works
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test fixture context holds untyped dynamic values
     const sandbox: Record<string, any> = {
       window: { location: { pathname: '/', search: '', hash: '' } },
       structuredClone,

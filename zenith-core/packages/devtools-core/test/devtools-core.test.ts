@@ -52,7 +52,9 @@ describe('@zenith/devtools-core (#147, SPEC §2.7)', () => {
 
   beforeEach(() => {
     clearRegistry();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (globalThis as any).__ZENITH_DEVTOOLS_HOOK__;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (globalThis as any).__ZENITH_SSR__;
   });
 
@@ -60,7 +62,9 @@ describe('@zenith/devtools-core (#147, SPEC §2.7)', () => {
     core?.dispose();
     core = null;
     clearRegistry();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (globalThis as any).__ZENITH_DEVTOOLS_HOOK__;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (globalThis as any).__ZENITH_SSR__;
   });
 
@@ -79,6 +83,7 @@ describe('@zenith/devtools-core (#147, SPEC §2.7)', () => {
     expect(getSignalObserver()).toBeNull();
     core = installDevtoolsCore();
     expect(getSignalObserver()).not.toBeNull();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     expect((globalThis as any).__ZENITH_DEVTOOLS_HOOK__).toBe(hook);
 
     const count = signal(10);
@@ -92,6 +97,7 @@ describe('@zenith/devtools-core (#147, SPEC §2.7)', () => {
     nameSignal(count, 'counter');
     expect(getSignalInfo(id)?.name).toBe('counter');
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test collects arbitrary hook payloads for inspection
     const seen: any[] = [];
     const off = onStateChange((chg) => seen.push(chg));
 
@@ -119,6 +125,7 @@ describe('@zenith/devtools-core (#147, SPEC §2.7)', () => {
     // Disposing core detaches SignalObserver and cleans global hook
     core.dispose();
     expect(getSignalObserver()).toBeNull();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     expect((globalThis as any).__ZENITH_DEVTOOLS_HOOK__).toBeUndefined();
   });
 
@@ -178,9 +185,11 @@ describe('@zenith/devtools-core (#147, SPEC §2.7)', () => {
     const verErr = catchError(() => assertHookVersion('0.9.0'));
     expect(verErr.code).toBe('ZEN-2401');
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (globalThis as any).__ZENITH_DEVTOOLS_HOOK__ = { version: '9.9.9' };
     const installErr = catchError(() => installDevtoolsCore());
     expect(installErr.code).toBe('ZEN-2401');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (globalThis as any).__ZENITH_DEVTOOLS_HOOK__;
 
     const badSnapErr = catchError(() => restore({ invalid: true }));
@@ -246,9 +255,11 @@ describe('@zenith/devtools-core (#147, SPEC §2.7)', () => {
   });
 
   it('is a safe no-op in SSR mode and no longer exposes legacy @zenith/state registry calls', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     (globalThis as any).__ZENITH_SSR__ = true;
     core = installDevtoolsCore();
     expect(getSignalObserver()).toBeNull();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (globalThis as any).__ZENITH_SSR__;
 
     const statePublic = await import('@zenith/state');

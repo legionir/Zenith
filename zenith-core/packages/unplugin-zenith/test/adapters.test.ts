@@ -30,6 +30,7 @@ function catchError(fn: () => unknown): ZenithError {
 describe('@zenith/unplugin-zenith adapters (#164)', () => {
   it('exposes one instance with all five bundler adapters', () => {
     for (const name of ['vite', 'rollup', 'webpack', 'esbuild', 'rspack'] as const) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
       expect(typeof (zenithUnplugin as any)[name]).toBe('function');
     }
     expect(zenithRollup).toBe(zenithUnplugin.rollup);

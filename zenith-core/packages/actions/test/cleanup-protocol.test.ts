@@ -11,6 +11,7 @@ describe('#116 ActionRegistry dispose/cleanup', () => {
   beforeEach(() => resetDeprecationWarnings());
   afterEach(() => {
     resetDeprecationWarnings();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (globalThis as any).__ZENITH_DEV__;
   });
 

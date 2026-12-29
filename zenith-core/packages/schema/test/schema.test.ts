@@ -11,6 +11,7 @@ import {
   setSchemaWarnReporter,
 } from '../src/index';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
 function errOf(fn: () => unknown): any {
   try {
     fn();

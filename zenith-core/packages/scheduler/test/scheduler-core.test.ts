@@ -68,6 +68,7 @@ describe('priority ordering', () => {
     let ran = false;
     scheduleEffect(() => {
       ran = true;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     }, 'high' as any);
     flushSync();
     expect(ran).toBe(true);

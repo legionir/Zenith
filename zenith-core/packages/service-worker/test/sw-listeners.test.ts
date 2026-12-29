@@ -4,6 +4,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { setupSW, cleanupSWListeners, getConfig } from '@zenith/service-worker/sw';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
 type Listener = (event: any) => void;
 
 let registered: Array<{ type: string; listener: Listener }> = [];
@@ -12,6 +13,7 @@ let removed: Array<{ type: string; listener: Listener }> = [];
 function mockSelf() {
   registered = [];
   removed = [];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
   (globalThis as any).self = {
     addEventListener: (type: string, listener: Listener) => {
       registered.push({ type, listener });
@@ -61,6 +63,7 @@ describe('service-worker listener lifecycle (#6)', () => {
   });
 
   it('is SSR/Node-safe when self is undefined (import without side effects)', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test mutates a host global to exercise this runtime branch
     delete (globalThis as any).self;
     const mod = await import('@zenith/service-worker/sw');
     expect(() => mod.setupSW({ precache: [], routes: [] })).not.toThrow();

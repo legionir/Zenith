@@ -45,6 +45,7 @@ describe('toJsonSchema — خروجی Draft 2020-12 معتبر (معیار پذ�
     );
     expect(doc.$schema).toBe('https://json-schema.org/draft/2020-12/schema');
     expect(doc.type).toBe('object');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test fixture context holds untyped dynamic values
     const props = doc.properties as Record<string, any>;
     expect(props.name.minLength).toBe(1);
     expect(props.mode.enum).toEqual(['fast', 'slow']);
