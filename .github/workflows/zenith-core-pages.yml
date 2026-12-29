@@ -1,9 +1,11 @@
-name: Deploy Zenith Core site (demos + API reference) to Pages
+name: Deploy Zenith Core site (demos + API reference + UI Kit portal) to Pages
 
-# #114 — Zenith Core demo site (demos/*) and API reference deployed after merge to main.
-# This publishes the staged, base-path-safe static site from
-# zenith-core/scripts/build-demos.mjs to GitHub Pages. The staged output works at a
+# #114 — Zenith Core demo site (demos/*), API reference and the static Angular
+# UI Kit portal deployed after merge to main. The staged demo output works at a
 # domain root AND under a project sub-path, so no per-target rebuild is needed.
+# The UI Kit portal is prerendered statically with --base-href /Zenith/ui-kit/
+# and served next to the demos from the same Pages site (same-origin, so the
+# demo paths and the /api/* mock contract stay untouched).
 # Applied demos (clinic/warehouse/helpdesk/dashboard/ecommerce) are a separate
 # product under zenith-demo and are not part of this site.
 
@@ -12,6 +14,8 @@ on:
     branches: ['main']
     paths:
       - 'zenith-core/**'
+      - 'zenith-ui-kit/shared/**'
+      - 'zenith-ui-kit/angular/**'
       - '.github/workflows/zenith-core-pages.yml'
   workflow_dispatch:
 
@@ -41,7 +45,9 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: zenith-core/package-lock.json
+          cache-dependency-path: |
+            zenith-core/package-lock.json
+            zenith-ui-kit/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -64,6 +70,37 @@ jobs:
           cp -r docs-site/api demo-dist/api
           test -f demo-dist/index.html
           test -f demo-dist/api/index.html
+
+      # Static Angular UI Kit portal at /Zenith/ui-kit/ (same Pages site).
+      # Only the prerendered browser output is published; the SSR server bundle
+      # is never deployed.
+      - name: Install UI Kit dependencies
+        working-directory: zenith-ui-kit
+        run: npm ci
+
+      - name: Build static Angular UI Kit portal (/ui-kit/)
+        working-directory: zenith-ui-kit/angular
+        run: |
+          npx ng build --base-href /Zenith/ui-kit/
+          test -d dist/app/browser
+          test -f dist/app/browser/index.csr.html
+          # "/" is a redirect route, so Angular emits index.csr.html instead of
+          # index.html; deploy that shell as the portal root page.
+          if [ ! -f dist/app/browser/index.html ]; then
+            cp dist/app/browser/index.csr.html dist/app/browser/index.html
+          fi
+          rm -rf "$GITHUB_WORKSPACE/zenith-core/demo-dist/ui-kit"
+          mkdir -p "$GITHUB_WORKSPACE/zenith-core/demo-dist/ui-kit"
+          cp -r dist/app/browser/. "$GITHUB_WORKSPACE/zenith-core/demo-dist/ui-kit/"
+          # Fallback shell for client-side routes refreshed under the base path.
+          # GitHub Pages only honours /404.html at the site root, so keep both.
+          cp dist/app/browser/index.html "$GITHUB_WORKSPACE/zenith-core/demo-dist/ui-kit/404.html"
+          cp dist/app/browser/index.html "$GITHUB_WORKSPACE/zenith-core/demo-dist/404.html"
+          test -f "$GITHUB_WORKSPACE/zenith-core/demo-dist/ui-kit/index.html"
+          test -f "$GITHUB_WORKSPACE/zenith-core/demo-dist/ui-kit/404.html"
+          test -f "$GITHUB_WORKSPACE/zenith-core/demo-dist/ui-kit/demos/basic/index.html"
+          grep -q '/Zenith/ui-kit/' "$GITHUB_WORKSPACE/zenith-core/demo-dist/ui-kit/demos/basic/index.html"
+          grep -q 'ui-kit/' "$GITHUB_WORKSPACE/zenith-core/demo-dist/index.html"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
