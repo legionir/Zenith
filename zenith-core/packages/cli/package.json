@@ -73,7 +73,7 @@
   "dependencies": {
     "@zenith/expressions": "2.0.0-rc.1",
     "@zenith/runtime": "2.0.0-rc.1",
-    "commander": "^12.0.0",
+    "commander": "^15.1.0",
     "@zenith/logger": "2.0.0-rc.1",
     "@zenith/templates": "2.0.0-rc.1",
     "semver": "^7.7.0"
