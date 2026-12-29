@@ -6,14 +6,18 @@ import { parseReleaseArgs } from '../release.mjs';
 describe('npm OIDC & provenance release workflow (#66)', () => {
   const root = process.cwd();
 
-  it('configures .github/workflows/release.yml with id-token: write, environment: release, and zero NPM_TOKEN secrets', () => {
+  it('configures .github/workflows/zenith-core-release.yml as manual-only with id-token: write, environment: release, and zero NPM_TOKEN secrets', () => {
     const wfPath = join(root, '..', '.github/workflows/zenith-core-release.yml');
     expect(existsSync(wfPath)).toBe(true);
     const wf = readFileSync(wfPath, 'utf8').replace(/\r\n/g, '\n');
 
     expect(wf).toContain('id-token: write');
     expect(wf).toContain('environment: release');
-    expect(wf).toContain("tags:\n      - 'v*'");
+    // npm publish only runs on explicit owner dispatch; pushing a v* tag creates
+    // a GitHub Release via zenith-github-release.yml and must never publish to npm.
+    expect(wf).toMatch(/^on:\n  workflow_dispatch:\n/m);
+    expect(wf).not.toMatch(/^\s+tags:/m);
+    expect(wf).not.toMatch(/^\s+push:/m);
     expect(wf).toContain('--provenance');
     expect(wf).not.toContain('NPM_TOKEN');
   });

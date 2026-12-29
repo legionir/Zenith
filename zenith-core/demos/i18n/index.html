@@ -38,6 +38,7 @@
     .stat { display: inline-block; padding: 4px 12px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; margin: 2px; }
     .stat strong { color: var(--accent-light); font-family: ui-monospace, monospace; }
     pre { background: #0a0e1f; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-family: ui-monospace, monospace; font-size: 0.82rem; color: #c9d1d9; direction: ltr; text-align: left; overflow-x: auto; }
+    pre:focus-visible, .log:focus-visible { outline: 2px solid var(--accent, #6366f1); outline-offset: 2px; }
     code { font-family: ui-monospace, monospace; background: rgba(99, 102, 241, 0.1); padding: 1px 6px; border-radius: 4px; font-size: 0.85em; direction: ltr; display: inline-block; }
     .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .fa-num { font-size: 1.6rem; font-weight: 700; color: var(--accent-light); font-variant-numeric: tabular-nums; display: inline-block; padding: 4px 14px; background: rgba(99, 102, 241, 0.1); border-radius: 8px; min-width: 60px; text-align: center; }
@@ -91,7 +92,7 @@
           <button zen-action="resetCount">ریست count</button>
         </div>
         <p style="margin-top: 8px;">مقدار count به‌صورت زنده فارسی می‌شود: <span class="fa-num" zen-text="$toPersianNums($count)"></span></p>
-        <pre>import { toPersianNums } from '@zenith/i18n';
+        <pre tabindex="0">import { toPersianNums } from '@zenith/i18n';
 toPersianNums(123);           // "۱۲۳"
 toPersianNums('price: 999');  // "price: ۹۹۹"
 
@@ -119,7 +120,7 @@ const state = { toPersianNums, count: signal(123) };
           <span class="lhs">formatJalali(new Date('2025-01-01'))</span>
           <span class="rhs" zen-text="$formatJalali($newYear2025)"></span>
         </div>
-        <pre>import { formatJalali } from '@zenith/jalali';
+        <pre tabindex="0">import { formatJalali } from '@zenith/jalali';
 formatJalali(new Date(), 'YYYY/MM/DD', { digits: 'persian', timeZone: 'local' });
 formatJalali(new Date('2024-03-20'), 'YYYY/MM/DD', { digits: 'persian', timeZone: 'local' }); // "۱۴۰۳/۰۱/۰۱" (نوروز)
 formatJalali(new Date('1979-04-01'), 'YYYY/MM/DD', { digits: 'persian', timeZone: 'local' }); // "۱۳۵۸/۰۱/۱۳" (انقلاب)</pre>
@@ -145,7 +146,7 @@ formatJalali(new Date('1979-04-01'), 'YYYY/MM/DD', { digits: 'persian', timeZone
           <button zen-action="bumpPrice">price + ۱۰۰٬۰۰۰</button>
           <button zen-action="resetPrice">ریست price</button>
         </div>
-        <pre>formatNumber(1234567);    // "۱٬۲۳۴٬۵۶۷"
+        <pre tabindex="0">formatNumber(1234567);    // "۱٬۲۳۴٬۵۶۷"
 formatNumber(0);          // "۰"
 formatNumber($price);     // reactive — با تغییر price آپدیت می‌شود</pre>
       </div>
@@ -168,7 +169,7 @@ formatNumber($price);     // reactive — با تغییر price آپدیت می�
         <p style="margin-top: 10px; padding: 12px; background: rgba(99,102,241,0.08); border-radius: 8px; text-align: center;">
           قیمت فعلی محصول: <strong style="color: var(--accent-light); font-size: 1.1rem;" zen-text="$formatPrice($price)"></strong>
         </p>
-        <pre>formatPrice(1500000);   // "۱٬۵۰۰٬۰۰۰ تومان"
+        <pre tabindex="0">formatPrice(1500000);   // "۱٬۵۰۰٬۰۰۰ تومان"
 formatPrice($price);    // reactive</pre>
       </div>
 
@@ -193,7 +194,7 @@ formatPrice($price);    // reactive</pre>
         <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-secondary);">
           ثانیه‌ها را ببینید! این یعنی Signal هر ثانیه set می‌شود و تمام DOM وابسته در یک flush آپدیت می‌شود.
         </p>
-        <pre>const now = signal(new Date());
+        <pre tabindex="0">const now = signal(new Date());
 
 setInterval(() =&gt; now.set(new Date()), 1000);
 
@@ -223,7 +224,7 @@ setInterval(() =&gt; now.set(new Date()), 1000);
         <p style="margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary);">
           شرط: <code zen-text="$qty > 10 ? 'تخفیف عمده‌فروشی!' : 'قیمت عادی'"></code>
         </p>
-        <pre>&lt;!-- ترکیب Expression + i18n --&gt;
+        <pre tabindex="0">&lt;!-- ترکیب Expression + i18n --&gt;
 &lt;span zen-text="$formatPrice($qty * $unitPrice)"&gt;&lt;/span&gt;
 &lt;span zen-text="$qty &gt; 10 ? 'تخفیف عمده‌فروشی!' : 'قیمت عادی'"&gt;&lt;/span&gt;</pre>
       </div>
