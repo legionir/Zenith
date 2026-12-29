@@ -1,9 +1,9 @@
 // #164 — ماتریس compile/run روی پنج bundler.
 //
 // بدون نیاز به bundler: شکل هر پنج آداپتر + راندن هوک‌ها روی آبجکت آداپترهای
-// vite/rollup. اجرای واقعی bundler فقط وقتی که آن bundler نصب باشد (skip صریح
-// در غیر این صورت) — اعتبارسنجی پس از `npm install` (webpack و ‎@rspack/core
-// در root devDependencies) همه را اجرا می‌کند.
+// vite/rollup. اجرای واقعی bundler وقتی که آن bundler نصب باشد اجرا می‌شود؛
+// در غیرِ CI نبودن bundler فقط skip محلی است، اما در CI (`process.env.CI`)
+// نبودِ هر bundler باید تست را قرمز کند، نه بی‌صدا skip.
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
@@ -15,7 +15,7 @@ import { zenithUnplugin, zenithVite } from '../src/index';
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
 
-/** bundler نصب است؟ (نبود = skip صریح، نه شکست) */
+/** bundler نصب است؟ */
 function hasBundler(name: string): boolean {
   try {
     require.resolve(name);
@@ -25,20 +25,39 @@ function hasBundler(name: string): boolean {
   }
 }
 
+/**
+ * ماتریس bundler در CI باید هر پنج bundler را واقعاً اجرا کند؛ skip فقط در
+ * اجرای محلی غیر CI مجاز است. در CI نبودِ bundler خطای صریح می‌دهد.
+ */
+function bundlerCase(name: string, title: string, fn: () => Promise<void>) {
+  return it.skipIf(!process.env.CI && !hasBundler(name))(title, async () => {
+    if (!hasBundler(name)) {
+      throw new Error(
+        `Required bundler "${name}" is not installed in CI; bundler-matrix must fail instead of skipping.`,
+      );
+    }
+    await fn();
+  });
+}
+
 describe('@zenith/unplugin-zenith bundler matrix (#164)', () => {
   it('every adapter factory builds a plugin with the expected shape', () => {
     const vite = zenithUnplugin.vite({});
     expect(vite).toBeDefined();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     expect((vite as any).name).toBe('zenith-unplugin');
     // آداپتر دست‌ساز Vite همان هسته + رفتار Vite-only است (نام تاریخی حفظ شده).
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
     expect((zenithVite({}) as any).name).toBe('zenith-plugin');
 
     const rollup = zenithUnplugin.rollup({});
     expect(rollup).toBeDefined();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     expect(typeof (rollup as any).transform).toBe('function');
 
     const esbuild = zenithUnplugin.esbuild({});
     expect(esbuild).toBeDefined();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     expect(typeof (esbuild as any).setup).toBe('function');
 
     const webpack = zenithUnplugin.webpack({});
@@ -49,6 +68,7 @@ describe('@zenith/unplugin-zenith bundler matrix (#164)', () => {
   });
 
   it('compiles through the vite adapter hooks (no bundler needed)', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
     const plugin = zenithVite({}) as any;
     expect(plugin.transformInclude('src/pages/index.html')).toBe(true);
     expect(plugin.transformInclude('node_modules/x/index.html')).toBe(false);
@@ -62,6 +82,7 @@ describe('@zenith/unplugin-zenith bundler matrix (#164)', () => {
   });
 
   it('render mode owns the body: directives compiled away, markup not duplicated', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
     const plugin = zenithVite({ compile: { mode: 'render' } }) as any;
     const out = await plugin.transform(
       '<html><body class="x"><div><h1 zen-text="$title">hello</h1></div></body></html>',
@@ -74,6 +95,7 @@ describe('@zenith/unplugin-zenith bundler matrix (#164)', () => {
   });
 
   it('leaves a page that runs its own app module untouched (it owns Zen.start)', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- deliberately invalid input for a runtime validation assertion
     const plugin = zenithVite({ compile: { mode: 'render' } }) as any;
     const html =
       '<html><body><div id="app"><span zen-text="$count"></span></div>' +
@@ -84,6 +106,7 @@ describe('@zenith/unplugin-zenith bundler matrix (#164)', () => {
   });
 
   it('compiles through the rollup adapter hooks (no bundler needed)', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     const plugin = zenithUnplugin.rollup({}) as any;
     const html = '<div><h1 zen-text="$title">hello</h1></div>';
     const id = 'src/pages/index.html';
@@ -95,7 +118,7 @@ describe('@zenith/unplugin-zenith bundler matrix (#164)', () => {
     expect(code).toContain('.zenith.js');
   });
 
-  it.runIf(hasBundler('vite'))('vite build compiles index.html end-to-end', async () => {
+  bundlerCase('vite', 'vite build compiles index.html end-to-end', async () => {
     const { build } = (await import('vite')) as typeof import('vite');
     const tmp = join(tmpdir(), `zenith-unplugin-vite-${Date.now()}`);
     mkdirSync(tmp, { recursive: true });
@@ -123,21 +146,23 @@ describe('@zenith/unplugin-zenith bundler matrix (#164)', () => {
     }
   });
 
-  it.runIf(hasBundler('esbuild'))('esbuild resolves the adapter without crashing', async () => {
+  bundlerCase('esbuild', 'esbuild resolves the adapter without crashing', async () => {
     const esbuild = await import('esbuild');
     const plugin = zenithUnplugin.esbuild({});
     expect(plugin).toBeDefined();
     expect(esbuild).toBeDefined();
   });
 
-  it.runIf(hasBundler('webpack'))('webpack exposes an applyable plugin', async () => {
+  bundlerCase('webpack', 'webpack exposes an applyable plugin', async () => {
     await import('webpack');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     const plugin = zenithUnplugin.webpack({}) as any;
     expect(typeof plugin.apply).toBe('function');
   });
 
-  it.runIf(hasBundler('@rspack/core'))('rspack exposes an applyable plugin', async () => {
+  bundlerCase('@rspack/core', 'rspack exposes an applyable plugin', async () => {
     await import('@rspack/core');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test double/partial mock cast intentionally bypasses strict fixture typing
     const plugin = zenithUnplugin.rspack({}) as any;
     expect(typeof plugin.apply).toBe('function');
   });

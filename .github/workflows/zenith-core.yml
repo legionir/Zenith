@@ -94,22 +94,10 @@ jobs:
       # Public-any tests inspect real emitted entries, not source barrels.
       - name: Build library declarations and consumer artifacts
         run: npm run build:libraries
-      # #29: vitest with the >=80% statement coverage gate on core packages.
-      # اگر run شکست بخورد، ۸۰ خط آخر خروجی به‌صورت annotation غنی می‌شود تا بدون
-      # دسترسی به لاگ خام CI هم علت دقیق روشن شود (no-op در موفقیت).
-      - run: |
-          set +e
-          npm run test:coverage > "$RUNNER_TEMP/unit.out" 2>&1
-          code=$?
-          if [ $code -ne 0 ]; then
-            {
-              echo "== diag exit=$code node $(node --version) tz=$(date +%Z) =="
-              tail -120 "$RUNNER_TEMP/unit.out"
-            } | sed 's/\x1b\[[0-9;]*[a-zA-Z]//g' | cut -c1-380 | while IFS= read -r ln; do
-              echo "::error file=package.json::${ln//%/%25}"
-            done
-          fi
-          exit $code
+      # #29: vitest with coverage thresholds for statements, branches, functions
+      # and lines. Run directly so the complete failure output stays in the job log.
+      - name: Unit tests + coverage
+        run: npm run test:coverage
       - name: Upload coverage
         if: always()
         uses: actions/upload-artifact@v6
@@ -117,6 +105,38 @@ jobs:
           name: coverage
           path: zenith-core/coverage/
           retention-days: 14
+
+  # #35: dedicated memory/resource leak harness (10,000 mount/unmount cycles).
+  leak:
+    name: Memory leak harness
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: zenith-core/package-lock.json
+      - run: npm ci
+      - run: npm run test:leak
+
+  # Edge adapter bundle executed on the real Deno runtime.
+  deno:
+    name: Deno edge runtime
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: zenith-core/package-lock.json
+      - run: npm ci
+      - run: deno --version
+      - run: npm run test:deno
 
   # #81 (STD): ماتریس سیستم‌عامل — مسیرها/CLI/FS روی ویندوز و مک‌ هم باید سبز بمانند.
   unit-os-matrix:
@@ -473,8 +493,7 @@ jobs:
           set +e
           ZENITH_E2E_NO_SERVER=1 npm run test:e2e > "$RUNNER_TEMP/e2e.out" 2>&1
           code=$?
-          # Full Playwright output in the job log: the annotation below is capped
-          # (~8 KB) and used to hide every failure past the 25th line.
+          # Full Playwright output in the job log (no truncation or filtering).
           echo "::group::Playwright output (full)"
           sed 's/\x1b\[[0-9;]*[a-zA-Z]//g' "$RUNNER_TEMP/e2e.out"
           echo "::endgroup::"
@@ -484,23 +503,11 @@ jobs:
               echo '```'
               sed 's/\x1b\[[0-9;]*[a-zA-Z]//g' "$RUNNER_TEMP/e2e.out" | grep -E "^\s+\[(chromium|firefox|webkit)\] › " | sort -u
               echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
-            # یک annotation چندخطی واحد (%0A) — خلاصهٔ کاملِ شکست + پروب سرور زنده
-            {
-              echo "== playwright exit=$code | سرور: $(curl -s -o /dev/null -w '%{http_code}' --max-time 3 http://127.0.0.1:8089/e2e/fixture.html) =="
+              echo "server probe status: $(curl -s -o /dev/null -w '%{http_code}' --max-time 3 http://127.0.0.1:8089/e2e/fixture.html)"
               for u in e2e/xss-fixture.html packages/state/dist/index.js packages/security/dist/index.js packages/security/test/xss-corpus.mjs; do
-                echo "== probe $(curl -s -o /dev/null -w '%{http_code}' --max-time 3 "http://127.0.0.1:8089/$u") /$u"
+                echo "probe $(curl -s -o /dev/null -w '%{http_code}' --max-time 3 "http://127.0.0.1:8089/$u") /$u"
               done
-              echo "── FAILED/FLAKY TESTS ──"
-              grep -E "✘|flaky|^  [0-9]+ (failed|flaky)|Error:" "$RUNNER_TEMP/e2e.out" | sed 's/\x1b\[[0-9;]*[a-zA-Z]//g' | head -25
-              echo "── HEAD-40 ──"
-              head -40 "$RUNNER_TEMP/e2e.out"
-              echo "── TAIL-60 ──"
-              tail -60 "$RUNNER_TEMP/e2e.out"
-            } | sed 's/\x1b\[[0-9;]*[a-zA-Z]//g' | head -115 > /tmp/e2e-diag.txt
-            # یک annotation چندخطی: % → %25 سپس خطوط با %0A جدا می‌شوند (python نمی‌خواهد؛ وگرنه ستون ۰ YAML را می‌شکند)
-            DIAG=$(awk '{ line=$0; gsub("%","%25",line); if (length($0) > 420) line = substr(line, 1, 420); printf "%s%%0A", line }' /tmp/e2e-diag.txt | cut -c1-7900)
-            echo "::error file=playwright.config.ts::$DIAG"
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
           exit $code
       - name: Upload Playwright report
