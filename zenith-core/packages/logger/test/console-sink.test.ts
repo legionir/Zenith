@@ -50,6 +50,9 @@ describe('consoleSink — browser text mode (#143)', () => {
 
   it('logger.error(zenithError) prints code AND suggestion (issue: «کد، پیام، suggestion»)', () => {
     const e = vi.spyOn(console, 'error').mockImplementation(() => {});
+    // jsdom 31 implements reportError(): forwarding the error there would be
+    // surfaced as an uncaught exception by the virtual console.
+    const report = vi.spyOn(globalThis, 'reportError').mockImplementation(() => {});
     const log = createLogger({ sinks: [consoleSink()] });
     log.error(
       new ZenithError({
@@ -65,6 +68,7 @@ describe('consoleSink — browser text mode (#143)', () => {
     expect(out).toContain('try harder');
     log.dispose();
     e.mockRestore();
+    report.mockRestore();
   });
 
   it('entryText renders `[scope] CODE: message` per SPEC §۲.۳', () => {

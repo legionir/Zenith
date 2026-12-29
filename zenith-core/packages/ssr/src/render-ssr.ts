@@ -524,6 +524,10 @@ export async function renderWithRoot<T>(
         const activePool = pooledEntry as PooledDOMEntry | null;
         if (activePool) {
           try {
+            // jsdom 31 no longer empties the document when its window closes.
+            // Clear the request DOM explicitly before closing either window.
+            if (domInstance?.window?.document?.body)
+              domInstance.window.document.body.innerHTML = '';
             domInstance?.window?.close?.();
             activePool.window.document.body.innerHTML = '';
             // Only inert template owners enter this cache. Conservatively discard
@@ -539,6 +543,12 @@ export async function renderWithRoot<T>(
             activePool.window.close?.();
           }
         } else if (domInstance) {
+          // jsdom 31 no longer empties the document when its window closes.
+          // Clear the request DOM explicitly so teardown never leaves rendered
+          // markup behind for a caller that kept a reference to the document.
+          try {
+            if (domInstance.window?.document?.body) domInstance.window.document.body.innerHTML = '';
+          } catch {}
           if (typeof domInstance.close === 'function') domInstance.close();
           else domInstance.window?.close?.();
         }
