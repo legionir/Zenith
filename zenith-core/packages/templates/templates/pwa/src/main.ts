@@ -30,16 +30,20 @@ if ('serviceWorker' in navigator) {
 }
 
 // ── PWA: Install Prompt ──
-let deferredPrompt: unknown = null;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  void deferredPrompt;
-});
+// The prompt event belongs to this app instance/closure, not module scope.
+function registerInstallPrompt() {
+  let deferredPrompt: unknown = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    void deferredPrompt;
+  });
 
-window.addEventListener('appinstalled', () => {
-  deferredPrompt = null;
-});
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+  });
+}
+registerInstallPrompt();
 
 // ── PWA: Online/Offline Detection ──
 function updateOnlineStatus() {
