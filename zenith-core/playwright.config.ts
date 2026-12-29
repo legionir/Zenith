@@ -7,9 +7,10 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
   timeout: 15_000,
-  // CI: one retry so a timing flake in a real browser engine is reported as "flaky" instead of
-  // failing the job; a deterministic failure still fails twice and stays red.
-  retries: process.env.CI ? 1 : 0,
+  // CI: never retry a flaky browser test; retries hide nondeterminism and make a flaky
+  // test look green. Every run must pass on the first attempt.
+  retries: 0,
+  failOnFlakyTests: true,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: 'http://127.0.0.1:8089',
