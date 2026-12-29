@@ -1,12 +1,12 @@
 name: Release Zenith Core (npm OIDC + Provenance)
 
-# #66: Publish exclusively from version tags via GitHub Actions OIDC
-# (Trusted Publishing) with SLSA provenance attestation and zero long-lived
-# token secrets.
+# #66: Publish via GitHub Actions OIDC (Trusted Publishing) with SLSA
+# provenance attestation and zero long-lived token secrets.
+# Manual-only: pushing a version tag does NOT publish to npm. The v* tag
+# creates a GitHub Release (zenith-github-release.yml); npm publish requires
+# separate owner approval and is started from the Actions tab only.
 on:
-  push:
-    tags:
-      - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: read
