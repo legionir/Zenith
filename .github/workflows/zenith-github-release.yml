@@ -1,0 +1,164 @@
+name: Zenith GitHub Release
+
+# پمپ انتشار رسمی ۲.۰: با push تگ `v*` یک GitHub Release می‌سازد و همهٔ
+# دارایی‌های قابل‌بازتولید را ضمیمه می‌کند. npm publish انجام نمی‌شود؛ آن
+# فرایند دستی و با تأیید جداگانهٔ مالک از `zenith-core-release.yml` است.
+#
+# دارایی‌ها:
+#   - zenith-browser-bundles-<version>.zip  (zenith.min.js، zenith-runtime.js، mapها، integrity.json)
+#   - tarball هر ۶۴ پکیج عمومی zenith-core (`npm pack`)
+#   - tarball @zenith/ui-elements و کیت‌های Angular/React/Vue
+#   - zenith-docs-<version>.zip              (سایت مستندات TypeDoc)
+#   - SHA256SUMS
+on:
+  push:
+    tags:
+      - 'v*'
+
+# اصل کمینه‌دسترسی: نوشتن فقط روی job انتشار فعال است.
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            zenith-core/package-lock.json
+            zenith-ui-kit/package-lock.json
+
+      - name: Read lockstep version
+        id: version
+        run: |
+          VERSION=$(node -p "require('./zenith-core/package.json').version")
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "Zenith release assets for v${VERSION}"
+
+      - name: Verify tag matches package version
+        run: |
+          test "${GITHUB_REF_NAME}" = "v${{ steps.version.outputs.version }}"
+
+      - name: Install zenith-core dependencies
+        working-directory: zenith-core
+        run: npm ci
+
+      - name: Build zenith-core (all packages + tools)
+        working-directory: zenith-core
+        run: npm run build
+
+      - name: Run zenith-core test suite
+        working-directory: zenith-core
+        run: npm test
+
+      - name: Build browser bundles
+        working-directory: zenith-core
+        run: npm run build:browser
+
+      - name: Build API documentation site
+        working-directory: zenith-core
+        run: npm run docs:reference
+
+      - name: Install UI Kit dependencies
+        working-directory: zenith-ui-kit
+        run: npm ci
+
+      - name: Build UI Kit publishable packages
+        working-directory: zenith-ui-kit
+        run: |
+          npm run build --workspace=@zenith/ui-elements
+          npm run build --workspace=@zenith/ui-react
+          npm run build:vue
+
+      - name: Package browser bundles
+        run: |
+          set -euo pipefail
+          rm -rf release-assets
+          mkdir -p release-assets
+          test -d zenith-core/browser-bundles
+          (cd zenith-core && zip -qr "${GITHUB_WORKSPACE}/release-assets/zenith-browser-bundles-${{ steps.version.outputs.version }}.zip" browser-bundles)
+
+      - name: Pack all 64 public zenith-core packages
+        run: |
+          set -euo pipefail
+          OUT="${GITHUB_WORKSPACE}/release-assets"
+          count=0
+          for manifest in zenith-core/packages/*/package.json; do
+            dir=$(dirname "$manifest")
+            if [ "$(node -p "Boolean(require('./${manifest}').private)")" = "true" ]; then
+              continue
+            fi
+            (cd "$dir" && npm pack --pack-destination "$OUT" --silent)
+            count=$((count + 1))
+          done
+          echo "Packed ${count} zenith-core packages"
+          test "${count}" -eq 64
+
+      - name: Pack @zenith/ui-elements and UI kits
+        run: |
+          set -euo pipefail
+          OUT="${GITHUB_WORKSPACE}/release-assets"
+          for dir in zenith-ui-kit/shared zenith-ui-kit/angular zenith-ui-kit/react zenith-ui-kit/vue; do
+            (cd "$dir" && npm pack --pack-destination "$OUT" --silent)
+          done
+          ls -1 "$OUT"
+
+      - name: Zip documentation site
+        run: |
+          cd zenith-core
+          test -f docs-site/api/index.html
+          zip -qr "${GITHUB_WORKSPACE}/release-assets/zenith-docs-${{ steps.version.outputs.version }}.zip" docs-site
+
+      - name: Generate SHA256SUMS
+        run: |
+          set -euo pipefail
+          cd release-assets
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Extract release notes from CHANGELOG
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const pkg = JSON.parse(fs.readFileSync('zenith-core/package.json', 'utf8'));
+          const changelog = fs.readFileSync('zenith-core/docs/CHANGELOG.md', 'utf8').replace(/\r\n/g, '\n');
+          const marker = `## [${pkg.version}]`;
+          const start = changelog.indexOf(marker);
+          if (start === -1) throw new Error(`CHANGELOG section ${marker} not found`);
+          const rest = changelog.slice(start);
+          const next = rest.slice(marker.length).search(/\n## \[/);
+          const section = next === -1 ? rest : rest.slice(0, marker.length + next);
+          fs.writeFileSync('release-notes.md', section.trim() + '\n');
+          NODE
+          head -20 release-notes.md
+
+      - name: Check release assets
+        run: |
+          set -euo pipefail
+          test -f release-assets/SHA256SUMS
+          test -f "release-assets/zenith-browser-bundles-${{ steps.version.outputs.version }}.zip"
+          test -f "release-assets/zenith-docs-${{ steps.version.outputs.version }}.zip"
+          tgz_count=$(find release-assets -maxdepth 1 -name '*.tgz' | wc -l)
+          echo "tarballs: ${tgz_count}"
+          test "${tgz_count}" -eq 68
+
+      - name: Create GitHub Release with assets
+        uses: softprops/action-gh-release@v3
+        with:
+          name: 'Zenith ${{ steps.version.outputs.version }}'
+          tag_name: ${{ github.ref_name }}
+          body_path: release-notes.md
+          files: release-assets/*
+          fail_on_unmatched_files: true
+          # DEC-048: پیش‌انتشار باید prerelease بماند و «Latest release» نشود.
+          prerelease: ${{ contains(github.ref_name, '-') }}

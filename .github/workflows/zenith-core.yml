@@ -691,48 +691,4 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  # Publishing a tarball per tag is handled separately so it runs once,
-  # not once per Node version in the matrix.
-  release:
-    name: Attach bundles to release
-    needs:
-      [
-        lint,
-        format,
-        typecheck,
-        unit,
-        unit-os-matrix,
-        vite-integration,
-        benchmark,
-        audit,
-        secret-scan,
-        deps,
-        package-lint,
-        tools,
-        peer-single-instance,
-        size,
-        e2e,
-        build,
-        api-contracts,
-      ]
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    defaults:
-      run:
-        working-directory: .
-    steps:
-      - name: Download bundles
-        uses: actions/download-artifact@v8
-        with:
-          name: zenith-bundles-node22
-          path: artifacts
-      - name: Create tarball
-        run: tar -czf "zenith-bundles-${GITHUB_REF_NAME}.tar.gz" -C artifacts .
-      - name: Attach to release
-        uses: softprops/action-gh-release@v3
-        with:
-          files: zenith-bundles-*.tar.gz
-          # DEC-048: تگ پیش‌انتشار (v2.0.0-rc.1) باید prerelease بماند و «Latest release» نشود.
-          prerelease: ${{ contains(github.ref_name, '-') }}
+  # GitHub Release دارایی‌ها در workflow جداگانهٔ zenith-github-release.yml منتشر می‌شود.

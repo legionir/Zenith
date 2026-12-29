@@ -119,11 +119,14 @@ describe('branch protection automation (#80)', () => {
     expect(expandJobCheckNames(job)).toEqual(['Demo ${{ matrix.flavor }}']);
   });
 
-  it('marks tag-only jobs as conditional so they are never required on PRs', () => {
-    const release = readWorkflowJobs().find((j) => j.key === 'release');
-    expect(release?.conditional).toBe(true);
-    expect(release?.name).toBe('Attach bundles to release');
-    expect(contexts).not.toContain('Attach bundles to release');
+  it('keeps the tag-only GitHub Release in its own workflow, never as a required PR check', () => {
+    // Tag-only publication moved out of zenith-core.yml so a release cannot
+    // race with CI and so its `contents: write` permission stays scoped.
+    expect(readWorkflowJobs().find((j) => j.key === 'release')).toBeUndefined();
+    const releaseWorkflow = join(root, '..', '.github', 'workflows', 'zenith-github-release.yml');
+    const releaseJob = readWorkflowJobs(releaseWorkflow).find((j) => j.key === 'release');
+    expect(releaseJob?.name).toBe('Publish GitHub Release');
+    expect(contexts).not.toContain('Publish GitHub Release');
   });
 
   it('builds a payload matching the review standard rules (hard profile)', () => {

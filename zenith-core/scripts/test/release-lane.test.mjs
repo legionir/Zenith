@@ -54,7 +54,7 @@ describe('scripts/lib/release-lane.mjs — کانال RC (#80/DEC-048)', () => {
     expect(script).toContain("'--tag', distTag");
     expect(script).not.toMatch(/--tag',\s*options\./);
     // RC نباید به‌عنوان «Latest release» گیت‌هاب علامت بخورد.
-    const main = readFileSync('../.github/workflows/zenith-core.yml', 'utf8');
-    expect(main).toContain("prerelease: ${{ contains(github.ref_name, '-') }}");
+    const releaseWorkflow = readFileSync('../.github/workflows/zenith-github-release.yml', 'utf8');
+    expect(releaseWorkflow).toContain("prerelease: ${{ contains(github.ref_name, '-') }}");
   });
 });
