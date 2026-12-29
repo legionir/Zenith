@@ -15,7 +15,7 @@ describe('npm OIDC & provenance release workflow (#66)', () => {
     expect(wf).toContain('environment: release');
     // npm publish only runs on explicit owner dispatch; pushing a v* tag creates
     // a GitHub Release via zenith-github-release.yml and must never publish to npm.
-    expect(wf).toMatch(/^on:\n  workflow_dispatch:\n/m);
+    expect(wf).toMatch(/^on:\n {2}workflow_dispatch:\n/m);
     expect(wf).not.toMatch(/^\s+tags:/m);
     expect(wf).not.toMatch(/^\s+push:/m);
     expect(wf).toContain('--provenance');
