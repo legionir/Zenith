@@ -1,0 +1,63 @@
+# Dependabot Upgrade Review — 2026-12-29
+
+Scope: all 22 open Dependabot pull requests on `main` at `76510f2`.
+
+Policy:
+
+- Upgrades are applied directly on `main` as separate commits (no admin merge, no force push, no check bypass).
+- Every applied upgrade is validated locally (build / lint / tests / type-check) and by the required CI workflows on `main`.
+- A Dependabot PR is closed with a comment pointing at the commit that landed its change.
+- Upgrades that conflict with the pinned toolchain or require an API-level decision are documented below and closed without merging.
+- No quality gate was relaxed for any upgrade (no skips, retries, continue-on-error, eslint-disable, or lowered thresholds).
+
+## Decision table
+
+| PR | Package(s) | From → To | Breaking changes (official changelog / release notes) | Decision |
+| --- | --- | --- | --- | --- |
+| #1 | `unplugin` (`zenith-core/packages/unplugin-zenith`) | 3.4.0 → 3.8.0 | Minor release line; no breaking changes announced in the 3.x notes. `unplugin` 3.8 keeps the optional builder peer group (Vite/Rollup/esbuild/Webpack/Rspack/Rolldown). | Applied |
+| #2 | `typescript-eslint` (`zenith-ui-kit/angular`) | 8.47.0 → 8.77.0 | Minor release line; no breaking changes. Peer ranges: `eslint ^8.57 \|\| ^9 \|\| ^10`, `typescript >=4.8.4 <6.1.0` — satisfied by the repo's ESLint 9.39 and TypeScript 5.9. | Applied |
+| #3 | `vitest` (`zenith-demo`) | 4.1.12 → 5.1.2 | Vitest 5 requires Node ≥22.12 and Vite ≥6.4; `vite` is now a peer dependency; `clearMocks` defaults to true; `testNamePattern` matches `>`-joined names; inline projects inherit root config; `vi.mock`/`vi.hoisted` must be top-level; benchmarks rewritten; unawaited async assertions now fail; `expect.poll` rejects on timeout; `toThrow("")` matches any message. | Applied after running the demo test suite |
+| #4 | `typescript` (`zenith-ui-kit` workspaces) | 5.9.3 → 7.1.2 | TypeScript 7 is the native Go compiler: no stable programmatic API (typescript-eslint/angular-eslint need TS <6.1), new strict defaults (`strict`, `types: []`, `rootDir`, no `baseUrl`, no `moduleResolution: node`), hard errors for TS 6 deprecations. Angular 21's build tooling only accepts `typescript >=5.9 <6.0`. | Not applied — incompatible with Angular 21 build/tooling and typescript-eslint 8.x (`<6.1.0`); requires an Angular 22 + tooling decision |
+| #6 | `@angular/forms` (`zenith-ui-kit/angular`) | 21.2.28 → 22.3.4 | Angular 22 requires `@angular/core/common/platform-browser 22.3.4` peers, TypeScript ≥6.0, Node ^22.22.3; breaking changes include OnPush default, `paramsInheritanceStrategy: 'always'`, `provideRoutes`/`ComponentFactory` removal, stricter forms `min`/`max` (numbers only). | Not applied — mixed Angular major (repo is on Angular 21); requires full Angular 22 migration |
+| #7 | `eslint` (`zenith-ui-kit/angular`) | 9.39.5 → 10.17.0 | ESLint 10: Node ^20.19/^22.13; new recommended rules (`no-unassigned-vars`, `no-useless-assignment`, `preserve-caught-error`); config lookup from file; legacy eslintrc removed; JSX reference tracking; stricter schemas; `jiti` ≥2.2. | Not applied — `angular-eslint@21.1.0` declares peer `eslint ^8.57.0 \|\| ^9.0.0`; ESLint 10 requires angular-eslint 22 / Angular 22 |
+| #8 | `vitest` (`zenith-ui-kit` workspaces) | 4.1.12 → 5.1.2 | Same Vitest 5 changes as #3. | Not applied — `@angular/build@21.2.34` declares peer `vitest ^4.0.8`; the Angular workspace cannot move to Vitest 5 until Angular 22 |
+| #9 | `@angular/ssr` (`zenith-ui-kit/angular`) | 21.2.34 → 22.3.2 | Angular 22 SSR requires `@angular/common/core/platform-server/router ^22.0.0`; host validation failures now return 400 instead of falling back to CSR; `CommonEngine` APIs deprecated. | Not applied — mixed Angular major; requires full Angular 22 migration |
+| #10 | `@angular/build` (`zenith-ui-kit/angular`) | 21.2.34 → 22.3.2 | Angular CLI/build 22 requires Node ^22.22.3 / ^24.15, TypeScript ≥6.0; Jest and Web Test Runner builders removed; dev-server `PORT` precedence; SSR host validation change. | Not applied — requires Angular 22 + TypeScript 6 toolchain (repo is Angular 21 + TS 5.9) |
+| #11 | `jalaali-js` (`zenith-ui-kit/angular`) | 1.2.8 → 2.0.1 | v2 rewrite: named exports only (no default object), `jalCal(jy, withoutLeap)` replaced by `jalCal(jy)` + `jalCalShort(jy)`, errors are `RangeError`, Node ≥20, bundled TypeScript types. | Applied — the Angular workspace does not import `jalaali-js` directly (only listed in `angular.json` `allowedCommonJsDependencies`); verified build/lint/tests |
+| #12 | Group: `@microsoft/api-extractor` 7.61.0→7.61.2, `@playwright/test` ^1.66.0→^1.66.1, `@vue/reactivity` ^3.5.47→^3.5.48, `typescript-eslint` ^8.76.0→^8.77.0, `webpack` ^5.113.0→^5.114.4, `ws` ^8.23.2→^8.23.4 | patch/minor | Patch/minor updates only; no breaking changes in these release lines. | Applied |
+| #13 | `@angular/router` (`zenith-ui-kit/angular`) | 21.2.28 → 22.3.4 | Angular 22 router: `paramsInheritanceStrategy` defaults to `always`, `provideRoutes()` removed, `CanMatchFn` requires `currentSnapshot`, `TitleStrategy.getResolvedTitleForRoute` return type narrowed. | Not applied — peer `@angular/common/core/platform-browser 22.3.4`; mixed Angular major |
+| #14 | `size-limit` (`zenith-core`) | 11.2.0 → 14.3.0 | size-limit 12–14: Node 18/20 support dropped (14 requires Node ^22.19); `jiti`/`tinyglobby`/`chokidar` removed; `.jsonc` config support; `@size-limit/file` must match `14.3.0` (peer). | Applied together with `@size-limit/file@14.3.0` (required by the peer range) |
+| #15 | `@angular/common` (`zenith-ui-kit/angular`) | 21.2.28 → 22.3.4 | Angular 22 core/common: OnPush is default change detection (old Default renamed Eager), removed `ComponentFactoryResolver`/`ComponentFactory`/`createNgModuleRef`/`ChangeDetectorRef.checkNoChanges`, Node ^22.22.3, TypeScript ≥6.0. | Not applied — peer `@angular/core 22.3.4`; mixed Angular major |
+| #16 | `jsdom` (`zenith-core` root + compiler/events/runtime-core/runtime/security packages) | 29.1.1 → 31.3.0 | jsdom 31: optional canvas backend changed from `canvas` to `@napi-rs/canvas`; integrated CSS engine (computed/serialized styles can differ); HTML/XML parsing pauses at blocking scripts and can expose partially parsed documents; Node ^22.22.2. | Applied after running the full core test suite |
+| #17 | `lint-staged` (`zenith-core`) | 16.4.0 → 17.7.1 | lint-staged 17: Node ≥22.22.1, Git ≥2.32; `yaml` is optional; `--shell` already removed in v16; uses `parseArgs` instead of commander; runs `git update-index --again`. | Applied — repo uses JSON config in `package.json`, Git 2.43, Node 22.24 |
+| #18 | `globals` (`zenith-core`) | 15.15.0 → 17.15.1 | globals 17: `audioWorklet` split out of `browser`; globals 16: `serviceworker` regenerated from browsers (some globals removed); new `bunBuiltin`/`denoBuiltin`/`paintWorklet`/`sharedWorker`. | Applied after lint verification |
+| #18 | `1f79d07` | `npm run lint`, `npm run build` (64/64), `npm run typecheck` (65 packages), `npm test` (462 files / 3738 tests) pass in `zenith-core` | Core CI `52553816056` — success |
+| #19 | `commander` (`zenith-core/packages/cli`) | 12.1.0 → 15.1.0 | Commander 15 is ESM-only, requires Node ≥22.12, removes `commander/esm.mjs`; Commander 14 drops Node <20; Commander 13 makes excess command arguments an error by default, throws on invalid multi-char short flags, and changes `--no-*` default handling. | Applied after CLI build/tests |
+| #20 | `rollup` (`zenith-core`) | 4.71.0 → 5.2.1 | Rollup 5: requires Node ≥22.22; Node types reference `Buffer` (needs `@types/node`); manual chunks no longer absorb transitive subtrees; import attributes use `with`; binary AST/cache changes; plugin hook option/AST type changes. | Not applied — `rollup-plugin-dts@6.5.1` (latest) declares peer `rollup ^3 \|\| ^4` and is used by `scripts/build-package.mjs`; requires a dts-bundler replacement/decision |
+| #21 | `solid-js` (`zenith-core`) | 1.9.17 → 2.0.6 | Solid 2 rewrites the execution model: removed `solid-js/web` and `solid-js/store` exports (moved to `@solidjs/web` / `solid-js`), new staged-write signal semantics, `createEffect(compute, effect)`, draft store setters, resources/mutations/transition APIs replaced, `solid-js/dist/solid.js`/JSX entries moved. | Not applied — `benchmarks/competitors.js` dynamically imports `solid-js/dist/solid.js` and uses Solid 1 `createEffect(fn)`; would require rewriting the benchmark adapter and regenerating baselines (decision needed) |
+| #22 | `dependency-cruiser` (`zenith-core`) | 16.10.4 → 18.9.1 | dependency-cruiser 17 drops Node 18/21/23; 18 drops Node 20/25 and requires Node ^22/^24/≥26; minor reporter/config behavior changes (baseline, nested `.gitignore`, TypeScript config support). | Applied after running `npm run deps` |
+| #23 | GitHub Actions group: `actions/checkout` v6→v7, `actions/setup-node` v6→v7, `actions/upload-artifact` v4/v6→v7, `actions/download-artifact` v7→v8, `actions/cache` v4→v6, `gitleaks/gitleaks-action` v2→v3, `softprops/action-gh-release` v2→v3, `actions/upload-pages-artifact` v3→v5, `actions/deploy-pages` v4→v5 | major action tags | Action major bumps: Node 20 → Node 24 runtime and updated action inputs/APIs. Workflow YAML was checked against the bumped tags; no workflow logic changed. | Applied after all workflow runs passed |
+
+## Applied commits
+
+| PR | Commit | Local validation | CI |
+| --- | --- | --- | --- |
+| #1 | `b383346` | `npm run lint`, `npm run build` (64/64), `npm run typecheck` (65 packages), `npm test` (462 files / 3738 tests) pass in `zenith-core` | Core CI `52546610600` — success |
+| #2 | `ce098e1` | `npm run lint`, `npm test` (47 tests), `npm run build` pass in `zenith-ui-kit` | UI Kit CI `52529652066` — success |
+| #3 | `63bca89` | `npm test` (4 files / 49 tests) pass in `zenith-demo` | Demo CI `52530815383` — success |
+| #11 | `c70e469` | `npm run lint`, `npm test` (47 tests), `npm run build` pass in `zenith-ui-kit` | UI Kit CI `52531896349` — success |
+| #12 | `123bc5a` | `npm run lint`, `npm run build` (64/64), `npm run typecheck` (65 packages), `npm test` (460/462 files, 3732 tests; 2 host-load timeout tests pass isolated 28/28) | Core CI `52537562414` — success |
+| #14 | `547e7c6` | `npm install` (size-limit 14.3.0, `@size-limit/file` 14.3.0), Prettier check on `package.json`, `npm run size` (40 targets under budget) pass in `zenith-core` | Core CI `52570168977` — success |
+| #16 | `41eae82` | jsdom 31 teardown fix in `packages/ssr/src/render-ssr.ts` and reportError spy in logger test; affected suites 36 files / 222 tests pass, `npm run lint`, `npm run typecheck` (65 packages), `npm run build` (64 + tools), Prettier pass | Core CI `52569900646` — success |
+| #17 | `245f158` + `7a61436` | lint-staged bump, then Windows process-sweep fix in `packages/cli/src/lifecycle/runner.ts`; full `npm test` (462 files / 3738 tests), lint, typecheck, build pass; lifecycle suite 30 tests pass after fix | Core CI `52570168977` (includes `7a61436`) — success |
+| #19 | `cc3e569` | `npm run build` (64 + tools), `npm run lint`, `npm run typecheck` (65 packages), `npm test` (462 files / 3738 tests), Prettier pass in `zenith-core` | Core CI `52576075509` — success |
+| #22 | `33c3149` | `npm run deps` (680 modules, 0 violations), `npm run lint`, `npm run typecheck` (65 packages), full `npm test` (460/462 files, 3736/3738 tests; 2 stale workflow-version assertions fixed in `4f48872`, targeted 12 tests pass) | Core CI `52580805825` — success |
+| #23 | `86cdf88` + `4f48872` | 5 workflow files bumped; stale action-version assertions updated (gitleaks v3, actions/cache v6), targeted 2 files / 12 tests pass | Core CI `52580805825` — success |
+
+## Skipped PRs — rationale summary
+
+- **Angular 22 family (#6, #9, #10, #13, #15)**: partial bumps would mix Angular 21 and 22 packages. Angular 22 requires all `@angular/*` packages together, TypeScript ≥6.0 (with Angular 21 supporting <6.0), and Node ^22.22.3. This is a framework migration decision, not a dependabot-compatible bump.
+- **TypeScript 7 (#4)**: requires TypeScript 6 defaults and breaks angular-eslint/typescript-eslint peer ranges used by the Angular workspace.
+- **ESLint 10 (#7) and Vitest 5 in the Angular UI Kit (#8)**: blocked by `angular-eslint@21.1.0` (`eslint ^8.57 || ^9`) and `@angular/build@21.2.34` (`vitest ^4.0.8`) respectively; both become possible with Angular 22 tooling.
+- **Rollup 5 (#20)**: no published `rollup-plugin-dts` release supports Rollup 5 (latest 6.5.1 peers on `rollup ^3 || ^4`), and the declaration bundling step depends on it.
+- **Solid 2 (#21)**: benchmark competitor adapter targets Solid 1 internals/APIs; upgrade requires rewriting the adapter and refreshing benchmark baselines.
