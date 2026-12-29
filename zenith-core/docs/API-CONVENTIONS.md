@@ -232,10 +232,6 @@ export const DEFAULTS = defineDefaults({ ttl: 0, maxSize: 100 });
 |---|---|---|
 | `createSuspenseContext(timeoutMs, onSettle)` | `createSuspenseContext({ timeoutMs, onSettle })` | `ZEN-DEPR-065` |
 | `processFetchWithCache(url, ttl)` | `processFetchWithCache(url, { ttl })` | `ZEN-DEPR-066` |
-| `enterTransition(el, name, duration, onComplete)` | `enterTransition(el, { name, duration, onComplete })` | `ZEN-DEPR-002` |
-| `leaveTransition(el, name, duration, onComplete)` | `leaveTransition(el, { name, duration, onComplete })` | `ZEN-DEPR-003` |
-| `animateGroup(els, direction, name, duration, stagger)` | `animateGroup(els, { direction, name, duration, staggerDelay })` | `ZEN-DEPR-004` |
-| `createMutation(fn, options)` / `createInfiniteQuery(key, fn, opts)` | `createMutation({ fn, ... })` / `createInfiniteQuery({ key, fn, ... })` | `ZEN-DEPR-035/036` |
 | `handler(request, env, executionContext)` (adapter-edge) | `handler(request, { env, executionContext })` | `ZEN-DEPR-109` |
 | `handler(req, res, next)` (adapter-node) | `handler(req, { res, next })` | `ZEN-DEPR-110` |
 | `onEvict(key, value, reason)` | `onEvict(key, { value, reason })` | `ZEN-DEPR-111` |

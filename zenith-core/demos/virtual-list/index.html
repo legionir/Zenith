@@ -111,7 +111,7 @@
     <h1>📊 <span class="gradient">Virtual List</span></h1>
     <p class="subtitle">اسکرول مجازی برای ۱۰٬۰۰۰+ آیتم — فقط ~۲۰ آیتم در DOM — با static و dynamic heights</p>
     <div class="badges">
-      <span class="badge">zen-virtual-list</span>
+      <span class="badge">createVirtualList</span>
       <span class="badge">10K items</span>
       <span class="badge">static-heights</span>
       <span class="badge">dynamic-heights</span>
@@ -126,7 +126,7 @@
       <div class="card">
         <h2>۱. Static Heights — ۱۰٬۰۰۰ آیتم، هر کدام ۴۰px</h2>
         <p class="desc">
-          ارتفاع ثابت: فقط <code>zen-item-height="40"</code> کافی است. 
+          ارتفاع ثابت: <code>createVirtualList({ itemSize: 40, overscan: 5, renderItem })</code>.
           با این حال، فقط ~۲۰ آیتم به‌علاوه‌ی buffer در DOM رندر می‌شوند (به‌جای ۱۰٬۰۰۰).
           در ابزار Developer مرورگر، تعداد نودهای DOM را بررسی کنید.
         </p>
@@ -136,31 +136,23 @@
           <span class="stat">visible: <strong id="staticVisible">—</strong></span>
           <span class="stat">rendered: <strong id="staticRendered">—</strong></span>
         </div>
-        <div class="vlist-container scrollbar-thin" id="staticList" role="region" aria-label="لیست مجازی با ارتفاع ثابت" tabindex="0" zen-virtual-list="$items" zen-item-height="40" zen-buffer="5">
-          <template>
-            <div class="vlist-row" style="height:40px;" zen-bind:class="{ alt: $index % 2 === 1 }">
-              <span class="idx">#<span zen-text="$index"></span></span>
-              <span class="name" zen-text="$item.name"></span>
-              <span style="color: var(--text-secondary); font-size: 0.78rem;" zen-text="'قیمت: ' + $item.price + ' تومان'"></span>
-            </div>
-          </template>
-        </div>
-        <pre>&lt;div zen-virtual-list="$items" zen-item-height="40" zen-buffer="5"&gt;
-  &lt;template&gt;
-    &lt;div class="vlist-row" style="height:40px;"&gt;
-      &lt;span zen-text="$index"&gt;&lt;/span&gt;
-      &lt;span zen-text="$item.name"&gt;&lt;/span&gt;
-    &lt;/div&gt;
-  &lt;/template&gt;
-&lt;/div&gt;</pre>
+        <div class="vlist-container scrollbar-thin" id="staticList" role="region" aria-label="لیست مجازی با ارتفاع ثابت" tabindex="0"></div>
+        <pre>const list = createVirtualList({
+  container: document.getElementById('staticList'),
+  items: rowsSignal,
+  itemSize: 40,
+  overscan: 5,
+  renderItem: (item, index) => { /* ساخت DOM ردیف */ },
+});</pre>
       </div>
 
       <!-- ──── ۲. Dynamic heights ──── -->
       <div class="card">
         <h2>۲. Dynamic Heights — ارتفاع متغیر با ResizeObserver</h2>
         <p class="desc">
-          با <code>zen-dynamic-heights="true"</code> ارتفاع هر آیتم توسط ResizeObserver اندازه‌گیری می‌شود.
-          برخی آیتم‌ها توضیحات بلند دارند (هر ۷ آیتم یکبار) و برخی فقط یک خط. 
+          وقتی <code>itemSize</code> یک تابع تخمینی باشد و <code>ResizeObserver</code> در مرورگر موجود باشد،
+          ارتفاع واقعی هر آیتم پس از mount اندازه‌گیری و offsetها اصلاح می‌شوند.
+          برخی آیتم‌ها توضیحات بلند دارند (هر ۷ آیتم یک‌بار) و برخی فقط یک خط.
           موقعیت هر آیتم با <strong>prefix sum</strong> و <strong>binary search</strong> محاسبه می‌شود.
         </p>
         <div class="row" style="margin-bottom: 12px;">
@@ -169,36 +161,20 @@
           <span class="stat">visible: <strong id="dynVisible">—</strong></span>
           <span class="stat">rendered: <strong id="dynRendered">—</strong></span>
         </div>
-        <div class="vlist-container scrollbar-thin" id="dynamicList" role="region" aria-label="لیست مجازی با ارتفاع متغیر" tabindex="0" zen-virtual-list="$items" zen-dynamic-heights="true" zen-item-height="60" zen-buffer="5">
-          <template>
-            <div class="vlist-row" style="padding: 8px 12px;" zen-bind:class="{ alt: $index % 2 === 1 }">
-              <span class="idx">#<span zen-text="$index"></span></span>
-              <div style="flex: 1;">
-                <div class="name" zen-text="$item.name"></div>
-                <div class="description" zen-if="$item.description" zen-text="$item.description"></div>
-              </div>
-              <span class="badge-tall" zen-if="$item.description">tall</span>
-              <span class="badge-tall" zen-if="!$item.description">short</span>
-            </div>
-          </template>
-        </div>
-        <pre>&lt;div zen-virtual-list="$items"
-     zen-dynamic-heights="true"
-     zen-item-height="60"  &lt;!-- ارتفاع تخمینی اولیه --&gt;
-     zen-buffer="5"&gt;
-  &lt;template&gt;
-    &lt;div class="vlist-row"&gt;
-      &lt;span zen-text="$item.name"&gt;&lt;/span&gt;
-      &lt;p zen-if="$item.description" zen-text="$item.description"&gt;&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/template&gt;
-&lt;/div&gt;</pre>
+        <div class="vlist-container scrollbar-thin" id="dynamicList" role="region" aria-label="لیست مجازی با ارتفاع متغیر" tabindex="0"></div>
+        <pre>const list = createVirtualList({
+  container: document.getElementById('dynamicList'),
+  items: rowsSignal,
+  itemSize: (item) => (item.description ? 104 : 48), // تخمین اولیه
+  overscan: 5,
+  renderItem: (item, index) => { /* ساخت DOM ردیف */ },
+});</pre>
       </div>
 
       <!-- ──── ۳. Scroll to index ──── -->
       <div class="card">
         <h2>۳. Scroll to Index — پرش به موقعیت دلخواه</h2>
-        <p class="desc">با کلیک روی دکمه، به آیتم مورد نظر در لیست static پرش کنید.</p>
+        <p class="desc">با کلیک روی دکمه، <code>staticCtrl.scrollToIndex(index, 'center')</code> آیتم مورد نظر را در لیست static نشان می‌دهد.</p>
         <div class="row">
           <div class="field" style="width: 200px; margin-bottom: 0;">
             <input type="number" placeholder="مثلاً ۵۰۰۰" zen-model="$scrollTarget" min="0" max="9999">
@@ -254,8 +230,8 @@
       <div class="card">
         <h2>خلاصه</h2>
         <p class="desc">
-          <code>zen-virtual-list</code> با فقط رندر کردن visible items (~۲۰ به‌جای ۱۰٬۰۰۰) عملکرد را به‌شدت بهبود می‌بخشد.
-          با <code>zen-item-height</code> برای ارتفاع ثابت و <code>zen-dynamic-heights="true"</code> برای ارتفاع متغیر (با ResizeObserver و binary search) کار می‌کند.
+          <code>createVirtualList</code> با فقط رندر کردن visible items (~۲۰ به‌جای ۱۰٬۰۰۰) عملکرد را به‌شدت بهبود می‌بخشد.
+          با <code>itemSize</code> عددی برای ارتفاع ثابت و تابع تخمینی + ResizeObserver برای ارتفاع متغیر (با binary search) کار می‌کند.
         </p>
       </div>
     </div>
@@ -374,10 +350,9 @@
 </script>
 
   <script type="module">
-    import { signal, effect } from '@zenith/state';
+    import { signal } from '@zenith/state';
     import { Zen } from '@zenith/runtime';
-    import { evaluateExpression } from '@zenith/expressions';
-    import { processVirtualList } from '@zenith/virtual-list';
+    import { createVirtualList } from '@zenith/virtual-list';
 
     // ═══════════════════════════════════════════════════
     // ۱. ساخت ۱۰٬۰۰۰ آیتم
@@ -421,7 +396,76 @@
     }
 
     // ═══════════════════════════════════════════════════
-    // ۴. Actions — scroll, non-virtual comparison
+    // ۴. کنترلرهای Virtual List
+    // ═══════════════════════════════════════════════════
+    const staticListEl = document.getElementById('staticList');
+    const dynamicListEl = document.getElementById('dynamicList');
+
+    function renderStaticRow(item, index) {
+      const row = document.createElement('div');
+      row.className = index % 2 === 1 ? 'vlist-row alt' : 'vlist-row';
+      row.style.height = '40px';
+      const idx = document.createElement('span');
+      idx.className = 'idx';
+      idx.textContent = `#${index}`;
+      const name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = item.name;
+      const price = document.createElement('span');
+      price.style.color = 'var(--text-secondary)';
+      price.style.fontSize = '0.78rem';
+      price.textContent = `قیمت: ${item.price} تومان`;
+      row.append(idx, name, price);
+      return row;
+    }
+
+    function renderDynamicRow(item, index) {
+      const row = document.createElement('div');
+      row.className = index % 2 === 1 ? 'vlist-row alt' : 'vlist-row';
+      row.style.padding = '8px 12px';
+      row.style.minHeight = '48px';
+      const idx = document.createElement('span');
+      idx.className = 'idx';
+      idx.textContent = `#${index}`;
+      const body = document.createElement('div');
+      body.style.flex = '1';
+      const name = document.createElement('div');
+      name.className = 'name';
+      name.textContent = item.name;
+      body.appendChild(name);
+      if (item.description) {
+        const desc = document.createElement('div');
+        desc.className = 'description';
+        desc.textContent = item.description;
+        body.appendChild(desc);
+      }
+      const badge = document.createElement('span');
+      badge.className = 'badge-tall';
+      badge.textContent = item.description ? 'tall' : 'short';
+      row.append(idx, body, badge);
+      return row;
+    }
+
+    const staticCtrl = createVirtualList({
+      container: staticListEl,
+      items: itemsSignal,
+      itemSize: 40,
+      overscan: 5,
+      getItemKey: (item) => item.id,
+      renderItem: renderStaticRow,
+    });
+
+    const dynamicCtrl = createVirtualList({
+      container: dynamicListEl,
+      items: itemsSignal,
+      itemSize: (item) => (item.description ? 104 : 48),
+      overscan: 5,
+      getItemKey: (item) => item.id,
+      renderItem: renderDynamicRow,
+    });
+
+    // ═══════════════════════════════════════════════════
+    // ۵. Actions — scroll, non-virtual comparison
     // ═══════════════════════════════════════════════════
     Zen.action('scrollToIndex', ({ state }) => {
       const idx = Number(state.scrollTarget.get());
@@ -429,23 +473,18 @@
         logEvent('scroll:error', `invalid index: ${idx}`);
         return;
       }
-      const staticList = document.getElementById('staticList');
-      const target = idx * 40;  // 40px per item
-      staticList.scrollTo({ top: target, behavior: 'smooth' });
-      logEvent('scroll:to', `index=${idx}, top=${target}px`);
+      staticCtrl.scrollToIndex(idx, 'center');
+      logEvent('scroll:to', `index=${idx}`);
     });
 
     Zen.action('scrollToStart', () => {
-      const staticList = document.getElementById('staticList');
-      staticList.scrollTo({ top: 0, behavior: 'smooth' });
-      logEvent('scroll:start', 'top=0');
+      staticCtrl.scrollToOffset(0);
+      logEvent('scroll:start', 'offset=0');
     });
 
     Zen.action('scrollToEnd', () => {
-      const staticList = document.getElementById('staticList');
-      const max = (items.length - 1) * 40;
-      staticList.scrollTo({ top: max, behavior: 'smooth' });
-      logEvent('scroll:end', `top=${max}px`);
+      staticCtrl.scrollToIndex(items.length - 1, 'end');
+      logEvent('scroll:end', `index=${items.length - 1}`);
     });
 
     Zen.action('loadNonVirtual', () => {
@@ -489,127 +528,9 @@
     });
 
     // ═══════════════════════════════════════════════════
-    // ۵. شروع فریم‌ورک
+    // ۶. شروع فریم‌ورک
     // ═══════════════════════════════════════════════════
     Zen.start(document.getElementById('app'), state);
-
-    // ═══════════════════════════════════════════════════
-    // ۶. ساخت context به‌صورت دستی (مشابه createContext در runtime)
-    //    و سیم‌کشی دستی zen-virtual-list
-    // ═══════════════════════════════════════════════════
-    function buildContext(stateObj) {
-      const ctx = {};
-      for (const key in stateObj) {
-        const item = stateObj[key];
-        if (item && typeof item === 'object' && typeof item.get === 'function' && typeof item.set === 'function') {
-          Object.defineProperty(ctx, `$${key}`, {
-            get: () => item.get(),
-            enumerable: true,
-            configurable: true,
-          });
-        } else {
-          ctx[`$${key}`] = item;
-        }
-      }
-      return ctx;
-    }
-
-    const vlistContext = buildContext(state);
-    const vlistDisposes = [];
-
-    // ── پیاده‌سازی processChildren برای zen-virtual-list ──
-    // این تابع هر نود (و فرزندانش) را walk می‌کند و دایرکتیوهای zen-text،
-    // zen-bind:* و zen-if را فعال می‌کند. مشابه walker اصلی runtime اما ساده‌شده.
-    function simpleProcessNode(el, context, disposes) {
-      // zen-if (ابتدا چک شود چون ممکن است عنصر را پنهان کند)
-      if (el.hasAttribute && el.hasAttribute('zen-if')) {
-        const expr = el.getAttribute('zen-if');
-        el.removeAttribute('zen-if');
-        disposes.push(effect(() => {
-          try {
-            const v = evaluateExpression(expr, context);
-            el.style.display = v ? '' : 'none';
-          } catch (err) {
-            el.style.display = 'none';
-          }
-        }));
-      }
-
-      // zen-text
-      if (el.hasAttribute && el.hasAttribute('zen-text')) {
-        const expr = el.getAttribute('zen-text');
-        el.removeAttribute('zen-text');
-        disposes.push(effect(() => {
-          try {
-            const v = evaluateExpression(expr, context);
-            el.textContent = v === null || v === undefined ? '' : String(v);
-          } catch (err) {
-            el.textContent = '';
-          }
-        }));
-      }
-
-      // zen-bind:* (class با object syntax، data-*، و attribute های معمولی)
-      if (el.attributes) {
-        for (const attr of Array.from(el.attributes)) {
-          if (attr.name.startsWith('zen-bind:')) {
-            const attrName = attr.name.slice('zen-bind:'.length);
-            const expr = attr.value;
-            // حذف zen-bind:* چون در غیر این صورت در clone بعدی هم باقی می‌ماند
-            // (در virtual-list، template کلون می‌شود پس این مهم است)
-            // اما اینجا فقط effect می‌سازیم و attribute را نگه می‌داریم تا در clone بعدی هم باشد.
-            disposes.push(effect(() => {
-              try {
-                const v = evaluateExpression(expr, context);
-                if (attrName === 'class' && typeof v === 'object' && v !== null) {
-                  for (const cls in v) {
-                    if (v[cls]) el.classList.add(cls);
-                    else el.classList.remove(cls);
-                  }
-                } else if (v === null || v === undefined || v === false) {
-                  el.removeAttribute(attrName);
-                } else {
-                  el.setAttribute(attrName, String(v));
-                }
-              } catch (err) {
-                // ignore
-              }
-            }));
-          }
-        }
-      }
-
-      // walk فرزندان
-      if (el.children) {
-        for (const child of Array.from(el.children)) {
-          simpleProcessNode(child, context, disposes);
-        }
-      }
-    }
-
-    function simpleProcessChildren(node, context, disposes) {
-      simpleProcessNode(node, context, disposes);
-    }
-
-    // ── سیم‌کشی هر دو virtual-list ──
-    const staticListEl = document.getElementById('staticList');
-    const dynamicListEl = document.getElementById('dynamicList');
-
-    processVirtualList(
-      staticListEl,
-      '$items',
-      vlistContext,
-      simpleProcessChildren,
-      vlistDisposes,
-    );
-
-    processVirtualList(
-      dynamicListEl,
-      '$items',
-      vlistContext,
-      simpleProcessChildren,
-      vlistDisposes,
-    );
 
     // ═══════════════════════════════════════════════════
     // ۷. Stats: آپدیت زنده‌ی آمار با اسکرول
@@ -666,12 +587,14 @@
 
     // آپدیت اولیه + ResizeObserver
     requestAnimationFrame(updateStats);
-    setInterval(updateStats, 250);  // برای dynamic heights که تغییر می‌کنند
+    setInterval(updateStats, 250); // برای dynamic heights که تغییر می‌کنند
 
     // ═══════════════════════════════════════════════════
     // ۸. Init log
     // ═══════════════════════════════════════════════════
     logEvent('init', `Virtual list demo started. ${items.length} items loaded. Only ~20 rendered at once.`);
+    void dynamicCtrl;
+    void staticCtrl.getState();
   </script>
 </body>
 </html>

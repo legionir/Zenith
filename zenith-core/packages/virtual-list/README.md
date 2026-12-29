@@ -2,7 +2,7 @@
 
 رندر فهرست‌های بزرگ (۱۰٬۰۰۰+ آیتم) با windowing — فقط آیتم‌های داخل viewport به‌همراه `overscan` در DOM می‌مانند؛ اندازهٔ آیتم ثابت یا پویا، عمودی/افقی (با پشتیبانی RTL در افقی). کنترلر خودش spacer و لایهٔ محتوا را داخل `container` می‌سازد و listener/observerها را مدیریت می‌کند.
 
-- فقط یک مسیر پیاده‌سازی: `createVirtualList`؛ `processVirtualList` صرفاً wrapper منسوخ دایرکتیو `zen-virtual-list` روی همان موتور است (#47، `ZEN-DEPR-001`).
+- فقط یک مسیر پیاده‌سازی: `createVirtualList`؛ `processVirtualList` و دایرکتیو `zen-virtual-list` در ۲.۰ حذف شدند (#47، `ZEN-DEPR-001`).
 - callbackهای کاربر (`itemSize` تابعی، `renderItem`، `getItemKey`، `onScroll`، `onVisibleRangeChange`) داخل `untrack` اجرا می‌شوند تا وابستگی اثر نسازند؛ تنها وابستگی reactive، خودِ `items` signal است.
 - کلاس‌های CSS ساخته‌شده: `.zen-virtual-list-spacer` (`aria-hidden="true"`، فضای اسکرول کل) و `.zen-virtual-list-content` (لایهٔ absolute آیتم‌ها). اگر `position` کانتینر `static` باشد به `relative` و `overflow` به `auto` تغییر می‌کند.
 
@@ -15,7 +15,6 @@ npm install @zenith/virtual-list
 ```ts
 import {
   createVirtualList,
-  processVirtualList,
   virtualListConfigToOptions,
   DEFAULTS,
   type VirtualListOptions,
@@ -108,18 +107,11 @@ export const bespoke = virtualListConfigToOptions<Row, { items: Row[]; container
 export const defaults = DEFAULTS; // { itemHeight: 40, overscan: 3, direction: 'vertical' }
 ```
 
-```html test
-<ul zen-virtual-list="$rows" zen-key="row.id" zen-item-height="40" zen-buffer="5">
-  <li zen-text="$row.title"></li>
-</ul>
-```
-
 ## API
 
 | نماد | امضا | توضیح |
 |---|---|---|
 | `createVirtualList` | `<T>(options: VirtualListOptions<T>) => VirtualListApi<T>` | ساخت کنترلر مستقل؛ در نبود `document` خطای توسعه‌دهنده می‌دهد |
-| `processVirtualList` | `(el, listExpr, context, processChildren, disposes) => VirtualListController` | **منسوخ** (`ZEN-DEPR-001`) — پردازشگر دایرکتیو `zen-virtual-list`؛ در SSR همهٔ آیتم‌ها را بدون مجازی‌سازی رندر می‌کند |
 | `virtualListConfigToOptions` | `<T, B>(config: VirtualListConfig, base: B) => B & { itemSize, overscan, direction }` | پل `VirtualListConfig` قدیمی به options موتور؛ `dynamicHeights: true` ⇒ `itemSize` تابعی؛ `buffer` ⇒ `overscan`؛ فیلدهای `animateMount`/`animateUnmount` به موتور منتقل نمی‌شوند |
 | `DEFAULTS` | `Readonly<{ itemHeight: 40, overscan: 3, direction: 'vertical' }>` | پیش‌فرض‌های منجمد (`#53`) — جدول پایین |
 | `VirtualRange` | `{ start: number; end: number }` | بازهٔ آیتم‌ها |
@@ -168,19 +160,9 @@ export const defaults = DEFAULTS; // { itemHeight: 40, overscan: 3, direction: '
 | `animateMount` | `string \\| null` | نام preset انیمیشن ورود آیتم (فقط wrapper دایرکتیو) |
 | `animateUnmount` | `string \\| null` | نام preset انیمیشن خروج آیتم (فقط wrapper دایرکتیو) |
 
-### دایرکتیو `zen-virtual-list` (wrapper منسوخ)
+### دایرکتیو قدیمی `zen-virtual-list`
 
-| Attribute | پیش‌فرض | توضیح |
-|---|---|---|
-| `zen-virtual-list` | — | expression آرایهٔ آیتم‌ها (مثل `$items`) |
-| `zen-key` | — | expression کلید آیتم (مثل `item.id`) |
-| `zen-item-height` | `40` | ارتفاع آیتم به پیکسل |
-| `zen-buffer` | `5` | آیتم‌های اضافه قبل/بعد |
-| `zen-direction` | `vertical` | `vertical` یا `horizontal` |
-| `zen-dynamic-heights` | `false` | `"true"` برای ارتفاع‌های متغیر |
-| `zen-animate-mount` / `zen-animate-unmount` | — | نام preset انیمیشن mount/unmount (از `ANIMATE_PRESETS` در `@zenith/transition`) |
-
-> استفاده از `processVirtualList` در dev یک‌بار هشدار `ZEN-DEPR-001` می‌دهد و در major بعدی حذف می‌شود (#47، سیاست #58). برای کد دست‌کاری از `createVirtualList` استفاده کنید. runtime به‌صورت خودکار `zen-virtual-list` را dispatch نمی‌کند؛ در صورت نیاز با `registerLazyDirective` یا صدا زدن مستقیم پردازشگر وصل کنید.
+`processVirtualList` و دایرکتیو `zen-virtual-list` در ۲.۰ حذف شدند (`ZEN-DEPR-001` در کاتالوگ رزرو می‌ماند). برای لیست مجازی از `createVirtualList` استفاده کنید؛ دایرکتیو runtime با نام `zen-virtual` همچنان جداست.
 
 ## مستندات مرتبط
 

@@ -10,7 +10,7 @@
 - **Mutation کنترلر:** `createMutation({ fn, onSuccess, onError, onSettled })` با signalهای `data`/`error`/`loading` و `mutate`/`reset`.
 - **Infinite query:** `createInfiniteQuery({ key, fn, initialPageParam, getNextPageParam })` با `pages`، `hasNextPage`، `fetchNextPage`.
 - **پیش‌فرض‌های منجمد:** `DEFAULTS = { retryCount: 0, retryDelay: 1000, initialPage: 1, pageSize: 20 }`.
-- **سازگاری با شکل‌های قدیمی:** overloadهای positional با هشدار `ZEN-DEPR-035/036/046/066/072/073`.
+- **سازگاری با شکل‌های قدیمی:** overloadهای positional با هشدار `ZEN-DEPR-046/066/072/073` (شکل‌های positional `createMutation`/`createInfiniteQuery` در ۲.۰ حذف شدند).
 
 ## نصب و ورود
 
@@ -189,7 +189,6 @@ createMutation<TData, TVariables = void, TError = Error>(options): MutationContr
 | `onError` | `(error: TError, variables: TVariables) => void` | در خطا صدا زده می‌شود و خطا دوباره throw می‌شود |
 | `onSettled` | `(data: TData \| undefined, error: TError \| undefined, variables: TVariables) => void` | در `finally` |
 
-شکل positional قدیمی `createMutation(fn, options?)` منسوخ است (`ZEN-DEPR-035`).
 
 `MutationController<TData, TVariables, TError>`:
 
@@ -214,7 +213,6 @@ createInfiniteQuery<TPage, TParam = number>(options: InfiniteQueryOptions<TPage,
 | `initialPageParam` | `TParam` | `0` | پارامتر صفحهٔ اول |
 | `getNextPageParam` | `(lastPage: TPage, allPages: TPage[]) => TParam \| undefined \| null` | — | `undefined`/`null` ⇒ پایان صفحه‌ها |
 
-شکل positional قدیمی `createInfiniteQuery(key, fn, options)` منسوخ است (`ZEN-DEPR-036`).
 
 `InfiniteQueryController<TPage>`:
 
@@ -231,8 +229,6 @@ createInfiniteQuery<TPage, TParam = number>(options: InfiniteQueryOptions<TPage,
 
 | کد | معنا |
 |---|---|
-| `ZEN-DEPR-035` | شکل positional منسوخ `createMutation` |
-| `ZEN-DEPR-036` | شکل positional منسوخ `createInfiniteQuery` |
 | `ZEN-DEPR-046` | `invalidate` منسوخ (جانشین: `invalidateFetchCache`) |
 | `ZEN-DEPR-066` | شکل positional منسوخ `processFetchWithCache` |
 | `ZEN-DEPR-072` | شکل positional منسوخ `getCachedData` |

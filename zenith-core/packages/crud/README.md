@@ -162,7 +162,6 @@ registerLazyDirective({
 |---|---|---|
 | `render()` | `() => void` | رندر جدول در `host`؛ اکشن‌های دینامیک را ثبت، HTML را جایگزین و `Zen.start`/permissionها را وصل می‌کند. بدون `document` (SSR) با هشدار no-op است |
 | `dispose()` | `() => void` | پاک‌سازی effectها، computedها، permissionها و اکشن‌های ثبت‌شده؛ idempotent (پیاده‌ساز `Disposable`) |
-| `destroy()` | `() => void` | **منسوخ** (`ZEN-DEPR-021`، حذف در ۲.۰): alias برای `dispose()` |
 | `fetchWithRetry(force?)` | `(force = true) => Promise<boolean>` | واکشی `resource.list(force)` با تلاش مجدد؛ گارد هم‌زمانی دارد (در حال اجرا/بعد از dispose ⇒ `false`) |
 | `getRetryCount()` | `() => number` | شمارهٔ آخرین تلاش انجام‌شده (از `1`) |
 

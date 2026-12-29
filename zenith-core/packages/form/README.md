@@ -452,7 +452,6 @@ type FormFieldDefinitions = Record<string, FormFieldDefinition>
 | `moveItem(fieldName, options)` | `(fieldName: string, { from, to }: MoveFormItemOptions) => void` | جابه‌جایی آیتم (اندیس‌ها صحیح نامنفی). شکل positional `moveItem(fieldName, from, to)` **منسوخ** (`ZEN-DEPR-099`). |
 | `reset()` | `() => void` | پاک‌کردن تایمرها، `submitting`/`submitted` و بازگردانی به `initialValues`/`rules` با اعتبارسنجی مجدد. |
 | `dispose()` | `() => void` | idempotent؛ لغو تایمرها، dispose اعتبارسنجی async، حذف Cleanup owner و dispose سیگنال. |
-| `destroy()` | `() => void` | **منسوخ** (`ZEN-DEPR-022`) — alias برای `dispose()`. |
 
 ```ts test
 import { FormStore } from '@zenith/form';
@@ -675,9 +674,8 @@ offAsync();
 | `schemaToFormConfig(schema)` | `(schema: FormSchema) => Record<string, { initial: unknown; rules?: string }>` | فعّال | فیلدها به تعاریف `FormStore`؛ مقدار اولیهٔ پیش‌فرض: checkbox ⇒ `false`، بقیه ⇒ `''`. `nested` با کلید `group.field` تخت می‌شود. |
 | `schemaToHtml(schema, formVar = '$form')` | `(schema: FormSchema, formVar?: string) => string` | فعّال | تولید HTML با `zen-model`، `zen-validate`، `zen-if`، `zen-text`، `zen-action:submit.prevent`، `zen-bind:disabled`؛ label/placeholder/optionها و هر دو متن مرئی و `aria-label` دکمهٔ submit escape می‌شوند. `label` و `id` جفت می‌شوند (`field-<name>`). از `label`/`placeholder`/`options[].value`/`options[].label` استفاده می‌کند. نام دسترس‌پذیر دکمهٔ submit دقیقاً همان `submitLabel` (یا `'Submit'`) است؛ پیشوند انگلیسی `Submit form: ` حذف شده تا با متن مرئی هم‌خوان باشد (WCAG 2.5.3، DEC-060). |
 | `createFormFromSchema(schema)` | `(schema: FormSchema) => FormStore` | فعّال | `new FormStore(schemaToFormConfig(schema))`. |
-| `fromZod(zodSchema, fieldConfig?)` | `(zodSchema, Record<string, Partial<SchemaField>>?) => FormStore` | **منسوخ** (`ZEN-DEPR-016`) | جانشین: `fromZod` از `@zenith/schema/zod` + `createForm`. |
-| `validateWithZod(form, zodSchema)` | `(form: FormStore, zodSchema: ZodSchema) => Promise<boolean>` | **منسوخ** (`ZEN-DEPR-017`) | با `safeParse` اعتبارسنجی می‌کند، در خطا `form.setFormError` (اولین issue) و `false`. جانشین: `@zenith/schema/zod`. |
-| `fromJsonSchema(jsonSchema, initialValues?)` | `(jsonSchema, values?) => FormStore` | **منسوخ** (`ZEN-DEPR-018`) | JSON Schema را به قواعد فرم نگاشت می‌کند. جانشین: `@zenith/schema/json-schema`. |
+
+> توابع `fromZod`، `validateWithZod` و `fromJsonSchema` در ۲.۰ حذف شدند (کدهای `ZEN-DEPR-016..018` رزرو می‌مانند)؛ از `@zenith/schema/zod` و `@zenith/schema/json-schema` به‌همراه `createForm` استفاده کنید.
 
 `FormSchema = { fields: Record<string, SchemaField>; submitLabel?: string; nested?: Record<string, FormSchema> }`.
 

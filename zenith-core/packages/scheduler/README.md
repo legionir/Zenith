@@ -11,7 +11,7 @@
 - **آداپتور تزریقی:** `configureScheduler(adapter)` برای جایگزینی صف microtask (مثلاً در تست‌ها یا renderer سرور).
 - **مهار حلقهٔ بی‌نهایت:** سقف `MAX_FLUSH_ITERATIONS = 100` و گزارش `ZEN-905` از مسیر hub خطا.
 - **پاک‌سازی و شمارش:** `hasPendingEffects`، `pendingEffectCount`، `pendingEffectsByPriority`، `afterFlush`.
-- **منسوخ‌ها با راهنمای جانشین:** `schedule` (`ZEN-DEPR-025`)، `clearScheduler` (`ZEN-DEPR-063` ⇒ `resetForTesting()` در `@zenith/testing`).
+- **منسوخ‌ها با راهنمای جانشین:** `clearScheduler` (`ZEN-DEPR-063` ⇒ `resetForTesting()` در `@zenith/testing`). `schedule` در ۲.۰ حذف شد.
 
 ## نصب و ورود
 
@@ -151,7 +151,6 @@ type PriorityInput = Priority | 'urgent' | 'high' | 'normal' | 'low' | 'idle';
 | نماد | امضا | توضیح |
 |---|---|---|
 | `scheduleEffect` | `(fn: () => void, priority?: PriorityInput, disposed?: () => boolean) => void` | افزودن effect به صف (به‌ازای fn یکتا) و زمان‌بندی flush microtask؛ اگر fn قبلاً با اولویت کمتر در صف باشد، اولویت بالاتر حفظ می‌شود؛ `disposed()` true ⇒ اجرا نمی‌شود |
-| `schedule` | `(fn, priority?) => void` | **منسوخ** (`ZEN-DEPR-025`) — جانشین: `scheduleEffect` |
 | `setEffectDisposal` | `(fn: () => void, disposed: () => boolean) => void` | تنظیم بررسیگر disposed برای یک fn |
 | `flushSync` | `() => void` | اجرای همگام صف؛ اگر در حال flush باشد بی‌اثر است؛ اگر آداپتور فعال باشد `adapter.flush()` را صدا می‌زند |
 | `nextTick` | `(fn: () => void) => void` | برابر `scheduleEffect(fn, Priority.idle)` |
@@ -187,7 +186,6 @@ type PriorityInput = Priority | 'urgent' | 'high' | 'normal' | 'low' | 'idle';
 | `ZEN-905` | حلقهٔ بی‌نهایت در flush (عبور از سقف تکرار) یا خطای `afterFlush` |
 | `ZEN-906` | خطای اجرای یک effect |
 | `ZEN-0201` | هشدار بارگذاری بیش از یک نسخه از scheduler |
-| `ZEN-DEPR-025` | هشدار منسوخ‌بودن `schedule` |
 | `ZEN-DEPR-063` | هشدار منسوخ‌بودن `clearScheduler` |
 
 ## مستندات مرتبط

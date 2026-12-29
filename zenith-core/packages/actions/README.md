@@ -148,7 +148,6 @@ export const summary = {
 | `execute` | `(name: string, ctx: ActionContext) => Promise<void>` | اجرا با عبور از middleware pipeline |
 | `clear` | `() => void` | حذف همهٔ اکشن‌ها و middlewareها |
 | `dispose` | `() => void` | پاک‌سازی و آزادسازی (idempotent؛ `Disposable`)؛ پس از آن `execute` خطا می‌دهد |
-| `destroy` | `() => void` | نام مستعار منسوخ `dispose` (`ZEN-DEPR-019`) |
 
 ### قوانین نام
 
@@ -210,7 +209,7 @@ type ActionFn = (ctx: ActionContext) => void | Promise<void>;
 
 ## Lifecycle (cleanup protocol — #116 / DEC-032)
 
-`ActionRegistry` پیاده‌سازی `Disposable` (`@zenith/shared`) است: `dispose()` همهٔ اکشن‌ها را پاک می‌کند و idempotent است. `destroy()` نام مستعار منسوخ است (با `ZEN-DEPR-019` یک بار هشدار می‌دهد؛ حذف در 2.0 طبق DEC-026). `registerAction(...)` یک `Cleanup` برمی‌گرداند که اکشن را فقط تا وقتی همان handler ثبت‌شده باقی مانده باشد حذف می‌کند (identity-guarded).
+`ActionRegistry` پیاده‌سازی `Disposable` (`@zenith/shared`) است: `dispose()` همهٔ اکشن‌ها را پاک می‌کند و idempotent است. `destroy()` در ۲.۰ حذف شد (کد `ZEN-DEPR-019` رزرو می‌ماند). `registerAction(...)` یک `Cleanup` برمی‌گرداند که اکشن را فقط تا وقتی همان handler ثبت‌شده باقی مانده باشد حذف می‌کند (identity-guarded).
 
 ## مستندات مرتبط
 

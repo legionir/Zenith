@@ -59,7 +59,7 @@
     <p class="subtitle">اعداد فارسی، تاریخ شمسی (جلالی)، فرمت‌بندی عدد و قیمت — همه در Expression Engine</p>
     <div class="badges">
       <span class="badge">toPersianNums</span>
-      <span class="badge">toJalali</span>
+      <span class="badge">@zenith/jalali</span>
       <span class="badge">formatNumber</span>
       <span class="badge">formatPrice</span>
       <span class="badge">live-clock</span>
@@ -104,25 +104,25 @@ const state = { toPersianNums, count: signal(123) };
 
       <!-- ۲. Jalali calendar -->
       <div class="card">
-        <h2>۲. تاریخ شمسی — <code>toJalali()</code></h2>
+        <h2>۲. تاریخ شمسی — <code>formatJalali()</code></h2>
         <p class="desc">
-          تابع <code>toJalali(date)</code> یک <code>Date</code> میلادی را به رشته‌ی <code>YYYY/MM/DD</code> شمسی تبدیل می‌کند.
-          از تقویم جلالی استفاده می‌شود (الگوریتم استاندارد).
+          تابع <code>formatJalali(date, 'YYYY/MM/DD', { digits: 'persian', timeZone: 'local' })</code> از پکیج <code>@zenith/jalali</code> یک <code>Date</code> میلادی را به رشته‌ی <code>YYYY/MM/DD</code> شمسی تبدیل می‌کند.
+          از تقویم جلالی حسابی (Borkowski) استفاده می‌شود.
         </p>
         <div class="convert-grid">
-          <span class="lhs">toJalali(new Date())</span>
-          <span class="rhs" zen-text="$toJalali($now)"></span>
-          <span class="lhs">toJalali(new Date('2024-03-20'))</span>
-          <span class="rhs" zen-text="$toJalali($farvardin1)"></span>
-          <span class="lhs">toJalali(new Date('1979-04-01'))</span>
-          <span class="rhs" zen-text="$toJalali($revolutionDay)"></span>
-          <span class="lhs">toJalali(new Date('2025-01-01'))</span>
-          <span class="rhs" zen-text="$toJalali($newYear2025)"></span>
+          <span class="lhs">formatJalali(new Date())</span>
+          <span class="rhs" zen-text="$formatJalali($now)"></span>
+          <span class="lhs">formatJalali(new Date('2024-03-20'))</span>
+          <span class="rhs" zen-text="$formatJalali($farvardin1)"></span>
+          <span class="lhs">formatJalali(new Date('1979-04-01'))</span>
+          <span class="rhs" zen-text="$formatJalali($revolutionDay)"></span>
+          <span class="lhs">formatJalali(new Date('2025-01-01'))</span>
+          <span class="rhs" zen-text="$formatJalali($newYear2025)"></span>
         </div>
-        <pre>import { toJalali } from '@zenith/i18n';
-toJalali(new Date());                    // امروز به شمسی
-toJalali(new Date('2024-03-20'));        // "۱۴۰۳/۰۱/۰۱" (نوروز)
-toJalali(new Date('1979-04-01'));        // "۱۳۵۸/۰۱/۱۳" (انقلاب)</pre>
+        <pre>import { formatJalali } from '@zenith/jalali';
+formatJalali(new Date(), 'YYYY/MM/DD', { digits: 'persian', timeZone: 'local' });
+formatJalali(new Date('2024-03-20'), 'YYYY/MM/DD', { digits: 'persian', timeZone: 'local' }); // "۱۴۰۳/۰۱/۰۱" (نوروز)
+formatJalali(new Date('1979-04-01'), 'YYYY/MM/DD', { digits: 'persian', timeZone: 'local' }); // "۱۳۵۸/۰۱/۱۳" (انقلاب)</pre>
       </div>
 
       <!-- ۳. Format number with separators -->
@@ -183,7 +183,7 @@ formatPrice($price);    // reactive</pre>
         <div class="clock-row">
           <div class="clock-box">
             <div class="label">📅 شمسی (جلالی)</div>
-            <div class="val" zen-text="$toJalali($now)"></div>
+            <div class="val" zen-text="$formatJalali($now)"></div>
           </div>
           <div class="clock-box">
             <div class="label">📅 میلادی</div>
@@ -199,7 +199,7 @@ setInterval(() =&gt; now.set(new Date()), 1000);
 
 // در HTML:
 &lt;div class="clock" zen-text="$toPersianNums($clockTime($now))"&gt;&lt;/div&gt;
-&lt;div zen-text="$toJalali($now)"&gt;&lt;/div&gt;</pre>
+&lt;div zen-text="$formatJalali($now)"&gt;&lt;/div&gt;</pre>
       </div>
 
       <!-- ۶. Integration with zen-text -->
@@ -231,7 +231,7 @@ setInterval(() =&gt; now.set(new Date()), 1000);
       <div class="card">
         <h2>خلاصه</h2>
         <p class="desc">
-          پکیج <code>@zenith/i18n</code> توابع کمکی برای فارسی‌سازی فراهم می‌کند: <code>toPersianNums</code>، <code>toJalali</code>، <code>formatNumber</code>، <code>formatPrice</code>.
+          پکیج <code>@zenith/i18n</code> توابع کمکی برای فارسی‌سازی فراهم می‌کند: <code>toPersianNums</code>، <code>formatNumber</code>، <code>formatPrice</code>؛ تاریخ شمسی هم از <code>@zenith/jalali</code> با <code>formatJalali</code> گرفته می‌شود.
           این توابع را در State قرار می‌دهیم تا در Expression Engine با پیشوند <code>$</code> در دسترس باشند.
           چون Signalها reactive هستند، ترکیب با <code>setInterval</code> یک ساعت زنده می‌سازد.
         </p>
@@ -354,7 +354,13 @@ setInterval(() =&gt; now.set(new Date()), 1000);
   <script type="module">
     import { signal, effect } from '@zenith/state';
     import { Zen } from '@zenith/runtime';
-    import { toPersianNums, toJalali, formatNumber, formatPrice } from '@zenith/i18n';
+    import { toPersianNums, formatNumber, formatPrice } from '@zenith/i18n';
+    import { formatJalali as formatJalaliParts } from '@zenith/jalali';
+
+    // @zenith/jalali خروجی لاتین و UTC را پیش‌فرض می‌گیرد؛ برای نمایش محلی و فارسی wrap می‌کنیم.
+    function formatJalali(date) {
+      return formatJalaliParts(date, 'YYYY/MM/DD', { digits: 'persian', timeZone: 'local' });
+    }
 
     // ── State ──
     const count   = signal(123);
@@ -398,7 +404,7 @@ setInterval(() =&gt; now.set(new Date()), 1000);
       newYear2025,
       // توابع i18n به‌عنوان Service در Context قرار می‌گیرند (با پیشوند $).
       toPersianNums,
-      toJalali,
+      formatJalali,
       formatNumber,
       formatPrice,
       clockTime,

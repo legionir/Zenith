@@ -32,22 +32,13 @@ enum Priority {
 
 ## `scheduleEffect()`
 
-> **_contract (#117):_ `scheduleEffect` نام مبنا است. `schedule()` تنها یک alias
-> منسوخ‌شونده است که به همان تابع delegate می‌کند و در dev یک‌بار
-> **ZEN-DEPR-025** هشدار می‌دهد (حذف در ۲.۰ — DEC-026).
+> `scheduleEffect` نام مبنا است؛ `schedule()` در ۲.۰ حذف شد (کد `ZEN-DEPR-025` رزرو می‌ماند).
 
 یک تسک را برای اجرای بعدی در صف زمان‌بندی قرار می‌دهد.
 
 ### Type Signature
 ```typescript
 function scheduleEffect(
-  fn: () => void,
-  priority: number = Priority.normal,
-  disposed?: () => boolean
-): void;
-
-/** @deprecated از scheduleEffect استفاده کنید (ZEN-DEPR-025). */
-function schedule(
   fn: () => void,
   priority: number = Priority.normal,
   disposed?: () => boolean
@@ -63,21 +54,21 @@ function schedule(
 
 ### مثال‌ها
 ```typescript
-import { schedule, Priority } from '@zenith/scheduler';
+import { scheduleEffect, Priority } from '@zenith/scheduler';
 
 // تسک با اولویت معمولی
-schedule(() => {
+scheduleEffect(() => {
   console.log('Normal priority task');
 });
 
 // تسک با اولویت بالا
-schedule(() => {
+scheduleEffect(() => {
   updateCriticalUI();
 }, Priority.high);
 
 // تسک با بررسی منقضی شدن
 let cancelled = false;
-schedule(() => {
+scheduleEffect(() => {
   doSomething();
 }, Priority.normal, () => cancelled);
 
@@ -160,7 +151,7 @@ Scheduler از مکانیزم Aging برای جلوگیری از **گرسنگی 
 ### مثال رفتار
 ```typescript
 // این تسک اولویت پایینی دارد
-schedule(() => console.log('Low priority'), Priority.low);
+scheduleEffect(() => console.log('Low priority'), Priority.low);
 
 // اگر تسک‌های urgent مدام اضافه شوند، این تسک
 // با گذشت زمان اولویتش بالا می‌رود و اجرا می‌شود

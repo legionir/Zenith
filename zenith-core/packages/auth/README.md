@@ -392,7 +392,6 @@ export const quickStart = {
 | `enableCrossTabSync(channelName = 'zenith:auth:sync')` | `() => void` | همگام‌سازی اختیاری؛ Cleanup idempotent و در dispose/lib خودکار آزاد می‌شود |
 | `verifyMfa(code, verifyUrl?)` | `Promise<boolean>` | POST `{ code }` به `verifyUrl` (پیش‌فرض `${loginUrl}/mfa`)؛ آداپتور endpoint، نه پروتکل کامل MFA |
 | `dispose()` | `void` | توقف تایمر/listenerها/همگام‌سازی، abort درخواست‌ها، پاک‌کردن حافظه و dispose signal؛ رکوردهای ذخیره‌شده را حذف نمی‌کند و به سرور اعلان نمی‌دهد |
-| `destroy()` | `void` | **منسوخ** (`ZEN-DEPR-020`)؛ جانشین `dispose()` |
 
 ### رویدادهای `AuthEvent`
 
@@ -504,7 +503,7 @@ export const quickStart = {
 | `ZEN-1090` | `authPlugin` / `createAuthRegistry` | نام رجیستری متعلق به مالک دیگر است یا رجیستری dispose شده |
 | `ZEN-907` | نماهای فقط‌خواندنی تابعی | تلاش برای نوشتن در `isAuthenticated`/`roles`/`permissions` |
 | `ZEN-404` | `Auth` (dev) | هشدار لاگ (`logger.debug`) دربارهٔ افشای توکن در `tokenStorage` غیر memory |
-| `ZEN-DEPR-020` | `auth.destroy()` | مهاجرت به `dispose()` |
+| `ZEN-DEPR-020` | (رزرو) `auth.destroy()` حذف‌شده در ۲.۰ | مهاجرت به `dispose()` |
 | `ZEN-DEPR-056` | `clearAuth()` | مهاجرت به `resetForTesting()` از `@zenith/testing` |
 | developer error (Security) | `assertAuthEndpoint` | endpoint غیر same-origin/غیر HTTP(S)/دارای userinfo |
 | خطای اسکیما | `resolveAuthConfig` / `resolveFunctionalAuthConfig` | ورودی نامعتبر در مرز |

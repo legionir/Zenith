@@ -94,17 +94,9 @@ const list = createVirtualList({
 
 تابع `itemSize` estimate اولیه است. اگر `ResizeObserver` در browser موجود باشد، ارتفاع/عرض واقعی آیتم‌های visible اندازه‌گیری و offsetهای بعدی اصلاح می‌شوند.
 
-## directiveهای موجود
+## دایرکتیوها
 
-پروژه هنوز دو syntax legacy دارد:
-
-```html
-<div zen-virtual-list="$items" zen-item-height="40" zen-buffer="5">
-  <template><div zen-text="$item.name"></div></template>
-</div>
-```
-
-و runtime directive:
+`processVirtualList` و دایرکتیو `zen-virtual-list` در ۲.۰ حذف شدند (`ZEN-DEPR-001`). دایرکتیو runtime با نام `zen-virtual` همچنان برای سناریوهای سبک‌تر باقی است:
 
 ```html
 <div zen-virtual="item in $items" data-item-height="40">
@@ -112,4 +104,4 @@ const list = createVirtualList({
 </div>
 ```
 
-برای کد جدید، API عمومی `createVirtualList()` پیشنهاد می‌شود. migration کامل directiveها به یک engine مشترک در یک تغییر جداگانه انجام می‌شود تا رفتار template و table mode فعلی شکسته نشود.
+برای کد جدید، API عمومی `createVirtualList()` پیشنهاد می‌شود.

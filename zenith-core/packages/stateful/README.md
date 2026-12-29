@@ -20,7 +20,6 @@ import {
   processResourceView,
   processActionButton,
   processAuthView,
-  installStatefulComponents, // منسوخ: ZEN-DEPR-026
 } from '@zenith/stateful';
 ```
 
@@ -62,7 +61,6 @@ export const pluginName = ZenithStatefulPlugin.name; // 'zenith-stateful'
 | `processResourceView` | `(el, configAttr, context, state) => () => void` | پردازشگر `<zen-resource-view>` |
 | `processActionButton` | `(el, configAttr, context, state?) => () => void` | پردازشگر `<zen-action-button>` |
 | `processAuthView` | `(el, configAttr, context, state) => () => void` | پردازشگر `<zen-auth-view>` |
-| `installStatefulComponents` | `() => () => void` | **منسوخ** (`ZEN-DEPR-026`، حذف در ۲.۰): همین ثبت را انجام می‌دهد و `Cleanup` idempotent برمی‌گرداند |
 
 ثبت تکراری تگ‌هایی که از قبل در registry هستند با هشدار `logger.warn` نادیده گرفته می‌شود. هر سه پردازشگر SSR-safe هستند (بدون `document` ⇒ no-op).
 

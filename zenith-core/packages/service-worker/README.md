@@ -215,7 +215,6 @@ void handle;
 | `unregister()` | لغو ثبت و حذف listenerها؛ در نبود registration یا خطا `false` |
 | `skipWaiting()` | ارسال `{ type: 'SKIP_WAITING' }` به `registration.waiting` یا در نبود آن به `controller` |
 | `dispose()` | حذف listenerهای `controllerchange`/`updatefound`؛ idempotent |
-| `destroy()` | **منسوخ** (`ZEN-DEPR-024`) — alias قدیمی `dispose()` |
 
 ### `unregisterSW(options?)` و `updateSW()`
 

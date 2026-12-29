@@ -143,7 +143,6 @@ export const summary = { snapshot, current, loading, error, found, exists, names
 | `unregisterDOMCleanup` | `(cb: () => void) => void` | حذف یک cleanup ثبت‌شده |
 | `dispose` | `() => void` | توقف auto-refresh، abort درخواست‌های جاری و حذف از رجیستری؛ idempotent (`Disposable`) |
 | `reset` | `() => void` | reset وضعیت و نسل‌های لغو؛ می‌تواند Resource disposeشده را با Signal تازه احیا کند |
-| `destroy` | `() => void` | نام مستعار منسوخ `dispose` (`ZEN-DEPR-023`) |
 
 `CrudResult<T> = { success: boolean; data?: T; error?: string }` و `CrudOperation = 'list' | 'create' | 'read' | 'update' | 'delete'`.
 
@@ -198,7 +197,7 @@ interface ResourceBindContext {
 
 ## Lifecycle (cleanup protocol — #116 / DEC-032)
 
-`Resource` پیاده‌سازی `Disposable` (`@zenith/shared`) است: `dispose()` تایمر auto-refresh را متوقف، درخواست‌های در جریان را abort و نمونه را از رجیستری سراسری حذف می‌کند؛ idempotent است. `destroy()` نام مستعار منسوخ است (یک بار با `ZEN-DEPR-023` هشدار می‌دهد؛ حذف در 2.0 طبق DEC-026). دایرکتیو `zen-resource` (`processResource`) یک `Cleanup` idempotent برمی‌گرداند.
+`Resource` پیاده‌سازی `Disposable` (`@zenith/shared`) است: `dispose()` تایمر auto-refresh را متوقف، درخواست‌های در جریان را abort و نمونه را از رجیستری سراسری حذف می‌کند؛ idempotent است. `destroy()` در ۲.۰ حذف شد (کد `ZEN-DEPR-023` رزرو می‌ماند). دایرکتیو `zen-resource` (`processResource`) یک `Cleanup` idempotent برمی‌گرداند.
 
 ## مستندات مرتبط
 

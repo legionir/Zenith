@@ -76,8 +76,8 @@ export const timeoutDefault = DEFAULTS.timeout; // 0
 |---|---|---|
 | `createSuspenseContext` | `(options?: SuspenseContextOptions) => SuspenseContext` | ساخت زمینهٔ سبک ردیابی؛ امضای positional `(timeoutMs, onSettle)` **منسوخ** (`ZEN-DEPR-065`) |
 | `createSuspense` | `(options?: SuspenseOptions) => SuspenseController` | کنترلر Promise/loading با `minDelay`، `onTimeout`، `onReady`/`onError` |
-| `trackPromise` | `(promise, options?: TrackPromiseOptions) => Promise<T>` | اتصال promise به boundary؛ امضای قدیمی `(promise, suspense, key, timeout)` منسوخ (`ZEN-DEPR-037`) |
-| `withTimeout` | `(promise, options: WithTimeoutOptions) => Promise<T>` | reject با timeout؛ امضای قدیمی `(promise, ms, message)` منسوخ (`ZEN-DEPR-038`) |
+| `trackPromise` | `(promise, options?: TrackPromiseOptions) => Promise<T>` | اتصال promise به boundary؛ امضای positional قدیمی `(promise, suspense, key, timeout)` در ۲.۰ حذف شد (`ZEN-DEPR-037`) |
+| `withTimeout` | `(promise, options: WithTimeoutOptions) => Promise<T>` | reject با timeout؛ امضای positional قدیمی `(promise, ms, message)` در ۲.۰ حذف شد (`ZEN-DEPR-038`) |
 | `processSuspense` | `(el, processChildren, context, disposes) => () => void` | پردازشگر دایرکتیو `<zen-suspense>` |
 | `DEFAULTS` | `Readonly<{ timeout, minDelay }>` | پیش‌فرض‌های منجمد: `{ timeout: 0, minDelay: 0 }` (ms) |
 

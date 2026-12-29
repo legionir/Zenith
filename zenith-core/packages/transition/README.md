@@ -18,13 +18,13 @@ npm install @zenith/transition
 ```ts
 import {
   createTransition,
-  enterTransition, leaveTransition, isTransitioning, cancelTransition,
-  TRANSITION_NAMES, validateEasing, animateGroup,
+  isTransitioning, cancelTransition,
+  TRANSITION_NAMES, validateEasing,
   animate, animateEnter, animateLeave, runRouteTransition,
   zenAnimate, prefersReducedMotion, ANIMATE_PRESETS, parseAnimateAttr, processAnimate,
   DEFAULTS,
   type TransitionController, type TransitionRun, type TransitionOptions, type TransitionClasses,
-  type ZenAnimateConfig, type AnimateCallOptions, type AnimateDirectionOptions, type AnimateGroupOptions,
+  type ZenAnimateConfig, type AnimateCallOptions, type AnimateDirectionOptions,
 } from '@zenith/transition';
 ```
 
@@ -123,11 +123,8 @@ CSS نمونه که باید خودتان تعریف کنید:
 | `createTransition` | `(name: string, options?: TransitionOptions) => TransitionController` | موتور مبنا؛ `enter(el)`/`leave(el)` → `TransitionRun`، `dispose()` همهٔ اجراهای فعال را لغو و کنترلر را غیرقابل‌استفاده می‌کند |
 | `isTransitioning` | `(el: HTMLElement) => boolean` | آیا عنصر کلاس `zen-enter-active` یا `zen-leave-active` دارد |
 | `cancelTransition` | `(el: HTMLElement) => void` | حذف همهٔ کلاس‌های موقت transition از عنصر |
-| `enterTransition` | `(el, options: LegacyDirectionOptions) => () => void` | **منسوخ** (`ZEN-DEPR-002`) → `createTransition(name, { duration }).enter(el)`؛ امضای positional با `ZEN-DEPR-002` |
-| `leaveTransition` | `(el, options: LegacyDirectionOptions) => () => void` | **منسوخ** (`ZEN-DEPR-003`) → `createTransition(...).leave(el)` |
-| `animateGroup` | `(elements: HTMLElement[], options: AnimateGroupOptions) => Promise<void>` | **منسوخ** (`ZEN-DEPR-004`) — اجرای گروهی با تأخیر پلکانی روی یک کنترلر مشترک؛ امضای positional با `ZEN-DEPR-004` |
-| `animate` | `(el: HTMLElement, options: AnimateCallOptions) => Promise<void>` | انیمیشن WAAPI با گزینه‌ها؛ امضای positional `(el, keyframes, duration, easing, delay, fill, onFinish)` با `ZEN-DEPR-039` منسوخ است |
-| `animateEnter` / `animateLeave` | `(el: HTMLElement, options?: AnimateDirectionOptions) => TransitionRun` | وارد/خارج کردن با `createTransition` و `onFinish`؛ امضاهای positional با `ZEN-DEPR-040/041` منسوخ‌اند |
+| `animate` | `(el: HTMLElement, options: AnimateCallOptions) => Promise<void>` | انیمیشن WAAPI با گزینه‌ها؛ امضای positional قدیمی `(el, keyframes, duration, easing, delay, fill, onFinish)` در ۲.۰ حذف شد (`ZEN-DEPR-039`) |
+| `animateEnter` / `animateLeave` | `(el: HTMLElement, options?: AnimateDirectionOptions) => TransitionRun` | وارد/خارج کردن با `createTransition` و `onFinish`؛ امضاهای positional قدیمی در ۲.۰ حذف شدند (`ZEN-DEPR-040/041`) |
 | `runRouteTransition` | `({ outEl, inEl }, options?: { name?; duration?; mode?: 'out-in' \\| 'in-out' }) => Promise<void>` | انتقال بین دو صفحه؛ پیش‌فرض `name: 'fade'`, `duration: 200`, `mode: 'out-in'`؛ در `out-in` ابتدا `leave` و حذف `outEl` سپس `enter`؛ در `in-out` هم‌زمان؛ `prefers-reduced-motion` را رعایت می‌کند؛ امضای positional منسوخ است |
 | `zenAnimate` | `(el: HTMLElement, config: ZenAnimateConfig) => Promise<void>` | انیمیشن WAAPI با preset/keyframes؛ امضای قدیمی `(el, keyframes, options?)` با `ZEN-DEPR-085` منسوخ است |
 | `prefersReducedMotion` | `(doc?: Document) => boolean` | re-export از `@zenith/a11y` (پیاده‌سازی یگانه در `@zenith/shared`) |
