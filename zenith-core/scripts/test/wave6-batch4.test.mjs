@@ -98,7 +98,7 @@ describe('Wave 6 P2 Batch 4 — repo/CI/docs quality (#42,#43,#44,#78,#81,#82,#8
     expect(cacheCount).toBe(5); // package-lint / peer-single-instance / e2e / demos / template-fixtures
     // size job عمداً کش ندارد: سنجهٔ بودجه باید روی build تازهٔ همین commit باشد.
     expect(wf).toContain('packages/*/dist');
-    expect(wf).toContain('actions/cache@v4');
+    expect(wf).toContain('actions/cache@v6');
     const condCount = (wf.match(/cache-hit != 'true'/g) ?? []).length;
     expect(condCount).toBe(5);
   });

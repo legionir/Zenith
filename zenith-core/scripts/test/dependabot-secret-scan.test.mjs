@@ -31,7 +31,7 @@ describe('Dependabot, npm audit (prod+dev), and secret scanning (#65)', () => {
     expect(wf).toContain('node scripts/audit-gate.mjs --mode full');
     expect(existsSync(join(ROOT, 'scripts/audit-allowlist.json'))).toBe(true);
     expect(wf).not.toContain('npm audit --audit-level=high || true');
-    expect(wf).toContain('gitleaks/gitleaks-action@v2');
+    expect(wf).toContain('gitleaks/gitleaks-action@v3');
     expect(wf).toContain('node scripts/secret-scan.mjs');
     expect(existsSync(join(ROOT, '.gitleaks.toml'))).toBe(true);
   });
