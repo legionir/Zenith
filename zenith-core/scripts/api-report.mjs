@@ -9,7 +9,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Official API Extractor configuration for a single real declaration entry. */
 export function extractorConfig(entry, root = ROOT) {
-  const slug = `${entry.directory}${entry.subpath === '.' ? '' : '--' + entry.subpath.slice(2).replaceAll('/', '--')}${entry.file.endsWith('.d.cts') ? '--cjs' : ''}`;
+  const slug = `${entry.directory}${entry.subpath === '.' ? '' : '--' + entry.subpath.slice(2).replaceAll('/', '--')}`;
   return {
     projectFolder: join(root, 'packages', entry.directory),
     mainEntryPointFilePath: entry.file,

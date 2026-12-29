@@ -63,8 +63,8 @@ describe('exports-shape: the subpath table is the single source', () => {
         default: './dist/attr.js',
       },
     });
-    // همان شکل entryFor با dual:false — هیچ شکل دومی وجود ندارد.
-    expect(subpathExports('@zenith/schema')['./attr']).toEqual(entryFor('attr', { dual: false }));
+    // همان شکل entryFor — هیچ شکل دومی وجود ندارد.
+    expect(subpathExports('@zenith/schema')['./attr']).toEqual(entryFor('attr'));
   });
 
   it('key helpers round-trip and never treat ./package.json as a subpath', () => {
@@ -85,25 +85,23 @@ describe('exports-shape: the subpath table is the single source', () => {
     names.push('bogus');
     expect(subpathNames('@zenith/schema')).toEqual(['zod', 'json-schema', 'attr']);
     // پکیج ناشناس = بدون زیرمسیر (نه خطا).
+    // همهٔ زیرمسیرها Pure ESM‌اند (بدون require) — از جمله errors/state/cli.
     expect(subpathExports('@zenith/errors')).toEqual({
-      './internal': entryFor('internal', { dual: true }),
+      './internal': entryFor('internal'),
     });
     expect(subpathExports('@zenith/state')).toEqual({
-      './internal': entryFor('internal', { dual: true }),
+      './internal': entryFor('internal'),
     });
-    // #56: زیرمسیرهای internal تازه (auth/cache/…) روی ریشهٔ dual هم
-    // تخت‌اند (ESM-only) — مثل ssr/expressions که از پیش تخت بودند؛ فقط
-    // errors/state به‌خاطر سازگاری CJS قدیمی dual مانده‌اند.
     expect(subpathExports('@zenith/auth')).toEqual({
-      './internal': entryFor('internal', { dual: false }),
+      './internal': entryFor('internal'),
     });
     expect(subpathExports('@zenith/cache')).toEqual({
-      './internal': entryFor('internal', { dual: false }),
+      './internal': entryFor('internal'),
     });
-    // #57: ./program هم dual است (ورودی اصلی cli هم dual است) —
+    // #57: ./program ورودی کتابخانه‌ای cli است —
     // مصرف‌کننده بدون side-effectِ runCli به createProgram می‌رسد.
     expect(subpathExports('@zenith/cli')).toEqual({
-      './program': entryFor('program', { dual: true }),
+      './program': entryFor('program'),
     });
   });
 
@@ -191,7 +189,7 @@ describe('standardize-packages: subpaths are regenerated, never inherited', () =
         './attr',
         './package.json',
       ]);
-      expect(pkg.exports['./attr']).toEqual(entryFor('attr', { dual: false }));
+      expect(pkg.exports['./attr']).toEqual(entryFor('attr'));
       expect(pkg.exports['./handwritten']).toBeUndefined();
     } finally {
       rmSync(tmp, { recursive: true, force: true });

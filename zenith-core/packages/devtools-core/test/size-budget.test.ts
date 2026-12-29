@@ -12,7 +12,7 @@ describe('@zenith/devtools-core size budget ≤ 4KB (#147)', () => {
     const entry = sizeLimit.find((e) => e.name === '@zenith/devtools-core');
     expect(entry).toBeDefined();
     expect(entry?.path).toBe('packages/devtools-core/dist/index.js');
-    // TEMP: cap raised to 7 kb in .size-limit.json (actual ≈4.6 kB); restore 4 kb once trimmed (#147).
-    expect(entry?.limit.toLowerCase()).toBe('7 kb');
+    // Pure ESM migration tightened the budget from 7 kb to the measured 4.73 kb (#147).
+    expect(entry?.limit.toLowerCase()).toBe('4.73 kb');
   });
 });

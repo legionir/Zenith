@@ -8,14 +8,13 @@ import {
   mkdirSync,
   readFileSync,
   writeFileSync,
-  copyFileSync,
   renameSync,
 } from 'fs';
 import { createHash } from 'crypto';
 import { join, resolve } from 'path';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { conditionTarget, distName, isDualEntry } from './lib/exports-shape.mjs';
+import { conditionTarget, distName } from './lib/exports-shape.mjs';
 import { buildPlatform, needsBrowserGlobal } from './lib/build-target.mjs';
 import {
   collectTypeOnlyReexports,
@@ -46,7 +45,7 @@ process.env.NODE_ENV ??= 'production';
 // Target selection lives in lib/build-target.mjs, including legacy Node hosts.
 
 /**
- * Build a single package with dual ESM + CJS output + TypeScript declarations.
+ * Build a single package with Pure ESM output + TypeScript declarations.
  */
 // DEC-058 — resolve packages from the repository root, not process.cwd().
 // `npm run build --workspace=@zenith/ui` runs this script with cwd=packages/ui,
@@ -149,32 +148,6 @@ async function buildInto(pkgName, pkgPath, srcPath, outDir, finalDir) {
       : {}),
   });
 
-  // CommonJS Build
-  //
-  // `import.meta` does not exist in CJS; esbuild would replace it with an
-  // empty object and warn. Bundler-specific features guarded by
-  // `import.meta.hot` (Vite HMR) are inherently ESM-only, so define it as
-  // undefined here — the guards then fall through to their non-HMR paths.
-  //
-  // #141 / DEC-027: new wave-2 packages are born ESM-only (exports map has no
-  // `require` condition and `main` is not a `.cjs`). Emitting an orphan
-  // `index.cjs` into `dist` would contradict their exports map and ship dead
-  // bytes. Skip the CJS build for such packages; existing dual packages keep
-  // emitting `.cjs` unchanged.
-  const rootExport = pkgJson?.exports?.['.'];
-  const declaresCjs = isDualEntry(rootExport) || String(pkgJson?.main ?? '').endsWith('.cjs');
-  if (declaresCjs) {
-    await build({
-      ...sharedOptions,
-      outfile: join(outDir, 'index.cjs'),
-      format: 'cjs',
-      define: {
-        ...sharedOptions.define,
-        'import.meta': 'undefined',
-      },
-    });
-  }
-
   // Subpath entry points (#142): packages whose exports map declares `./x`
   // entries pointing at `dist/x.js` get their own esbuild bundle from
   // `src/x.ts`. tsc below emits matching `dist/x.d.ts` (src tree compiles
@@ -195,17 +168,6 @@ async function buildInto(pkgName, pkgPath, srcPath, outDir, finalDir) {
       outfile: join(outDir, `${name}.js`),
       format: 'esm',
     });
-
-    if (isDualEntry(val)) {
-      await build({
-        ...sharedOptions,
-        entryPoints: [subEntry],
-        platform: buildPlatform(pkgJson, key, pkgName),
-        outfile: join(outDir, `${name}.cjs`),
-        format: 'cjs',
-        define: { ...sharedOptions.define, 'import.meta': 'undefined' },
-      });
-    }
 
     // #149: Browser IIFE bundle (window.Zenith) + external sourcemap + SRI
     if (needsBrowserGlobal(pkgJson, key)) {
@@ -284,8 +246,8 @@ async function buildInto(pkgName, pkgPath, srcPath, outDir, finalDir) {
   // Type declarations (#74): tsc emits per-module declarations into a scratch dir, then every
   // public entry is bundled into ONE self-contained file with rollup-plugin-dts. Per-module
   // `.d.ts` files import each other without extensions (`./async`), which Node16/NodeNext
-  // consumers cannot resolve (arethetypeswrong "InternalResolutionError"). Dual packages also
-  // get a byte-identical `.d.cts` so `require` consumers resolve CJS-flavoured types.
+  // consumers cannot resolve (arethetypeswrong "InternalResolutionError"). Every package is Pure
+  // ESM, so one `.d.ts` per entry is the only declaration artifact emitted.
   const tsconfigPath = join(pkgPath, 'tsconfig.json');
   if (existsSync(tsconfigPath)) {
     const scratch = join(outDir, '.dts');
@@ -320,22 +282,22 @@ async function buildInto(pkgName, pkgPath, srcPath, outDir, finalDir) {
     }
     sanitizeDeclarationJsDoc(scratch);
 
-    const entries = new Map(); // dist-relative name → needs .d.cts?
+    const entries = new Set();
     const internalEntries = new Set();
     for (const [key, val] of Object.entries(pkgJson?.exports ?? {})) {
       if (key === './package.json') continue;
       const name = distName(conditionTarget(val, 'types'));
-      if (name) entries.set(name, isDualEntry(val));
       if (!name) continue;
+      entries.add(name);
       const releaseLevel =
         pkgJson?.zenith?.entryLevels?.[key] ?? (key === './internal' ? 'internal' : 'public');
       if (releaseLevel === 'internal') internalEntries.add(name);
     }
-    if (!entries.has('index')) entries.set('index', declaresCjs);
+    if (!entries.has('index')) entries.add('index');
     const typeOnly = collectTypeOnlyReexports(scratch);
     // #56: release tags on namespace / third-party re-exports (rollup-plugin-dts drops them).
     const reexportTags = collectReexportReleaseTags(scratch);
-    for (const [name, dual] of entries) {
+    for (const name of entries) {
       const input = join(scratch, `${name}.d.ts`);
       if (!existsSync(input)) {
         throw new Error(
@@ -363,7 +325,6 @@ async function buildInto(pkgName, pkgPath, srcPath, outDir, finalDir) {
         target,
         internalEntries.has(name) ? normalizeInternalReleaseTags(bundled) : bundled,
       );
-      if (dual) copyFileSync(target, join(outDir, `${name}.d.cts`));
     }
     rmSync(scratch, { recursive: true, force: true });
   }

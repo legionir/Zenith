@@ -2,30 +2,14 @@
 // #74 — the ONE definition of how a package's `exports` entries are shaped, shared by the
 // standardizer, the scaffold, the build and the audits.
 //
-//   dual (ESM + CJS)  "." : { import: { types: ./dist/x.d.ts,  default: ./dist/x.js  },
-//                             require: { types: ./dist/x.d.cts, default: ./dist/x.cjs } }
-//     — separate declaration files per format, otherwise `require` consumers get ESM-flavoured
-//       types ("Masquerading as ESM", arethetypeswrong FalseESM). No top-level `types`:
-//       it would shadow `require.types` under node16-cjs; node10 subpath types come
-//       from the package-level `typesVersions` map instead.
-//   ESM-only          "." : { types: ./dist/x.d.ts, import: ./dist/x.js, default: ./dist/x.js }
-//     — `default` lets Node's `require(esm)` (>=20.19 / >=22.12) load it, which is what the CJS
-//       builds of the dual packages do for their ESM-only workspace dependencies (DEC-034).
+//   Pure ESM  "." : { types: ./dist/x.d.ts, import: ./dist/x.js, default: ./dist/x.js }
+//     — every package ships one ESM bundle and one `.d.ts` per entry; no `require`
+//       condition and no `.cjs` / `.d.cts` artifacts. `default` lets Node's `require(esm)`
+//       (>=22.12) load the ESM file from CommonJS (DEC-034).
 
-/** Build the entry object for `./dist/<name>` in the given format. */
-export function entryFor(name, { dual }) {
+/** Build the entry object for `./dist/<name>`. */
+export function entryFor(name) {
   const base = `./dist/${name}`;
-  if (dual) {
-    // NOTE: no top-level `types` here — deliberately. node16-cjs resolves
-    // types through `require.types` (./dist/x.d.cts); a top-level `types`
-    // would shadow it with the ESM .d.ts and ATTW reports FalseESM
-    // ("Masquerading as ESM"). node10 subpath types come from the
-    // package-level `typesVersions` map instead (see #74).
-    return {
-      import: { types: `${base}.d.ts`, default: `${base}.js` },
-      require: { types: `${base}.d.cts`, default: `${base}.cjs` },
-    };
-  }
   return { types: `${base}.d.ts`, import: `${base}.js`, default: `${base}.js` };
 }
 
@@ -45,14 +29,9 @@ export function conditionTarget(entry, condition) {
   return undefined;
 }
 
-/** True when the entry ships a CommonJS build. */
-export function isDualEntry(entry) {
-  return isObj(entry) && entry.require !== undefined;
-}
-
 /** `./dist/foo/bar.js` → `foo/bar` (null when the target is not under ./dist/). */
 export function distName(target) {
-  const m = /^\.\/dist\/(.+?)\.(?:d\.)?c?m?[jt]s$/.exec(target ?? '');
+  const m = /^\.\/dist\/(.+?)\.(?:d\.)?[jt]s$/.exec(target ?? '');
   return m ? m[1] : null;
 }
 
@@ -67,11 +46,9 @@ export function distName(target) {
 // when a tabled source file is missing, or when a declared entry drifts from
 // the generated shape.
 //
-// Size-isolation subpaths are ESM-only; explicit dual Node/worker entries below
-// preserve separate import/require declarations. They exist to keep
-// the *main* entry inside its size budget (e.g. `@zenith/schema/attr` keeps
-// `@zenith/schema` itself under the frozen 4 KB of #142), and the packages that
-// own subpaths are ESM-only by DEC-027.
+// Subpaths exist to keep the *main* entry inside its size budget (e.g.
+// `@zenith/schema/attr` keeps `@zenith/schema` itself under the frozen 4 KB of
+// #142). Every subpath uses the same Pure ESM shape as the root entry.
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
@@ -140,15 +117,7 @@ export function subpathExports(pkgName) {
   /** @type {Record<string, unknown>} */
   const out = {};
   for (const name of subpathNames(pkgName)) {
-    out[subpathKey(name)] = entryFor(name, {
-      dual: [
-        '@zenith/errors',
-        '@zenith/state',
-        '@zenith/router',
-        '@zenith/service-worker',
-        '@zenith/cli',
-      ].includes(pkgName),
-    });
+    out[subpathKey(name)] = entryFor(name);
   }
   return out;
 }

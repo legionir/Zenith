@@ -8,9 +8,8 @@
  * 2. Install ALL tarballs into a fresh project (workspace `@zenith/*` ranges are overridden to the
  *    local tarballs; third-party deps/peers come from the registry like for a real consumer).
  * 3. Import every package (and every declared subpath) as ESM with `import()` and as CommonJS with
- *    `require()`. ESM-only entries need `require(esm)` (Node >= 20.19 / 22.12);
- *    on older Node only ESM-only entries are omitted from CJS; genuine require
- *    entries are always exercised, including their dependency loading failures.
+ *    `require()`. Pure ESM entries need `require(esm)` (Node >= 22.12); on older Node
+ *    the CJS pass is omitted.
  * 4. Run the installed `zenith` CLI binary and compare `--version` with its package.json.
  *
  * Catches what source-tree tests cannot: files missing from the tarball, wrong `exports` targets,
@@ -29,7 +28,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { conditionTarget, isDualEntry } from './lib/exports-shape.mjs';
+import { conditionTarget } from './lib/exports-shape.mjs';
 import { spawnNpm } from './lib/proc.mjs';
 import { checkInstalledCli } from './lib/cli-consumer-check.mjs';
 
@@ -65,14 +64,11 @@ export function specifiersOf(manifest) {
   return specs;
 }
 
-/** Select real package entry contracts, never skip all CJS for an old runtime. */
+/** Every entry is ESM; CJS consumers load it through require(esm) when the runtime supports it. */
 export function consumerTargetsOf(manifest, canRequireEsm) {
   return specifiersOf(manifest)
     .filter((spec) => !(isExecutableEntry(manifest) && spec === manifest.name))
-    .map((spec) => {
-      const key = spec === manifest.name ? '.' : `./${spec.slice(manifest.name.length + 1)}`;
-      return { spec, cjs: isDualEntry(manifest.exports[key]) || canRequireEsm };
-    });
+    .map((spec) => ({ spec, cjs: canRequireEsm }));
 }
 
 function run(cmd, args, opts = {}) {
@@ -155,9 +151,7 @@ export async function installImportCheck(root = process.cwd()) {
       for (const f of JSON.parse(out.trim().split('\n').pop())) problems.push(`[${mode}] ${f}`);
     }
     if (!canRequireEsm) {
-      console.warn(
-        '⚠ Node without require(esm): ESM-only entries omitted from CJS; all declared require entries checked.',
-      );
+      console.warn('⚠ Node without require(esm): CJS require check omitted.');
     }
 
     // 4) the installed CLI binary reports its package version

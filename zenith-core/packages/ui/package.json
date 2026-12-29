@@ -12,7 +12,6 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
-    "./package.json": "./package.json",
     "./position": {
       "types": "./dist/position.d.ts",
       "import": "./dist/position.js",
@@ -62,7 +61,8 @@
       "types": "./dist/portal.d.ts",
       "import": "./dist/portal.js",
       "default": "./dist/portal.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",

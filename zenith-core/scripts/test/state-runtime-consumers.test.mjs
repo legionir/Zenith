@@ -3,12 +3,12 @@ import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-for (const firstFormat of ['esm', 'cjs']) {
+for (const firstFormat of ['esm', 'require']) {
   it(`shares real observer/priority/registry channels when ${firstFormat} is loaded first`, () => {
     const directory = join(process.cwd(), 'packages/state/dist');
     const esm = pathToFileURL(join(directory, 'index.js')).href;
     const internalEsm = pathToFileURL(join(directory, 'internal.js')).href;
-    const internalCjs = join(directory, 'internal.cjs');
+    const internalCjs = join(directory, 'internal.js');
     const result = spawnSync(
       process.execPath,
       [
@@ -20,7 +20,7 @@ for (const firstFormat of ['esm', 'cjs']) {
       const require = createRequire(import.meta.url);
       globalThis.__ZENITH_DEVTOOLS__ = true;
       const loadEsm = () => import(${JSON.stringify(esm)});
-      const loadCjs = () => require(${JSON.stringify(join(directory, 'index.cjs'))});
+      const loadCjs = () => require(${JSON.stringify(join(directory, 'index.js'))});
       const first = ${firstFormat === 'esm' ? 'await loadEsm()' : 'loadCjs()'};
       // #56: the effect-context host hooks live in the internal entry now.
       const firstInternal = ${firstFormat === 'esm' ? `await import(${JSON.stringify(internalEsm)})` : `require(${JSON.stringify(internalCjs)})`};

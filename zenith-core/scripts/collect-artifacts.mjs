@@ -83,7 +83,6 @@ for (const name of pkgDirs) {
     bytes: dirSize(distPath),
     entries: {
       esm: files.includes('index.js') ? 'dist/index.js' : null,
-      cjs: files.includes('index.cjs') ? 'dist/index.cjs' : null,
       types: files.includes('index.d.ts') ? 'dist/index.d.ts' : null,
     },
   });

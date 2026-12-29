@@ -12,6 +12,7 @@ describe('@zenith/runtime-core size budget ≤ 8KB (#148)', () => {
     const entry = sizeLimit.find((e) => e.name === '@zenith/runtime-core');
     expect(entry).toBeDefined();
     expect(entry?.path).toBe('packages/runtime-core/dist/index.js');
-    expect(entry?.limit.toLowerCase()).toBe('8 kb');
+    // Pure ESM migration tightened the budget from 8 kb to the measured 6.9 kb (#148).
+    expect(entry?.limit.toLowerCase()).toBe('6.9 kb');
   });
 });

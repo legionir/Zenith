@@ -5,17 +5,15 @@
  *   node scripts/attw-all.mjs         (after `npm run build`)
  *
  * Packs each package exactly like `npm publish` would and feeds the tarball to
- * @arethetypeswrong/core. Dual (ESM+CJS) packages must be clean under every resolution mode
- * (node10, node16 from CJS / from ESM, bundler). ESM-only packages (no `require` condition,
- * DEC-027) are checked with the `esm-only` profile: node10 and node16-from-CJS are skipped, since
- * CommonJS consumers reach them through `require(esm)` which attw reports as a warning.
+ * @arethetypeswrong/core. Every package is Pure ESM (no `require` condition, DEC-027), so
+ * it is checked with the `esm-only` profile: node10 and node16-from-CJS are skipped, since
+ * CommonJS consumers reach it through `require(esm)` which attw reports as a warning.
  */
 import { checkPackage, createPackageFromTarballData } from '@arethetypeswrong/core';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { isDualEntry } from './lib/exports-shape.mjs';
 import { spawnNpmAsync } from './lib/proc.mjs';
 
 const SKIP = new Set(['devtools-extension', 'vscode-extension']);
@@ -32,7 +30,7 @@ export async function attwAll(root = process.cwd()) {
     const results = new Array(dirs.length);
     let next = 0;
 
-    /** @returns {Promise<{ checked: number, failure?: { pkg: string, dual?: boolean, problems: string[] } }>} */
+    /** @returns {Promise<{ checked: number, failure?: { pkg: string, problems: string[] } }>} */
     const checkOne = async (dir) => {
       const pkgDir = join(root, 'packages', dir);
       const manifestPath = join(pkgDir, 'package.json');
@@ -56,17 +54,8 @@ export async function attwAll(root = process.cwd()) {
         const analysis = await checkPackage(createPackageFromTarballData(readFileSync(tarball)));
         if (analysis.types === false) return { checked: 1 }; // untyped package: nothing to verify
 
-        const dual = isDualEntry(manifest.exports?.['.']);
         const problems = (analysis.problems ?? [])
-          .filter((p) => {
-            // Dual / ESM-only is a per-ENTRYPOINT property, not per-package: a
-            // dual root can own ESM-only subpaths (ssr ./edge, expressions
-            // ./internal), whose node10 / node16-cjs problems are the esm-only
-            // profile's ignored modes. A problem without an entrypoint falls
-            // back to the root shape.
-            const entry = p.entrypoint ? manifest.exports?.[p.entrypoint] : manifest.exports?.['.'];
-            return isDualEntry(entry) || !ESM_ONLY_IGNORED.has(p.resolutionKind);
-          })
+          .filter((p) => !ESM_ONLY_IGNORED.has(p.resolutionKind))
           .map(
             (p) =>
               `${p.kind}${p.resolutionKind ? ` [${p.resolutionKind}]` : ''}${
@@ -74,7 +63,7 @@ export async function attwAll(root = process.cwd()) {
               }${p.fileName ? ` (${p.fileName})` : ''}`,
           );
         return problems.length > 0
-          ? { checked: 1, failure: { pkg: manifest.name, dual, problems } }
+          ? { checked: 1, failure: { pkg: manifest.name, problems } }
           : { checked: 1 };
       } finally {
         rmSync(tarball, { force: true });
@@ -108,11 +97,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const { checked, failures } = await attwAll(resolve('.'));
   if (failures.length > 0) {
     for (const f of failures) {
-      console.error(`❌ ${f.pkg} (${f.dual ? 'dual' : 'esm-only'})`);
+      console.error(`❌ ${f.pkg}`);
       for (const p of f.problems) console.error(`    ${p}`);
     }
     console.error(`attw: ${failures.length}/${checked} packages have type-resolution problems.`);
     process.exit(1);
   }
-  console.log(`✅ attw (#74): ${checked} packages — types resolve correctly under every mode.`);
+  console.log(`✅ attw (#74): ${checked} packages — types resolve correctly (ESM-only profile).`);
 }

@@ -8,6 +8,15 @@
 
 ## [Unreleased]
 
+### 🚨 Breaking Changes
+
+- **Pure ESM در کل ورک‌اسپیس (DEC-027 / DEC-034):** هر ۶۴ پکیج `zenith-core` فقط یک خروجی ESM
+  (`dist/<name>.js`) و یک اعلان `dist/<name>.d.ts` منتشر می‌کنند؛ شرط `require` از `exports`،
+  فایل‌های `.cjs` و `.d.cts` حذف شدند و `main`/`module` به `./dist/index.js` اشاره می‌کنند.
+  مصرف CommonJS فقط از طریق `require(esm)` (Node `>= 22.12`) کار می‌کند و شرط `default`
+  همان فایل ESM را برمی‌گرداند. دروازه‌های `pack-audit` و `attw` وجود هر `.cjs`/`.d.cts` یا شرط
+  `require` را رد می‌کنند و بودجه‌های `.size-limit.json` سخت‌گیرانه‌تر شدند.
+
 ### 🧭 Deprecated
 
 - **positional-config منتشرشده (#55 / DEC-065):** امضاهای چندپارامتری باقی‌مانده با

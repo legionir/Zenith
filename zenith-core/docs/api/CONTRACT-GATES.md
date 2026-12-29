@@ -3,8 +3,8 @@
 Date: 2026-10-16. Code-first remediation for #38/#56/#57. **Not validated.**
 
 - `npm run api:report`: API Extractor writes reviewed `docs/api/reports/*.api.md`
-  and a declaration signature snapshot from actual built public entries/subpaths,
-  including distinct ESM/CJS declaration formats.
+  and a declaration signature snapshot from actual built public ESM entries/subpaths
+  (`.d.ts` only; Pure ESM, DEC-027/DEC-034).
 - `npm run api:check`: checks reports and signature drift against those baselines.
 - `npm run api:strict`: additionally fails public declaration `any`, unclassified
   exports and internal leakage outside an internal entry. Referenced workspace

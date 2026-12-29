@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { conditionTarget, distName, entryFor, isDualEntry } from '../lib/exports-shape.mjs';
+import { conditionTarget, distName, entryFor } from '../lib/exports-shape.mjs';
 import { collectTypeOnlyReexports, restoreTypeOnlyReexports } from '../lib/dts-bundle.mjs';
 import { collectReexportReleaseTags, restoreReexportReleaseTags } from '../lib/dts-bundle.mjs';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -18,12 +18,13 @@ import { spawnNpmAsync } from '../lib/proc.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 describe('#74 exports shape', () => {
-  it('dual entries carry separate .d.cts types for require; ESM-only get a default for require(esm)', () => {
-    expect(entryFor('index', { dual: true })).toEqual({
-      import: { types: './dist/index.d.ts', default: './dist/index.js' },
-      require: { types: './dist/index.d.cts', default: './dist/index.cjs' },
+  it('every entry uses the Pure ESM shape with default for require(esm) and no require condition', () => {
+    expect(entryFor('index')).toEqual({
+      types: './dist/index.d.ts',
+      import: './dist/index.js',
+      default: './dist/index.js',
     });
-    expect(entryFor('zod', { dual: false })).toEqual({
+    expect(entryFor('zod')).toEqual({
       types: './dist/zod.d.ts',
       import: './dist/zod.js',
       default: './dist/zod.js',
@@ -31,20 +32,24 @@ describe('#74 exports shape', () => {
   });
 
   it('conditionTarget reads flat and nested shapes', () => {
-    const dual = entryFor('index', { dual: true });
-    expect(conditionTarget(dual, 'types')).toBe('./dist/index.d.ts');
-    expect(conditionTarget(dual, 'import')).toBe('./dist/index.js');
-    expect(conditionTarget(dual, 'require')).toBe('./dist/index.cjs');
-    const flat = { types: './a.d.ts', import: './a.js', require: './a.cjs' };
-    expect(conditionTarget(flat, 'types')).toBe('./a.d.ts');
-    expect(conditionTarget(flat, 'require')).toBe('./a.cjs');
-    expect(isDualEntry(dual)).toBe(true);
-    expect(isDualEntry(entryFor('index', { dual: false }))).toBe(false);
+    const flat = entryFor('index');
+    expect(conditionTarget(flat, 'types')).toBe('./dist/index.d.ts');
+    expect(conditionTarget(flat, 'import')).toBe('./dist/index.js');
+    expect(conditionTarget(flat, 'default')).toBe('./dist/index.js');
+    expect(conditionTarget(flat, 'require')).toBeUndefined();
+    const nested = {
+      import: { types: './a.d.ts', default: './a.js' },
+      default: './a.js',
+    };
+    expect(conditionTarget(nested, 'types')).toBe('./a.d.ts');
+    expect(conditionTarget(nested, 'import')).toBe('./a.js');
     expect(distName('./dist/presets/minimal.d.ts')).toBe('presets/minimal');
-    expect(distName('./dist/index.d.cts')).toBe('index');
+    expect(distName('./dist/index.js')).toBe('index');
+    expect(distName('./dist/index.cjs')).toBe(null);
+    expect(distName('./dist/index.d.cts')).toBe(null);
   });
 
-  it('every workspace package follows the shape (dual ⇒ nested+.d.cts, ESM-only ⇒ default)', () => {
+  it('every workspace package follows the Pure ESM shape (types/import/default only)', () => {
     const res = auditPackages(root, { runNpmPack: false });
     expect(res.errors).toEqual([]);
   });
@@ -172,7 +177,7 @@ describe('#74 tarball allowlist', () => {
     const ok = (f) => ALLOWED_TARBALL_FILES.some((re) => re.test(f));
     for (const f of [
       'dist/index.js',
-      'dist/index.d.cts',
+      'dist/index.d.ts',
       'dist/presets/a.js.map',
       'README.md',
       'LICENSE',
@@ -186,6 +191,8 @@ describe('#74 tarball allowlist', () => {
     for (const f of [
       'src/index.ts',
       'test/a.test.ts',
+      'dist/index.cjs',
+      'dist/index.d.cts',
       'dist/.dts/index.d.ts',
       'tsconfig.json',
       '.env',
@@ -210,7 +217,7 @@ describe('#74 CI wiring and the real gates', () => {
   });
 
   it.skipIf(!isFullyBuilt(root))(
-    'attw: every built package resolves its types under every mode (dual) / esm-only profile',
+    'attw: every built package resolves its types under the esm-only profile',
     async () => {
       const { checked, failures } = await attwAll(root);
       expect(checked).toBeGreaterThanOrEqual(34);

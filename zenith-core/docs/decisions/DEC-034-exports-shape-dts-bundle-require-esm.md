@@ -32,3 +32,12 @@
 - `typescript` در lockfile یک نسخه می‌ماند: `@arethetypeswrong/core` به `5.6.1-rc` پین است و با `overrides` به نسخهٔ ریشه (`$typescript`) هدایت شده (معیار #42).
 - `buildPackage` حالا در پوشهٔ کناری `dist.build-<pid>-<n>` می‌سازد و با rename جایگزین `dist/` می‌کند (پیش‌تر `dist/` ابتدا پاک می‌شد و تست‌های موازی `TS7016` می‌گرفتند).
 - فایل‌های `*.d.ts.map` و `.d.ts` تک‌ماژولی دیگر در tarball نیستند؛ فقط ورودی‌های تجمیع‌شده.
+
+## به‌روزرسانی ۲۰۲۶-۱۲-۲۹ — حذف شکل dual
+
+با مهاجرت Pure ESM (DEC-027)، شکل dual (`require` + `.d.cts` + `.cjs`) حذف شد و همهٔ
+پکیج‌ها از شکل واحد Pure ESM یعنی `{ types, import, default }` استفاده می‌کنند. بند ۱ تصمیم
+(شکل dual) و `.d.cts` مربوط به آن جایگزین شد؛ بند ۲ (`default` برای `require(esm)`)، بند ۳
+(یک `.d.ts` تجمیع‌شده برای هر ورودی) و بندهای ۴–۵ (ابزار bundle و گیت‌ها) به‌روز هستند و گیت‌ها
+اکنون هر شرط `require` یا فایل `.cjs`/`.d.cts` را رد می‌کنند. جزئیات در
+[`docs/ESM-MIGRATION.md`](../../../docs/ESM-MIGRATION.md) است.

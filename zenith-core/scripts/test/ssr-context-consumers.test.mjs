@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-it('shares native Node DOM contexts and App leases across actual built SSR formats', () => {
+it('shares native Node DOM contexts and App leases across ESM import and require(esm)', () => {
   const directory = join(process.cwd(), 'packages/ssr/dist');
   const esm = pathToFileURL(join(directory, 'index.js')).href;
   const internalEsm = pathToFileURL(join(directory, 'internal.js')).href;
@@ -17,11 +17,10 @@ it('shares native Node DOM contexts and App leases across actual built SSR forma
     import { createRequire } from 'node:module';
     const require = createRequire(import.meta.url);
     const esm = await import(${JSON.stringify(esm)});
-    const cjs = require(${JSON.stringify(join(directory, 'index.cjs'))});
+    const cjs = require(${JSON.stringify(join(directory, 'index.js'))});
     // #56: the ALS/DOM-globals surface lives in the ssr internal entry now.
-    // The entry is ESM-only (no internal.cjs): domAls itself is a
-    // globalThis-keyed singleton, so the ESM accessor reads the store
-    // either format's render installs.
+    // domAls itself is a globalThis-keyed singleton, so the accessor reads
+    // the store either loader installs.
     const esmInternal = await import(${JSON.stringify(internalEsm)});
     const state = await import('@zenith/state');
     const otherState = require('@zenith/state');

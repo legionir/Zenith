@@ -2,7 +2,7 @@
 
 - **پکیج والد**: `cli` — [`cli.md`](./cli.md)
 - **فایل منبع**: `packages/cli/src/program.ts`
-- **کلید exports**: `./program` (dual ESM+CJS؛ مثل ورودی اصلی)
+- **کلید exports**: `./program` (Pure ESM؛ مثل ورودی اصلی)
 - **محیط هدف (`zenith.target`)**: `node`
 
 ## چرا زیرمسیر؟

@@ -1,6 +1,6 @@
 // scripts/test/dts-js-parity.test.mjs
-// #140 — the .d.ts ↔ ESM ↔ CJS export parity gate: fixtures prove it detects missing / extra
-// names in either format and ignores type-only exports; the real workspace must be in parity.
+// #140 — the .d.ts ↔ ESM export parity gate: fixtures prove it detects missing / extra
+// names and ignores type-only exports; the real workspace must be in parity.
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -17,7 +17,7 @@ beforeAll(() => {
 });
 afterAll(() => rmSync(tmp, { recursive: true, force: true }));
 
-function makePkg(name, { dts, esm, cjs }) {
+function makePkg(name, { dts, esm }) {
   const dir = join(tmp, name);
   mkdirSync(join(dir, 'dist'), { recursive: true });
   writeFileSync(
@@ -29,14 +29,13 @@ function makePkg(name, { dts, esm, cjs }) {
         '.': {
           types: './dist/index.d.ts',
           import: './dist/index.js',
-          require: './dist/index.cjs',
+          default: './dist/index.js',
         },
       },
     }),
   );
   writeFileSync(join(dir, 'dist', 'index.d.ts'), dts);
   writeFileSync(join(dir, 'dist', 'index.js'), esm);
-  writeFileSync(join(dir, 'dist', 'index.cjs'), cjs);
   return dir;
 }
 
@@ -47,58 +46,41 @@ export interface OnlyType { x: number }
 export type Alias = string;
 export {};`;
 const ESM = 'export function a(){}\nexport const b = 1;\nexport class C {}\n';
-const CJS =
-  'Object.defineProperty(exports,"__esModule",{value:true});exports.a=function(){};exports.b=1;exports.C=class{};';
 
-describe('#140 .d.ts ↔ ESM ↔ CJS export parity', () => {
+describe('#140 .d.ts ↔ ESM export parity', () => {
   it('equal sets (types/interfaces ignored) ⇒ no problems', async () => {
-    const dir = makePkg('ok', { dts: DTS, esm: ESM, cjs: CJS });
+    const dir = makePkg('ok', { dts: DTS, esm: ESM });
     expect(await checkPackageParity(dir)).toEqual([]);
   });
 
-  it('name declared in .d.ts but missing from ESM and CJS is reported per format', async () => {
+  it('name declared in .d.ts but missing from ESM is reported', async () => {
     const dir = makePkg('missing', {
       dts: DTS + '\nexport declare const ghost: number;',
       esm: ESM,
-      cjs: CJS,
     });
     const r = await checkPackageParity(dir);
-    expect(r).toEqual([
-      { pkg: '@fx/missing', format: 'ESM', kind: 'missing', names: ['ghost'] },
-      { pkg: '@fx/missing', format: 'CJS', kind: 'missing', names: ['ghost'] },
-    ]);
+    expect(r).toEqual([{ pkg: '@fx/missing', format: 'ESM', kind: 'missing', names: ['ghost'] }]);
   });
 
   it('runtime export not declared in .d.ts (extra) breaks the gate', async () => {
     const dir = makePkg('extra', {
       dts: DTS,
       esm: ESM + 'export const leaked = 1;\n',
-      cjs: CJS + 'exports.leaked=1;',
     });
     const r = await checkPackageParity(dir);
-    expect(r.map((p) => `${p.format}:${p.kind}:${p.names}`)).toEqual([
-      'ESM:extra:leaked',
-      'CJS:extra:leaked',
-    ]);
-  });
-
-  it('ESM and CJS disagreeing with each other is caught even if one matches the .d.ts', async () => {
-    const dir = makePkg('skew', { dts: DTS, esm: ESM, cjs: CJS.replace('exports.b=1;', '') });
-    const r = await checkPackageParity(dir);
-    expect(r).toEqual([{ pkg: '@fx/skew', format: 'CJS', kind: 'missing', names: ['b'] }]);
+    expect(r.map((p) => `${p.format}:${p.kind}:${p.names}`)).toEqual(['ESM:extra:leaked']);
   });
 
   it('`export { type X }` is not a runtime export even when X is a class', async () => {
     const dir = makePkg('typeonly', {
       dts: 'declare class K {}\nexport { type K };\nexport declare const real: number;',
       esm: 'export const real = 1;\n',
-      cjs: 'exports.real=1;',
     });
     expect(await checkPackageParity(dir)).toEqual([]);
   });
 
   it('unbuilt package (no .d.ts) is skipped, not failed', async () => {
-    const dir = makePkg('unbuilt', { dts: DTS, esm: ESM, cjs: CJS });
+    const dir = makePkg('unbuilt', { dts: DTS, esm: ESM });
     rmSync(join(dir, 'dist', 'index.d.ts'));
     expect(await checkPackageParity(dir)).toBeNull();
   });
@@ -110,7 +92,7 @@ describe('#140 .d.ts ↔ ESM ↔ CJS export parity', () => {
       expect(checkedPackages).toBeGreaterThanOrEqual(34);
       expect(mismatches).toEqual([]);
     },
-    // Imports every built entry (ESM + CJS) of 34+ packages; under the
+    // Imports every built ESM entry of 34+ packages; under the
     // coverage job's parallel load this took 120-133s on CI.
     300_000,
   );

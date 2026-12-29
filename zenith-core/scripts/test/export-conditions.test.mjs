@@ -1,7 +1,7 @@
 // scripts/test/export-conditions.test.mjs
 // #57 / DEC-041 (conditions-by-design): environment split is expressed with
 // explicit subpaths (./node, ./edge, ./sw, ./browser, …), NEVER with export
-// conditions beyond import/require/types/default. Conditions mean different
+// conditions beyond import/types/default (Pure ESM; no require condition). Conditions mean different
 // things to different bundlers/runtimes and fail silently; a subpath is one
 // deliberate table row (PUBLIC_SUBPATHS) with its own size budget, target,
 // attw/publint coverage and docs page.
@@ -10,7 +10,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /** Only these condition keys may appear in any workspace `exports` map. */
-const ALLOWED_CONDITIONS = new Set(['import', 'require', 'types', 'default']);
+const ALLOWED_CONDITIONS = new Set(['import', 'types', 'default']);
 
 function workspacePackages() {
   const root = process.cwd();
@@ -27,7 +27,7 @@ function forbiddenConditions(exportsMap, trail = 'exports') {
     if (key.startsWith('./') || key === '.') {
       problems.push(...forbiddenConditions(value, `${trail}["${key}"]`));
     } else if (!ALLOWED_CONDITIONS.has(key)) {
-      problems.push(`${trail} uses condition "${key}" (allowed: import/require/types/default)`);
+      problems.push(`${trail} uses condition "${key}" (allowed: import/types/default)`);
     } else if (value && typeof value === 'object') {
       problems.push(...forbiddenConditions(value, `${trail}.${key}`));
     }
@@ -35,8 +35,8 @@ function forbiddenConditions(exportsMap, trail = 'exports') {
   return problems;
 }
 
-describe('#57 / DEC-041 — no export conditions beyond import/require/types/default', () => {
-  it('rejects development/production/browser/node/worker conditions in every package', () => {
+describe('#57 / DEC-041 — no export conditions beyond import/types/default', () => {
+  it('rejects require/development/production/browser/node/worker conditions in every package', () => {
     const root = process.cwd();
     const problems = [];
     for (const dir of workspacePackages()) {

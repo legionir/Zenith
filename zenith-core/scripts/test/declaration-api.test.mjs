@@ -90,13 +90,17 @@ describe('declaration-based public API bootstrap (#38/#56/#57)', () => {
       analyze({ 'index.d.ts': 'export type { Missing } from "not-installed-fixture";' }),
     ).toThrow();
   });
-  it('discovers ESM/CJS types and subpaths, excludes private tools', () => {
+  it('discovers ESM types and subpaths, excludes private tools', () => {
     const root = fixture({
       'packages/lib/package.json': JSON.stringify({
         name: '@zenith/lib',
         exports: {
-          '.': { import: { types: './dist/index.d.ts' }, require: { types: './dist/index.d.cts' } },
-          './extra': { types: './dist/extra.d.ts' },
+          '.': {
+            types: './dist/index.d.ts',
+            import: './dist/index.js',
+            default: './dist/index.js',
+          },
+          './extra': { types: './dist/extra.d.ts', import: './dist/extra.js' },
           './package.json': './package.json',
         },
       }),
@@ -106,7 +110,7 @@ describe('declaration-based public API bootstrap (#38/#56/#57)', () => {
         exports: { '.': { types: './dist/index.d.ts' } },
       }),
     });
-    expect(declarationEntries(root).map((e) => e.subpath)).toEqual(['.', '.', './extra']);
+    expect(declarationEntries(root).map((e) => e.subpath)).toEqual(['.', './extra']);
   });
   it('rejects declaration targets escaping a package', () => {
     const root = fixture({
@@ -117,13 +121,13 @@ describe('declaration-based public API bootstrap (#38/#56/#57)', () => {
     });
     expect(() => declarationEntries(root)).toThrow('Invalid declaration target');
   });
-  it('uses API Extractor reports per real subpath and per declaration format', () => {
+  it('uses API Extractor reports per real subpath', () => {
     const config = extractorConfig(
-      { directory: 'schema', file: '/repo/packages/schema/dist/zod.d.cts', subpath: './zod' },
+      { directory: 'schema', file: '/repo/packages/schema/dist/zod.d.ts', subpath: './zod' },
       '/repo',
     );
-    expect(config.apiReport.reportFileName).toBe('schema--zod--cjs.api.md');
-    expect(config.mainEntryPointFilePath).toBe('/repo/packages/schema/dist/zod.d.cts');
+    expect(config.apiReport.reportFileName).toBe('schema--zod.api.md');
+    expect(config.mainEntryPointFilePath).toBe('/repo/packages/schema/dist/zod.d.ts');
     expect(config.apiReport.enabled).toBe(true);
     expect(config.messages.extractorMessageReporting['ae-missing-release-tag'].logLevel).not.toBe(
       'none',
@@ -173,7 +177,7 @@ it('does not let an alias advertise an internal implementation as public', () =>
 });
 it('fails closed when any declared condition has not been built', () => {
   const root = fixture({ 'index.d.ts': 'export declare const ready: unknown;' });
-  expect(() => inspectDeclarationApi([{ file: join(root, 'missing.d.cts') }])).toThrow(
+  expect(() => inspectDeclarationApi([{ file: join(root, 'missing.d.ts') }])).toThrow(
     'Missing declaration',
   );
 });
@@ -187,20 +191,21 @@ it('declares non-public levels only on explicit subpaths, never the package root
   });
   expect(() => declarationEntries(root)).toThrow('invalid release level');
 });
-it('carries a declared preview subpath level through all declaration conditions', () => {
+it('carries a declared preview subpath level through its declaration entry', () => {
   const root = fixture({
     'packages/lib/package.json': JSON.stringify({
       name: '@zenith/lib',
       zenith: { entryLevels: { './preview': 'beta' } },
       exports: {
         './preview': {
-          import: { types: './dist/preview.d.ts' },
-          require: { types: './dist/preview.d.cts' },
+          types: './dist/preview.d.ts',
+          import: './dist/preview.js',
+          default: './dist/preview.js',
         },
       },
     }),
   });
-  expect(declarationEntries(root).map((entry) => entry.releaseLevel)).toEqual(['beta', 'beta']);
+  expect(declarationEntries(root).map((entry) => entry.releaseLevel)).toEqual(['beta']);
 });
 it('follows module-shaped import types but not their unrelated private declarations', () => {
   const result = analyze({

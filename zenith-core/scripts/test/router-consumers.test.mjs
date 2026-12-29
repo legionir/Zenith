@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-it('shares the route holder across built ESM/CJS root and native Node entries', () => {
+it('shares the route holder across ESM import and require(esm) root and native Node entries', () => {
   const directory = join(process.cwd(), 'packages/router/dist');
   const esm = pathToFileURL(join(directory, 'index.js')).href;
   const nodeEsm = pathToFileURL(join(directory, 'node.js')).href;
@@ -18,8 +18,8 @@ it('shares the route holder across built ESM/CJS root and native Node entries', 
     const require = createRequire(import.meta.url);
     const root = await import(${JSON.stringify(esm)});
     const native = await import(${JSON.stringify(nodeEsm)});
-    const otherRoot = require(${JSON.stringify(join(directory, 'index.cjs'))});
-    const otherNative = require(${JSON.stringify(join(directory, 'node.cjs'))});
+    const otherRoot = require(${JSON.stringify(join(directory, 'index.js'))});
+    const otherNative = require(${JSON.stringify(join(directory, 'node.js'))});
     root.routeSignal.set({ path: '/outside', params: {} });
     assert.equal(otherRoot.routeSignal.peek().path, '/outside');
     native.runWithRouteSync('/esm', () => assert.equal(otherRoot.routeSignal.peek().path, '/esm'));

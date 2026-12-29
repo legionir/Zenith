@@ -4,13 +4,13 @@
  *
  * The build produces JS with esbuild and declarations with tsc (two independent paths),
  * so nothing guaranteed that what `index.d.ts` promises is what the bundle really exports.
- * For every package in `packages/` this script compares THREE sets of VALUE export names
+ * For every package in `packages/` this script compares TWO sets of VALUE export names
  * (types/interfaces are erased at runtime and excluded):
  *
  *   1. the exports of the `types` entry, via the TypeScript compiler API (checker),
- *   2. the keys of the ESM entry (`exports["."].import`), loaded with `import()`,
- *   3. the keys of the CJS entry (`exports["."].require`), evaluated with stubbed externals (if declared).
- * Flat and nested (`import: { types, default }`) condition shapes are both understood.
+ *   2. the keys of the ESM entry (`exports["."].import`), loaded with `import()`.
+ * Every package is Pure ESM; there is no CJS bundle to compare. Flat and nested
+ * (`import: { types, default }`) condition shapes are both understood.
  *
  * Any missing or extra name exits 1 and is listed. Run after `npm run build`.
  * Packages that touch the DOM at import time get a minimal jsdom window installed first.
@@ -67,28 +67,6 @@ function ensureDomGlobals(root) {
   }
 }
 
-/**
- * Evaluates a CJS bundle to read its export keys WITHOUT resolving its externals.
- * Workspace deps that are ESM-only (DEC-027) cannot be `require()`d, which is a separate
- * concern from "does the bundle export what the .d.ts declares"; every bare specifier is
- * therefore replaced by an inert callable Proxy that absorbs any top-level use.
- */
-function evaluateCjsWithStubs(file) {
-  const makeStub = () => {
-    const stub = new Proxy(function () {}, {
-      get: (_t, key) => (key === Symbol.toPrimitive ? () => '' : key === 'then' ? undefined : stub),
-      apply: () => stub,
-      construct: () => stub,
-    });
-    return stub;
-  };
-  const module = { exports: {} };
-  const requireStub = (id) => (id.startsWith('node:') ? createRequire(file)(id) : makeStub());
-  const wrapper = new Function('module', 'exports', 'require', fs.readFileSync(file, 'utf8'));
-  wrapper(module, module.exports, requireStub);
-  return module.exports;
-}
-
 function diff(expected, actual) {
   return {
     missing: [...expected].filter((n) => !actual.has(n)).sort(),
@@ -102,7 +80,6 @@ export async function checkPackageParity(pkgDir) {
   const entry = manifest.exports?.['.'];
   const typesTarget = conditionTarget(entry, 'types');
   const esmTarget = conditionTarget(entry, 'import');
-  const cjsTarget = conditionTarget(entry, 'require');
   if (!typesTarget) return null; // not a library entry
   const abs = (rel) => path.resolve(pkgDir, rel);
   // A package whose `bin` IS its entry is an executable (e.g. @zenith/cli): importing it runs
@@ -117,7 +94,6 @@ export async function checkPackageParity(pkgDir) {
 
   const targets = [];
   if (esmTarget) targets.push(['ESM', abs(esmTarget)]);
-  if (cjsTarget) targets.push(['CJS', abs(cjsTarget)]);
   for (const [format, file] of targets) {
     if (!fs.existsSync(file)) {
       problems.push({
@@ -130,8 +106,7 @@ export async function checkPackageParity(pkgDir) {
     }
     let actual;
     try {
-      const mod =
-        format === 'ESM' ? await import(pathToFileURL(file).href) : evaluateCjsWithStubs(file);
+      const mod = await import(pathToFileURL(file).href);
       actual = new Set(Object.keys(mod).filter((k) => k !== 'default' && k !== '__esModule'));
     } catch (err) {
       problems.push({
@@ -142,7 +117,7 @@ export async function checkPackageParity(pkgDir) {
       });
       continue;
     }
-    // `default` is a CJS/ESM interop artefact, not a declared named export.
+    // `default` is an interop artefact, not a declared named export.
     const exp = new Set([...expected].filter((n) => n !== 'default'));
     const { missing, extra } = diff(exp, actual);
     if (missing.length)
@@ -189,7 +164,5 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     }
     process.exit(1);
   }
-  console.log(
-    `✅ .d.ts ↔ ESM ↔ CJS export parity verified across ${checkedPackages} packages (#140).`,
-  );
+  console.log(`✅ .d.ts ↔ ESM export parity verified across ${checkedPackages} packages (#140).`);
 }

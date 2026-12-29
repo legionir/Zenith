@@ -37,7 +37,7 @@ describe('new-package scaffold (#172, SPEC §6)', () => {
     return dir;
   }
 
-  it('parses CLI flags (--layer, --budget, --dual, --no-peers, --unscoped)', () => {
+  it('parses CLI flags (--layer, --budget, --no-peers, --unscoped)', () => {
     const parsed = parseScaffoldArgs(['@zenith/ui-test', '--layer', 'L2', '--budget', '9 kb']);
     expect(parsed.name).toBe('ui-test');
     expect(parsed.layer).toBe('L2');
@@ -106,21 +106,20 @@ describe('new-package scaffold (#172, SPEC §6)', () => {
     expect(tsconfig.references).toContainEqual({ path: './packages/sample-l2' });
   });
 
-  it('generates tooling package with dual ESM + CJS require condition (DEC-027)', () => {
+  it('generates tooling package with Pure ESM exports (DEC-027)', () => {
     const rootDir = makeTempRepo();
     const res = scaffoldPackage({ name: 'create-zenith', layer: 'tooling', rootDir });
 
     expect(res.pkgName).toBe('create-zenith');
-    expect(res.isDual).toBe(true);
     expect(res.pkgJson.peerDependencies).toBeUndefined();
-    expect(res.pkgJson.exports['.'].require).toEqual({
-      types: './dist/index.d.cts',
-      default: './dist/index.cjs',
-    });
-    expect(res.pkgJson.exports['.'].import).toEqual({
+    expect(res.pkgJson.main).toBe('./dist/index.js');
+    expect(res.pkgJson.exports['.']).toEqual({
       types: './dist/index.d.ts',
+      development: './dist/index.js',
+      import: './dist/index.js',
       default: './dist/index.js',
     });
+    expect(res.pkgJson.exports['.'].require).toBeUndefined();
   });
 
   it('includes all 12 SPEC §6.2 acceptance checklist items in README and .github/ISSUE_TEMPLATE/new-package.md', () => {

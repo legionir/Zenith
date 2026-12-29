@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // #172 — Scaffold tool for new Zenith workspace packages.
 // Usage:
-//   npm run new:package -- <name> --layer <L0|L1|L2|L3|L4|L5|tooling> [--budget "4 kb"] [--no-peers] [--dual]
+//   npm run new:package -- <name> --layer <L0|L1|L2|L3|L4|L5|tooling> [--budget "4 kb"] [--no-peers]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { entryFor } from './lib/exports-shape.mjs';
@@ -41,7 +41,6 @@ export function parseScaffoldArgs(argv) {
   let budget = '';
   let description = '';
   let peers = undefined;
-  let dual = undefined;
   let unscoped = false;
   let rootDir = process.cwd();
 
@@ -61,10 +60,6 @@ export function parseScaffoldArgs(argv) {
       peers = true;
     } else if (arg === '--no-peers') {
       peers = false;
-    } else if (arg === '--dual') {
-      dual = true;
-    } else if (arg === '--esm-only') {
-      dual = false;
     } else if (arg === '--unscoped') {
       unscoped = true;
     } else if (arg === '--root') {
@@ -74,7 +69,7 @@ export function parseScaffoldArgs(argv) {
     }
   }
 
-  return { name, layer, budget, description, peers, dual, unscoped, rootDir };
+  return { name, layer, budget, description, peers, unscoped, rootDir };
 }
 
 export function scaffoldPackage(rawOptions) {
@@ -84,7 +79,6 @@ export function scaffoldPackage(rawOptions) {
     budget: rawBudget,
     description: rawDesc,
     peers: rawPeers,
-    dual: rawDual,
     unscoped = false,
     rootDir = process.cwd(),
     peerVersion,
@@ -109,7 +103,6 @@ export function scaffoldPackage(rawOptions) {
 
   const isUnscoped = unscoped || UNSCOPED_NAMES.has(name);
   const pkgName = isUnscoped ? name : `@zenith/${name}`;
-  const isDual = rawDual ?? layer === 'tooling';
   const hasPeers = rawPeers ?? PEER_LAYERS.has(layer);
   const budget = rawBudget || DEFAULT_BUDGET_BY_LAYER[layer] || '5 kb';
 
@@ -123,17 +116,15 @@ export function scaffoldPackage(rawOptions) {
 
   const description = rawDesc || `Zenith framework — ${layer} package (${pkgName}).`;
 
-  // #74: shape comes from scripts/lib/exports-shape.mjs (dual ⇒ separate .d.cts types for
-  // `require`; ESM-only ⇒ `default` so require(esm) works). `development` stays first.
-  const base = entryFor('index', { dual: isDual });
-  const dotExport = isDual
-    ? { development: './dist/index.js', ...base }
-    : {
-        types: base.types,
-        development: './dist/index.js',
-        import: base.import,
-        default: base.default,
-      };
+  // #74: shape comes from scripts/lib/exports-shape.mjs (Pure ESM ⇒ `default` so
+  // require(esm) works). `development` stays after `types`.
+  const base = entryFor('index');
+  const dotExport = {
+    types: base.types,
+    development: './dist/index.js',
+    import: base.import,
+    default: base.default,
+  };
 
   const pkgJson = {
     name: pkgName,
@@ -141,7 +132,7 @@ export function scaffoldPackage(rawOptions) {
     description,
     license: 'MIT',
     type: 'module',
-    main: isDual ? './dist/index.cjs' : './dist/index.js',
+    main: './dist/index.js',
     module: './dist/index.js',
     types: './dist/index.d.ts',
     sideEffects: false,
@@ -344,7 +335,6 @@ ${checklistMd}
     pkgName,
     layer,
     budget,
-    isDual,
     hasPeers,
     pkgJson,
   };

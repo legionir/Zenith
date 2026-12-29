@@ -3,39 +3,24 @@
   "version": "2.0.0-rc.1",
   "description": "Zenith framework — Offline-first Service Worker with cache strategies (Phase 13). Zero-dep workbox-style SW: cache-first, network-first, stale-while-revalidate, network-only, cache-only.",
   "type": "module",
-  "main": "./dist/index.cjs",
+  "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
-      },
-      "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
-      }
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./sw": {
-      "import": {
-        "types": "./dist/sw.d.ts",
-        "default": "./dist/sw.js"
-      },
-      "require": {
-        "types": "./dist/sw.d.cts",
-        "default": "./dist/sw.cjs"
-      }
+      "types": "./dist/sw.d.ts",
+      "import": "./dist/sw.js",
+      "default": "./dist/sw.js"
     },
     "./strategies": {
-      "import": {
-        "types": "./dist/strategies.d.ts",
-        "default": "./dist/strategies.js"
-      },
-      "require": {
-        "types": "./dist/strategies.d.cts",
-        "default": "./dist/strategies.cjs"
-      }
+      "types": "./dist/strategies.d.ts",
+      "import": "./dist/strategies.js",
+      "default": "./dist/strategies.js"
     },
     "./package.json": "./package.json"
   },

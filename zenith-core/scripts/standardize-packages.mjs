@@ -1,10 +1,10 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { entryFor, exportsFor, isDualEntry } from './lib/exports-shape.mjs';
+import { entryFor, exportsFor } from './lib/exports-shape.mjs';
 
 // #172 — Standardize workspace package.json manifests while respecting:
 // - DEC-026/DEC-044: one lockstep version for the whole workspace (no per-package carve-out)
-// - DEC-027: ESM-only exports on born-ESM packages; dual ESM+CJS on legacy/tooling packages
+// - DEC-027: Pure ESM exports for every package (no require condition, no .cjs/.d.cts)
 // - #68: LICENSE included in files[]
 // - #70: repository, homepage, bugs, publishConfig, sideEffects, engines >=22.0.0
 /** نسخهٔ lockstep ورک‌اسپیس، خوانده‌شده از `package.json` ریشه (DEC-044). */
@@ -47,21 +47,26 @@ export function standardizePackages(
 
     if (pkg.name !== 'zenith-vscode') {
       const rootExp = pkg.exports?.['.'];
-      const isDual = isDualEntry(rootExp) || String(pkg.main ?? '').endsWith('.cjs');
-
-      pkg.main = isDual ? './dist/index.cjs' : './dist/index.js';
+      pkg.main = './dist/index.js';
       pkg.module = './dist/index.js';
       pkg.types = './dist/index.d.ts';
 
       // #74: shape defined once in scripts/lib/exports-shape.mjs
-      const base = entryFor('index', { dual: isDual });
+      const base = entryFor('index');
       const development =
         rootExp && typeof rootExp === 'object' && rootExp.development
           ? { development: rootExp.development }
           : {};
-      const nextDot = isDual
-        ? { ...development, ...base }
-        : { types: base.types, ...development, import: base.import, default: base.default };
+      const nextDot = {
+        types: base.types,
+        ...development,
+        import: base.import,
+        default: base.default,
+      };
+      // Pure ESM: CJS side-effect globs no longer exist.
+      if (Array.isArray(pkg.sideEffects)) {
+        pkg.sideEffects = pkg.sideEffects.filter((glob) => !glob.endsWith('.cjs'));
+      }
 
       // #142/#120: زیرمسیرها هم از scripts/lib/exports-shape.mjs می‌آیند
       // (جدول PUBLIC_SUBPATHS) — دیگر هیچ زیرمسیری دست‌نویس نیست.
@@ -73,10 +78,12 @@ export function standardizePackages(
       files.add('LICENSE');
       pkg.files = [...files];
 
+      // Preserve package-specific build/typecheck scripts (e.g. the bundled build-package
+      // pipeline); only fill defaults for manifests that do not define them.
       pkg.scripts = {
         ...pkg.scripts,
-        build: 'tsc -p tsconfig.json',
-        typecheck: 'tsc --noEmit',
+        build: pkg.scripts?.build ?? 'tsc -p tsconfig.json',
+        typecheck: pkg.scripts?.typecheck ?? 'tsc --noEmit',
       };
     }
 

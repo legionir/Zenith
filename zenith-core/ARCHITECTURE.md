@@ -5,8 +5,7 @@
 
 - مخزن: monorepo با npm workspaces (`packages/*`)، ۴۲ پوشه، ۴۱ بستهٔ دارای `package.json`
 - حدود ۳۸ هزار خط TypeScript در `src` (`ES2022`، `strict`)
-- خروجی هر پکیج: ESM (`dist/index.js`)، CJS (`dist/index.cjs`)، `dist/index.d.ts`؛
-  پکیج‌های جدید موج ۲ (`shared` #141، `logger` #143) ESM-only هستند (DEC-027)
+- خروجی هر پکیج: Pure ESM (`dist/index.js`) و `dist/index.d.ts`؛ هیچ `.cjs`/`.d.cts` یا شرط `require` وجود ندارد (DEC-027/DEC-034)
 - نسخهٔ همهٔ پکیج‌های منتشرشده `2.0.0` (lockstep؛ DEC-026/DEC-044 — carve-out «متولدهای 1.5.0» حذف شد)؛
   لایسنس اعلام‌شده `MIT`
 - **چرا** این‌گونه ساخته شده (گزینه‌های ردشده، پیامدها): [`docs/adr/`](./docs/adr/README.md)
@@ -328,7 +327,7 @@ node_modules حاصل می‌شود و یک getter store به signal بیرون�
 8. **اعتبارسنجی گزینه‌ها:** schema برای `AuthConfig`، `HttpRequestOptions`، `SWConfig`، `ZenithPluginOptions`، `ZenStartOptions`، با پیام خطای ZEN-xxx.
 9. **API عمومی رسمی:** TSDoc با `@public/@internal`، `api-extractor` و snapshot در CI، `exports` شرطی (`development`/`production`، `browser`/`node`/`worker`).
 10. **پکیج‌های ابزار** (`vscode-extension`، `devtools-extension`) به `tools/` منتقل شوند.
-11. **پیشگیری از Dual-Package Hazard (#75، DEC-027):** پکیج‌های جدید ۱.۵+ (`schema`, `cache`, `jalali`, `devtools-core`, `runtime-core`, `zenith`) فقط ESM منتشر می‌شوند (`DEC-027`). هسته‌های dual فعلی tracking/owner-disposer context و صف scheduler را با `Symbol.for('zenith.state.context.v1')` و `Symbol.for('zenith.scheduler.state.v1')` مشترک می‌کنند. این به‌تنهایی برابری constructorهای Signal/Computed را ثابت نمی‌کند. candidate جدید `zenith.state.runtime.v1` کانال‌های observer، خطا، metadata اولویت و رجیستری legacy را به‌صورت دادهٔ مشترک نگه می‌دارد؛ رجیستری و اولویت پیش‌فرض هر context جداست. fixtureهای دو ترتیب بارگذاری نوشته شده‌اند اما اجرا نشده‌اند؛ این بدهی هنوز پذیرفته/بسته نشده است. candidate جدید `@zenith/state/internal` از self-package root ارجاع می‌دهد تا owner/implementation دیگری در هر format نسازد، نه اینکه همهٔ خطرهای قدیمی را حل‌شده فرض کند. Node SSR نیز DOM ALS و App claimهای formatها را با `Symbol.for('zenith.ssr.dom-context.v1')` مشترک می‌کند؛ داده و owner هر درخواست جدا می‌ماند. کد و fixtureهای این ادامه هنوز اجرا/اعتبارسنجی نشده‌اند.
+11. **پیشگیری از Dual-Package Hazard (#75، DEC-027):** پس از مهاجرت Pure ESM همهٔ پکیج‌ها فقط ESM منتشر می‌کنند (`DEC-027`/`DEC-034`) و مرز dual وجود ندارد؛ با این حال هسته‌ها tracking/owner-disposer context و صف scheduler را همچنان با `Symbol.for('zenith.state.context.v1')` و `Symbol.for('zenith.scheduler.state.v1')` مشترک نگه می‌دارند تا بارگذاری ESM و `require(esm)` یک runtime واحد ببینند. این به‌تنهایی برابری constructorهای Signal/Computed را ثابت نمی‌کند. candidate جدید `zenith.state.runtime.v1` کانال‌های observer، خطا، metadata اولویت و رجیستری legacy را به‌صورت دادهٔ مشترک نگه می‌دارد؛ رجیستری و اولویت پیش‌فرض هر context جداست. fixtureهای دو ترتیب بارگذاری نوشته شده‌اند اما اجرا نشده‌اند؛ این بدهی هنوز پذیرفته/بسته نشده است. candidate جدید `@zenith/state/internal` از self-package root ارجاع می‌دهد تا owner/implementation دیگری در هر format نسازد، نه اینکه همهٔ خطرهای قدیمی را حل‌شده فرض کند. Node SSR نیز DOM ALS و App claimهای formatها را با `Symbol.for('zenith.ssr.dom-context.v1')` مشترک می‌کند؛ داده و owner هر درخواست جدا می‌ماند. کد و fixtureهای این ادامه هنوز اجرا/اعتبارسنجی نشده‌اند.
 
 تصمیم‌های باز این معماری در #175 بسته شدند (۸ ADR): فضای کد خطا DEC-020، `Readable<T>`/shared DEC-021، تعویق adapter-edge DEC-022، ترتیب ui DEC-023، charts/icons جامعه DEC-024، تقسیم runtime-core با parity DEC-025، نسخه‌گذاری lockstep DEC-026، حداقل Node و فرمت ESM-first DEC-027 — همه در `docs/decisions/`.
 

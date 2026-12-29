@@ -47,7 +47,7 @@ export const SRC_PATHS = {
   // DX item 11 (DEC-063) — هستهٔ خالص data-table بدون @zenith/state.
   '@zenith/data-table/core': ['../packages/data-table/src/core.ts'],
   '@zenith/storage/signal': ['../packages/storage/src/signal.ts'],
-  // #57 — ورودی dual برنامهٔ CLI (بدون side-effectِ runCli ورودی اصلی).
+  // #57 — ورودی کتابخانه‌ای برنامهٔ CLI (بدون side-effectِ runCli ورودی اصلی).
   '@zenith/cli/program': ['../packages/cli/src/program.ts'],
   '@zenith/testing-e2e/browser': ['../packages/testing-e2e/src/browser.ts'],
   '@zenith/analytics/legacy': ['../packages/analytics/src/legacy.ts'],

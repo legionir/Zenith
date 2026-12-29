@@ -9,7 +9,7 @@ import {
 } from './published-program.mjs';
 import { conditionTarget } from './exports-shape.mjs';
 
-/** All published declaration entry points, including require types and subpaths. */
+/** All published declaration entry points (Pure ESM .d.ts files, including subpaths). */
 export function declarationEntries(root) {
   const entries = [];
   for (const dir of readdirSync(join(root, 'packages')).sort()) {
@@ -41,7 +41,7 @@ export function declarationEntries(root) {
       for (const file of types) {
         const absolute = resolve(dirname(path), file);
         const local = relative(dirname(path), absolute);
-        if (local.startsWith(`..${sep}`) || local === '..' || !/\.d\.(?:ts|cts|mts)$/.test(file))
+        if (local.startsWith(`..${sep}`) || local === '..' || !/\.d\.ts$/.test(file))
           throw new Error(`Invalid declaration target ${file}`);
         entries.push({
           packageName: manifest.name,

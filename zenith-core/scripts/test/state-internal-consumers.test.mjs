@@ -6,12 +6,11 @@ import { pathToFileURL } from 'node:url';
 
 // #56: the internal entry is canonical now — the root no longer exports the
 // host hooks at all. What this fixture pins instead: (a) the internal entry
-// exports exactly the host-hook names in both formats, (b) the internal
-// entry's live bindings drive the ROOT's effect machinery (context/instance
-// state is globalThis-keyed, so the two bundles share one store — no
-// second runtime), and (c) the ESM and CJS internal entries agree with
-// each other and with the root across formats.
-it('uses the canonical built internal entry for each ESM/CJS condition without a second runtime', () => {
+// exports exactly the host-hook names, (b) the internal entry's live bindings
+// drive the ROOT's effect machinery (context/instance state is
+// globalThis-keyed, so no second runtime appears), and (c) ESM import and
+// CommonJS require(esm) reach the same canonical runtime.
+it('uses the canonical built internal entry for ESM and require(esm) without a second runtime', () => {
   const directory = join(process.cwd(), 'packages/state/dist');
   const esm = pathToFileURL(join(directory, 'index.js')).href;
   const internalEsm = pathToFileURL(join(directory, 'internal.js')).href;
@@ -35,8 +34,8 @@ it('uses the canonical built internal entry for each ESM/CJS condition without a
     // The root no longer exports the host hooks (#56); the internal entry is canonical.
     for (const name of ['_setEffectContextStore', '_getEffectPriority', '_isGlobalObservationEnabled', '_registerStateInstance', '_resetStateInstanceTrackingForTesting', '_resetErrorHubForTesting'])
       assert.equal(root[name], undefined, name);
-    const cjsRoot = require(${JSON.stringify(join(directory, 'index.cjs'))});
-    const cjsInternal = require(${JSON.stringify(join(directory, 'internal.cjs'))});
+    const cjsRoot = require(${JSON.stringify(join(directory, 'index.js'))});
+    const cjsInternal = require(${JSON.stringify(join(directory, 'internal.js'))});
     for (const [canonical, facade] of [[root, internal], [cjsRoot, cjsInternal]]) {
       assert.deepEqual(Object.keys(facade).sort(), [
         '_Signal', '_clearRegistryInternal', '_getAllSignalsInternal', '_getEffectPriority',
@@ -75,10 +74,10 @@ it('uses the canonical built internal entry for each ESM/CJS condition without a
   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
 });
 
-it('keeps internal declarations as canonical internal references in both formats', () => {
-  for (const extension of ['d.ts', 'd.cts']) {
+it('keeps internal declarations as canonical internal references', () => {
+  {
     const declarations = readFileSync(
-      join(process.cwd(), 'packages/state/dist', `internal.${extension}`),
+      join(process.cwd(), 'packages/state/dist', 'internal.d.ts'),
       'utf8',
     );
     // #56: the internal entry bundles its defining modules directly; it no

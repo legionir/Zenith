@@ -5,12 +5,12 @@
  * Verifies for all publishable packages:
  *  1) `files` allowlist in `package.json` excludes `src/`, `test/`, `tsconfig.json`, and `.tsbuildinfo`
  *  2) `LICENSE` and `README.md` are present in the package root
- *  3) Conditional `exports` place `"types"` first (ATTW / `arethetypeswrong` node16/bundler invariant)
- *     and declare both `"import"` (ESM) and `"require"` (CJS) entrypoints
+ *  3) Conditional `exports` place `"types"` first (ATTW / `arethetypeswrong` node16/bundler invariant),
+ *     declare `"import"` (ESM) / `"default"` and never declare a `"require"` condition
  *  4) When `--pack` is passed (after `npm run build`), runs `npm pack --dry-run --json`
  *     and verifies that no forbidden files leak into the tarball AND that every file is on the
  *     positive allowlist (`dist/**`, README.md, LICENSE, package.json, CHANGELOG.md).
- *  5) Dual packages declare `.d.cts` for their `require` condition (#74, scripts/lib/exports-shape).
+ *  5) Pure ESM: no `.cjs` or `.d.cts` artifact is allowed in the package or tarball.
  *
  * Real type-resolution analysis (arethetypeswrong) is `scripts/attw-all.mjs`; the install + import
  * check from real tarballs is `scripts/install-import-check.mjs`.
@@ -18,14 +18,21 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { conditionTarget, isDualEntry } from './lib/exports-shape.mjs';
+import { conditionTarget } from './lib/exports-shape.mjs';
 import { spawnNpm } from './lib/proc.mjs';
 
 const SKIP_DIRS = new Set(['devtools-extension', 'vscode-extension']);
-const FORBIDDEN_FILE_PATTERNS = [/^src(\/|$)/, /^test(\/|$)/, /\.tsbuildinfo$/, /^tsconfig/];
+const FORBIDDEN_FILE_PATTERNS = [
+  /^src(\/|$)/,
+  /^test(\/|$)/,
+  /\.tsbuildinfo$/,
+  /^tsconfig/,
+  /\.cjs$/,
+  /\.d\.cts$/,
+];
 /** #74: a tarball may contain ONLY these (npm adds package.json/LICENSE/README automatically). */
 export const ALLOWED_TARBALL_FILES = [
-  /^dist\/(?!\.dts\/)/,
+  /^dist\/(?!\.dts\/)(?!.*\.cjs$)(?!.*\.d\.cts$)/,
   /^README(\.md)?$/i,
   /^LICENSE(\.md)?$/i,
   /^CHANGELOG\.md$/,
@@ -34,6 +41,16 @@ export const ALLOWED_TARBALL_FILES = [
   // content, not sources, and the scaffold engine reads them at runtime.
   /^templates\//,
 ];
+
+/** Pure ESM: `require` conditions are not allowed at any level of an exports entry. */
+function requireConditionViolations(node, where, out = []) {
+  if (!node || typeof node !== 'object' || Array.isArray(node)) return out;
+  for (const key of Object.keys(node)) {
+    if (key === 'require') out.push(`${where} must not declare a "require" condition`);
+    requireConditionViolations(node[key], `${where}.${key}`, out);
+  }
+  return out;
+}
 
 /** `types` must be the first condition at every level where it appears (TypeScript requirement). */
 function typesFirstViolations(node, where, out = []) {
@@ -94,6 +111,12 @@ export function auditPackages(rootDir = process.cwd(), { runNpmPack = false } = 
           for (const v of typesFirstViolations(target, `${pkg.name}: exports["${subpath}"]`)) {
             errors.push(v);
           }
+          for (const v of requireConditionViolations(
+            target,
+            `${pkg.name}: exports["${subpath}"]`,
+          )) {
+            errors.push(v);
+          }
           if (
             subpath === '.' &&
             !conditionTarget(target, 'import') &&
@@ -102,15 +125,6 @@ export function auditPackages(rootDir = process.cwd(), { runNpmPack = false } = 
             errors.push(
               `${pkg.name}: exports["."] must provide an "import" or "default" condition`,
             );
-          }
-          // dual entries ship a separate CJS declaration file
-          if (isDualEntry(target)) {
-            const cjsTypes = target.require?.types;
-            if (typeof cjsTypes !== 'string' || !cjsTypes.endsWith('.d.cts')) {
-              errors.push(
-                `${pkg.name}: exports["${subpath}"].require must have a ".d.cts" "types" (found: ${cjsTypes})`,
-              );
-            }
           }
         }
       }

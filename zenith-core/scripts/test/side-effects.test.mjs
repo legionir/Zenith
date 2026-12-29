@@ -78,15 +78,15 @@ describe('sideEffects truthfulness (#70)', () => {
     );
   });
 
-  it('auth (global-reset registration on import) pins its dual globs', () => {
+  it('auth (global-reset registration on import) pins its ESM glob', () => {
     const pkg = JSON.parse(readFileSync('packages/auth/package.json', 'utf8'));
-    expect(pkg.sideEffects).toEqual(['./dist/index.js', './dist/index.cjs']);
+    expect(pkg.sideEffects).toEqual(['./dist/index.js']);
     expect(sideEffectLines('auth').some((l) => l.includes('onGlobalReset'))).toBe(true);
   });
 
-  it('cli (runs the program on import) pins its dual globs', () => {
+  it('cli (runs the program on import) pins its ESM glob', () => {
     const pkg = JSON.parse(readFileSync('packages/cli/package.json', 'utf8'));
-    expect(pkg.sideEffects).toEqual(['./dist/index.js', './dist/index.cjs']);
+    expect(pkg.sideEffects).toEqual(['./dist/index.js']);
     // `void runCli()…` has a leading `void`, so the column-0 scanner cannot
     // see it — pin it by file content instead (same evidence, no scanner change).
     expect(readFileSync('packages/cli/src/index.ts', 'utf8')).toContain('void runCli()');

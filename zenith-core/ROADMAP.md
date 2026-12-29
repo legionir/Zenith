@@ -32,7 +32,7 @@
 - [x] تغییر پیش‌فرض hydration کامپایلر HTML (`@zenith/compiler:major`)
 - [ ] انتشار رسمی `v2.0.0` (تگ، environment `release`، Trusted Publisher) — انجام نشده؛ نسخهٔ فعلی `2.0.0-rc.1` است و انتشار با تصمیم مالک است
 - [ ] حذف کامل متدها و امضاهای دارای برچسب `@deprecated` (`ZEN-DEPR-001` تا `ZEN-DEPR-041`) مطابق [`docs/DEPRECATION-POLICY.md`](docs/DEPRECATION-POLICY.md) — انجام نشده؛ خارج از این انتشار (DEC-019/#58)
-- [ ] مهاجرت کامل به خروجی Pure ESM با بودجهٔ حجم سخت‌گیرانه‌تر — انجام نشده؛ پکیج‌های ابزاری فعلاً خروجی CJS هم دارند (DEC-027)
+- [x] مهاجرت کامل به خروجی Pure ESM با بودجهٔ حجم سخت‌گیرانه‌تر — هر ۶۴ پکیج فقط ESM + `.d.ts`؛ بدون `.cjs`/`.d.cts` و شرط `require` (DEC-027/DEC-034، [`docs/ESM-MIGRATION.md`](../docs/ESM-MIGRATION.md))
 
 ---
 

@@ -190,7 +190,7 @@ CI کامل (۱۱ job موازی: lint/format/typecheck/unit+coverage/audit/deps
 ## 🌐 سازگاری مرورگرها و Node.js (`browserslist` — `#32`)
 
 - **Node.js**: نسخه‌های `>= 22.0.0`، `22` (Maintenance LTS) و `24` (Active LTS) در ماتریس CI بیلد و تست می‌شوند.
-  - مصرف **ESM** (`import`) از `22.0.0` پشتیبانی می‌شود. مصرف **CommonJS** (`require`) به `require(esm)` نیاز دارد (Node `>= 22.12`)، چون پکیج‌های ESM-only لایهٔ پایه (logger، cache، schema …) را بارگذاری می‌کند؛ روی Node قدیمی‌تر خطای `ERR_REQUIRE_ESM` می‌گیرید ([DEC-034](docs/decisions/DEC-034-exports-shape-dts-bundle-require-esm.md)).
+  - همهٔ پکیج‌ها **Pure ESM** هستند و مصرف **ESM** (`import`) از `22.0.0` پشتیبانی می‌شود. مصرف **CommonJS** (`require`) فقط با `require(esm)` کار می‌کند (Node `>= 22.12`)؛ روی Node قدیمی‌تر خطای `ERR_REQUIRE_ESM` می‌گیرید ([DEC-027](docs/decisions/DEC-027-node-floor-dual-format.md)، [DEC-034](docs/decisions/DEC-034-exports-shape-dts-bundle-require-esm.md)).
 - **مرورگرهای پشتیبانی‌شده (`browserslist`)**:
   - `Chrome >= 109` · `Edge >= 109`
   - `Firefox >= 115`
