@@ -128,6 +128,27 @@ describe('#119 — unique public export names', () => {
     expect(full.violations).toEqual([]);
   });
 
+  it('ردیف منقضی (expired) گزارش می‌شود', () => {
+    const root = makeProbe({
+      alpha: '/** @public */\nexport function same(): void {}\n',
+      beta: '/** @public */\nexport function same(): void {}\n',
+    });
+    const report = auditUniqueExportNames({
+      root,
+      allowlist: [
+        {
+          name: 'same',
+          packages: '*',
+          status: 'same-meaning',
+          reason: 'دلیل کافی برای تست انقضا',
+          expiresAt: '2000-01-01',
+        },
+      ],
+    });
+    expect(report.violations).toEqual([]);
+    expect(report.expired).toEqual(['same (expired 2000-01-01)']);
+  });
+
   it('ردیف بی‌استفاده (stale) گزارش می‌شود', () => {
     const root = makeProbe({ alpha: 'export const only = 1;\n' });
     const report = auditUniqueExportNames({

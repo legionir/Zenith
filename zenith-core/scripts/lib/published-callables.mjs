@@ -274,10 +274,28 @@ export function inspectPublishedCallables(
     .sort(
       (a, b) => a.entry.localeCompare(b.entry) || a.name.localeCompare(b.name) || a.line - b.line,
     );
+  // Source-only/internal entries are validated by the source inventory gate.
+  // Here a row is stale only when it matches a published signature but no
+  // longer exempts a live positional violation (migrated or deprecated).
+  const stale = allowlist
+    .filter((entry) => {
+      const matched = signatures.filter((row) => signatureAllowed(row, [entry]));
+      if (matched.length === 0) return false;
+      return !matched.some((row) => row.params.length > 2 && !row.deprecated);
+    })
+    .map((entry) => `${entry.pkg}:${entry.name}`)
+    .sort();
+  const today = new Date().toISOString().slice(0, 10);
+  const expired = allowlist
+    .filter((entry) => typeof entry.expiresAt === 'string' && entry.expiresAt < today)
+    .map((entry) => `${entry.pkg}:${entry.name} (expired ${entry.expiresAt})`)
+    .sort();
   return {
     scope: 'published-declaration-graph',
     signatures,
     violations: signatures.filter((row) => row.flagged),
     entries: entries.length,
+    stale,
+    expired,
   };
 }

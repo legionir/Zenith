@@ -106,9 +106,21 @@ export function auditPositionalConfig(opts = {}) {
     }
   }
 
+  // An allowlist row is stale unless it exempts a live positional violation
+  // (more than two parameters and not @deprecated). Matching a signature that
+  // has already migrated to options or is deprecated hides nothing and must
+  // be removed so the allowlist cannot accumulate dead exemptions.
   const stale = allowlist
-    .filter((e) => !signatures.some((s) => signatureAllowed(s, [e])))
+    .filter(
+      (e) =>
+        !signatures.some((s) => s.params.length > 2 && !s.deprecated && signatureAllowed(s, [e])),
+    )
     .map((e) => `${e.pkg}:${e.name}`)
+    .sort();
+  const today = new Date().toISOString().slice(0, 10);
+  const expired = allowlist
+    .filter((e) => typeof e.expiresAt === 'string' && e.expiresAt < today)
+    .map((e) => `${e.pkg}:${e.name} (expired ${e.expiresAt})`)
     .sort();
 
   return {
@@ -117,6 +129,7 @@ export function auditPositionalConfig(opts = {}) {
     violations,
     allowlisted: allowlist.length,
     stale,
+    expired,
   };
 }
 
@@ -128,6 +141,19 @@ export function auditPositionalConfig(opts = {}) {
  *
  * @returns {{entries: Array<{pkg: string, name: string, category: string, kind: string, reason: string}>}}
  */
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+function assertExpiresAt(value, label) {
+  if (
+    typeof value !== 'string' ||
+    !ISO_DATE.test(value) ||
+    Number.isNaN(Date.parse(`${value}T00:00:00Z`))
+  ) {
+    throw new Error(
+      `positional-config allowlist: ${label} باید expiresAt معتبر با قالب YYYY-MM-DD داشته باشد.`,
+    );
+  }
+}
+
 export function loadAllowlist(root = process.cwd(), path = ALLOWLIST_PATH) {
   const full = resolve(root, path);
   if (!existsSync(full) || !statSync(full).isFile()) {
@@ -146,13 +172,15 @@ export function loadAllowlist(root = process.cwd(), path = ALLOWLIST_PATH) {
     }
     if (category.kind !== 'data' && category.kind !== 'legacy') {
       throw new Error(
-        `positional-config allowlist: دستهٔ «${category.id}» باید kind از جنس «data» یا «legacy» داشته باشد.`,
+        `positional-config allowlist: دستهٔ «${category.id}» باید kind از جنس «data» یا «legacy» باشد.`,
       );
     }
+    assertExpiresAt(category.expiresAt, `دستهٔ «${category.id}»`);
     for (const e of category.entries ?? []) {
       if (typeof e.pkg !== 'string' || typeof e.name !== 'string') {
         throw new Error(`positional-config allowlist: عضو نامعتبر در دستهٔ «${category.id}».`);
       }
+      if (e.expiresAt !== undefined) assertExpiresAt(e.expiresAt, `ردیف ${e.pkg}:${e.name}`);
       if (
         e.params !== undefined &&
         (!Array.isArray(e.params) || e.params.some((param) => typeof param !== 'string'))
@@ -171,6 +199,7 @@ export function loadAllowlist(root = process.cwd(), path = ALLOWLIST_PATH) {
         category: category.id,
         kind: category.kind,
         reason: category.reason,
+        expiresAt: e.expiresAt ?? category.expiresAt,
       });
     }
   }
@@ -181,7 +210,7 @@ function main(argv) {
   const report = auditPositionalConfig();
   if (argv.includes('--json')) {
     process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
-    return report.violations.length + report.stale.length > 0 ? 1 : 0;
+    return report.violations.length + report.stale.length + report.expired.length > 0 ? 1 : 0;
   }
   if (argv.includes('--list')) {
     for (const s of report.signatures.sort((a, b) => a.pkg.localeCompare(b.pkg))) {
@@ -209,16 +238,21 @@ function main(argv) {
   }
   if (report.stale.length > 0) {
     process.stderr.write(
-      `❌ ردیف بی‌استفادهٔ allowlist#55 (امضا دیگر وجود ندارد): ${report.stale.join('، ')}\n\n`,
+      `❌ ردیف بی‌استفادهٔ allowlist#55 (هیچ تخلف زندهٔ منطبقی را پوشش نمی‌دهد): ${report.stale.join('، ')}\n\n`,
     );
   }
-  if (report.violations.length === 0 && report.stale.length === 0) {
+  if (report.expired.length > 0) {
+    process.stderr.write(
+      `❌ ردیف منقضی‌شدهٔ allowlist#55 (تاریخ انقضا گذشته؛ بازبینی و تمدید یا رفع لازم است): ${report.expired.join('، ')}\n\n`,
+    );
+  }
+  if (report.violations.length === 0 && report.stale.length === 0 && report.expired.length === 0) {
     process.stdout.write(
       `✅ پیکربندی positional: ${report.signatures.length} امضای export منبع بررسی شد؛ ` +
         `${report.allowlisted} ردیف allowlist مستند — گیت #55.\n`,
     );
   }
-  return report.violations.length + report.stale.length > 0 ? 1 : 0;
+  return report.violations.length + report.stale.length + report.expired.length > 0 ? 1 : 0;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

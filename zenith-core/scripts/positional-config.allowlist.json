@@ -27,10 +27,6 @@
           "name": "processFetch"
         },
         {
-          "pkg": "resource",
-          "name": "processResource"
-        },
-        {
           "pkg": "router",
           "name": "processRouter"
         },
@@ -79,10 +75,6 @@
           "name": "processPersist"
         },
         {
-          "pkg": "ui",
-          "name": "processPortal"
-        },
-        {
           "pkg": "runtime",
           "name": "processRef"
         },
@@ -97,10 +89,6 @@
         {
           "pkg": "runtime",
           "name": "processText"
-        },
-        {
-          "pkg": "runtime",
-          "name": "processTrack"
         },
         {
           "pkg": "runtime",
@@ -126,7 +114,8 @@
           "pkg": "transition",
           "name": "processAnimate"
         }
-      ]
+      ],
+      "expiresAt": "2027-06-30"
     },
     {
       "id": "error-factory",
@@ -176,12 +165,9 @@
         {
           "pkg": "errors",
           "name": "reportError"
-        },
-        {
-          "pkg": "shared",
-          "name": "invariant"
         }
-      ]
+      ],
+      "expiresAt": "2027-06-30"
     },
     {
       "id": "validation-utils",
@@ -224,7 +210,8 @@
           "pkg": "testing",
           "name": "expectSignal"
         }
-      ]
+      ],
+      "expiresAt": "2027-06-30"
     },
     {
       "id": "reactive-and-scheduler",
@@ -278,17 +265,14 @@
         },
         {
           "pkg": "storage",
-          "name": "driverByName"
-        },
-        {
-          "pkg": "storage",
           "name": "signal"
         },
         {
           "pkg": "zenith",
           "name": "watch"
         }
-      ]
+      ],
+      "expiresAt": "2027-06-30"
     },
     {
       "id": "formatting",
@@ -344,7 +328,8 @@
           "pkg": "jalali",
           "name": "parseJalali"
         }
-      ]
+      ],
+      "expiresAt": "2027-06-30"
     },
     {
       "id": "render-and-dom",
@@ -374,13 +359,10 @@
         },
         {
           "pkg": "ssr",
-          "name": "renderSSRHead"
-        },
-        {
-          "pkg": "ssr",
           "name": "generateFullPage"
         }
-      ]
+      ],
+      "expiresAt": "2027-06-30"
     },
     {
       "id": "misc-reviewed",
@@ -463,7 +445,8 @@
           "pkg": "schema",
           "name": "check"
         }
-      ]
+      ],
+      "expiresAt": "2027-06-30"
     },
     {
       "id": "typed-data-operand-protocols",
@@ -581,13 +564,15 @@
             "state: Record<string, unknown>"
           ]
         }
-      ]
+      ],
+      "expiresAt": "2027-06-30"
     },
     {
       "id": "legacy-positional",
       "kind": "legacy",
       "reason": "بدهی positional پذیرفته‌شده با overload قدیمی `@deprecated` و هشدار یک‌بارهٔ `deprecate()` (حذف در ۲.۰ طبق DEC-026): امضای قدیمی از گیت معاف است چون `@deprecated` است، نه چون این ردیف را دارد؛ این دسته فقط محل ثبت متمرکز بدهی برای رهگیری حذف در major بعدی است و در حال حاضر خالی نگه داشته می‌شود تا هیچ بدهی جدیدی بدون ثبت نماند.",
-      "entries": []
+      "entries": [],
+      "expiresAt": "2027-06-30"
     }
   ]
 }

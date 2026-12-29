@@ -19,9 +19,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       process.stderr.write(
         `${row.entry}: ${row.exposedAs.join(', ')} (${row.params.join(', ')}) — ${row.file}:${row.line}\n`,
       );
+    if (report.stale.length > 0)
+      process.stderr.write(
+        `stale allowlist rows (cover no live positional violation): ${report.stale.join(', ')}\n`,
+      );
+    if (report.expired.length > 0)
+      process.stderr.write(`expired allowlist rows: ${report.expired.join(', ')}\n`);
     process.stdout.write(
-      `${report.signatures.length} published signatures; ${report.violations.length} positional configuration violations.\n`,
+      `${report.signatures.length} published signatures; ${report.violations.length} positional configuration violations; ` +
+        `${report.stale.length} stale allowlist rows; ${report.expired.length} expired allowlist rows.\n`,
     );
   }
-  process.exitCode = report.violations.length ? 1 : 0;
+  process.exitCode = report.violations.length + report.stale.length + report.expired.length ? 1 : 0;
 }

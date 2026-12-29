@@ -62,6 +62,8 @@ export function findLocalCollisions(root = process.cwd()) {
   return collisions;
 }
 
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
 /** خواندن allowlist (با اعتبارسنجی شکل). */
 export function loadAllowlist(root = process.cwd(), path = ALLOWLIST_PATH) {
   const raw = JSON.parse(readFileSync(resolve(root, path), 'utf8'));
@@ -81,6 +83,15 @@ export function loadAllowlist(root = process.cwd(), path = ALLOWLIST_PATH) {
     }
     if (!('packages' in entry)) {
       throw new Error(`allowlist#119: «${entry.name}» باید «packages» داشته باشد (آرایه یا "*").`);
+    }
+    if (
+      typeof entry.expiresAt !== 'string' ||
+      !ISO_DATE.test(entry.expiresAt) ||
+      Number.isNaN(Date.parse(`${entry.expiresAt}T00:00:00Z`))
+    ) {
+      throw new Error(
+        `allowlist#119: «${entry.name}» باید expiresAt معتبر با قالب YYYY-MM-DD داشته باشد.`,
+      );
     }
   }
   return entries;
@@ -126,6 +137,11 @@ export function auditUniqueExportNames(opts = {}) {
     .filter((e) => !collisions.has(e.name))
     .map((e) => e.name)
     .sort();
+  const today = new Date().toISOString().slice(0, 10);
+  const expired = allowlist
+    .filter((e) => typeof e.expiresAt === 'string' && e.expiresAt < today)
+    .map((e) => `${e.name} (expired ${e.expiresAt})`)
+    .sort();
 
   return {
     collisions: collisions.size,
@@ -133,6 +149,7 @@ export function auditUniqueExportNames(opts = {}) {
     details,
     violations,
     stale,
+    expired,
     allowlisted: allowlist.length,
   };
 }
@@ -144,7 +161,9 @@ function main(argv) {
 
   if (json) {
     process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
-    return report.violations.length > 0 || report.stale.length > 0 ? 1 : 0;
+    return report.violations.length > 0 || report.stale.length > 0 || report.expired.length > 0
+      ? 1
+      : 0;
   }
 
   if (list) {
@@ -174,13 +193,21 @@ function main(argv) {
         `${report.stale.join('، ')}\n\n`,
     );
   }
-  if (report.violations.length === 0 && report.stale.length === 0) {
+  if (report.expired.length > 0) {
+    process.stderr.write(
+      `\n❌ allowlist#119 ردیف منقضی‌شده دارد (بازبینی و تمدید یا رفع لازم است): ` +
+        `${report.expired.join('، ')}\n\n`,
+    );
+  }
+  if (report.violations.length === 0 && report.stale.length === 0 && report.expired.length === 0) {
     process.stdout.write(
       `✅ نام‌های export یکتا (یا مستند‌شده): ${report.collisions} نام مشترک، ` +
         `${report.allowlisted} ردیف allowlist — گیت #119.\n`,
     );
   }
-  return report.violations.length > 0 || report.stale.length > 0 ? 1 : 0;
+  return report.violations.length > 0 || report.stale.length > 0 || report.expired.length > 0
+    ? 1
+    : 0;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

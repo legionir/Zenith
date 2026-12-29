@@ -210,6 +210,34 @@ describe('#55 — positional config is frozen and new APIs take options objects'
     }
   });
 
+  it('flags an expired allowlist row instead of silently honoring stale exemptions', () => {
+    const dir = fixture(
+      'demo',
+      'api.ts',
+      'export function createWidget(host: string, width: number, height: number): void {\n  void host; void width; void height;\n}\n',
+    );
+    try {
+      const report = auditPositionalConfig({
+        root: dir,
+        allowlist: [
+          {
+            pkg: 'demo',
+            name: 'createWidget',
+            category: 'fixture',
+            kind: 'data',
+            reason: 'تست: ردیف منقضی باید گزارش شود',
+            expiresAt: '2000-01-01',
+          },
+        ],
+      });
+      expect(report.violations).toEqual([]);
+      expect(report.stale).toEqual([]);
+      expect(report.expired).toEqual(['demo:createWidget (expired 2000-01-01)']);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('rejects a malformed allowlist (shape + reason are enforced)', () => {
     const dir = fixture('demo', 'api.ts', 'export const x = 1;\n');
     try {
